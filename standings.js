@@ -401,26 +401,27 @@ function initExport() {
           allowTaint: true,
           logging: false,
           onclone: function (doc) {
-            // Force W-L ink + centered streak badges in the graphic
+            // Graphic: plain W-L ink + streak text only (no colored boxes)
             doc.querySelectorAll(".social-wl, .wl-score").forEach(function (el) {
               el.style.setProperty("color", "#0d0f1a", "important");
               el.style.setProperty("background", "transparent", "important");
             });
-            doc.querySelectorAll(".social-streak-w, .streak-w, .social-streak-l, .streak-l, .status-badge").forEach(function (el) {
-              el.style.setProperty("display", "inline-flex", "important");
-              el.style.setProperty("align-items", "center", "important");
-              el.style.setProperty("justify-content", "center", "important");
-              el.style.setProperty("text-align", "center", "important");
-              el.style.setProperty("min-width", "36px", "important");
-              el.style.setProperty("box-sizing", "border-box", "important");
+            doc.querySelectorAll(".social-streak-w, .social-streak-l").forEach(function (el) {
+              el.style.setProperty("display", "inline", "important");
+              el.style.setProperty("padding", "0", "important");
+              el.style.setProperty("border", "none", "important");
+              el.style.setProperty("border-radius", "0", "important");
+              el.style.setProperty("background", "transparent", "important");
+              el.style.setProperty("background-color", "transparent", "important");
+              el.style.setProperty("min-width", "0", "important");
+              el.style.setProperty("font-weight", "800", "important");
+              el.style.setProperty("font-size", "14px", "important");
             });
-            doc.querySelectorAll(".social-streak-w, .streak-w").forEach(function (el) {
-              el.style.setProperty("background-color", "#166534", "important");
-              el.style.setProperty("color", "#ffffff", "important");
+            doc.querySelectorAll(".social-streak-w").forEach(function (el) {
+              el.style.setProperty("color", "#16a34a", "important");
             });
-            doc.querySelectorAll(".social-streak-l, .streak-l").forEach(function (el) {
-              el.style.setProperty("background-color", "#c1121f", "important");
-              el.style.setProperty("color", "#ffffff", "important");
+            doc.querySelectorAll(".social-streak-l").forEach(function (el) {
+              el.style.setProperty("color", "#dc2626", "important");
             });
             doc.querySelectorAll(".social-team-name, .team-info > span:last-child").forEach(function (el) {
               el.style.setProperty("overflow", "visible", "important");

@@ -716,7 +716,12 @@ function renderCupGroups(groupsData) {
     btn.addEventListener("click", () => exportCupGroup(btn.getAttribute("data-cup-shot"), btn));
   });
 
-  renderCupBracket(groupsData, quals);
+  try { renderCupBracket(groupsData, quals); }
+  catch (brErr) {
+    console.error("Bracket render error:", brErr);
+    const host = document.getElementById("nba-cup-bracket");
+    if (host) host.innerHTML = '<p class="cup-bracket-note">Bracket will appear once group results load.</p>';
+  }
 }
 
 function teamLabel(row) {
@@ -1052,41 +1057,88 @@ function bindCupConferenceShots() {
   if (westBtn) westBtn.onclick = () => exportCupConference("West", westBtn);
 }
 
-async function loadNbaCupStandings() {
-  const root = document.getElementById("nba-cup-groups");
-  const note = document.getElementById("nba-cup-note");
-  if (!root) return;
-
-  // Seed empty records for all cup teams
+function emptyCupRecords() {
   const records = {};
   NBA_CUP_GROUPS.forEach((g) => {
     g.teams.forEach((abbr) => {
       records[abbr] = { w: 0, l: 0, pf: 0, pa: 0 };
     });
   });
+  return records;
+}
+
+function groupsFromRecords(records) {
+  return NBA_CUP_GROUPS.map((g) => ({
+    id: g.id,
+    conf: g.conf,
+    name: g.name,
+    rows: buildCupGroupRows(g, records)
+  }));
+}
+
+function pushBottomStandingsAd() {
+  try {
+    const slot = document.querySelector(".ad-slot-standings-bottom ins.adsbygoogle:not([data-adsbygoogle-status])");
+    if (slot) {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    }
+  } catch (e) {}
+}
+
+async function loadNbaCupStandings() {
+  const root = document.getElementById("nba-cup-groups");
+  const note = document.getElementById("nba-cup-note");
+  if (!root) return;
+
+  const records = emptyCupRecords();
+
+  // Always paint a bracket shell immediately so UI never stays on "Building…"
+  try {
+    renderCupGroups(groupsFromRecords(records));
+  } catch (e) {
+    console.error("Initial cup render error:", e);
+  }
 
   try {
     const dates = cupDateList();
-    const results = await Promise.all(
-      dates.map((d) => fetchCupScoreboard(d).catch(() => null))
+    // Hard time budget so scoreboard lag cannot hang the page
+    const fetches = dates.map((d) =>
+      Promise.race([
+        fetchCupScoreboard(d).catch(() => null),
+        new Promise((resolve) => setTimeout(() => resolve(null), 8000))
+      ])
     );
-    results.forEach((data) => {
+    const results = await Promise.race([
+      Promise.all(fetches),
+      new Promise((resolve) => setTimeout(() => resolve([]), 12000))
+    ]);
+
+    (results || []).forEach((data) => {
       if (!data || !Array.isArray(data.events)) return;
-      data.events.forEach((ev) => applyCupGame(records, ev));
+      data.events.forEach((ev) => {
+        try { applyCupGame(records, ev); } catch (e) {}
+      });
     });
 
-    const groupsData = NBA_CUP_GROUPS.map((g) => ({
-      id: g.id,
-      conf: g.conf,
-      name: g.name,
-      rows: buildCupGroupRows(g, records)
-    }));
-    renderCupGroups(groupsData);
+    renderCupGroups(groupsFromRecords(records));
+    if (note) {
+      note.textContent = "Group play · Winners + conference wildcards advance to knockout";
+    }
   } catch (err) {
     console.error("NBA Cup standings error:", err);
-    if (note) note.textContent = "Could not load Cup standings right now.";
-    root.innerHTML = `<p style="color:var(--mid);grid-column:1/-1;">Cup standings unavailable.</p>`;
+    if (note) note.textContent = "Showing groups — live Cup scores may be delayed.";
+    try {
+      renderCupGroups(groupsFromRecords(records));
+    } catch (e2) {
+      root.innerHTML = '<p style="color:var(--mid);grid-column:1/-1;">Cup standings unavailable.</p>';
+      const host = document.getElementById("nba-cup-bracket");
+      if (host) {
+        host.innerHTML = '<p class="cup-bracket-note">Bracket unavailable right now.</p>';
+      }
+    }
   }
+
+  pushBottomStandingsAd();
 }
 
 document.addEventListener("DOMContentLoaded", () => {

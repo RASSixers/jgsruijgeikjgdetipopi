@@ -592,16 +592,98 @@ function buildCupGroupRows(group, records) {
   return sorted;
 }
 
+function shortTeamName(name) {
+  return String(name || "")
+    .replace(/^Los Angeles /, "LA ")
+    .replace(/^Portland /, "")
+    .replace(/^Golden State /, "")
+    .replace(/^San Antonio /, "")
+    .replace(/^New Orleans /, "")
+    .replace(/^Oklahoma City /, "")
+    .replace(/^Minnesota /, "")
+    .replace(/^Philadelphia /, "")
+    .replace(/^New York /, "");
+}
+
+function computeCupQualifiers(groupsData) {
+  const byConf = { East: [], West: [] };
+  const winners = [];
+  groupsData.forEach((g) => {
+    if (!g.rows || !g.rows.length) return;
+    const top = g.rows[0];
+    const second = g.rows[1] || null;
+    const conf = g.conf || (String(g.id).indexOf("west") === 0 ? "West" : "East");
+    winners.push({
+      conf: conf,
+      groupId: g.id,
+      groupName: g.name,
+      team: top,
+      role: "winner"
+    });
+    if (second) {
+      byConf[conf] = byConf[conf] || [];
+      byConf[conf].push({
+        conf: conf,
+        groupId: g.id,
+        groupName: g.name,
+        team: second,
+        role: "second"
+      });
+    }
+  });
+
+  function rankSeconds(list) {
+    return list.slice().sort((a, b) => {
+      const ta = a.team;
+      const tb = b.team;
+      if (tb.w !== ta.w) return tb.w - ta.w;
+      if (tb.diff !== ta.diff) return tb.diff - ta.diff;
+      if (tb.pf !== ta.pf) return tb.pf - ta.pf;
+      return String(ta.name).localeCompare(String(tb.name));
+    });
+  }
+
+  const wildcards = [];
+  ["East", "West"].forEach((conf) => {
+    const ranked = rankSeconds(byConf[conf] || []);
+    if (ranked[0]) {
+      wildcards.push(Object.assign({}, ranked[0], { role: "wildcard" }));
+    }
+  });
+
+  return { winners: winners, wildcards: wildcards };
+}
+
 function renderCupGroups(groupsData) {
   const root = document.getElementById("nba-cup-groups");
   const note = document.getElementById("nba-cup-note");
   if (!root) return;
 
+  window.__cupGroupsData = groupsData;
+  const quals = computeCupQualifiers(groupsData);
+  const winnerAbbrs = {};
+  const wcAbbrs = {};
+  quals.winners.forEach((w) => { if (w.team) winnerAbbrs[w.team.abbr] = w; });
+  quals.wildcards.forEach((w) => { if (w.team) wcAbbrs[w.team.abbr] = w; });
+
   root.innerHTML = groupsData.map((g) => {
     const rowsHtml = g.rows.map((row, idx) => {
       const isPhi = row.abbr === "PHI";
-      return `<tr class="${isPhi ? "sixers-highlight" : ""}">
-        <td><div class="team-info"><span class="rank">${idx + 1}</span><span>${row.name}</span></div></td>
+      const isWinner = !!winnerAbbrs[row.abbr] && winnerAbbrs[row.abbr].groupId === g.id && idx === 0;
+      const isWc = !!wcAbbrs[row.abbr];
+      let tag = "";
+      if (isWinner) tag = '<span class="cup-tag cup-tag-winner">Winner</span>';
+      else if (isWc) tag = '<span class="cup-tag cup-tag-wc">Wildcard</span>';
+      const cls = [isPhi ? "sixers-highlight" : "", isWinner ? "cup-row-winner" : "", isWc ? "cup-row-wc" : ""]
+        .filter(Boolean).join(" ");
+      return `<tr class="${cls}">
+        <td>
+          <div class="team-info">
+            <span class="rank">${idx + 1}</span>
+            <span class="cup-team-name" title="${row.name}">${row.name}</span>
+            ${tag}
+          </div>
+        </td>
         <td class="num"><span class="wl-score">${row.w}–${row.l}</span></td>
         <td class="num">${row.pctStr}</td>
         <td class="num">${row.gb}</td>
@@ -627,12 +709,160 @@ function renderCupGroups(groupsData) {
   }).join("");
 
   if (note) {
-    note.textContent = "Group play only · Updated from completed NBA Cup games";
+    note.textContent = "Group play · Winners + conference wildcards advance to knockout";
   }
 
   root.querySelectorAll("[data-cup-shot]").forEach((btn) => {
     btn.addEventListener("click", () => exportCupGroup(btn.getAttribute("data-cup-shot"), btn));
   });
+
+  renderCupBracket(groupsData, quals);
+}
+
+function teamLabel(row) {
+  if (!row) return "TBD";
+  return shortTeamName(row.name || row.abbr || "TBD");
+}
+
+function renderCupBracket(groupsData, quals) {
+  const host = document.getElementById("nba-cup-bracket");
+  if (!host) return;
+
+  const winnersByGroup = {};
+  (quals.winners || []).forEach((w) => { winnersByGroup[w.groupId] = w.team; });
+  const eastWc = (quals.wildcards || []).find((w) => w.conf === "East");
+  const westWc = (quals.wildcards || []).find((w) => w.conf === "West");
+
+  const eastA = winnersByGroup["east-a"];
+  const eastB = winnersByGroup["east-b"];
+  const eastC = winnersByGroup["east-c"];
+  const westA = winnersByGroup["west-a"];
+  const westB = winnersByGroup["west-b"];
+  const westC = winnersByGroup["west-c"];
+
+  // Seeding-style bracket: group winners + WC per conference
+  const qf = [
+    { conf: "East", label: "East QF 1", a: eastA, b: eastWc && eastWc.team },
+    { conf: "East", label: "East QF 2", a: eastB, b: eastC },
+    { conf: "West", label: "West QF 1", a: westA, b: westWc && westWc.team },
+    { conf: "West", label: "West QF 2", a: westB, b: westC }
+  ];
+
+  const qualChips = [
+    ...(quals.winners || []).map((w) =>
+      `<span class="cup-qual-chip winner"><strong>${w.groupName.replace(" Group ", " ")}</strong> ${teamLabel(w.team)}</span>`
+    ),
+    ...(quals.wildcards || []).map((w) =>
+      `<span class="cup-qual-chip wc"><strong>${w.conf} WC</strong> ${teamLabel(w.team)}</span>`
+    )
+  ].join("");
+
+  host.innerHTML = `
+    <div class="cup-bracket-head">
+      <div>
+        <p class="nba-cup-eyebrow">Emirates NBA Cup</p>
+        <h2 class="nba-cup-title">Knockout Bracket</h2>
+        <p class="cup-bracket-note">Group winners + best 2nd-place team in each conference (wildcard). Matchups update as group play settles.</p>
+      </div>
+      <button type="button" class="export-btn" id="cup-bracket-shot">Share bracket graphic</button>
+    </div>
+    <div class="cup-qual-row" aria-label="Qualified teams">${qualChips || "<span class='cup-bracket-note'>Waiting on group results…</span>"}</div>
+    <div class="cup-bracket" id="cup-bracket-live">
+      <div class="cup-bracket-col">
+        <p class="cup-bracket-col-title">Quarterfinals</p>
+        ${qf.map((m) => `
+          <div class="cup-match">
+            <p class="cup-match-label">${m.label}</p>
+            <div class="cup-match-team ${m.a && m.a.abbr === "PHI" ? "is-sixers" : ""}">${teamLabel(m.a)}</div>
+            <div class="cup-match-vs">vs</div>
+            <div class="cup-match-team ${m.b && m.b.abbr === "PHI" ? "is-sixers" : ""}">${teamLabel(m.b)}</div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="cup-bracket-col">
+        <p class="cup-bracket-col-title">Semifinals</p>
+        <div class="cup-match">
+          <p class="cup-match-label">East SF</p>
+          <div class="cup-match-team">East QF 1 winner</div>
+          <div class="cup-match-vs">vs</div>
+          <div class="cup-match-team">East QF 2 winner</div>
+        </div>
+        <div class="cup-match">
+          <p class="cup-match-label">West SF</p>
+          <div class="cup-match-team">West QF 1 winner</div>
+          <div class="cup-match-vs">vs</div>
+          <div class="cup-match-team">West QF 2 winner</div>
+        </div>
+      </div>
+      <div class="cup-bracket-col cup-bracket-final">
+        <p class="cup-bracket-col-title">Championship</p>
+        <div class="cup-match cup-match-final">
+          <p class="cup-match-label">NBA Cup Final</p>
+          <div class="cup-match-team">East SF winner</div>
+          <div class="cup-match-vs">vs</div>
+          <div class="cup-match-team">West SF winner</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Hidden share canvas content
+  const share = document.getElementById("cup-bracket-export-inner");
+  if (share) {
+    share.innerHTML = `
+      <p class="sg-subtitle" style="margin-bottom:18px;">Emirates NBA Cup · Knockout Bracket</p>
+      <div class="cup-qual-row" style="margin-bottom:18px;">${qualChips}</div>
+      <div class="cup-bracket cup-bracket-export">
+        <div class="cup-bracket-col">
+          <p class="cup-bracket-col-title">Quarterfinals</p>
+          ${qf.map((m) => `
+            <div class="cup-match">
+              <p class="cup-match-label">${m.label}</p>
+              <div class="cup-match-team">${teamLabel(m.a)}</div>
+              <div class="cup-match-vs">vs</div>
+              <div class="cup-match-team">${teamLabel(m.b)}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="cup-bracket-col">
+          <p class="cup-bracket-col-title">Semifinals</p>
+          <div class="cup-match"><p class="cup-match-label">East SF</p><div class="cup-match-team">East QF 1 winner</div><div class="cup-match-vs">vs</div><div class="cup-match-team">East QF 2 winner</div></div>
+          <div class="cup-match"><p class="cup-match-label">West SF</p><div class="cup-match-team">West QF 1 winner</div><div class="cup-match-vs">vs</div><div class="cup-match-team">West QF 2 winner</div></div>
+        </div>
+        <div class="cup-bracket-col">
+          <p class="cup-bracket-col-title">Championship</p>
+          <div class="cup-match cup-match-final"><p class="cup-match-label">NBA Cup Final</p><div class="cup-match-team">East SF winner</div><div class="cup-match-vs">vs</div><div class="cup-match-team">West SF winner</div></div>
+        </div>
+      </div>
+    `;
+  }
+
+  const shotBtn = document.getElementById("cup-bracket-shot");
+  if (shotBtn) shotBtn.onclick = () => exportCupBracket(shotBtn);
+}
+
+async function exportCupBracket(btn) {
+  if (typeof html2canvas !== "function") return;
+  const shell = document.getElementById("cup-bracket-export");
+  if (!shell) return;
+  const original = btn ? btn.textContent : "";
+  if (btn) { btn.textContent = "Generating…"; btn.disabled = true; }
+  try {
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const canvas = await html2canvas(shell, {
+      backgroundColor: "#ffffff",
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      logging: false
+    });
+    showCupExportModal(canvas, "NBA Cup bracket graphic", "bracket");
+  } catch (err) {
+    console.error(err);
+    alert("Could not create bracket graphic. Try again.");
+  } finally {
+    if (btn) { btn.textContent = original; btn.disabled = false; }
+  }
 }
 
 const CUP_TIEBREAKER_TEXT =
@@ -847,6 +1077,7 @@ async function loadNbaCupStandings() {
 
     const groupsData = NBA_CUP_GROUPS.map((g) => ({
       id: g.id,
+      conf: g.conf,
       name: g.name,
       rows: buildCupGroupRows(g, records)
     }));

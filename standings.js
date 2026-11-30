@@ -657,8 +657,8 @@ const CUP_OFFICIAL_BRACKET = {
       conf: "East",
       label: "East QF",
       seeds: "2 vs 3",
-      home: "ATL",
-      away: "PHI",
+      home: "ATL", homeSeed: 2,
+      away: "PHI", awaySeed: 3,
       when: "Fri Dec 4 · 7:00 PM ET",
       tv: "Prime Video",
       venue: "State Farm Arena"
@@ -667,8 +667,8 @@ const CUP_OFFICIAL_BRACKET = {
       conf: "West",
       label: "West QF",
       seeds: "1 vs 4",
-      home: "DAL",
-      away: "SAS",
+      home: "DAL", homeSeed: 1,
+      away: "SAS", awaySeed: 4,
       when: "Fri Dec 4 · 9:30 PM ET",
       tv: "Prime Video",
       venue: "American Airlines Center"
@@ -677,8 +677,8 @@ const CUP_OFFICIAL_BRACKET = {
       conf: "East",
       label: "East QF",
       seeds: "1 vs 4",
-      home: "DET",
-      away: "BOS",
+      home: "DET", homeSeed: 1,
+      away: "BOS", awaySeed: 4,
       when: "Sat Dec 5 · 7:30 PM ET",
       tv: "Prime Video",
       venue: "Little Caesars Arena"
@@ -687,8 +687,8 @@ const CUP_OFFICIAL_BRACKET = {
       conf: "West",
       label: "West QF",
       seeds: "2 vs 3",
-      home: "POR",
-      away: "MEM",
+      home: "POR", homeSeed: 2,
+      away: "MEM", awaySeed: 3,
       when: "Sat Dec 5 · 10:00 PM ET",
       tv: "Prime Video",
       venue: "Moda Center"
@@ -887,30 +887,47 @@ function renderCupBracket() {
     </div>
   `;
 
+  // Share graphic: classic East | Final | West tree, same brand chrome as standings PNG
   const share = document.getElementById("cup-bracket-export-inner");
   if (share) {
-    share.innerHTML = `
-      <p class="sg-subtitle" style="margin:0 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#64748b;font-weight:700;">Emirates NBA Cup 2026</p>
-      <p style="margin:0 0 20px;font-size:28px;font-weight:800;letter-spacing:-.03em;">Knockout Bracket</p>
-      <div class="cup-qf-list" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-        ${b.quarterfinals.map((m) => `
-          <div style="border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;background:#f8fafc;">
-            <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin-bottom:8px;">${m.label} · ${m.when}</div>
-            <div style="font-size:16px;font-weight:800;color:#0d0f1a;">${teamNameFromAbbr(m.away)}</div>
-            <div style="font-size:11px;color:#94a3b8;margin:4px 0;">at</div>
-            <div style="font-size:16px;font-weight:800;color:#0d0f1a;">${teamNameFromAbbr(m.home)}</div>
-            <div style="margin-top:8px;font-size:12px;color:#64748b;">${m.tv} · ${m.venue}</div>
-          </div>
-        `).join("")}
-      </div>
-      <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-        <div style="border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;">
-          <div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#64748b;">Semifinals</div>
-          <div style="margin-top:6px;font-size:14px;font-weight:700;">${b.semifinals}</div>
+    const east = b.quarterfinals.filter((m) => m.conf === "East");
+    const west = b.quarterfinals.filter((m) => m.conf === "West");
+    const matchBlock = (m) => `
+      <div class="bk-match">
+        <div class="bk-slot">
+          <span class="bk-slot-name">${teamNameFromAbbr(m.away)}</span>
+          <span class="bk-slot-seed">#${m.awaySeed}</span>
         </div>
-        <div style="border:1px solid #bfdbfe;border-radius:12px;padding:14px 16px;background:#eff6ff;">
-          <div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#006BB6;">Championship</div>
-          <div style="margin-top:6px;font-size:14px;font-weight:700;">${b.final}</div>
+        <div class="bk-slot">
+          <span class="bk-slot-name">${teamNameFromAbbr(m.home)}</span>
+          <span class="bk-slot-seed">#${m.homeSeed}</span>
+        </div>
+        <div class="bk-match-meta">${m.when} · ${m.tv}</div>
+      </div>`;
+
+    share.innerHTML = `
+      <div class="bk-graphic">
+        <div class="bk-sides">
+          <div>
+            <p class="bk-conf-title east">Eastern Conference</p>
+            ${east.map(matchBlock).join("")}
+          </div>
+          <div class="bk-center">
+            <div class="bk-center-card">
+              <p class="bk-center-label">Semifinals</p>
+              <p class="bk-center-when">${b.semifinals}</p>
+              <p class="bk-center-note">Higher seed hosts</p>
+            </div>
+            <div class="bk-center-card final">
+              <p class="bk-center-label">Championship</p>
+              <p class="bk-center-when">Fri Dec 11</p>
+              <p class="bk-center-note">Hinkle Fieldhouse · Indianapolis · Prime</p>
+            </div>
+          </div>
+          <div>
+            <p class="bk-conf-title west">Western Conference</p>
+            ${west.map(matchBlock).join("")}
+          </div>
         </div>
       </div>
     `;
@@ -927,17 +944,31 @@ async function exportCupBracket(btn) {
   const original = btn ? btn.textContent : "";
   if (btn) { btn.textContent = "Generating…"; btn.disabled = true; }
   try {
+    // Ensure layout is measured at full width (off-screen, not clipped)
+    shell.style.left = "0";
+    shell.style.top = "0";
+    shell.style.zIndex = "-1";
+    shell.style.opacity = "0";
+    shell.style.pointerEvents = "none";
+    shell.style.width = "1080px";
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     const canvas = await html2canvas(shell, {
       backgroundColor: "#ffffff",
       scale: 2,
+      width: 1080,
+      windowWidth: 1080,
       useCORS: true,
       allowTaint: true,
-      logging: false
+      logging: false,
+      scrollX: 0,
+      scrollY: 0
     });
+    shell.style.left = "-12000px";
+    shell.style.opacity = "";
     showCupExportModal(canvas, "NBA Cup bracket graphic", "bracket");
   } catch (err) {
     console.error(err);
+    try { shell.style.left = "-12000px"; shell.style.opacity = ""; } catch (e) {}
     alert("Could not create bracket graphic. Try again.");
   } finally {
     if (btn) { btn.textContent = original; btn.disabled = false; }

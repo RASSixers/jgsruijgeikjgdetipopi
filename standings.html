@@ -851,92 +851,144 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 0.75rem 1rem;
-      margin-bottom: 0.85rem;
+      margin-bottom: 1rem;
     }
     .cup-bracket-note {
       margin: 0.35rem 0 0;
       font-size: 0.8rem;
       color: var(--mid);
-      max-width: 36rem;
+      max-width: 40rem;
       line-height: 1.4;
     }
-    .cup-qual-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 1rem;
-    }
-    .cup-qual-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.3rem 0.55rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-light);
-      background: var(--card-bg);
-      color: var(--ink);
-    }
-    .cup-qual-chip.winner { border-color: rgba(22,163,74,.35); background: rgba(22,163,74,.08); }
-    .cup-qual-chip.wc { border-color: rgba(29,78,216,.35); background: rgba(29,78,216,.08); }
-    .cup-qual-chip strong { font-weight: 800; }
-    .cup-bracket {
+    .cup-bracket-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.85rem;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1rem;
       align-items: start;
     }
-    .cup-bracket-col {
+    .cup-bracket-panel {
       background: var(--card-bg);
       border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 0.85rem 0.75rem;
+      border-radius: 14px;
+      padding: 1rem 0.9rem 1.1rem;
     }
     .cup-bracket-col-title {
-      margin: 0 0 0.65rem;
+      margin: 0 0 0.75rem;
       font-size: 0.68rem;
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--mid);
     }
-    .cup-match {
+    .cup-qf-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+    }
+    .cup-qf-card {
       border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 0.65rem 0.7rem;
-      margin-bottom: 0.55rem;
+      border-radius: 12px;
+      padding: 0.75rem 0.8rem 0.7rem;
       background: var(--surface-soft);
     }
-    .cup-match:last-child { margin-bottom: 0; }
-    .cup-match-label {
-      margin: 0 0 0.4rem;
+    .cup-qf-card.is-east { border-top: 3px solid #006BB6; }
+    .cup-qf-card.is-west { border-top: 3px solid #ED174C; }
+    .cup-qf-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      margin-bottom: 0.55rem;
+    }
+    .cup-qf-round {
       font-size: 0.62rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--mid);
     }
-    .cup-match-team {
-      font-size: 0.88rem;
+    .cup-qf-when {
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.25;
-      padding: 0.2rem 0;
     }
-    .cup-match-team.is-sixers { color: var(--sixers-blue); }
-    .cup-match-vs {
-      font-size: 0.65rem;
+    .cup-qf-teams {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .cup-qf-team {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      min-width: 0;
+    }
+    .cup-qf-team.is-sixers .cup-qf-name { color: var(--sixers-blue); }
+    .cup-qf-seed {
+      font-size: 0.58rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--mid-2);
-      padding: 0.1rem 0;
     }
-    .cup-match-final {
+    .cup-qf-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .cup-qf-at {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--mid);
+      text-align: center;
+    }
+    .cup-qf-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.25rem 0.5rem;
+      margin-top: 0.55rem;
+      font-size: 0.68rem;
+      color: var(--mid);
+      font-weight: 600;
+    }
+    .cup-later-card {
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 0.85rem 0.9rem;
+      background: var(--surface-soft);
+    }
+    .cup-later-final {
       border-color: rgba(0,107,182,.35);
-      background: rgba(0,107,182,.06);
+      background: rgba(0,107,182,.07);
     }
+    .cup-later-label {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .cup-later-when {
+      margin: 0.35rem 0 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .cup-later-note {
+      margin: 0.35rem 0 0;
+      font-size: 0.75rem;
+      color: var(--mid);
+      line-height: 1.35;
+    }
+    @media (max-width: 900px) {
+      .cup-bracket-grid { grid-template-columns: 1fr; }
+      .cup-qf-list { grid-template-columns: 1fr; }
+    }
+
     #cup-bracket-export {
       position: fixed;
       left: -9999px;

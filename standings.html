@@ -798,6 +798,162 @@
       .modal-preview-wrap { max-height: calc(100vh - 150px); }
       #exportPreview { max-height: calc(100vh - 155px) !important; width: 100% !important; }
     }
+
+    /* Cup tags + full team names on page */
+    .cup-group-card .team-info {
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.45rem;
+    }
+    .cup-team-name {
+      overflow: visible !important;
+      white-space: normal !important;
+      text-overflow: clip !important;
+      word-break: break-word;
+      line-height: 1.25;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .cup-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .cup-tag-winner {
+      background: #166534;
+      color: #fff;
+    }
+    .cup-tag-wc {
+      background: #1d4ed8;
+      color: #fff;
+    }
+    .cup-row-winner td { background: rgba(22,163,74,.08); }
+    .cup-row-wc td { background: rgba(29,78,216,.07); }
+    .cup-group-card th:nth-child(1),
+    .cup-group-card td:nth-child(1) { width: 48%; }
+
+    /* Knockout bracket */
+    .nba-cup-bracket-section {
+      margin-top: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .cup-bracket-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .cup-bracket-note {
+      margin: 0.35rem 0 0;
+      font-size: 0.8rem;
+      color: var(--mid);
+      max-width: 36rem;
+      line-height: 1.4;
+    }
+    .cup-qual-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .cup-qual-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.3rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--card-bg);
+      color: var(--ink);
+    }
+    .cup-qual-chip.winner { border-color: rgba(22,163,74,.35); background: rgba(22,163,74,.08); }
+    .cup-qual-chip.wc { border-color: rgba(29,78,216,.35); background: rgba(29,78,216,.08); }
+    .cup-qual-chip strong { font-weight: 800; }
+    .cup-bracket {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      align-items: start;
+    }
+    .cup-bracket-col {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 0.85rem 0.75rem;
+    }
+    .cup-bracket-col-title {
+      margin: 0 0 0.65rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .cup-match {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 0.65rem 0.7rem;
+      margin-bottom: 0.55rem;
+      background: var(--surface-soft);
+    }
+    .cup-match:last-child { margin-bottom: 0; }
+    .cup-match-label {
+      margin: 0 0 0.4rem;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .cup-match-team {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      padding: 0.2rem 0;
+    }
+    .cup-match-team.is-sixers { color: var(--sixers-blue); }
+    .cup-match-vs {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mid-2);
+      padding: 0.1rem 0;
+    }
+    .cup-match-final {
+      border-color: rgba(0,107,182,.35);
+      background: rgba(0,107,182,.06);
+    }
+    #cup-bracket-export {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 1080px;
+      z-index: -1;
+      pointer-events: none;
+      background: #fff;
+      color: #0d0f1a;
+      font-family: 'Lexend', system-ui, sans-serif;
+    }
+    .cup-bracket-export .cup-match { background: #f8fafc; }
+    .cup-bracket-export .cup-match-final { background: #eef6fc; }
+    @media (max-width: 900px) {
+      .cup-bracket { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -884,6 +1040,11 @@
           </div>
         </section>
 
+        <!-- NBA Cup knockout bracket -->
+        <section id="nba-cup-bracket" class="nba-cup-bracket-section" aria-label="NBA Cup knockout bracket">
+          <div class="loader"><div class="loader-spinner"></div><p>Building bracket…</p></div>
+        </section>
+
         <!-- ad-slot-standings-bottom -->
         <div class="ad-slot ad-slot-standings-bottom" aria-label="Advertisement">
           <span class="ad-slot-label">Advertisement</span>
@@ -909,6 +1070,19 @@
           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
       </aside>
+    </div>
+  </div>
+
+  <!-- Hidden bracket export canvas -->
+  <div id="cup-bracket-export" aria-hidden="true">
+    <div class="sg-page cup-sg-page" style="width:1080px;padding:48px 40px 36px;box-sizing:border-box;background:#fff;color:#0d0f1a;">
+      <p class="sg-wordmark">SixersHoops</p>
+      <div id="cup-bracket-export-inner"></div>
+      <div class="sg-bottom" style="margin-top:28px;text-align:center;">
+        <div class="sg-bottom-rule" style="width:40px;height:2px;background:#dbe3ee;margin:0 auto 14px;"></div>
+        <p class="sg-bottom-mark" style="margin:0;font-size:20px;font-weight:800;">SixersHoops</p>
+        <p class="sg-bottom-url" style="margin:6px 0 0;color:#64748b;font-size:13px;">sixershoops.com/standings</p>
+      </div>
     </div>
   </div>
 

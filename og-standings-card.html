@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>SixersHoops Standings OG</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0b1220;
+      color: #f8fafc;
+    }
+    .card {
+      width: 1200px;
+      height: 630px;
+      padding: 36px 40px 32px;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse at 0% 0%, rgba(0,107,182,.35), transparent 50%),
+        radial-gradient(ellipse at 100% 100%, rgba(237,23,76,.2), transparent 45%),
+        #0b1220;
+    }
+    .top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .brand {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: #5eb3ff; }
+    .sub {
+      font-size: 14px;
+      font-weight: 600;
+      color: #94a3b8;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .grids {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      flex: 1;
+      min-height: 0;
+    }
+    .conf h2 {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #64748b;
+      padding: 0 8px 8px 0;
+      border-bottom: 1px solid rgba(148,163,184,.25);
+    }
+    th.num, td.num { text-align: right; }
+    td {
+      padding: 7px 8px 7px 0;
+      border-bottom: 1px solid rgba(148,163,184,.12);
+      white-space: nowrap;
+    }
+    tr.sixers td {
+      color: #7dd3fc;
+      font-weight: 700;
+      background: rgba(0,107,182,.15);
+    }
+    tr.sixers td:first-child { border-radius: 4px 0 0 4px; }
+    tr.sixers td:last-child { border-radius: 0 4px 4px 0; }
+    .rank { color: #64748b; width: 28px; display: inline-block; }
+    .foot {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <div>
+        <div class="brand">Sixers<span>Hoops</span></div>
+        <div class="sub">NBA Standings</div>
+      </div>
+      <div class="sub" id="asof">Loading…</div>
+    </div>
+    <div class="grids">
+      <div class="conf">
+        <h2>Eastern Conference</h2>
+        <table>
+          <thead><tr><th>Team</th><th class="num">W</th><th class="num">L</th><th class="num">PCT</th><th class="num">GB</th></tr></thead>
+          <tbody id="east"></tbody>
+        </table>
+      </div>
+      <div class="conf">
+        <h2>Western Conference</h2>
+        <table>
+          <thead><tr><th>Team</th><th class="num">W</th><th class="num">L</th><th class="num">PCT</th><th class="num">GB</th></tr></thead>
+          <tbody id="west"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="foot">
+      <span>sixershoops.com/standings</span>
+      <span>Sixers row highlighted</span>
+    </div>
+  </div>
+  <script>
+    const ESPN = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings";
+    function shortName(t) {
+      return (t || "")
+        .replace(/^Los Angeles /, "LA ")
+        .replace(/^Portland Trail /, "")
+        .replace(/^Golden State /, "")
+        .replace(/^San Antonio /, "")
+        .replace(/^New Orleans /, "")
+        .replace(/^Oklahoma City /, "OKC ")
+        .replace(/^Minnesota /, "")
+        .replace(/^Philadelphia /, "")
+        .replace(/^New York /, "");
+    }
+    function rows(entries, limit) {
+      const leaderWins = entries[0] ? entries[0].wins : 0;
+      const leaderLosses = entries[0] ? entries[0].losses : 0;
+      return entries.slice(0, limit).map((e, i) => {
+        const gb = i === 0 ? "—" : (
+          ((leaderWins - e.wins) + (e.losses - leaderLosses)) / 2
+        );
+        const gbStr = gb === "—" ? "—" : (Number.isInteger(gb) ? String(gb) : gb.toFixed(1));
+        const cls = e.abbr === "PHI" ? "sixers" : "";
+        return `<tr class="${cls}"><td><span class="rank">${i + 1}</span>${shortName(e.name)}</td>
+          <td class="num">${e.wins}</td><td class="num">${e.losses}</td>
+          <td class="num">${e.pct}</td><td class="num">${gbStr}</td></tr>`;
+      }).join("");
+    }
+    function parseConference(group) {
+      const standings = group?.standings?.entries || group?.entries || [];
+      return standings.map((entry) => {
+        const team = entry.team || {};
+        const stats = {};
+        (entry.stats || []).forEach((s) => { stats[s.name] = s; });
+        const wins = Number(stats.wins?.value ?? stats.wins?.displayValue ?? 0);
+        const losses = Number(stats.losses?.value ?? stats.losses?.displayValue ?? 0);
+        const pct = stats.winPercent?.displayValue || stats.avgPointsFor?.displayValue ||
+          (wins + losses ? (wins / (wins + losses)).toFixed(3) : ".000");
+        return {
+          name: team.displayName || team.name || "Team",
+          abbr: team.abbreviation || "",
+          wins, losses,
+          pct: String(pct).replace(/^0\./, ".")
+        };
+      }).sort((a, b) => b.wins - a.wins || a.losses - b.losses);
+    }
+    async function main() {
+      try {
+        const res = await fetch(ESPN);
+        const data = await res.json();
+        const children = data?.children || data?.standings?.children || [];
+        let east = [], west = [];
+        children.forEach((c) => {
+          const name = (c.name || c.abbreviation || "").toLowerCase();
+          const parsed = parseConference(c);
+          if (name.includes("east")) east = parsed;
+          if (name.includes("west")) west = parsed;
+        });
+        if (!east.length && children[0]) east = parseConference(children[0]);
+        if (!west.length && children[1]) west = parseConference(children[1]);
+        document.getElementById("east").innerHTML = rows(east, 8);
+        document.getElementById("west").innerHTML = rows(west, 8);
+        document.getElementById("asof").textContent =
+          new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+        document.body.setAttribute("data-ready", "1");
+      } catch (e) {
+        document.getElementById("asof").textContent = "Update failed";
+        document.body.setAttribute("data-ready", "0");
+      }
+    }
+    main();
+  </script>
+</body>
+</html>

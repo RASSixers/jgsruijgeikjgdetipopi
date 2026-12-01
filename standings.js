@@ -701,6 +701,7 @@ const CUP_OFFICIAL_BRACKET = {
 function shortTeamName(name) {
   return String(name || "")
     .replace(/^Los Angeles /, "LA ")
+    .replace(/^Portland Trail /, "")
     .replace(/^Portland /, "")
     .replace(/^Golden State /, "")
     .replace(/^San Antonio /, "")
@@ -708,7 +709,8 @@ function shortTeamName(name) {
     .replace(/^Oklahoma City /, "")
     .replace(/^Minnesota /, "")
     .replace(/^Philadelphia /, "")
-    .replace(/^New York /, "");
+    .replace(/^New York /, "")
+    .replace(/^Trail Blazers$/, "Blazers");
 }
 
 function rowFromOfficial(o) {
@@ -824,6 +826,12 @@ function renderCupGroups(groupsData) {
 }
 
 function teamNameFromAbbr(abbr) {
+  const full = TEAM_NAMES[abbr] || abbr || "TBD";
+  // Compact for bracket slots without clipping: drop common prefixes
+  return shortTeamName(full);
+}
+
+function cupTeamName(abbr) {
   return TEAM_NAMES[abbr] || abbr || "TBD";
 }
 

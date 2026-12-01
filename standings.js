@@ -827,30 +827,69 @@ function teamNameFromAbbr(abbr) {
   return TEAM_NAMES[abbr] || abbr || "TBD";
 }
 
-function renderCupBracket() {
-  const host = document.getElementById("nba-cup-bracket");
-  if (!host) return;
+function buildBracketGraphicHtml() {
   const b = CUP_OFFICIAL_BRACKET;
   const east = b.quarterfinals.filter((m) => m.conf === "East");
   const west = b.quarterfinals.filter((m) => m.conf === "West");
-
-  function matchCard(m) {
-    const sixers = m.home === "PHI" || m.away === "PHI";
-    return `
-      <div class="rb-match ${sixers ? "is-sixers" : ""}">
-        <div class="rb-team ${m.away === "PHI" ? "is-sixers" : ""}">
-          <span class="rb-seed">${m.awaySeed}</span>
-          <span class="rb-name">${teamNameFromAbbr(m.away)}</span>
+  const teamRow = (seed, abbr) => `
+    <div class="gbr-team">
+      <span class="gbr-seed">${seed}</span>
+      <span class="gbr-name">${teamNameFromAbbr(abbr)}</span>
+    </div>`;
+  const qfBox = (m) => `
+    <div class="gbr-match">
+      ${teamRow(m.awaySeed, m.away)}
+      ${teamRow(m.homeSeed, m.home)}
+      <div class="gbr-meta">${m.when}</div>
+    </div>`;
+  return `
+    <div class="gbr">
+      <div class="gbr-side">
+        <p class="gbr-label east">East</p>
+        <div class="gbr-rounds">
+          <div class="gbr-col">${east.map(qfBox).join("")}</div>
+          <div class="gbr-join" aria-hidden="true"><span class="gbr-join-h"></span><span class="gbr-join-v"></span></div>
+          <div class="gbr-col gbr-col-sf">
+            <div class="gbr-match gbr-sf">
+              <div class="gbr-team"><span class="gbr-name">East SF winner</span></div>
+              <div class="gbr-team"><span class="gbr-name">TBD</span></div>
+              <div class="gbr-meta">Semifinal · Dec 8–9</div>
+            </div>
+          </div>
         </div>
-        <div class="rb-team ${m.home === "PHI" ? "is-sixers" : ""}">
-          <span class="rb-seed">${m.homeSeed}</span>
-          <span class="rb-name">${teamNameFromAbbr(m.home)}</span>
+      </div>
+      <div class="gbr-center">
+        <div class="gbr-bridge" aria-hidden="true"></div>
+        <div class="gbr-match gbr-final">
+          <div class="gbr-team"><span class="gbr-name">East champion</span></div>
+          <div class="gbr-team"><span class="gbr-name">West champion</span></div>
+          <div class="gbr-meta">Championship · Fri Dec 11<br>Hinkle Fieldhouse · Prime</div>
         </div>
-        <div class="rb-time">${m.when} · ${m.tv}</div>
-      </div>`;
-  }
+        <div class="gbr-bridge" aria-hidden="true"></div>
+      </div>
+      <div class="gbr-side gbr-side-west">
+        <p class="gbr-label west">West</p>
+        <div class="gbr-rounds gbr-rounds-west">
+          <div class="gbr-col gbr-col-sf">
+            <div class="gbr-match gbr-sf">
+              <div class="gbr-team"><span class="gbr-name">West SF winner</span></div>
+              <div class="gbr-team"><span class="gbr-name">TBD</span></div>
+              <div class="gbr-meta">Semifinal · Dec 8–9</div>
+            </div>
+          </div>
+          <div class="gbr-join" aria-hidden="true"><span class="gbr-join-h"></span><span class="gbr-join-v"></span></div>
+          <div class="gbr-col">${west.map(qfBox).join("")}</div>
+        </div>
+      </div>
+    </div>`;
+}
 
-  // On-page: clean 3-column layout that does not distort
+function renderCupBracket() {
+  const host = document.getElementById("nba-cup-bracket");
+  if (!host) return;
+
+  const graphicHtml = buildBracketGraphicHtml();
+
   host.innerHTML = `
     <div class="cup-bracket-head">
       <div>
@@ -860,92 +899,11 @@ function renderCupBracket() {
       </div>
       <button type="button" class="export-btn" id="cup-bracket-shot">Share bracket graphic</button>
     </div>
-    <div class="rb-page">
-      <div class="rb-page-col">
-        <p class="rb-side-label east">East Quarterfinals</p>
-        ${east.map(matchCard).join("")}
-        <div class="rb-match rb-placeholder">
-          <div class="rb-team"><span class="rb-name">East Semifinal</span></div>
-          <div class="rb-team"><span class="rb-name">Winners TBD</span></div>
-          <div class="rb-time">${b.semifinals}</div>
-        </div>
-      </div>
-      <div class="rb-page-col rb-page-final">
-        <p class="rb-side-label">Championship</p>
-        <div class="rb-match rb-final">
-          <div class="rb-team"><span class="rb-name">East champion</span></div>
-          <div class="rb-team"><span class="rb-name">West champion</span></div>
-          <div class="rb-time">Fri Dec 11 · Hinkle Fieldhouse · Prime</div>
-        </div>
-      </div>
-      <div class="rb-page-col">
-        <p class="rb-side-label west">West Quarterfinals</p>
-        ${west.map(matchCard).join("")}
-        <div class="rb-match rb-placeholder">
-          <div class="rb-team"><span class="rb-name">West Semifinal</span></div>
-          <div class="rb-team"><span class="rb-name">Winners TBD</span></div>
-          <div class="rb-time">${b.semifinals}</div>
-        </div>
-      </div>
-    </div>
+    ${graphicHtml}
   `;
 
-  // Share graphic: classic left/right with improved connector lines
   const share = document.getElementById("cup-bracket-export-inner");
-  if (share) {
-    const teamRow = (seed, abbr) => `
-      <div class="gbr-team">
-        <span class="gbr-seed">${seed}</span>
-        <span class="gbr-name">${teamNameFromAbbr(abbr)}</span>
-      </div>`;
-    const qfBox = (m) => `
-      <div class="gbr-match">
-        ${teamRow(m.awaySeed, m.away)}
-        ${teamRow(m.homeSeed, m.home)}
-        <div class="gbr-meta">${m.when}</div>
-      </div>`;
-    share.innerHTML = `
-      <div class="gbr">
-        <div class="gbr-side">
-          <p class="gbr-label east">East</p>
-          <div class="gbr-rounds">
-            <div class="gbr-col">${east.map(qfBox).join("")}</div>
-            <div class="gbr-join" aria-hidden="true"><span class="gbr-join-h"></span><span class="gbr-join-v"></span></div>
-            <div class="gbr-col gbr-col-sf">
-              <div class="gbr-match gbr-sf">
-                <div class="gbr-team"><span class="gbr-name">East SF winner</span></div>
-                <div class="gbr-team"><span class="gbr-name">TBD</span></div>
-                <div class="gbr-meta">Semifinal · Dec 8–9</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="gbr-center">
-          <div class="gbr-bridge" aria-hidden="true"></div>
-          <div class="gbr-match gbr-final">
-            <div class="gbr-team"><span class="gbr-name">East champion</span></div>
-            <div class="gbr-team"><span class="gbr-name">West champion</span></div>
-            <div class="gbr-meta">Championship · Fri Dec 11<br>Hinkle Fieldhouse · Prime</div>
-          </div>
-          <div class="gbr-bridge" aria-hidden="true"></div>
-        </div>
-        <div class="gbr-side gbr-side-west">
-          <p class="gbr-label west">West</p>
-          <div class="gbr-rounds gbr-rounds-west">
-            <div class="gbr-col gbr-col-sf">
-              <div class="gbr-match gbr-sf">
-                <div class="gbr-team"><span class="gbr-name">West SF winner</span></div>
-                <div class="gbr-team"><span class="gbr-name">TBD</span></div>
-                <div class="gbr-meta">Semifinal · Dec 8–9</div>
-              </div>
-            </div>
-            <div class="gbr-join" aria-hidden="true"><span class="gbr-join-h"></span><span class="gbr-join-v"></span></div>
-            <div class="gbr-col">${west.map(qfBox).join("")}</div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
+  if (share) share.innerHTML = graphicHtml;
 
   const shotBtn = document.getElementById("cup-bracket-shot");
   if (shotBtn) shotBtn.onclick = () => exportCupBracket(shotBtn);

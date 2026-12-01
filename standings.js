@@ -772,13 +772,14 @@ function renderCupGroups(groupsData) {
         tagKind === "winner" ? "cup-row-winner" : "",
         tagKind === "wildcard" ? "cup-row-wc" : ""
       ].filter(Boolean).join(" ");
+      const rankCell = tag
+        ? tag
+        : `<span class="rank">${idx + 1}</span>`;
       return `<tr class="${cls}">
         <td>
           <div class="team-info">
-            <span class="rank">${idx + 1}</span>
-            <span class="cup-team-line">
-              <span class="cup-team-name" title="${row.name}">${row.name}</span>${tag}
-            </span>
+            ${rankCell}
+            <span class="cup-team-name" title="${row.name}">${row.name}</span>
           </div>
         </td>
         <td class="num"><span class="wl-score">${row.w}–${row.l}</span></td>
@@ -806,7 +807,7 @@ function renderCupGroups(groupsData) {
   }).join("");
 
   if (note) {
-    note.textContent = "Group winners and conference wildcards advance to the knockout rounds.";
+    note.textContent = "";
   }
 
   root.querySelectorAll("[data-cup-shot]").forEach((btn) => {
@@ -833,7 +834,7 @@ function renderCupBracket() {
   const east = b.quarterfinals.filter((m) => m.conf === "East");
   const west = b.quarterfinals.filter((m) => m.conf === "West");
 
-  function leaf(m) {
+  function matchCard(m) {
     const sixers = m.home === "PHI" || m.away === "PHI";
     return `
       <div class="rb-match ${sixers ? "is-sixers" : ""}">
@@ -845,56 +846,51 @@ function renderCupBracket() {
           <span class="rb-seed">${m.homeSeed}</span>
           <span class="rb-name">${teamNameFromAbbr(m.home)}</span>
         </div>
-        <div class="rb-time">${m.when.replace(" · ", " · ")}</div>
+        <div class="rb-time">${m.when} · ${m.tv}</div>
       </div>`;
   }
 
+  // On-page: clean 3-column layout that does not distort
   host.innerHTML = `
     <div class="cup-bracket-head">
       <div>
         <p class="nba-cup-eyebrow">Emirates NBA Cup</p>
         <h2 class="nba-cup-title">Knockout Bracket</h2>
-        <p class="cup-bracket-note">Quarterfinals Dec 4–5 · Semifinals Dec 8–9 · Final Dec 11 at Hinkle Fieldhouse</p>
+        <p class="cup-bracket-note">QF Dec 4–5 · SF Dec 8–9 · Final Dec 11 · Hinkle Fieldhouse</p>
       </div>
       <button type="button" class="export-btn" id="cup-bracket-shot">Share bracket graphic</button>
     </div>
-    <div class="rb-wrap">
-      <div class="rb-side rb-east">
-        <p class="rb-side-label">East</p>
-        <div class="rb-round rb-qf">${east.map(leaf).join("")}</div>
-        <div class="rb-lines rb-lines-qf" aria-hidden="true"></div>
-        <div class="rb-round rb-sf">
-          <div class="rb-match rb-placeholder">
-            <div class="rb-team"><span class="rb-name">East SF</span></div>
-            <div class="rb-team"><span class="rb-name">Winner TBD</span></div>
-            <div class="rb-time">${b.semifinals}</div>
-          </div>
+    <div class="rb-page">
+      <div class="rb-page-col">
+        <p class="rb-side-label east">East Quarterfinals</p>
+        ${east.map(matchCard).join("")}
+        <div class="rb-match rb-placeholder">
+          <div class="rb-team"><span class="rb-name">East Semifinal</span></div>
+          <div class="rb-team"><span class="rb-name">Winners TBD</span></div>
+          <div class="rb-time">${b.semifinals}</div>
         </div>
       </div>
-      <div class="rb-final-col">
-        <p class="rb-side-label">Final</p>
+      <div class="rb-page-col rb-page-final">
+        <p class="rb-side-label">Championship</p>
         <div class="rb-match rb-final">
           <div class="rb-team"><span class="rb-name">East champion</span></div>
           <div class="rb-team"><span class="rb-name">West champion</span></div>
           <div class="rb-time">Fri Dec 11 · Hinkle Fieldhouse · Prime</div>
         </div>
       </div>
-      <div class="rb-side rb-west">
-        <p class="rb-side-label">West</p>
-        <div class="rb-round rb-qf">${west.map(leaf).join("")}</div>
-        <div class="rb-lines rb-lines-qf" aria-hidden="true"></div>
-        <div class="rb-round rb-sf">
-          <div class="rb-match rb-placeholder">
-            <div class="rb-team"><span class="rb-name">West SF</span></div>
-            <div class="rb-team"><span class="rb-name">Winner TBD</span></div>
-            <div class="rb-time">${b.semifinals}</div>
-          </div>
+      <div class="rb-page-col">
+        <p class="rb-side-label west">West Quarterfinals</p>
+        ${west.map(matchCard).join("")}
+        <div class="rb-match rb-placeholder">
+          <div class="rb-team"><span class="rb-name">West Semifinal</span></div>
+          <div class="rb-team"><span class="rb-name">Winners TBD</span></div>
+          <div class="rb-time">${b.semifinals}</div>
         </div>
       </div>
     </div>
   `;
 
-  // Graphic: classic left/right bracket with connector lines
+  // Share graphic: classic left/right with improved connector lines
   const share = document.getElementById("cup-bracket-export-inner");
   if (share) {
     const teamRow = (seed, abbr) => `
@@ -911,12 +907,10 @@ function renderCupBracket() {
     share.innerHTML = `
       <div class="gbr">
         <div class="gbr-side">
-          <p class="gbr-label">East</p>
+          <p class="gbr-label east">East</p>
           <div class="gbr-rounds">
-            <div class="gbr-col">
-              ${east.map(qfBox).join("")}
-            </div>
-            <div class="gbr-join" aria-hidden="true"></div>
+            <div class="gbr-col">${east.map(qfBox).join("")}</div>
+            <div class="gbr-join" aria-hidden="true"><span class="gbr-join-h"></span><span class="gbr-join-v"></span></div>
             <div class="gbr-col gbr-col-sf">
               <div class="gbr-match gbr-sf">
                 <div class="gbr-team"><span class="gbr-name">East SF winner</span></div>
@@ -927,14 +921,16 @@ function renderCupBracket() {
           </div>
         </div>
         <div class="gbr-center">
+          <div class="gbr-bridge" aria-hidden="true"></div>
           <div class="gbr-match gbr-final">
-            <div class="gbr-team"><span class="gbr-name">East</span></div>
-            <div class="gbr-team"><span class="gbr-name">West</span></div>
+            <div class="gbr-team"><span class="gbr-name">East champion</span></div>
+            <div class="gbr-team"><span class="gbr-name">West champion</span></div>
             <div class="gbr-meta">Championship · Fri Dec 11<br>Hinkle Fieldhouse · Prime</div>
           </div>
+          <div class="gbr-bridge" aria-hidden="true"></div>
         </div>
         <div class="gbr-side gbr-side-west">
-          <p class="gbr-label">West</p>
+          <p class="gbr-label west">West</p>
           <div class="gbr-rounds gbr-rounds-west">
             <div class="gbr-col gbr-col-sf">
               <div class="gbr-match gbr-sf">
@@ -943,10 +939,8 @@ function renderCupBracket() {
                 <div class="gbr-meta">Semifinal · Dec 8–9</div>
               </div>
             </div>
-            <div class="gbr-join" aria-hidden="true"></div>
-            <div class="gbr-col">
-              ${west.map(qfBox).join("")}
-            </div>
+            <div class="gbr-join" aria-hidden="true"><span class="gbr-join-h"></span><span class="gbr-join-v"></span></div>
+            <div class="gbr-col">${west.map(qfBox).join("")}</div>
           </div>
         </div>
       </div>
@@ -1223,7 +1217,7 @@ async function loadNbaCupStandings() {
   try {
     // Group play is complete — render official NBA.com final tables + bracket
     renderCupGroups(buildOfficialCupGroups());
-    if (note) note.textContent = "Group winners and conference wildcards advance to the knockout rounds.";
+    if (note) note.textContent = "";
   } catch (err) {
     console.error("NBA Cup standings error:", err);
     if (note) note.textContent = "Could not load Cup standings.";

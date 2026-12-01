@@ -1,5 +1,4 @@
 # Auto-refreshes og-standings.png so X/Twitter link previews show current standings.
-# Runs every 6 hours and when you click "Run workflow" in the Actions tab.
 name: Update standings OG image
 
 on:
@@ -22,8 +21,11 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install Playwright Chromium
-        run: npx --yes playwright install chromium --with-deps
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install playwright@1.49.1
+          npx playwright install chromium --with-deps
 
       - name: Generate og-standings.png
         run: |
@@ -35,25 +37,42 @@ jobs:
           (async () => {
             const file = path.resolve('og-standings-card.html');
             if (!fs.existsSync(file)) {
-              console.error('Missing og-standings-card.html');
+              console.error('Missing og-standings-card.html in repo root');
               process.exit(1);
             }
-            const browser = await chromium.launch();
+            console.log('Loading', file);
+            const browser = await chromium.launch({
+              args: ['--no-sandbox', '--disable-setuid-sandbox']
+            });
             const page = await browser.newPage({
               viewport: { width: 1200, height: 630 },
               deviceScaleFactor: 2
             });
-            await page.goto('file://' + file, { waitUntil: 'networkidle', timeout: 60000 });
-            await page.waitForFunction(() => document.body.getAttribute('data-ready') === '1', null, { timeout: 30000 }).catch(() => {});
-            await page.waitForTimeout(1500);
+            await page.goto('file://' + file, { waitUntil: 'domcontentloaded', timeout: 60000 });
+            try {
+              await page.waitForFunction(
+                () => document.body.getAttribute('data-ready') === '1',
+                { timeout: 45000 }
+              );
+            } catch (e) {
+              console.warn('Standings data may be incomplete, screenshotting anyway');
+            }
+            await page.waitForTimeout(2000);
             await page.screenshot({
               path: 'og-standings.png',
               type: 'png',
               clip: { x: 0, y: 0, width: 1200, height: 630 }
             });
             await browser.close();
-            console.log('Wrote og-standings.png');
-          })();
+            if (!fs.existsSync('og-standings.png')) {
+              console.error('Screenshot was not created');
+              process.exit(1);
+            }
+            console.log('Wrote og-standings.png', fs.statSync('og-standings.png').size, 'bytes');
+          })().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
           SCRIPT
 
       - name: Commit and push if changed

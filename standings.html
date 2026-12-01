@@ -512,7 +512,7 @@
     .cup-group-card table {
       width: 100%;
       border-collapse: collapse;
-      table-layout: fixed;
+      table-layout: auto;
     }
     .cup-group-card .table-responsive {
       overflow-x: auto;
@@ -542,17 +542,17 @@
       text-align: right;
       white-space: nowrap;
     }
-    /* Team | W-L | PCT | GB | DIFF — keep last cols fully on screen */
+    /* Team | W-L | PCT | GB | DIFF — names never clipped */
     .cup-group-card th:nth-child(1),
-    .cup-group-card td:nth-child(1) { width: 42%; }
+    .cup-group-card td:nth-child(1) { width: auto; white-space: nowrap; }
     .cup-group-card th:nth-child(2),
-    .cup-group-card td:nth-child(2) { width: 14%; }
+    .cup-group-card td:nth-child(2) { width: 1%; white-space: nowrap; }
     .cup-group-card th:nth-child(3),
-    .cup-group-card td:nth-child(3) { width: 14%; }
+    .cup-group-card td:nth-child(3) { width: 1%; white-space: nowrap; }
     .cup-group-card th:nth-child(4),
-    .cup-group-card td:nth-child(4) { width: 14%; }
+    .cup-group-card td:nth-child(4) { width: 1%; white-space: nowrap; }
     .cup-group-card th:nth-child(5),
-    .cup-group-card td:nth-child(5) { width: 16%; min-width: 2.75rem; }
+    .cup-group-card td:nth-child(5) { width: 1%; white-space: nowrap; min-width: 2.75rem; }
     .cup-group-card td {
       height: auto;
       min-height: 2.4rem;
@@ -568,11 +568,11 @@
       line-height: 1.25;
     }
     .cup-group-card .team-info .rank { flex-shrink: 0; }
-    .cup-group-card .team-info span:last-child {
-      overflow: visible;
-      text-overflow: clip;
-      white-space: normal;
-      word-break: break-word;
+    .cup-group-card .team-info .cup-team-name {
+      overflow: visible !important;
+      text-overflow: clip !important;
+      white-space: nowrap !important;
+      word-break: normal !important;
       line-height: 1.25;
       font-size: 0.8rem;
     }
@@ -812,34 +812,31 @@
         max-width: 100%;
       }
       .cup-group-card table {
-        table-layout: fixed;
-        width: 100%;
-        min-width: 0;
+        table-layout: auto;
+        width: max-content;
+        min-width: 100%;
       }
       .cup-group-card th,
       .cup-group-card td {
-        padding: 0.4rem 0.3rem;
+        padding: 0.4rem 0.35rem;
         font-size: 0.72rem;
+        white-space: nowrap;
       }
-      /* Mobile: Team · W-L · DIFF (hide PCT + GB) */
       .cup-group-card th:nth-child(1),
-      .cup-group-card td:nth-child(1) { width: 52%; padding-left: 0.55rem; }
-      .cup-group-card th:nth-child(2),
-      .cup-group-card td:nth-child(2) { width: 22%; }
+      .cup-group-card td:nth-child(1) { padding-left: 0.55rem; }
       .cup-group-card th:nth-child(3),
       .cup-group-card td:nth-child(3),
       .cup-group-card th:nth-child(4),
       .cup-group-card td:nth-child(4) { display: none; }
       .cup-group-card th:nth-child(5),
       .cup-group-card td:nth-child(5) {
-        width: 26%;
         padding-right: 0.7rem !important;
         text-align: right;
       }
       .cup-group-card .cup-team-name {
         white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
         font-size: 0.74rem;
         line-height: 1.2;
       }
@@ -885,11 +882,11 @@
       text-align: center;
     }
     .cup-team-name {
-      flex: 1 1 auto;
+      flex: 0 1 auto;
       min-width: 0;
-      overflow: hidden !important;
+      overflow: visible !important;
       white-space: nowrap !important;
-      text-overflow: ellipsis !important;
+      text-overflow: clip !important;
       word-break: normal !important;
       line-height: 1.25;
       font-size: 0.8rem;
@@ -918,7 +915,7 @@
     .cup-row-winner td { background: rgba(22,163,74,.08); }
     .cup-row-wc td { background: rgba(29,78,216,.07); }
     .cup-group-card th:nth-child(1),
-    .cup-group-card td:nth-child(1) { width: 42%; }
+    .cup-group-card td:nth-child(1) { width: auto; white-space: nowrap; }
 
     /* On-page + share graphic use the same bracket structure */
     .nba-cup-bracket-section {
@@ -945,31 +942,34 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       max-width: 100%;
+      padding-bottom: 0.25rem;
+    }
+    #nba-cup-bracket .gbr {
+      min-width: min(100%, 720px);
     }
     #nba-cup-bracket .gbr {
       background: var(--card-bg);
       border: 1px solid var(--border-light);
       border-radius: 14px;
       padding: 1.1rem 1rem 1.25rem;
-      width: 100%;
-      min-width: 0;
-      max-width: 100%;
+      width: max(100%, 760px);
+      max-width: none;
       box-sizing: border-box;
       overflow: visible;
-      grid-template-columns: minmax(0, 1.15fr) minmax(130px, 0.7fr) minmax(0, 1.15fr);
-      gap: 10px;
+      grid-template-columns: minmax(200px, 1.2fr) minmax(140px, 0.65fr) minmax(200px, 1.2fr);
+      gap: 12px;
     }
     #nba-cup-bracket .gbr-rounds {
-      grid-template-columns: minmax(0, 1.1fr) 14px minmax(0, 0.95fr);
+      grid-template-columns: minmax(160px, 1.15fr) 16px minmax(140px, 1fr);
     }
     #nba-cup-bracket .gbr-rounds-west {
-      grid-template-columns: minmax(0, 0.95fr) 14px minmax(0, 1.1fr);
+      grid-template-columns: minmax(140px, 1fr) 16px minmax(160px, 1.15fr);
     }
     #nba-cup-bracket .gbr-name {
       font-size: 0.82rem;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      overflow: visible;
+      text-overflow: clip;
     }
     #nba-cup-bracket .gbr-team {
       padding: 0.55rem 0.65rem;
@@ -1030,8 +1030,8 @@
       #nba-cup-bracket .gbr-center { order: 3; min-width: 0; }
       #nba-cup-bracket .gbr-name {
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        overflow: visible;
+        text-overflow: clip;
       }
     }
 
@@ -1076,8 +1076,9 @@
     .gbr-match {
       border: 1px solid #e2e8f0;
       border-radius: 10px;
-      overflow: hidden;
+      overflow: visible;
       background: #f8fafc;
+      min-width: 160px;
     }
     .gbr-final {
       background: #eff6ff;
@@ -1088,10 +1089,11 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 11px 12px;
+      padding: 11px 14px;
       background: #fff;
       min-height: 42px;
       box-sizing: border-box;
+      overflow: visible;
     }
     .gbr-team + .gbr-team {
       border-top: 1px solid #e2e8f0;
@@ -1108,9 +1110,10 @@
       font-size: 14px;
       font-weight: 700;
       color: #0d0f1a;
-      line-height: 1.2;
-      white-space: normal;
+      line-height: 1.25;
+      white-space: nowrap;
       overflow: visible;
+      text-overflow: clip;
     }
     .gbr-meta {
       padding: 7px 12px 8px;
@@ -1166,6 +1169,7 @@
       line-height: 1.25;
       white-space: nowrap;
       overflow: visible;
+      text-overflow: clip;
     }
     .gbr-label.east { color: #006BB6; }
     .gbr-label.west { color: #ED174C; }

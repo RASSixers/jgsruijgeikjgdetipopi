@@ -1,0 +1,69 @@
+# Auto-refreshes og-standings.png so X/Twitter link previews show current standings.
+# Runs every 6 hours and when you click "Run workflow" in the Actions tab.
+name: Update standings OG image
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  og-image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Playwright Chromium
+        run: npx --yes playwright install chromium --with-deps
+
+      - name: Generate og-standings.png
+        run: |
+          node <<'SCRIPT'
+          const { chromium } = require('playwright');
+          const fs = require('fs');
+          const path = require('path');
+
+          (async () => {
+            const file = path.resolve('og-standings-card.html');
+            if (!fs.existsSync(file)) {
+              console.error('Missing og-standings-card.html');
+              process.exit(1);
+            }
+            const browser = await chromium.launch();
+            const page = await browser.newPage({
+              viewport: { width: 1200, height: 630 },
+              deviceScaleFactor: 2
+            });
+            await page.goto('file://' + file, { waitUntil: 'networkidle', timeout: 60000 });
+            await page.waitForFunction(() => document.body.getAttribute('data-ready') === '1', null, { timeout: 30000 }).catch(() => {});
+            await page.waitForTimeout(1500);
+            await page.screenshot({
+              path: 'og-standings.png',
+              type: 'png',
+              clip: { x: 0, y: 0, width: 1200, height: 630 }
+            });
+            await browser.close();
+            console.log('Wrote og-standings.png');
+          })();
+          SCRIPT
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add og-standings.png
+          if git diff --staged --quiet; then
+            echo "No image change"
+          else
+            git commit -m "chore: refresh og-standings.png for link previews"
+            git push
+          fi

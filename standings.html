@@ -10,13 +10,23 @@
   <meta name="theme-color" content="#006BB6"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="SixersHoops"/>
-  <meta property="og:title" content="NBA Standings"/>
-  <meta property="og:description" content="NBA standings with the Philadelphia 76ers highlighted."/>
+  <meta property="og:title" content="NBA Standings · SixersHoops"/>
+  <meta property="og:description" content="Eastern & Western Conference standings with the Philadelphia 76ers highlighted. Emirates NBA Cup groups and knockout bracket."/>
   <meta property="og:url" content="https://sixershoops.com/standings"/>
-  <meta property="og:image" content="https://sixershoops.com/sixershoopslogonew.png"/>
+  <!-- Preview image when the /standings link is shared on X, iMessage, Slack, etc.
+       Upload a 1200×630 PNG to your site root as og-standings.png (or update this URL). -->
+  <meta property="og:image" content="https://sixershoops.com/og-standings.png"/>
+  <meta property="og:image:secure_url" content="https://sixershoops.com/og-standings.png"/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="NBA standings graphic from SixersHoops"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="NBA Standings"/>
-  <meta name="twitter:description" content="NBA standings with the Philadelphia 76ers highlighted."/>
+  <meta name="twitter:site" content="@SixersHoops"/>
+  <meta name="twitter:title" content="NBA Standings · SixersHoops"/>
+  <meta name="twitter:description" content="Eastern & Western Conference standings with the Sixers highlighted. Cup groups and knockout bracket."/>
+  <meta name="twitter:image" content="https://sixershoops.com/og-standings.png"/>
+  <meta name="twitter:image:alt" content="NBA standings graphic from SixersHoops"/>
   <link rel="icon" type="image/x-icon" href="favicon.ico"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -995,23 +1005,19 @@
     }
     #nba-cup-bracket .gbr-rounds {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) 28px minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.2fr) 32px minmax(0, 1fr);
       gap: 0;
       align-items: stretch;
     }
     #nba-cup-bracket .gbr-rounds-west {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1.2fr);
+      grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1.2fr);
       gap: 0;
       align-items: stretch;
     }
-    #nba-cup-bracket .gbr-connectors {
-      position: relative;
-      width: 28px;
-      min-width: 28px;
-      align-self: stretch;
-      height: auto;
-      min-height: 100%;
+    #nba-cup-bracket .gbr-link {
+      width: 32px;
+      min-width: 32px;
     }
     #nba-cup-bracket .gbr-col {
       display: flex;
@@ -1066,13 +1072,13 @@
       background: rgba(0,107,182,.07);
       border-color: rgba(0,107,182,.35);
     }
-    #nba-cup-bracket .gbr-arm,
-    #nba-cup-bracket .gbr-spine,
-    #nba-cup-bracket .gbr-out,
+    #nba-cup-bracket .gbr-link-top::before,
+    #nba-cup-bracket .gbr-link-bot::before,
+    #nba-cup-bracket .gbr-link::before,
+    #nba-cup-bracket .gbr-link::after,
     #nba-cup-bracket .gbr-center::before,
     #nba-cup-bracket .gbr-center::after {
       background: var(--ink);
-      opacity: 0.9;
     }
     #nba-cup-bracket .gbr-match {
       border: 1.5px solid var(--ink);
@@ -1139,6 +1145,7 @@
       }
       #nba-cup-bracket .gbr-join,
       #nba-cup-bracket .gbr-connectors,
+      #nba-cup-bracket .gbr-link,
       #nba-cup-bracket .gbr-bridge,
       #nba-cup-bracket .gbr-center::before,
       #nba-cup-bracket .gbr-center::after { display: none !important; }
@@ -1192,12 +1199,12 @@
     .gbr-label.west { color: #0f172a; }
     .gbr-rounds {
       display: grid;
-      grid-template-columns: 1fr 28px 0.95fr;
+      grid-template-columns: 1fr 32px 0.95fr;
       gap: 0;
       align-items: stretch;
     }
     .gbr-rounds-west {
-      grid-template-columns: 0.95fr 28px 1fr;
+      grid-template-columns: 0.95fr 32px 1fr;
     }
     .gbr-col {
       display: grid;
@@ -1291,26 +1298,38 @@
     .gbr-sf {
       opacity: 0.92;
     }
-    /* Accurate bracket connectors: two arms → spine → out to next round */
-    .gbr-connectors {
-      position: relative;
+    /* Bracket links: each arm hits the vertical center of its QF slot */
+    .gbr-link {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      width: 32px;
+      min-width: 32px;
       align-self: stretch;
-      width: 28px;
-      min-height: 1px;
-      margin: 0 2px;
+      position: relative;
+      pointer-events: none;
     }
-    .gbr-arm {
+    .gbr-link-top,
+    .gbr-link-bot {
+      position: relative;
+      display: block;
+      height: 100%;
+    }
+    /* horizontal from match edge → spine (east: left side) */
+    .gbr-link-top::before,
+    .gbr-link-bot::before {
+      content: "";
       position: absolute;
       left: 0;
-      right: 50%;
+      width: 50%;
+      top: 50%;
       height: 2.5px;
       background: #0f172a;
+      transform: translateY(-50%);
       border-radius: 1px;
     }
-    /* Centers of two stacked QF cards (with gap) ≈ 25% and 75% */
-    .gbr-arm-top { top: 25%; transform: translateY(-50%); }
-    .gbr-arm-bot { top: 75%; transform: translateY(-50%); }
-    .gbr-spine {
+    /* vertical spine between the two arm midpoints */
+    .gbr-link::after {
+      content: "";
       position: absolute;
       left: 50%;
       top: 25%;
@@ -1320,7 +1339,9 @@
       transform: translateX(-50%);
       border-radius: 1px;
     }
-    .gbr-out {
+    /* out from spine → SF */
+    .gbr-link::before {
+      content: "";
       position: absolute;
       left: 50%;
       right: 0;
@@ -1329,13 +1350,16 @@
       background: #0f172a;
       transform: translateY(-50%);
       border-radius: 1px;
+      z-index: 1;
     }
-    /* West side: QF is on the right, so arms come from the right */
-    .gbr-connectors-west .gbr-arm {
-      left: 50%;
+    /* West: matches on the right — mirror horizontals */
+    .gbr-link-west .gbr-link-top::before,
+    .gbr-link-west .gbr-link-bot::before {
+      left: auto;
       right: 0;
+      width: 50%;
     }
-    .gbr-connectors-west .gbr-out {
+    .gbr-link-west::before {
       left: 0;
       right: 50%;
     }
@@ -1344,23 +1368,25 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0;
       min-width: 200px;
       position: relative;
     }
+    /* short stubs from SF sides into Final */
     .gbr-center::before,
     .gbr-center::after {
       content: "";
       position: absolute;
       top: 50%;
-      width: 14px;
+      width: 16px;
       height: 2.5px;
       background: #0f172a;
       transform: translateY(-50%);
       border-radius: 1px;
     }
-    .gbr-center::before { left: -14px; }
-    .gbr-center::after { right: -14px; }
+    .gbr-center::before { left: -16px; }
+    .gbr-center::after { right: -16px; }
+
+
     .gbr-name {
       font-size: 14px;
       font-weight: 700;

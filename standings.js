@@ -765,8 +765,8 @@ function renderCupGroups(groupsData) {
       const isPhi = row.abbr === "PHI";
       const tagKind = tagMap[row.abbr];
       let tag = "";
-      if (tagKind === "winner") tag = '<span class="cup-tag cup-tag-winner">Winner</span>';
-      else if (tagKind === "wildcard") tag = '<span class="cup-tag cup-tag-wc">Wildcard</span>';
+      if (tagKind === "winner") tag = '<span class="cup-tag cup-tag-winner" title="Group winner">W</span>';
+      else if (tagKind === "wildcard") tag = '<span class="cup-tag cup-tag-wc" title="Conference wildcard">WC</span>';
       const cls = [
         isPhi ? "sixers-highlight" : "",
         tagKind === "winner" ? "cup-row-winner" : "",
@@ -806,7 +806,7 @@ function renderCupGroups(groupsData) {
   }).join("");
 
   if (note) {
-    note.textContent = "Final group standings · Source: NBA.com";
+    note.textContent = "Group winners and conference wildcards advance to the knockout rounds.";
   }
 
   root.querySelectorAll("[data-cup-shot]").forEach((btn) => {
@@ -830,90 +830,123 @@ function renderCupBracket() {
   const host = document.getElementById("nba-cup-bracket");
   if (!host) return;
   const b = CUP_OFFICIAL_BRACKET;
+  const east = b.quarterfinals.filter((m) => m.conf === "East");
+  const west = b.quarterfinals.filter((m) => m.conf === "West");
 
-  function gameRow(m) {
+  function leaf(m) {
     const sixers = m.home === "PHI" || m.away === "PHI";
-    const timeOnly = String(m.when || "").replace(/^.*?·\s*/, "") || m.when;
     return `
-      <div class="bk-game ${sixers ? "is-sixers" : ""}">
-        <div class="bk-game-matchup">
-          ${teamNameFromAbbr(m.away)}<span class="at">@</span>${teamNameFromAbbr(m.home)}
+      <div class="rb-match ${sixers ? "is-sixers" : ""}">
+        <div class="rb-team ${m.away === "PHI" ? "is-sixers" : ""}">
+          <span class="rb-seed">${m.awaySeed}</span>
+          <span class="rb-name">${teamNameFromAbbr(m.away)}</span>
         </div>
-        <div class="bk-game-time">${timeOnly}</div>
-        <div class="bk-game-tv">${m.tv} · ${m.venue}</div>
+        <div class="rb-team ${m.home === "PHI" ? "is-sixers" : ""}">
+          <span class="rb-seed">${m.homeSeed}</span>
+          <span class="rb-name">${teamNameFromAbbr(m.home)}</span>
+        </div>
+        <div class="rb-time">${m.when.replace(" · ", " · ")}</div>
       </div>`;
   }
-
-  const fri = b.quarterfinals.filter((m) => /Dec 4/i.test(m.when));
-  const sat = b.quarterfinals.filter((m) => /Dec 5/i.test(m.when));
 
   host.innerHTML = `
     <div class="cup-bracket-head">
       <div>
         <p class="nba-cup-eyebrow">Emirates NBA Cup</p>
         <h2 class="nba-cup-title">Knockout Bracket</h2>
-        <p class="cup-bracket-note">Single elimination · Higher seed hosts QF & SF · Final at Hinkle Fieldhouse</p>
+        <p class="cup-bracket-note">Quarterfinals Dec 4–5 · Semifinals Dec 8–9 · Final Dec 11 at Hinkle Fieldhouse</p>
       </div>
       <button type="button" class="export-btn" id="cup-bracket-shot">Share bracket graphic</button>
     </div>
-    <div class="bk-clear">
-      <div class="bk-clear-panel">
-        <p class="bk-clear-title">Quarterfinals</p>
-        <div class="bk-day">
-          <p class="bk-day-label">Friday, Dec 4</p>
-          ${fri.map(gameRow).join("")}
-        </div>
-        <div class="bk-day">
-          <p class="bk-day-label">Saturday, Dec 5</p>
-          ${sat.map(gameRow).join("")}
+    <div class="rb-wrap">
+      <div class="rb-side rb-east">
+        <p class="rb-side-label">East</p>
+        <div class="rb-round rb-qf">${east.map(leaf).join("")}</div>
+        <div class="rb-lines rb-lines-qf" aria-hidden="true"></div>
+        <div class="rb-round rb-sf">
+          <div class="rb-match rb-placeholder">
+            <div class="rb-team"><span class="rb-name">East SF</span></div>
+            <div class="rb-team"><span class="rb-name">Winner TBD</span></div>
+            <div class="rb-time">${b.semifinals}</div>
+          </div>
         </div>
       </div>
-      <div class="bk-clear-panel">
-        <p class="bk-clear-title">Next rounds</p>
-        <div class="bk-next-card">
-          <p class="bk-next-label">Semifinals</p>
-          <p class="bk-next-when">${b.semifinals}</p>
-          <p class="bk-next-note">East winners meet · West winners meet · Higher seed hosts</p>
+      <div class="rb-final-col">
+        <p class="rb-side-label">Final</p>
+        <div class="rb-match rb-final">
+          <div class="rb-team"><span class="rb-name">East champion</span></div>
+          <div class="rb-team"><span class="rb-name">West champion</span></div>
+          <div class="rb-time">Fri Dec 11 · Hinkle Fieldhouse · Prime</div>
         </div>
-        <div class="bk-next-card final">
-          <p class="bk-next-label">Championship</p>
-          <p class="bk-next-when">Friday, Dec 11</p>
-          <p class="bk-next-note">Hinkle Fieldhouse, Indianapolis · Prime Video</p>
+      </div>
+      <div class="rb-side rb-west">
+        <p class="rb-side-label">West</p>
+        <div class="rb-round rb-qf">${west.map(leaf).join("")}</div>
+        <div class="rb-lines rb-lines-qf" aria-hidden="true"></div>
+        <div class="rb-round rb-sf">
+          <div class="rb-match rb-placeholder">
+            <div class="rb-team"><span class="rb-name">West SF</span></div>
+            <div class="rb-team"><span class="rb-name">Winner TBD</span></div>
+            <div class="rb-time">${b.semifinals}</div>
+          </div>
         </div>
       </div>
     </div>
   `;
 
-  // Share graphic — same clear schedule layout, standings PNG chrome
+  // Graphic: classic left/right bracket with connector lines
   const share = document.getElementById("cup-bracket-export-inner");
   if (share) {
-    const g = (m) => `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;background:#f8fafc;">
-        <div style="font-size:15px;font-weight:700;color:#0d0f1a;line-height:1.25;">
-          ${teamNameFromAbbr(m.away)} <span style="color:#94a3b8;font-weight:600;">@</span> ${teamNameFromAbbr(m.home)}
-        </div>
-        <div style="font-size:12px;font-weight:700;color:#64748b;white-space:nowrap;">${String(m.when).replace(/^.*?·\\s*/, "")}</div>
+    const teamRow = (seed, abbr) => `
+      <div class="gbr-team">
+        <span class="gbr-seed">${seed}</span>
+        <span class="gbr-name">${teamNameFromAbbr(abbr)}</span>
+      </div>`;
+    const qfBox = (m) => `
+      <div class="gbr-match">
+        ${teamRow(m.awaySeed, m.away)}
+        ${teamRow(m.homeSeed, m.home)}
+        <div class="gbr-meta">${m.when}</div>
       </div>`;
     share.innerHTML = `
-      <div style="display:grid;grid-template-columns:1.35fr 0.9fr;gap:22px;align-items:start;">
-        <div>
-          <p style="margin:0 0 12px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#64748b;">Quarterfinals</p>
-          <p style="margin:0 0 8px;font-size:13px;font-weight:800;color:#0d0f1a;">Friday, Dec 4</p>
-          ${fri.map(g).join("")}
-          <p style="margin:14px 0 8px;font-size:13px;font-weight:800;color:#0d0f1a;">Saturday, Dec 5</p>
-          ${sat.map(g).join("")}
-        </div>
-        <div>
-          <p style="margin:0 0 12px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#64748b;">Next rounds</p>
-          <div style="border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:12px;background:#f8fafc;">
-            <p style="margin:0;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#64748b;">Semifinals</p>
-            <p style="margin:6px 0 0;font-size:15px;font-weight:700;color:#0d0f1a;">${b.semifinals}</p>
-            <p style="margin:6px 0 0;font-size:12px;color:#64748b;line-height:1.35;">East winners · West winners · Higher seed hosts</p>
+      <div class="gbr">
+        <div class="gbr-side">
+          <p class="gbr-label">East</p>
+          <div class="gbr-rounds">
+            <div class="gbr-col">
+              ${east.map(qfBox).join("")}
+            </div>
+            <div class="gbr-join" aria-hidden="true"></div>
+            <div class="gbr-col gbr-col-sf">
+              <div class="gbr-match gbr-sf">
+                <div class="gbr-team"><span class="gbr-name">East SF winner</span></div>
+                <div class="gbr-team"><span class="gbr-name">TBD</span></div>
+                <div class="gbr-meta">Semifinal · Dec 8–9</div>
+              </div>
+            </div>
           </div>
-          <div style="border:1px solid #bfdbfe;border-radius:12px;padding:16px;background:#eff6ff;">
-            <p style="margin:0;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#006BB6;">Championship</p>
-            <p style="margin:6px 0 0;font-size:15px;font-weight:700;color:#0d0f1a;">Friday, Dec 11</p>
-            <p style="margin:6px 0 0;font-size:12px;color:#64748b;line-height:1.35;">Hinkle Fieldhouse · Indianapolis · Prime</p>
+        </div>
+        <div class="gbr-center">
+          <div class="gbr-match gbr-final">
+            <div class="gbr-team"><span class="gbr-name">East</span></div>
+            <div class="gbr-team"><span class="gbr-name">West</span></div>
+            <div class="gbr-meta">Championship · Fri Dec 11<br>Hinkle Fieldhouse · Prime</div>
+          </div>
+        </div>
+        <div class="gbr-side gbr-side-west">
+          <p class="gbr-label">West</p>
+          <div class="gbr-rounds gbr-rounds-west">
+            <div class="gbr-col gbr-col-sf">
+              <div class="gbr-match gbr-sf">
+                <div class="gbr-team"><span class="gbr-name">West SF winner</span></div>
+                <div class="gbr-team"><span class="gbr-name">TBD</span></div>
+                <div class="gbr-meta">Semifinal · Dec 8–9</div>
+              </div>
+            </div>
+            <div class="gbr-join" aria-hidden="true"></div>
+            <div class="gbr-col">
+              ${west.map(qfBox).join("")}
+            </div>
           </div>
         </div>
       </div>
@@ -937,15 +970,7 @@ async function exportCupBracket(btn) {
   }
   const original = btn ? btn.textContent : "";
   if (btn) { btn.textContent = "Generating…"; btn.disabled = true; }
-  const prev = {
-    left: shell.style.left,
-    top: shell.style.top,
-    opacity: shell.style.opacity,
-    zIndex: shell.style.zIndex,
-    pointerEvents: shell.style.pointerEvents
-  };
   try {
-    // Move on-screen but invisible so layout measures correctly
     shell.style.left = "0";
     shell.style.top = "0";
     shell.style.opacity = "0";
@@ -969,11 +994,8 @@ async function exportCupBracket(btn) {
     console.error(err);
     alert("Could not create bracket graphic. Try again.");
   } finally {
-    shell.style.left = prev.left || "-12000px";
-    shell.style.top = prev.top || "0";
-    shell.style.opacity = prev.opacity || "";
-    shell.style.zIndex = prev.zIndex || "";
-    shell.style.pointerEvents = prev.pointerEvents || "";
+    shell.style.left = "-12000px";
+    shell.style.opacity = "";
     if (btn) { btn.textContent = original; btn.disabled = false; }
   }
 }
@@ -1201,7 +1223,7 @@ async function loadNbaCupStandings() {
   try {
     // Group play is complete — render official NBA.com final tables + bracket
     renderCupGroups(buildOfficialCupGroups());
-    if (note) note.textContent = "Final group standings · Source: NBA.com";
+    if (note) note.textContent = "Group winners and conference wildcards advance to the knockout rounds.";
   } catch (err) {
     console.error("NBA Cup standings error:", err);
     if (note) note.textContent = "Could not load Cup standings.";

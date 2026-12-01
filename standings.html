@@ -56,7 +56,7 @@
       line-height: .95; letter-spacing: -.03em; margin: 0;
     }
     .hero-title-bottom { color: var(--sixers-blue); }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem 4rem; }
+    .wrap { max-width: 1440px; margin: 0 auto; padding: 1.5rem 1.75rem 4rem; }
     .season-picker-bar {
       display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
       margin: 0 0 1.25rem;
@@ -485,7 +485,14 @@
     .nba-cup-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
+      gap: 1.15rem;
+      width: 100%;
+    }
+    @media (min-width: 1280px) {
+      .nba-cup-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.35rem;
+      }
     }
     .cup-group-card {
       background: var(--card-bg);
@@ -512,11 +519,10 @@
     .cup-group-card table {
       width: 100%;
       border-collapse: collapse;
-      table-layout: auto;
+      table-layout: fixed;
     }
     .cup-group-card .table-responsive {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+      overflow-x: visible;
       max-width: 100%;
     }
     .cup-group-card th:last-child,
@@ -542,17 +548,17 @@
       text-align: right;
       white-space: nowrap;
     }
-    /* Team | W-L | PCT | GB | DIFF — names never clipped */
+    /* Team | W-L | PCT | GB | DIFF — wide team col, no scroll */
     .cup-group-card th:nth-child(1),
-    .cup-group-card td:nth-child(1) { width: auto; white-space: nowrap; }
+    .cup-group-card td:nth-child(1) { width: 48%; }
     .cup-group-card th:nth-child(2),
-    .cup-group-card td:nth-child(2) { width: 1%; white-space: nowrap; }
+    .cup-group-card td:nth-child(2) { width: 13%; white-space: nowrap; }
     .cup-group-card th:nth-child(3),
-    .cup-group-card td:nth-child(3) { width: 1%; white-space: nowrap; }
+    .cup-group-card td:nth-child(3) { width: 13%; white-space: nowrap; }
     .cup-group-card th:nth-child(4),
-    .cup-group-card td:nth-child(4) { width: 1%; white-space: nowrap; }
+    .cup-group-card td:nth-child(4) { width: 12%; white-space: nowrap; }
     .cup-group-card th:nth-child(5),
-    .cup-group-card td:nth-child(5) { width: 1%; white-space: nowrap; min-width: 2.75rem; }
+    .cup-group-card td:nth-child(5) { width: 14%; white-space: nowrap; }
     .cup-group-card td {
       height: auto;
       min-height: 2.4rem;
@@ -691,7 +697,7 @@
     @media (max-width: 720px) {
       body { overflow-x: clip; }
       .wrap {
-        padding: 1rem 0.9rem 3rem;
+        padding: 1rem 0.85rem 3rem;
         max-width: 100%;
         box-sizing: border-box;
       }
@@ -807,14 +813,13 @@
       .cup-group-name { font-size: 0.85rem; }
       .cup-shot-btn { font-size: 0.68rem; padding: 0.28rem 0.55rem; }
       .cup-group-card .table-responsive {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+        overflow-x: visible;
         max-width: 100%;
       }
       .cup-group-card table {
-        table-layout: auto;
-        width: max-content;
-        min-width: 100%;
+        table-layout: fixed;
+        width: 100%;
+        min-width: 0;
       }
       .cup-group-card th,
       .cup-group-card td {
@@ -882,14 +887,14 @@
       text-align: center;
     }
     .cup-team-name {
-      flex: 0 1 auto;
+      flex: 1 1 auto;
       min-width: 0;
       overflow: visible !important;
       white-space: nowrap !important;
       text-overflow: clip !important;
       word-break: normal !important;
       line-height: 1.25;
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       font-weight: 600;
     }
     .cup-tag {
@@ -939,45 +944,42 @@
     }
     /* Live page host for graphic-style bracket */
     .nba-cup-bracket-section {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+      overflow-x: visible;
       max-width: 100%;
-      padding-bottom: 0.25rem;
-    }
-    #nba-cup-bracket .gbr {
-      min-width: min(100%, 720px);
+      width: 100%;
     }
     #nba-cup-bracket .gbr {
       background: var(--card-bg);
       border: 1px solid var(--border-light);
       border-radius: 14px;
       padding: 1.1rem 1rem 1.25rem;
-      width: max(100%, 760px);
-      max-width: none;
+      width: 100%;
+      max-width: 100%;
       box-sizing: border-box;
       overflow: visible;
-      grid-template-columns: minmax(200px, 1.2fr) minmax(140px, 0.65fr) minmax(200px, 1.2fr);
-      gap: 12px;
+      grid-template-columns: minmax(0, 1.25fr) minmax(150px, 0.7fr) minmax(0, 1.25fr);
+      gap: 16px;
+      padding: 1.25rem 1.15rem 1.35rem;
     }
     #nba-cup-bracket .gbr-rounds {
-      grid-template-columns: minmax(160px, 1.15fr) 16px minmax(140px, 1fr);
+      grid-template-columns: minmax(0, 1.2fr) 18px minmax(0, 1fr);
     }
     #nba-cup-bracket .gbr-rounds-west {
-      grid-template-columns: minmax(140px, 1fr) 16px minmax(160px, 1.15fr);
+      grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1.2fr);
     }
     #nba-cup-bracket .gbr-name {
-      font-size: 0.82rem;
+      font-size: 0.9rem;
       white-space: nowrap;
       overflow: visible;
       text-overflow: clip;
     }
     #nba-cup-bracket .gbr-team {
-      padding: 0.55rem 0.65rem;
-      min-height: 2.35rem;
+      padding: 0.65rem 0.8rem;
+      min-height: 2.5rem;
     }
     #nba-cup-bracket .gbr-meta {
-      font-size: 0.68rem;
-      padding: 0.35rem 0.65rem;
+      font-size: 0.72rem;
+      padding: 0.4rem 0.8rem;
     }
     #nba-cup-bracket .gbr-center {
       min-width: 0;

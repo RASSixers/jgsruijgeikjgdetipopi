@@ -530,7 +530,7 @@
     }
     /* Team | W-L | PCT | GB | DIFF */
     .cup-group-card th:nth-child(1),
-    .cup-group-card td:nth-child(1) { width: 46%; }
+    .cup-group-card td:nth-child(1) { width: 52%; }
     .cup-group-card th:nth-child(2),
     .cup-group-card td:nth-child(2) { width: 14%; }
     .cup-group-card th:nth-child(3),
@@ -768,13 +768,17 @@
       .cup-group-card table { table-layout: fixed; width: 100%; }
       .cup-group-card th,
       .cup-group-card td {
-        padding: 0.45rem 0.35rem;
-        font-size: 0.74rem;
+        padding: 0.4rem 0.28rem;
+        font-size: 0.72rem;
       }
       .cup-group-card th:first-child,
-      .cup-group-card td:first-child { padding-left: 0.7rem; width: 42%; }
+      .cup-group-card td:first-child { padding-left: 0.55rem; width: 46%; }
       .cup-group-card th:last-child,
-      .cup-group-card td:last-child { padding-right: 0.7rem; }
+      .cup-group-card td:last-child { padding-right: 0.55rem; }
+      .cup-group-card th:nth-child(3),
+      .cup-group-card td:nth-child(3),
+      .cup-group-card th:nth-child(4),
+      .cup-group-card td:nth-child(4) { display: none; }
       .cup-group-card .team-info > span:last-child {
         white-space: normal !important;
         overflow: visible !important;
@@ -838,9 +842,9 @@
     .cup-row-winner td { background: rgba(22,163,74,.08); }
     .cup-row-wc td { background: rgba(29,78,216,.07); }
     .cup-group-card th:nth-child(1),
-    .cup-group-card td:nth-child(1) { width: 48%; }
+    .cup-group-card td:nth-child(1) { width: 52%; }
 
-    /* Knockout bracket */
+    /* Knockout bracket — classic tree */
     .nba-cup-bracket-section {
       margin-top: 2rem;
       margin-bottom: 0.5rem;
@@ -860,152 +864,137 @@
       max-width: 40rem;
       line-height: 1.4;
     }
-    .cup-bracket-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-      gap: 1rem;
-      align-items: start;
+    .tree-bracket-main {
+      grid-template-columns: 1.15fr 24px 0.9fr 24px 1.15fr;
     }
-    .cup-bracket-panel {
+    .tree-col-mid { gap: 0.75rem; }
+    .tree-bracket {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr;
+      align-items: center;
+      gap: 0;
       background: var(--card-bg);
       border: 1px solid var(--border-light);
       border-radius: 14px;
-      padding: 1rem 0.9rem 1.1rem;
+      padding: 1.1rem 0.85rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
-    .cup-bracket-col-title {
-      margin: 0 0 0.75rem;
-      font-size: 0.68rem;
+    .tree-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 1rem;
+      height: 100%;
+    }
+    .tree-col-title {
+      margin: 0 0 0.5rem;
+      text-align: center;
+      font-size: 0.62rem;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--mid);
     }
-    .cup-qf-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.7rem;
-    }
-    .cup-qf-card {
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 0.75rem 0.8rem 0.7rem;
+    .tree-match {
       background: var(--surface-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      overflow: hidden;
     }
-    .cup-qf-card.is-east { border-top: 3px solid #006BB6; }
-    .cup-qf-card.is-west { border-top: 3px solid #ED174C; }
-    .cup-qf-meta {
+    .tree-match.is-sixers {
+      border-color: rgba(0,107,182,.45);
+      box-shadow: 0 0 0 1px rgba(0,107,182,.12);
+    }
+    .tree-slot {
       display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      margin-bottom: 0.55rem;
-    }
-    .cup-qf-round {
-      font-size: 0.62rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--mid);
-    }
-    .cup-qf-when {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .cup-qf-teams {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 0.35rem;
       align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.55rem 0.65rem;
+      min-height: 2.35rem;
+      background: var(--card-bg);
     }
-    .cup-qf-team {
-      display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
-      min-width: 0;
+    .tree-slot + .tree-slot {
+      border-top: 1px solid var(--border-light);
     }
-    .cup-qf-team.is-sixers .cup-qf-name { color: var(--sixers-blue); }
-    .cup-qf-seed {
-      font-size: 0.58rem;
+    .tree-slot-name {
+      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--mid-2);
-    }
-    .cup-qf-name {
-      font-size: 0.86rem;
-      font-weight: 800;
       line-height: 1.2;
       color: var(--ink);
+      min-width: 0;
+      overflow: visible;
+      white-space: normal;
     }
-    .cup-qf-at {
-      font-size: 0.7rem;
-      font-weight: 800;
-      color: var(--mid);
-      text-align: center;
-    }
-    .cup-qf-foot {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.25rem 0.5rem;
-      margin-top: 0.55rem;
+    .tree-slot.is-sixers .tree-slot-name { color: var(--sixers-blue); }
+    .tree-slot-seed {
+      flex-shrink: 0;
       font-size: 0.68rem;
-      color: var(--mid);
-      font-weight: 600;
+      font-weight: 800;
+      color: var(--mid-2);
     }
-    .cup-later-card {
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 0.85rem 0.9rem;
+    .tree-meta {
+      padding: 0.35rem 0.65rem 0.45rem;
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: var(--mid);
+      line-height: 1.25;
+      border-top: 1px solid var(--border-light);
       background: var(--surface-soft);
     }
-    .cup-later-final {
+    .tree-connector {
+      position: relative;
+      height: 100%;
+      min-height: 120px;
+      align-self: stretch;
+    }
+    .tree-connector::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 25%;
+      bottom: 25%;
+      width: 2px;
+      background: var(--border-light);
+      transform: translateX(-50%);
+    }
+    .tree-connector::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--border-light);
+      transform: translateY(-50%);
+    }
+    .tree-final {
       border-color: rgba(0,107,182,.35);
-      background: rgba(0,107,182,.07);
+      background: rgba(0,107,182,.06);
     }
-    .cup-later-label {
-      margin: 0;
-      font-size: 0.72rem;
+    .tree-final .tree-slot {
+      background: transparent;
+      justify-content: center;
+      text-align: center;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--mid);
-    }
-    .cup-later-when {
-      margin: 0.35rem 0 0;
-      font-size: 0.9rem;
-      font-weight: 700;
       color: var(--ink);
-      line-height: 1.35;
+      font-size: 0.8rem;
     }
-    .cup-later-note {
-      margin: 0.35rem 0 0;
-      font-size: 0.75rem;
-      color: var(--mid);
-      line-height: 1.35;
+    .tree-final .tree-meta {
+      text-align: center;
+      background: transparent;
+      border-top-color: rgba(0,107,182,.2);
     }
     @media (max-width: 900px) {
-      .cup-bracket-grid { grid-template-columns: 1fr; }
-      .cup-qf-list { grid-template-columns: 1fr; }
+      .tree-bracket {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      .tree-connector { display: none; }
+      .tree-col { gap: 0.65rem; }
     }
-
-    #cup-bracket-export {
-      position: fixed;
-      left: -9999px;
-      top: 0;
-      width: 1080px;
-      z-index: -1;
-      pointer-events: none;
-      background: #fff;
-      color: #0d0f1a;
-      font-family: 'Lexend', system-ui, sans-serif;
-    }
-    .cup-bracket-export .cup-match { background: #f8fafc; }
-    .cup-bracket-export .cup-match-final { background: #eef6fc; }
-    @media (max-width: 900px) {
-      .cup-bracket { grid-template-columns: 1fr; }
-    }
-
 
     /* Bracket graphic (export) — real tree, full names, no clip */
     #cup-bracket-export {

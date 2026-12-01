@@ -2,175 +2,249 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
-  <title>SixersHoops Standings OG</title>
+  <title>SixersHoops Standings</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       width: 1200px;
       height: 630px;
       overflow: hidden;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: #0b1220;
-      color: #f8fafc;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: #ffffff;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
     }
-    .card {
+    .page {
       width: 1200px;
       height: 630px;
-      padding: 36px 40px 32px;
+      padding: 22px 40px 18px;
       display: flex;
       flex-direction: column;
-      background:
-        radial-gradient(ellipse at 0% 0%, rgba(0,107,182,.35), transparent 50%),
-        radial-gradient(ellipse at 100% 100%, rgba(237,23,76,.2), transparent 45%),
-        #0b1220;
+      align-items: center;
+      background: #ffffff;
     }
-    .top {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-bottom: 22px;
+    .header {
+      text-align: center;
+      margin-bottom: 14px;
     }
-    .brand {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .logo {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: #0b1b33;
+      line-height: 1;
     }
-    .brand span { color: #5eb3ff; }
-    .sub {
-      font-size: 14px;
-      font-weight: 600;
-      color: #94a3b8;
-      letter-spacing: 0.08em;
+    .logo .hoops { color: #0b1b33; }
+    .subtitle {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
+      color: #006BB6;
     }
     .grids {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 28px;
+      width: 100%;
       flex: 1;
       min-height: 0;
     }
-    .conf h2 {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
+    .conf-label {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #94a3b8;
-      margin-bottom: 10px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .panel {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 8px 10px 6px;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 15px;
+      font-size: 11.5px;
     }
     th {
       text-align: left;
-      font-size: 11px;
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #64748b;
-      padding: 0 8px 8px 0;
-      border-bottom: 1px solid rgba(148,163,184,.25);
+      color: #94a3b8;
+      padding: 4px 6px 6px;
+      border-bottom: 1px solid #e2e8f0;
     }
     th.num, td.num { text-align: right; }
+    th.strk, td.strk { text-align: right; width: 36px; }
     td {
-      padding: 7px 8px 7px 0;
-      border-bottom: 1px solid rgba(148,163,184,.12);
+      padding: 3.5px 6px;
       white-space: nowrap;
+      font-weight: 600;
+      color: #0f172a;
+      border-bottom: 1px solid transparent;
     }
+    tbody tr:nth-child(odd) td { background: transparent; }
+    tbody tr:nth-child(even) td { background: rgba(255,255,255,.7); }
     tr.sixers td {
-      color: #7dd3fc;
-      font-weight: 700;
-      background: rgba(0,107,182,.15);
+      background: #e8f3fb !important;
+      color: #0b1b33;
+      font-weight: 800;
     }
-    tr.sixers td:first-child { border-radius: 4px 0 0 4px; }
-    tr.sixers td:last-child { border-radius: 0 4px 4px 0; }
-    .rank { color: #64748b; width: 28px; display: inline-block; }
-    .foot {
-      margin-top: 16px;
-      font-size: 12px;
-      color: #64748b;
-      display: flex;
-      justify-content: space-between;
+    .rank {
+      display: inline-block;
+      width: 16px;
+      margin-right: 4px;
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 10px;
+    }
+    tr.sixers .rank { color: #006BB6; }
+    .wl { font-weight: 800; font-variant-numeric: tabular-nums; }
+    .pct, .l10 { color: #334155; font-variant-numeric: tabular-nums; }
+    .streak-w { color: #16a34a; font-weight: 800; }
+    .streak-l { color: #dc2626; font-weight: 800; }
+    .footer {
+      margin-top: 10px;
+      text-align: center;
+    }
+    .footer-line {
+      width: 36px;
+      height: 3px;
+      background: #e2e8f0;
+      border-radius: 2px;
+      margin: 0 auto 10px;
+    }
+    .footer-logo {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0b1b33;
+      letter-spacing: -0.03em;
+    }
+    .footer-url {
+      margin-top: 2px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #94a3b8;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="top">
-      <div>
-        <div class="brand">Sixers<span>Hoops</span></div>
-        <div class="sub">NBA Standings</div>
-      </div>
-      <div class="sub" id="asof">Loading…</div>
+  <div class="page">
+    <div class="header">
+      <div class="logo">Sixers<span class="hoops">Hoops</span></div>
+      <div class="subtitle">2026-27 · NBA Standings</div>
     </div>
     <div class="grids">
-      <div class="conf">
-        <h2>Eastern Conference</h2>
-        <table>
-          <thead><tr><th>Team</th><th class="num">W</th><th class="num">L</th><th class="num">PCT</th><th class="num">GB</th></tr></thead>
-          <tbody id="east"></tbody>
-        </table>
+      <div>
+        <div class="conf-label">Eastern Conference</div>
+        <div class="panel">
+          <table>
+            <thead>
+              <tr>
+                <th>Team</th>
+                <th class="num">W-L</th>
+                <th class="num">PCT</th>
+                <th class="num">L10</th>
+                <th class="strk">STRK</th>
+              </tr>
+            </thead>
+            <tbody id="east"></tbody>
+          </table>
+        </div>
       </div>
-      <div class="conf">
-        <h2>Western Conference</h2>
-        <table>
-          <thead><tr><th>Team</th><th class="num">W</th><th class="num">L</th><th class="num">PCT</th><th class="num">GB</th></tr></thead>
-          <tbody id="west"></tbody>
-        </table>
+      <div>
+        <div class="conf-label">Western Conference</div>
+        <div class="panel">
+          <table>
+            <thead>
+              <tr>
+                <th>Team</th>
+                <th class="num">W-L</th>
+                <th class="num">PCT</th>
+                <th class="num">L10</th>
+                <th class="strk">STRK</th>
+              </tr>
+            </thead>
+            <tbody id="west"></tbody>
+          </table>
+        </div>
       </div>
     </div>
-    <div class="foot">
-      <span>sixershoops.com/standings</span>
-      <span>Sixers row highlighted</span>
+    <div class="footer">
+      <div class="footer-line"></div>
+      <div class="footer-logo">SixersHoops</div>
+      <div class="footer-url">sixershoops.com/standings</div>
     </div>
   </div>
   <script>
     const ESPN = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings";
     function shortName(t) {
-      return (t || "")
-        .replace(/^Los Angeles /, "LA ")
-        .replace(/^Portland Trail /, "")
-        .replace(/^Golden State /, "")
-        .replace(/^San Antonio /, "")
-        .replace(/^New Orleans /, "")
-        .replace(/^Oklahoma City /, "OKC ")
-        .replace(/^Minnesota /, "")
-        .replace(/^Philadelphia /, "")
-        .replace(/^New York /, "");
+      return String(t || "")
+        .replace(/^Los Angeles Clippers$/, "LA Clippers")
+        .replace(/^Los Angeles Lakers$/, "Los Angeles Lakers")
+        .replace(/^Portland Trail Blazers$/, "Portland Trail Blazers")
+        .replace(/^Golden State Warriors$/, "Golden State Warriors")
+        .replace(/^Oklahoma City Thunder$/, "Oklahoma City Thunder");
     }
-    function rows(entries, limit) {
-      const leaderWins = entries[0] ? entries[0].wins : 0;
-      const leaderLosses = entries[0] ? entries[0].losses : 0;
-      return entries.slice(0, limit).map((e, i) => {
-        const gb = i === 0 ? "—" : (
-          ((leaderWins - e.wins) + (e.losses - leaderLosses)) / 2
-        );
-        const gbStr = gb === "—" ? "—" : (Number.isInteger(gb) ? String(gb) : gb.toFixed(1));
+    function streakHtml(s) {
+      const t = String(s || "—");
+      if (/^W/i.test(t)) return `<span class="streak-w">${t}</span>`;
+      if (/^L/i.test(t)) return `<span class="streak-l">${t}</span>`;
+      return t;
+    }
+    function rows(entries) {
+      return entries.slice(0, 15).map((e, i) => {
         const cls = e.abbr === "PHI" ? "sixers" : "";
-        return `<tr class="${cls}"><td><span class="rank">${i + 1}</span>${shortName(e.name)}</td>
-          <td class="num">${e.wins}</td><td class="num">${e.losses}</td>
-          <td class="num">${e.pct}</td><td class="num">${gbStr}</td></tr>`;
+        return `<tr class="${cls}">
+          <td><span class="rank">${i + 1}</span>${shortName(e.name)}</td>
+          <td class="num wl">${e.wins}–${e.losses}</td>
+          <td class="num pct">${e.pct}</td>
+          <td class="num l10">${e.l10}</td>
+          <td class="strk">${streakHtml(e.streak)}</td>
+        </tr>`;
       }).join("");
+    }
+    function statVal(stats, names, fallback) {
+      for (const n of names) {
+        if (stats[n]?.displayValue != null) return stats[n].displayValue;
+        if (stats[n]?.value != null) return stats[n].value;
+      }
+      return fallback;
     }
     function parseConference(group) {
       const standings = group?.standings?.entries || group?.entries || [];
       return standings.map((entry) => {
         const team = entry.team || {};
         const stats = {};
-        (entry.stats || []).forEach((s) => { stats[s.name] = s; });
-        const wins = Number(stats.wins?.value ?? stats.wins?.displayValue ?? 0);
-        const losses = Number(stats.losses?.value ?? stats.losses?.displayValue ?? 0);
-        const pct = stats.winPercent?.displayValue || stats.avgPointsFor?.displayValue ||
-          (wins + losses ? (wins / (wins + losses)).toFixed(3) : ".000");
+        (entry.stats || []).forEach((s) => { stats[s.name] = s; stats[s.abbreviation] = s; });
+        const wins = Number(statVal(stats, ["wins", "W"], 0));
+        const losses = Number(statVal(stats, ["losses", "L"], 0));
+        let pct = statVal(stats, ["winPercent", "pct", "PCT"], null);
+        if (pct == null && wins + losses) pct = (wins / (wins + losses)).toFixed(3);
+        pct = String(pct || ".000").replace(/^0\./, ".");
+        if (pct && !pct.startsWith(".") && pct.includes(".")) {
+          /* keep as-is */
+        } else if (pct && !String(pct).startsWith(".")) {
+          pct = String(pct);
+        }
+        const l10 = String(statVal(stats, ["Last Ten Games", "lastTenGames", "L10", "last10"], "—")).replace(/-/g, "–");
+        const streak = String(statVal(stats, ["streak", "Strk", "STRK"], "—"));
         return {
           name: team.displayName || team.name || "Team",
           abbr: team.abbreviation || "",
-          wins, losses,
-          pct: String(pct).replace(/^0\./, ".")
+          wins, losses, pct, l10, streak
         };
-      }).sort((a, b) => b.wins - a.wins || a.losses - b.losses);
+      }).sort((a, b) => {
+        const ap = a.wins + a.losses ? a.wins / (a.wins + a.losses) : 0;
+        const bp = b.wins + b.losses ? b.wins / (b.wins + b.losses) : 0;
+        return bp - ap || b.wins - a.wins || a.losses - b.losses;
+      });
     }
     async function main() {
       try {
@@ -186,13 +260,11 @@
         });
         if (!east.length && children[0]) east = parseConference(children[0]);
         if (!west.length && children[1]) west = parseConference(children[1]);
-        document.getElementById("east").innerHTML = rows(east, 8);
-        document.getElementById("west").innerHTML = rows(west, 8);
-        document.getElementById("asof").textContent =
-          new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+        document.getElementById("east").innerHTML = rows(east);
+        document.getElementById("west").innerHTML = rows(west);
         document.body.setAttribute("data-ready", "1");
       } catch (e) {
-        document.getElementById("asof").textContent = "Update failed";
+        console.error(e);
         document.body.setAttribute("data-ready", "0");
       }
     }

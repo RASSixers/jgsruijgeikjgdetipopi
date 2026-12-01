@@ -56,7 +56,7 @@
       line-height: .95; letter-spacing: -.03em; margin: 0;
     }
     .hero-title-bottom { color: var(--sixers-blue); }
-    .wrap { max-width: 1440px; margin: 0 auto; padding: 1.5rem 1.75rem 4rem; }
+    .wrap { max-width: 1520px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
     .season-picker-bar {
       display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
       margin: 0 0 1.25rem;
@@ -548,17 +548,17 @@
       text-align: right;
       white-space: nowrap;
     }
-    /* Team | W-L | PCT | GB | DIFF — wide team col, no scroll */
+    /* Team | W-L | PCT | GB | DIFF — extra room for long names */
     .cup-group-card th:nth-child(1),
-    .cup-group-card td:nth-child(1) { width: 48%; }
+    .cup-group-card td:nth-child(1) { width: 54%; }
     .cup-group-card th:nth-child(2),
-    .cup-group-card td:nth-child(2) { width: 13%; white-space: nowrap; }
+    .cup-group-card td:nth-child(2) { width: 12%; white-space: nowrap; }
     .cup-group-card th:nth-child(3),
-    .cup-group-card td:nth-child(3) { width: 13%; white-space: nowrap; }
+    .cup-group-card td:nth-child(3) { width: 11%; white-space: nowrap; }
     .cup-group-card th:nth-child(4),
-    .cup-group-card td:nth-child(4) { width: 12%; white-space: nowrap; }
+    .cup-group-card td:nth-child(4) { width: 10%; white-space: nowrap; }
     .cup-group-card th:nth-child(5),
-    .cup-group-card td:nth-child(5) { width: 14%; white-space: nowrap; }
+    .cup-group-card td:nth-child(5) { width: 13%; white-space: nowrap; }
     .cup-group-card td {
       height: auto;
       min-height: 2.4rem;
@@ -868,9 +868,10 @@
       display: flex;
       flex-wrap: nowrap;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.5rem;
       min-width: 0;
       width: 100%;
+      overflow: visible;
     }
     .cup-group-card .team-info > .cup-tag {
       flex: 0 0 1.55rem;
@@ -894,7 +895,7 @@
       text-overflow: clip !important;
       word-break: normal !important;
       line-height: 1.25;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 600;
     }
     .cup-tag {
@@ -1013,27 +1014,73 @@
     #nba-cup-bracket .gbr-join-h,
     #nba-cup-bracket .gbr-join-v,
     #nba-cup-bracket .gbr-bridge {
-      background: var(--border-light);
+      background: var(--ink);
+      opacity: 0.85;
+    }
+    #nba-cup-bracket .gbr-match {
+      border: 2px solid var(--ink);
+      background: var(--card-bg);
+    }
+    #nba-cup-bracket .gbr-team + .gbr-team {
+      border-top: 2px solid var(--ink);
+    }
+    #nba-cup-bracket .gbr-meta {
+      border-top: 2px solid var(--ink);
+      font-weight: 700;
     }
     @media (max-width: 900px) {
+      /* Mobile: readable stack — East QFs → West QFs → SF → Final */
       #nba-cup-bracket .gbr {
-        grid-template-columns: 1fr;
-        gap: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
         padding: 0.9rem 0.75rem 1rem;
         min-width: 0;
+        width: 100%;
+      }
+      #nba-cup-bracket .gbr-side {
+        width: 100%;
       }
       #nba-cup-bracket .gbr-rounds,
       #nba-cup-bracket .gbr-rounds-west {
-        grid-template-columns: 1fr;
-        gap: 0.65rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+      #nba-cup-bracket .gbr-rounds-west {
+        flex-direction: column-reverse; /* QFs first on mobile for West too */
+      }
+      #nba-cup-bracket .gbr-col {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        width: 100%;
       }
       #nba-cup-bracket .gbr-join,
-      #nba-cup-bracket .gbr-bridge { display: none; }
-      #nba-cup-bracket .gbr-center { order: 3; min-width: 0; }
+      #nba-cup-bracket .gbr-bridge { display: none !important; }
+      #nba-cup-bracket .gbr-center {
+        order: 3;
+        min-width: 0;
+        width: 100%;
+      }
+      #nba-cup-bracket .gbr-side-west { order: 2; }
+      #nba-cup-bracket .gbr-side:first-child { order: 1; }
+      #nba-cup-bracket .gbr-match {
+        width: 100%;
+        min-width: 0;
+      }
       #nba-cup-bracket .gbr-name {
         white-space: nowrap;
         overflow: visible;
         text-overflow: clip;
+        font-size: 0.88rem;
+      }
+      #nba-cup-bracket .gbr-label {
+        text-align: left;
+        margin-bottom: 0.5rem;
+      }
+      #nba-cup-bracket .gbr-col-sf .gbr-match {
+        border-style: dashed;
       }
     }
 
@@ -1076,16 +1123,18 @@
       justify-content: center;
     }
     .gbr-match {
-      border: 1px solid #e2e8f0;
+      border: 2px solid #0f172a;
       border-radius: 10px;
       overflow: visible;
-      background: #f8fafc;
+      background: #ffffff;
       min-width: 160px;
     }
     .gbr-final {
       background: #eff6ff;
-      border-color: #bfdbfe;
+      border-color: #0f172a;
+      border-width: 2px;
       min-width: 180px;
+      box-shadow: 0 0 0 2px rgba(0,107,182,.2);
     }
     .gbr-team {
       display: flex;
@@ -1098,7 +1147,7 @@
       overflow: visible;
     }
     .gbr-team + .gbr-team {
-      border-top: 1px solid #e2e8f0;
+      border-top: 2px solid #0f172a;
     }
     .gbr-seed {
       width: 16px;
@@ -1120,36 +1169,38 @@
     .gbr-meta {
       padding: 7px 12px 8px;
       font-size: 11px;
-      font-weight: 600;
-      color: #64748b;
-      border-top: 1px solid #e2e8f0;
+      font-weight: 700;
+      color: #334155;
+      border-top: 2px solid #0f172a;
       line-height: 1.3;
-      background: #f8fafc;
+      background: #f1f5f9;
     }
     .gbr-final .gbr-meta { background: #eff6ff; }
     .gbr-join {
       position: relative;
       align-self: stretch;
       min-height: 120px;
-      width: 20px;
+      width: 22px;
     }
     .gbr-join-v {
       position: absolute;
       left: 50%;
-      top: 18%;
-      bottom: 18%;
-      width: 2px;
-      background: #94a3b8;
+      top: 16%;
+      bottom: 16%;
+      width: 3px;
+      background: #0f172a;
       transform: translateX(-50%);
+      border-radius: 2px;
     }
     .gbr-join-h {
       position: absolute;
       top: 50%;
       left: 0;
       right: 0;
-      height: 2px;
-      background: #94a3b8;
+      height: 3px;
+      background: #0f172a;
       transform: translateY(-50%);
+      border-radius: 2px;
     }
     .gbr-center {
       display: flex;
@@ -1160,9 +1211,10 @@
       min-width: 200px;
     }
     .gbr-bridge {
-      width: 2px;
-      height: 18px;
-      background: #94a3b8;
+      width: 3px;
+      height: 22px;
+      background: #0f172a;
+      border-radius: 2px;
     }
     .gbr-name {
       font-size: 14px;

@@ -829,104 +829,162 @@ function renderCupBracket() {
   const host = document.getElementById("nba-cup-bracket");
   if (!host) return;
   const b = CUP_OFFICIAL_BRACKET;
+  const east = b.quarterfinals.filter((m) => m.conf === "East");
+  const west = b.quarterfinals.filter((m) => m.conf === "West");
 
-  const qfHtml = b.quarterfinals.map((m) => {
-    const homePhi = m.home === "PHI";
-    const awayPhi = m.away === "PHI";
+  function matchTree(m) {
+    const sixers = m.home === "PHI" || m.away === "PHI";
     return `
-      <article class="cup-qf-card ${m.conf === "East" ? "is-east" : "is-west"}">
-        <div class="cup-qf-meta">
-          <span class="cup-qf-round">${m.label} · ${m.seeds}</span>
-          <span class="cup-qf-when">${m.when}</span>
+      <div class="tree-match ${sixers ? "is-sixers" : ""}">
+        <div class="tree-slot ${m.away === "PHI" ? "is-sixers" : ""}">
+          <span class="tree-slot-name">${teamNameFromAbbr(m.away)}</span>
+          <span class="tree-slot-seed">${m.awaySeed}</span>
         </div>
-        <div class="cup-qf-teams">
-          <div class="cup-qf-team ${awayPhi ? "is-sixers" : ""}">
-            <span class="cup-qf-seed">Away</span>
-            <span class="cup-qf-name">${teamNameFromAbbr(m.away)}</span>
-          </div>
-          <div class="cup-qf-at">@</div>
-          <div class="cup-qf-team ${homePhi ? "is-sixers" : ""}">
-            <span class="cup-qf-seed">Home</span>
-            <span class="cup-qf-name">${teamNameFromAbbr(m.home)}</span>
-          </div>
+        <div class="tree-slot ${m.home === "PHI" ? "is-sixers" : ""}">
+          <span class="tree-slot-name">${teamNameFromAbbr(m.home)}</span>
+          <span class="tree-slot-seed">${m.homeSeed}</span>
         </div>
-        <div class="cup-qf-foot">
-          <span>${m.venue}</span>
-          <span>${m.tv}</span>
-        </div>
-      </article>`;
-  }).join("");
+        <div class="tree-meta">${m.when}<br>${m.tv}</div>
+      </div>`;
+  }
 
   host.innerHTML = `
     <div class="cup-bracket-head">
       <div>
         <p class="nba-cup-eyebrow">Emirates NBA Cup</p>
         <h2 class="nba-cup-title">Knockout Bracket</h2>
-        <p class="cup-bracket-note">Quarterfinals Dec 4–5 · Semifinals Dec 8–9 · Championship Dec 11 at Hinkle Fieldhouse</p>
+        <p class="cup-bracket-note">Quarterfinals Dec 4–5 · Semifinals Dec 8–9 · Final Dec 11 · Hinkle Fieldhouse</p>
       </div>
       <button type="button" class="export-btn" id="cup-bracket-shot">Share bracket graphic</button>
     </div>
-    <div class="cup-bracket-grid">
-      <div class="cup-bracket-panel">
-        <p class="cup-bracket-col-title">Quarterfinals</p>
-        <div class="cup-qf-list">${qfHtml}</div>
+    <div class="tree-bracket" role="img" aria-label="NBA Cup knockout bracket">
+      <div class="tree-col">
+        <p class="tree-col-title">East QF</p>
+        ${east.map(matchTree).join("")}
       </div>
-      <div class="cup-bracket-panel cup-bracket-later">
-        <p class="cup-bracket-col-title">Semifinals</p>
-        <div class="cup-later-card">
-          <p class="cup-later-label">East SF · West SF</p>
-          <p class="cup-later-when">${b.semifinals}</p>
-          <p class="cup-later-note">Winners of each conference’s quarterfinals meet. Higher seed hosts.</p>
+      <div class="tree-connector" aria-hidden="true"></div>
+      <div class="tree-col">
+        <p class="tree-col-title">East SF</p>
+        <div class="tree-match">
+          <div class="tree-slot"><span class="tree-slot-name">East QF winner</span><span class="tree-slot-seed">—</span></div>
+          <div class="tree-slot"><span class="tree-slot-name">East QF winner</span><span class="tree-slot-seed">—</span></div>
+          <div class="tree-meta">${b.semifinals}</div>
         </div>
-        <p class="cup-bracket-col-title" style="margin-top:1rem">Championship</p>
-        <div class="cup-later-card cup-later-final">
-          <p class="cup-later-label">NBA Cup Final</p>
-          <p class="cup-later-when">${b.final}</p>
+      </div>
+      <div class="tree-connector" aria-hidden="true"></div>
+      <div class="tree-col">
+        <p class="tree-col-title">Final</p>
+        <div class="tree-match tree-final">
+          <div class="tree-slot"><span class="tree-slot-name">East SF winner</span></div>
+          <div class="tree-slot"><span class="tree-slot-name">West SF winner</span></div>
+          <div class="tree-meta">Fri Dec 11 · Hinkle Fieldhouse · Prime</div>
         </div>
+      </div>
+      <div class="tree-connector" aria-hidden="true"></div>
+      <div class="tree-col">
+        <p class="tree-col-title">West SF</p>
+        <div class="tree-match">
+          <div class="tree-slot"><span class="tree-slot-name">West QF winner</span><span class="tree-slot-seed">—</span></div>
+          <div class="tree-slot"><span class="tree-slot-name">West QF winner</span><span class="tree-slot-seed">—</span></div>
+          <div class="tree-meta">${b.semifinals}</div>
+        </div>
+      </div>
+    </div>
+    <div class="tree-bracket" style="margin-top:0.75rem;grid-template-columns:1fr 28px 1fr;" role="presentation">
+      <div class="tree-col">
+        <p class="tree-col-title">West QF</p>
+        ${west.map(matchTree).join("")}
+      </div>
+      <div class="tree-connector" aria-hidden="true"></div>
+      <div class="tree-col" style="justify-content:center;">
+        <p class="tree-col-title">West path</p>
+        <p class="cup-bracket-note" style="margin:0;text-align:center;">West QF winners advance to West SF, then the Final.</p>
       </div>
     </div>
   `;
 
-  // Share graphic: classic East | Final | West tree, same brand chrome as standings PNG
+  // Cleaner single tree for page: East left, West right, Final center — rebuild as one row for desktop
+  host.innerHTML = `
+    <div class="cup-bracket-head">
+      <div>
+        <p class="nba-cup-eyebrow">Emirates NBA Cup</p>
+        <h2 class="nba-cup-title">Knockout Bracket</h2>
+        <p class="cup-bracket-note">Quarterfinals Dec 4–5 · Semifinals Dec 8–9 · Final Dec 11 · Hinkle Fieldhouse</p>
+      </div>
+      <button type="button" class="export-btn" id="cup-bracket-shot">Share bracket graphic</button>
+    </div>
+    <div class="tree-bracket tree-bracket-main">
+      <div class="tree-col">
+        <p class="tree-col-title">East Quarterfinals</p>
+        ${east.map(matchTree).join("")}
+      </div>
+      <div class="tree-connector" aria-hidden="true"></div>
+      <div class="tree-col tree-col-mid">
+        <p class="tree-col-title">Semifinals</p>
+        <div class="tree-match">
+          <div class="tree-slot"><span class="tree-slot-name">East SF</span><span class="tree-slot-seed">E</span></div>
+          <div class="tree-slot"><span class="tree-slot-name">TBD vs TBD</span><span class="tree-slot-seed">—</span></div>
+          <div class="tree-meta">${b.semifinals}</div>
+        </div>
+        <div class="tree-match tree-final">
+          <div class="tree-slot"><span class="tree-slot-name">Championship</span></div>
+          <div class="tree-slot"><span class="tree-slot-name">East vs West</span></div>
+          <div class="tree-meta">Fri Dec 11 · Hinkle Fieldhouse · Prime</div>
+        </div>
+        <div class="tree-match">
+          <div class="tree-slot"><span class="tree-slot-name">West SF</span><span class="tree-slot-seed">W</span></div>
+          <div class="tree-slot"><span class="tree-slot-name">TBD vs TBD</span><span class="tree-slot-seed">—</span></div>
+          <div class="tree-meta">${b.semifinals}</div>
+        </div>
+      </div>
+      <div class="tree-connector" aria-hidden="true"></div>
+      <div class="tree-col">
+        <p class="tree-col-title">West Quarterfinals</p>
+        ${west.map(matchTree).join("")}
+      </div>
+    </div>
+  `;
+
   const share = document.getElementById("cup-bracket-export-inner");
   if (share) {
-    const east = b.quarterfinals.filter((m) => m.conf === "East");
-    const west = b.quarterfinals.filter((m) => m.conf === "West");
-    const matchBlock = (m) => `
+    const slot = (name, seed) => `
+      <div class="bk-slot">
+        <span class="bk-slot-name">${name}</span>
+        <span class="bk-slot-seed">${seed != null ? "#" + seed : ""}</span>
+      </div>`;
+    const qf = (m) => `
       <div class="bk-match">
-        <div class="bk-slot">
-          <span class="bk-slot-name">${teamNameFromAbbr(m.away)}</span>
-          <span class="bk-slot-seed">#${m.awaySeed}</span>
-        </div>
-        <div class="bk-slot">
-          <span class="bk-slot-name">${teamNameFromAbbr(m.home)}</span>
-          <span class="bk-slot-seed">#${m.homeSeed}</span>
-        </div>
+        ${slot(teamNameFromAbbr(m.away), m.awaySeed)}
+        ${slot(teamNameFromAbbr(m.home), m.homeSeed)}
         <div class="bk-match-meta">${m.when} · ${m.tv}</div>
       </div>`;
-
     share.innerHTML = `
       <div class="bk-graphic">
         <div class="bk-sides">
           <div>
-            <p class="bk-conf-title east">Eastern Conference</p>
-            ${east.map(matchBlock).join("")}
+            <p class="bk-conf-title east">East</p>
+            ${east.map(qf).join("")}
+            <div class="bk-match" style="margin-top:14px;">
+              ${slot("East SF winner", null)}
+              ${slot("East SF winner", null)}
+              <div class="bk-match-meta">Semifinal · ${b.semifinals}</div>
+            </div>
           </div>
           <div class="bk-center">
-            <div class="bk-center-card">
-              <p class="bk-center-label">Semifinals</p>
-              <p class="bk-center-when">${b.semifinals}</p>
-              <p class="bk-center-note">Higher seed hosts</p>
-            </div>
             <div class="bk-center-card final">
               <p class="bk-center-label">Championship</p>
               <p class="bk-center-when">Fri Dec 11</p>
-              <p class="bk-center-note">Hinkle Fieldhouse · Indianapolis · Prime</p>
+              <p class="bk-center-note">Hinkle Fieldhouse<br>Indianapolis · Prime</p>
             </div>
           </div>
           <div>
-            <p class="bk-conf-title west">Western Conference</p>
-            ${west.map(matchBlock).join("")}
+            <p class="bk-conf-title west">West</p>
+            ${west.map(qf).join("")}
+            <div class="bk-match" style="margin-top:14px;">
+              ${slot("West SF winner", null)}
+              ${slot("West SF winner", null)}
+              <div class="bk-match-meta">Semifinal · ${b.semifinals}</div>
+            </div>
           </div>
         </div>
       </div>
@@ -944,7 +1002,6 @@ async function exportCupBracket(btn) {
   const original = btn ? btn.textContent : "";
   if (btn) { btn.textContent = "Generating…"; btn.disabled = true; }
   try {
-    // Ensure layout is measured at full width (off-screen, not clipped)
     shell.style.left = "0";
     shell.style.top = "0";
     shell.style.zIndex = "-1";

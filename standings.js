@@ -856,7 +856,12 @@ function buildBracketGraphicHtml() {
         <p class="gbr-label east">East</p>
         <div class="gbr-rounds">
           <div class="gbr-col">${east.map(qfBox).join("")}</div>
-          <div class="gbr-join" aria-hidden="true"><span class="gbr-join-h"></span><span class="gbr-join-v"></span></div>
+          <div class="gbr-connectors" aria-hidden="true">
+            <span class="gbr-arm gbr-arm-top"></span>
+            <span class="gbr-arm gbr-arm-bot"></span>
+            <span class="gbr-spine"></span>
+            <span class="gbr-out"></span>
+          </div>
           <div class="gbr-col gbr-col-sf">
             <div class="gbr-match gbr-sf">
               <div class="gbr-team"><span class="gbr-name">East SF winner</span></div>
@@ -867,13 +872,11 @@ function buildBracketGraphicHtml() {
         </div>
       </div>
       <div class="gbr-center">
-        <div class="gbr-bridge" aria-hidden="true"></div>
         <div class="gbr-match gbr-final">
           <div class="gbr-team"><span class="gbr-name">East champion</span></div>
           <div class="gbr-team"><span class="gbr-name">West champion</span></div>
           <div class="gbr-meta">Championship · Fri Dec 11<br>Hinkle Fieldhouse · Prime</div>
         </div>
-        <div class="gbr-bridge" aria-hidden="true"></div>
       </div>
       <div class="gbr-side gbr-side-west">
         <p class="gbr-label west">West</p>
@@ -885,7 +888,12 @@ function buildBracketGraphicHtml() {
               <div class="gbr-meta">Semifinal · Dec 8–9</div>
             </div>
           </div>
-          <div class="gbr-join" aria-hidden="true"><span class="gbr-join-h"></span><span class="gbr-join-v"></span></div>
+          <div class="gbr-connectors gbr-connectors-west" aria-hidden="true">
+            <span class="gbr-arm gbr-arm-top"></span>
+            <span class="gbr-arm gbr-arm-bot"></span>
+            <span class="gbr-spine"></span>
+            <span class="gbr-out"></span>
+          </div>
           <div class="gbr-col">${west.map(qfBox).join("")}</div>
         </div>
       </div>

@@ -677,7 +677,7 @@
     @media (max-width: 720px) {
       body { overflow-x: hidden; }
       .wrap {
-        padding: 1rem 1rem 3rem;
+        padding: 1rem 0.9rem 3rem;
         max-width: 100%;
         box-sizing: border-box;
       }
@@ -685,9 +685,22 @@
       .nba-cup-section,
       .nba-cup-bracket-section,
       .cup-group-card,
-      .tree-bracket {
+      .rb-wrap {
         max-width: 100%;
         box-sizing: border-box;
+      }
+      .cup-group-card {
+        margin-left: 0;
+        margin-right: 0;
+        border-width: 1px;
+      }
+      .cup-group-card th:first-child,
+      .cup-group-card td:first-child { padding-left: 0.5rem; }
+      .cup-group-card th:last-child,
+      .cup-group-card td:last-child { padding-right: 0.5rem; }
+      .cup-tag {
+        font-size: 0.52rem;
+        padding: 0.1rem 0.28rem;
       }
       .hero-inner { padding: 2.4rem 1rem 1.8rem; }
       .season-picker-bar,
@@ -811,40 +824,45 @@
       #exportPreview { max-height: calc(100vh - 155px) !important; width: 100% !important; }
     }
 
-    /* Cup tags + full team names on page — tag sits beside name */
+    /* Cup tags beside name — compact W / WC so no overlap */
     .cup-group-card .team-info {
+      display: flex;
       flex-wrap: nowrap;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
+      min-width: 0;
+      width: 100%;
     }
     .cup-team-line {
-      display: inline-flex;
+      display: flex;
       flex-wrap: nowrap;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
       min-width: 0;
       flex: 1 1 auto;
+      overflow: hidden;
     }
     .cup-team-name {
-      overflow: visible !important;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
       line-height: 1.25;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      min-width: 0;
     }
     .cup-tag {
       display: inline-flex;
-      flex-shrink: 0;
+      flex: 0 0 auto;
       align-items: center;
       justify-content: center;
-      font-size: 0.55rem;
+      font-size: 0.58rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
-      padding: 0.14rem 0.38rem;
-      border-radius: 4px;
+      padding: 0.12rem 0.32rem;
+      border-radius: 3px;
       line-height: 1.1;
       white-space: nowrap;
     }
@@ -861,7 +879,7 @@
     .cup-group-card th:nth-child(1),
     .cup-group-card td:nth-child(1) { width: 52%; }
 
-    /* Knockout bracket — clear schedule style */
+    /* Real tournament bracket with connector lines */
     .nba-cup-bracket-section {
       margin-top: 2rem;
       margin-bottom: 0.5rem;
@@ -881,109 +899,270 @@
       max-width: 40rem;
       line-height: 1.4;
     }
-    .bk-clear {
+    .rb-wrap {
       display: grid;
-      grid-template-columns: 1.4fr 0.9fr;
-      gap: 1rem;
-      align-items: start;
-    }
-    .bk-clear-panel {
+      grid-template-columns: 1fr minmax(140px, 0.55fr) 1fr;
+      gap: 0.5rem 0.75rem;
+      align-items: center;
       background: var(--card-bg);
       border: 1px solid var(--border-light);
       border-radius: 14px;
-      padding: 1rem 1rem 1.1rem;
+      padding: 1rem 0.85rem 1.15rem;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
     }
-    .bk-clear-title {
-      margin: 0 0 0.85rem;
+    .rb-side-label {
+      margin: 0 0 0.65rem;
+      text-align: center;
       font-size: 0.68rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--mid);
     }
-    .bk-day {
-      margin: 0 0 0.65rem;
-    }
-    .bk-day-label {
-      margin: 0 0 0.4rem;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .bk-game {
+    .rb-east .rb-side-label { color: #006BB6; }
+    .rb-west .rb-side-label { color: #ED174C; }
+    .rb-side {
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 0.35rem 0.75rem;
+      grid-template-columns: 1fr 16px 0.85fr;
+      gap: 0;
       align-items: center;
-      padding: 0.65rem 0.75rem;
-      margin-bottom: 0.4rem;
+    }
+    .rb-west {
+      grid-template-columns: 0.85fr 16px 1fr;
+    }
+    .rb-west .rb-qf { order: 3; }
+    .rb-west .rb-lines-qf { order: 2; }
+    .rb-west .rb-sf { order: 1; }
+    .rb-round {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+    .rb-match {
       border: 1px solid var(--border-light);
-      border-radius: 10px;
+      border-radius: 8px;
+      overflow: hidden;
       background: var(--surface-soft);
+      min-width: 0;
     }
-    .bk-game.is-sixers {
-      border-color: rgba(0,107,182,.4);
-      background: rgba(0,107,182,.06);
+    .rb-match.is-sixers {
+      border-color: rgba(0,107,182,.45);
+      box-shadow: 0 0 0 1px rgba(0,107,182,.1);
     }
-    .bk-game-matchup {
-      font-size: 0.9rem;
+    .rb-team {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.55rem;
+      min-height: 2.1rem;
+      background: var(--card-bg);
+      box-sizing: border-box;
+    }
+    .rb-team + .rb-team {
+      border-top: 1px solid var(--border-light);
+    }
+    .rb-seed {
+      flex: 0 0 auto;
+      width: 1rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--mid-2);
+      text-align: center;
+    }
+    .rb-name {
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--ink);
+      line-height: 1.2;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .rb-team.is-sixers .rb-name { color: var(--sixers-blue); }
+    .rb-time {
+      padding: 0.28rem 0.55rem 0.35rem;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--mid);
+      border-top: 1px solid var(--border-light);
       line-height: 1.25;
     }
-    .bk-game-matchup .at {
-      font-weight: 600;
-      color: var(--mid);
-      margin: 0 0.25rem;
+    .rb-lines {
+      position: relative;
+      align-self: stretch;
+      min-height: 80px;
     }
-    .bk-game-time {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--mid);
-      white-space: nowrap;
-      text-align: right;
+    .rb-lines-qf::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 22%;
+      bottom: 22%;
+      width: 2px;
+      background: var(--border-light);
+      transform: translateX(-50%);
     }
-    .bk-game-tv {
-      grid-column: 1 / -1;
-      font-size: 0.68rem;
-      color: var(--mid-2);
-      font-weight: 600;
+    .rb-lines-qf::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--border-light);
+      transform: translateY(-50%);
     }
-    .bk-next-card {
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 0.85rem 0.9rem;
-      margin-bottom: 0.55rem;
-      background: var(--surface-soft);
+    .rb-final-col {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      min-width: 0;
     }
-    .bk-next-card.final {
-      border-color: rgba(0,107,182,.35);
+    .rb-final {
+      border-color: rgba(0,107,182,.4);
       background: rgba(0,107,182,.07);
     }
-    .bk-next-label {
-      margin: 0;
-      font-size: 0.68rem;
+    .rb-placeholder {
+      opacity: 0.95;
+    }
+    @media (max-width: 900px) {
+      .rb-wrap {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 0.85rem 0.7rem 1rem;
+      }
+      .rb-side {
+        grid-template-columns: 1fr;
+      }
+      .rb-lines { display: none; }
+      .rb-west .rb-qf { order: 1; }
+      .rb-west .rb-sf { order: 2; }
+      .rb-name { white-space: normal; overflow: visible; text-overflow: clip; }
+    }
+
+    /* Share graphic: classic double-sided bracket */
+    .gbr {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 18px;
+      align-items: center;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .gbr-label {
+      margin: 0 0 12px;
+      text-align: center;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--mid);
+      color: #64748b;
     }
-    .bk-next-card.final .bk-next-label { color: var(--sixers-blue); }
-    .bk-next-when {
-      margin: 0.3rem 0 0;
-      font-size: 0.9rem;
+    .gbr-side:first-child .gbr-label { color: #006BB6; }
+    .gbr-side-west .gbr-label { color: #ED174C; }
+    .gbr-rounds {
+      display: grid;
+      grid-template-columns: 1fr 20px 0.9fr;
+      gap: 0;
+      align-items: center;
+    }
+    .gbr-rounds-west {
+      grid-template-columns: 0.9fr 20px 1fr;
+    }
+    .gbr-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .gbr-col-sf {
+      justify-content: center;
+    }
+    .gbr-match {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .gbr-final {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      min-width: 180px;
+    }
+    .gbr-team {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 12px;
+      background: #fff;
+      min-height: 42px;
+      box-sizing: border-box;
+    }
+    .gbr-team + .gbr-team {
+      border-top: 1px solid #e2e8f0;
+    }
+    .gbr-seed {
+      width: 16px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #94a3b8;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .gbr-name {
+      font-size: 14px;
       font-weight: 700;
-      color: var(--ink);
-      line-height: 1.35;
+      color: #0d0f1a;
+      line-height: 1.2;
+      white-space: normal;
+      overflow: visible;
     }
-    .bk-next-note {
-      margin: 0.25rem 0 0;
-      font-size: 0.75rem;
-      color: var(--mid);
-      line-height: 1.35;
+    .gbr-meta {
+      padding: 7px 12px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      line-height: 1.3;
+      background: #f8fafc;
     }
-    @media (max-width: 800px) {
-      .bk-clear { grid-template-columns: 1fr; }
+    .gbr-final .gbr-meta { background: #eff6ff; }
+    .gbr-join {
+      position: relative;
+      align-self: stretch;
+      min-height: 100px;
+    }
+    .gbr-join::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 25%;
+      bottom: 25%;
+      width: 2px;
+      background: #cbd5e1;
+      transform: translateX(-50%);
+    }
+    .gbr-join::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #cbd5e1;
+      transform: translateY(-50%);
+    }
+    .gbr-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* Bracket graphic (export) — real tree, full names, no clip */

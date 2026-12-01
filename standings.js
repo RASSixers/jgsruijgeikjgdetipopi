@@ -856,12 +856,7 @@ function buildBracketGraphicHtml() {
         <p class="gbr-label east">East</p>
         <div class="gbr-rounds">
           <div class="gbr-col">${east.map(qfBox).join("")}</div>
-          <div class="gbr-connectors" aria-hidden="true">
-            <span class="gbr-arm gbr-arm-top"></span>
-            <span class="gbr-arm gbr-arm-bot"></span>
-            <span class="gbr-spine"></span>
-            <span class="gbr-out"></span>
-          </div>
+          <div class="gbr-link" aria-hidden="true"><i class="gbr-link-top"></i><i class="gbr-link-bot"></i></div>
           <div class="gbr-col gbr-col-sf">
             <div class="gbr-match gbr-sf">
               <div class="gbr-team"><span class="gbr-name">East SF winner</span></div>
@@ -888,12 +883,7 @@ function buildBracketGraphicHtml() {
               <div class="gbr-meta">Semifinal · Dec 8–9</div>
             </div>
           </div>
-          <div class="gbr-connectors gbr-connectors-west" aria-hidden="true">
-            <span class="gbr-arm gbr-arm-top"></span>
-            <span class="gbr-arm gbr-arm-bot"></span>
-            <span class="gbr-spine"></span>
-            <span class="gbr-out"></span>
-          </div>
+          <div class="gbr-link gbr-link-west" aria-hidden="true"><i class="gbr-link-top"></i><i class="gbr-link-bot"></i></div>
           <div class="gbr-col">${west.map(qfBox).join("")}</div>
         </div>
       </div>

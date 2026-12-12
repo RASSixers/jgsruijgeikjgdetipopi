@@ -66,10 +66,91 @@
   }
   a { color: inherit; }
 
+  /* —— Article page shell with side ad rails (homepage style) —— */
+  .article-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+  }
+  .article-shell {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+  @media (min-width: 1200px) {
+    .article-shell {
+      grid-template-columns: 160px minmax(0, 1fr) 160px;
+      gap: 1.25rem;
+      padding: 0 0.5rem;
+    }
+  }
+  .article-rail {
+    display: none;
+  }
+  @media (min-width: 1200px) {
+    .article-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: sticky;
+      top: 80px;
+      min-height: 600px;
+    }
+    .article-rail .ad-slot {
+      padding: 0.5rem 0;
+      max-width: 160px;
+      width: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .article-rail .ad-slot-label {
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mid, #94a3b8);
+      margin-bottom: 0.35rem;
+    }
+    .article-rail .ad-slot ins {
+      max-width: 160px;
+      min-height: 600px;
+      width: 160px;
+      display: block;
+    }
+  }
+
   .article-wrap {
     max-width: 680px;
     margin: 0 auto;
     padding: 2.5rem 1.35rem 4.5rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* In-content ad styling */
+  .ad-slot-incontent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 1.75rem 0 2rem;
+    padding: 0.5rem 0;
+  }
+  .ad-slot-incontent .ad-slot-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid, #94a3b8);
+    margin-bottom: 0.45rem;
+  }
+  .ad-slot-incontent ins {
+    display: block;
+    width: 100%;
+    max-width: 680px;
+    min-height: 90px;
   }
   .article-back {
     display: inline-flex;
@@ -431,14 +512,51 @@
 </head>
 <body>
 <main>
-  <div class="article-wrap" id="article-root">
-    <a href="/" class="article-back">← Back to Sixers Hoops</a>
-    <div class="article-skel" style="height:28px;width:120px;margin-bottom:1rem;"></div>
-    <div class="article-skel" style="height:42px;width:90%;margin-bottom:2rem;"></div>
-    <div class="article-skel" style="aspect-ratio:21/9;width:100%;margin-bottom:2rem;"></div>
-    <div class="article-skel" style="height:16px;width:100%;margin-bottom:0.75rem;"></div>
-    <div class="article-skel" style="height:16px;width:95%;margin-bottom:0.75rem;"></div>
-    <div class="article-skel" style="height:16px;width:88%;"></div>
+  <div class="article-page">
+    <div class="article-shell">
+      <!-- Left vertical ad (desktop only) -->
+      <aside class="article-rail article-rail-left" aria-label="Advertisement">
+        <div class="ad-slot ad-slot-article-leftvert">
+          <span class="ad-slot-label">Advertisement</span>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-8046070602394287"
+               data-ad-slot="5093881597"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+        </div>
+      </aside>
+
+      <!-- Main article content (dynamic) -->
+      <div class="article-wrap" id="article-root">
+        <a href="/" class="article-back">← Back to Sixers Hoops</a>
+        <div class="article-skel" style="height:28px;width:120px;margin-bottom:1rem;"></div>
+        <div class="article-skel" style="height:42px;width:90%;margin-bottom:2rem;"></div>
+        <div class="article-skel" style="aspect-ratio:21/9;width:100%;margin-bottom:2rem;"></div>
+        <div class="article-skel" style="height:16px;width:100%;margin-bottom:0.75rem;"></div>
+        <div class="article-skel" style="height:16px;width:95%;margin-bottom:0.75rem;"></div>
+        <div class="article-skel" style="height:16px;width:88%;"></div>
+      </div>
+
+      <!-- Right vertical ad (desktop only) -->
+      <aside class="article-rail article-rail-right" aria-label="Advertisement">
+        <div class="ad-slot ad-slot-article-rightvert">
+          <span class="ad-slot-label">Advertisement</span>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-8046070602394287"
+               data-ad-slot="1513408431"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+        </div>
+      </aside>
+    </div>
   </div>
 </main>
 
@@ -742,8 +860,9 @@ function renderArticle(a, more) {
     if (a.imageCredit) html += '<p class="article-photo-credit">' + escapeHtml(a.imageCredit) + '</p>';
   }
 
-  // Article Top Ad
-  html += '<div class="ad-slot ad-top" style="margin:1.75rem 0 2rem;text-align:center;min-height:90px;">' +
+  // Article Top Ad (in-content)
+  html += '<div class="ad-slot-incontent ad-top">' +
+    '<span class="ad-slot-label">Advertisement</span>' +
     '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="1541649393" data-ad-format="auto" data-full-width-responsive="true"></ins>' +
     '</div>';
 
@@ -800,8 +919,9 @@ function renderArticle(a, more) {
 
   var grades = graded; // for tweet widget detection below
 
-  // In-Article Ad
-  html += '<div class="ad-slot ad-mid" style="margin:2.5rem 0;min-height:100px;">' +
+  // In-Article Ad (mid)
+  html += '<div class="ad-slot-incontent ad-mid">' +
+    '<span class="ad-slot-label">Advertisement</span>' +
     '<ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-8046070602394287" data-ad-slot="4424456898"></ins>' +
     '</div>';
 
@@ -810,7 +930,8 @@ function renderArticle(a, more) {
   }
 
   // Article Bottom Multiplex
-  html += '<div class="ad-slot ad-bottom" style="margin:2.75rem 0 1.5rem;min-height:120px;">' +
+  html += '<div class="ad-slot-incontent ad-bottom">' +
+    '<span class="ad-slot-label">Advertisement</span>' +
     '<ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-8046070602394287" data-ad-slot="2938491544"></ins>' +
     '</div>';
 
@@ -819,13 +940,18 @@ function renderArticle(a, more) {
   document.getElementById('article-root').innerHTML = html;
 
   // Push AdSense units after they are in the DOM (innerHTML scripts do not execute)
-  try {
-    ensureAdsbygoogle();
-    var adSlots = document.querySelectorAll('#article-root ins.adsbygoogle');
-    adSlots.forEach(function () {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    });
-  } catch (e) {}
+  function pushInContentAds() {
+    try {
+      ensureAdsbygoogle();
+      var adSlots = document.querySelectorAll('#article-root ins.adsbygoogle:not([data-adsbygoogle-status])');
+      adSlots.forEach(function () {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      });
+    } catch (e) {}
+  }
+  pushInContentAds();
+  setTimeout(pushInContentAds, 400);
+  setTimeout(pushInContentAds, 1200);
 
   var gradeTweets = (allGrades || []).some(function (g) { return g && g.tweetUrl; });
   var needsWidgets = !!(a.tweetUrl || (bodyParsed && bodyParsed.tweetUrls && bodyParsed.tweetUrls.length) || gradeTweets);

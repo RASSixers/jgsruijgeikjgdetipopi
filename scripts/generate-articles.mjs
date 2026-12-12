@@ -93,15 +93,14 @@ function formatDate(iso) {
   return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 }
 
-function adUnitHtml(slot, extraAttrs, extraClass, insStyle) {
-  // Static HTML must include both the <ins> and an immediate push — no JS hydration required for ads.
+function adUnitHtml(slot, extraAttrs, extraClass) {
+  // Keep <ins> style minimal — extra width/min-height on the ins often blocks fill, especially mobile.
   const attrs = extraAttrs || 'data-ad-format="auto" data-full-width-responsive="true"';
-  const cls = extraClass ? ' ad-slot-incontent ' + extraClass : ' ad-slot-incontent';
-  const style = insStyle || 'display:block';
+  const cls = extraClass ? 'ad-slot-incontent ' + extraClass : 'ad-slot-incontent';
   return (
-    '<div class="' + cls.trim() + '">' +
+    '<div class="' + cls + '">' +
       '<span class="ad-slot-label">Advertisement</span>' +
-      '<ins class="adsbygoogle" style="' + style + '" data-ad-client="ca-pub-8046070602394287" data-ad-slot="' + slot + '" ' + attrs + '></ins>' +
+      '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="' + slot + '" ' + attrs + '></ins>' +
       '<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>' +
     '</div>'
   );
@@ -181,8 +180,7 @@ function renderArticleBody(a) {
       html += adUnitHtml(
         '4424456898',
         'data-ad-layout="in-article" data-ad-format="fluid"',
-        'ad-mid',
-        'display:block;text-align:center;'
+        'ad-mid'
       );
       midAdInserted = true;
     }
@@ -205,8 +203,7 @@ function renderArticleBody(a) {
     html += adUnitHtml(
       '4424456898',
       'data-ad-layout="in-article" data-ad-format="fluid"',
-      'ad-mid',
-      'display:block;text-align:center;'
+      'ad-mid'
     );
   }
 
@@ -214,14 +211,14 @@ function renderArticleBody(a) {
     html += '<aside class="bottom-line"><span class="bottom-line-label">Bottom line</span><p>' + escapeHtml(a.closing) + '</p></aside>';
   }
 
-  // Bottom multiplex — explicit box so AdSense has a real container to fill
+  // Bottom multiplex — exact AdSense unit code
   html += '<div class="ad-slot-incontent ad-bottom" id="ad-bottom-multiplex">' +
     '<span class="ad-slot-label">Advertisement</span>' +
     '<ins class="adsbygoogle"' +
-    ' style="display:block;width:100%;min-height:280px"' +
+    ' style="display:block"' +
+    ' data-ad-format="autorelaxed"' +
     ' data-ad-client="ca-pub-8046070602394287"' +
-    ' data-ad-slot="2938491544"' +
-    ' data-ad-format="autorelaxed"></ins>' +
+    ' data-ad-slot="2938491544"></ins>' +
     '<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>' +
     '</div>';
 
@@ -532,11 +529,15 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
     line-height: 1.4;
   }
   .grade-card-analysis {
-    font-size: 0.98rem;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 0.95rem;
     font-weight: 400;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    margin: 0;
+    font-style: italic;
+    line-height: 1.5;
+    color: #4a4a4a;
+    margin: 0.55rem 0 0;
+    padding: 0.55rem 0 0 0.75rem;
+    border-left: 2px solid var(--line);
     white-space: pre-wrap;
   }
   .grade-card-tweet { margin-top: 0.65rem; }
@@ -566,53 +567,53 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
     white-space: pre-wrap;
   }
 
-  /* Ads */
+  /* Ads — do not force size on <ins>; AdSense needs a free box, especially on mobile */
   .ad-slot-incontent {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    display: block;
     margin: 1.5rem 0;
-    padding: 1rem 0.5rem;
-    min-height: 280px;
+    padding: 0.85rem 0;
     width: 100%;
+    max-width: 100%;
     border-top: 1px solid var(--line-soft);
     border-bottom: 1px solid var(--line-soft);
-    background: #f0eee8;
-    box-sizing: border-box;
+    background: transparent;
+    text-align: center;
+    overflow: visible;
   }
   .ad-slot-incontent .ad-slot-label {
+    display: block;
     font-family: system-ui, -apple-system, sans-serif;
     font-size: 0.55rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
-    margin-bottom: 0.4rem;
+    margin: 0 0 0.5rem;
   }
-  .ad-slot-incontent ins {
+  .ad-slot-incontent ins.adsbygoogle {
     display: block;
-    width: 100% !important;
-    max-width: 680px;
-    min-height: 250px;
+    width: 100%;
+    max-width: 100%;
   }
   .ad-slot-incontent.ad-bottom {
-    min-height: 320px;
     margin-top: 2rem;
-    margin-bottom: 1rem;
-    width: 100%;
+    margin-bottom: 0.5rem;
+    min-height: 100px; /* reserve a little space without constraining the unit */
   }
-  .ad-slot-incontent.ad-bottom ins {
-    min-height: 280px;
-    width: 100% !important;
+  .ad-slot-incontent.ad-mid {
+    min-height: 90px;
   }
 
   @media (max-width: 640px) {
     .grade-card { padding: 0.85rem 0.8rem; gap: 0.7rem; }
     .grade-pill { min-width: 40px; height: 40px; font-size: 0.85rem; }
     .article-title { font-size: 1.55rem; }
-    .ad-slot-incontent { min-height: 250px; padding: 0.85rem 0.25rem; }
-    .ad-slot-incontent.ad-bottom { min-height: 300px; }
+    .ad-slot-incontent {
+      margin-left: -0.1rem;
+      margin-right: -0.1rem;
+      width: calc(100% + 0.2rem);
+      max-width: none;
+    }
   }
 </style></style>
 </head>
@@ -658,40 +659,23 @@ ${renderArticleBody(a)}
   function pushPending() {
     try {
       window.adsbygoogle = window.adsbygoogle || [];
-      var slots = document.querySelectorAll('ins.adsbygoogle');
-      slots.forEach(function (el) {
+      document.querySelectorAll('ins.adsbygoogle').forEach(function (el) {
         if (el.getAttribute('data-adsbygoogle-status')) return;
+        // skip zero-size boxes (hidden rails on mobile)
+        var r = el.getBoundingClientRect();
+        if (r.width < 2 && r.height < 2) return;
         window.adsbygoogle.push({});
       });
     } catch (e) {}
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', pushPending);
-  } else {
+  function run() {
     pushPending();
+    setTimeout(pushPending, 600);
+    setTimeout(pushPending, 1800);
+    setTimeout(pushPending, 4000);
   }
-  setTimeout(pushPending, 300);
-  setTimeout(pushPending, 1000);
-  setTimeout(pushPending, 2000);
-  setTimeout(pushPending, 4000);
-  setTimeout(pushPending, 7000);
-  // Re-push bottom multiplex when it scrolls near view (lazy fill)
-  try {
-    var bottom = document.getElementById('ad-bottom-multiplex');
-    if (bottom && 'IntersectionObserver' in window) {
-      var once = false;
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting && !once) {
-            once = true;
-            pushPending();
-            setTimeout(pushPending, 500);
-          }
-        });
-      }, { rootMargin: '200px' });
-      io.observe(bottom);
-    }
-  } catch (e) {}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
 })();
 </script>
 ${needsTwitterWidget ? '<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>' : ''}

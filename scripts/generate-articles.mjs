@@ -93,61 +93,134 @@ function formatDate(iso) {
   return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 }
 
-function adUnitHtml(slot, extraAttrs, extraClass) {
+function adUnitHtml(slot, extraAttrs, extraClass, insStyle) {
   // Static HTML must include both the <ins> and an immediate push — no JS hydration required for ads.
   const attrs = extraAttrs || 'data-ad-format="auto" data-full-width-responsive="true"';
   const cls = extraClass ? ' ad-slot-incontent ' + extraClass : ' ad-slot-incontent';
+  const style = insStyle || 'display:block';
   return (
     '<div class="' + cls.trim() + '">' +
       '<span class="ad-slot-label">Advertisement</span>' +
-      '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="' + slot + '" ' + attrs + '></ins>' +
+      '<ins class="adsbygoogle" style="' + style + '" data-ad-client="ca-pub-8046070602394287" data-ad-slot="' + slot + '" ' + attrs + '></ins>' +
       '<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>' +
     '</div>'
   );
 }
 
+function gradeCardHtml(g, muted) {
+  const gColor = GRADE_COLORS[g.grade] || '#006bb6';
+  let html = '<article class="grade-card' + (muted ? ' grade-muted' : '') + '">';
+  html += '<div class="grade-pill" style="background:' + gColor + ';">' + escapeHtml(g.grade) + '</div>';
+  html += '<div class="grade-card-body">';
+  html += '<h3 class="grade-card-name">' + escapeHtml(g.name || g.player || 'Player') + '</h3>';
+  if (g.stats) html += '<p class="grade-card-stats">' + escapeHtml(g.stats) + '</p>';
+  if (g.analysis) html += '<p class="grade-card-analysis">' + escapeHtml(g.analysis) + '</p>';
+  if (g.tweetUrl) html += '<div class="grade-card-tweet">' + tweetEmbedHtml(g.tweetUrl) + '</div>';
+  html += '</div></article>';
+  return html;
+}
+
 function renderArticleBody(a) {
   const color = CATEGORY_COLORS[a.category] || '#006bb6';
   const date = formatDate(a.createdAt);
+  const author = a.author || 'Sixers Hoops Staff';
 
-  let html = '<a href="/" class="article-back">&larr; Back to Sixers Hoops</a>';
-  html += '<div class="article-header">';
-  html += '<span class="article-tag" style="color:' + color + ';border:1px solid ' + color + '33;background:' + color + '14;">' + escapeHtml(a.category || 'News') + '</span>';
+  let html = '<a href="/" class="article-back"><span aria-hidden="true">←</span> Sixers Hoops</a>';
+  html += '<header class="article-header">';
+  html += '<span class="article-tag" style="--tag-color:' + color + '">' + escapeHtml(a.category || 'News') + '</span>';
   html += '<h1 class="article-title">' + escapeHtml(a.title) + '</h1>';
-  html += '<div class="article-meta"><span>Sixers Hoops Staff</span><span>&middot;</span><span>' + escapeHtml(date) + '</span></div>';
+  html += '<div class="article-meta"><span class="meta-author">' + escapeHtml(author) + '</span><span class="meta-sep" aria-hidden="true"></span><time>' + escapeHtml(date) + '</time></div>';
   if (a.excerpt) html += '<p class="article-excerpt">' + escapeHtml(a.excerpt) + '</p>';
-  html += '</div>';
+  html += '</header>';
 
-  // Top in-content ad (same slot as dynamic article.html)
-  html += adUnitHtml('1541649393', 'data-ad-format="auto" data-full-width-responsive="true"', 'ad-top');
+  // NO top ad — user requested remove
+
+  if (a.imageUrl) {
+    html += '<figure class="article-hero"><img src="' + escapeHtml(a.imageUrl) + '" alt="' + escapeHtml(a.title) + '" loading="eager"></figure>';
+    if (a.imageCredit) html += '<p class="article-photo-credit">' + escapeHtml(a.imageCredit) + '</p>';
+  }
 
   if (a.intro) html += '<div class="article-body"><p>' + escapeHtml(a.intro) + '</p></div>';
   if (a.tweetUrl) html += tweetEmbedHtml(a.tweetUrl);
 
-  const grades = (a.grades || []).filter(g => g.grade && g.grade !== 'DNP');
-  if (grades.length) {
-    html += '<div class="grades-section"><h2 class="grades-heading">Player Grades</h2>';
-    for (const g of grades) {
-      const gColor = GRADE_COLORS[g.grade] || '#006bb6';
-      html += '<div class="grade-card">';
-      html += '<div class="grade-pill" style="background:' + gColor + ';color:#fff;">' + escapeHtml(g.grade) + '</div>';
-      html += '<div class="grade-card-body">';
-      html += '<h3 class="grade-card-name">' + escapeHtml(g.name) + '</h3>';
-      if (g.stats) html += '<p class="grade-card-stats">' + escapeHtml(g.stats) + '</p>';
-      if (g.analysis) html += '<p class="grade-card-analysis">' + escapeHtml(g.analysis) + '</p>';
-      if (g.tweetUrl) html += '<div class="grade-card-tweet">' + tweetEmbedHtml(g.tweetUrl) + '</div>';
-      html += '</div></div>';
+  const allGrades = (a.grades || []).filter(g => g && (g.name || g.player) && g.grade);
+  const graded = allGrades.filter(g => String(g.grade).toUpperCase() !== 'DNP');
+  const dnps = allGrades.filter(g => String(g.grade).toUpperCase() === 'DNP');
+
+  // Split starters / bench when group is present; else first 5 = starters
+  let starters = [];
+  let bench = [];
+  const hasGroup = graded.some(g => {
+    const grp = String(g.group || '').toLowerCase();
+    return grp === 'starter' || grp === 'bench';
+  });
+  if (hasGroup) {
+    for (const g of graded) {
+      const grp = String(g.group || '').toLowerCase();
+      if (grp === 'starter') starters.push(g);
+      else bench.push(g);
     }
-    html += '</div>';
+  } else if (graded.length) {
+    starters = graded.slice(0, 5);
+    bench = graded.slice(5);
   }
 
-  // Mid in-article ad (same slot as dynamic article.html)
-  html += adUnitHtml('4424456898', 'data-ad-layout="in-article" data-ad-format="fluid"', 'ad-mid');
+  let midAdInserted = false;
 
-  if (a.closing) html += '<div class="article-closing">' + escapeHtml(a.closing) + '</div>';
+  if (starters.length || bench.length || dnps.length) {
+    html += '<section class="grades-section">';
+    html += '<h2 class="grades-heading">Player Grades</h2>';
 
-  // Bottom multiplex (same slot as dynamic article.html)
-  html += adUnitHtml('2938491544', 'data-ad-format="autorelaxed"', 'ad-bottom');
+    if (starters.length) {
+      html += '<h3 class="grades-subhead">Starters</h3>';
+      for (const g of starters) html += gradeCardHtml(g, false);
+    }
+
+    // Mid ad BETWEEN starters and bench
+    if (starters.length && bench.length) {
+      html += adUnitHtml(
+        '4424456898',
+        'data-ad-layout="in-article" data-ad-format="fluid"',
+        'ad-mid',
+        'display:block;text-align:center;'
+      );
+      midAdInserted = true;
+    }
+
+    if (bench.length) {
+      html += '<h3 class="grades-subhead">Bench</h3>';
+      for (const g of bench) html += gradeCardHtml(g, false);
+    }
+
+    if (dnps.length) {
+      html += '<h3 class="grades-subhead">Did not play</h3>';
+      for (const g of dnps) html += gradeCardHtml(g, true);
+    }
+
+    html += '</section>';
+  }
+
+  // Non-grades articles (or single-group grades) still get a mid unit after body
+  if (!midAdInserted) {
+    html += adUnitHtml(
+      '4424456898',
+      'data-ad-layout="in-article" data-ad-format="fluid"',
+      'ad-mid',
+      'display:block;text-align:center;'
+    );
+  }
+
+  if (a.closing) {
+    html += '<aside class="bottom-line"><span class="bottom-line-label">Bottom line</span><p>' + escapeHtml(a.closing) + '</p></aside>';
+  }
+
+  // Bottom multiplex
+  html += adUnitHtml(
+    '2938491544',
+    'data-ad-format="autorelaxed"',
+    'ad-bottom',
+    'display:block;min-height:280px;width:100%'
+  );
 
   return html;
 }
@@ -157,6 +230,7 @@ function renderPage(a) {
   const title = escapeHtml(a.title) + ' \u2014 Sixers Hoops';
   const canonical = SITE_URL + '/article/' + encodeURIComponent(a.slug);
   const needsTwitterWidget = !!(a.tweetUrl || (a.grades || []).some(g => g.tweetUrl));
+  const ogImage = a.imageUrl ? String(a.imageUrl) : '';
 
   return `<!doctype html>
 <html lang="en">
@@ -167,13 +241,16 @@ function renderPage(a) {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${title}</title>
 <meta name="description" content="${desc}" />
+<meta property="og:site_name" content="SixersHoops" />
 <meta property="og:title" content="${title}" />
 <meta property="og:description" content="${desc}" />
 <meta property="og:url" content="${canonical}" />
 <meta property="og:type" content="article" />
-<meta name="twitter:card" content="summary" />
+${ogImage ? `<meta property="og:image" content="${escapeHtml(ogImage)}" />` : ''}
+<meta name="twitter:card" content="${ogImage ? 'summary_large_image' : 'summary'}" />
 <meta name="twitter:title" content="${title}" />
 <meta name="twitter:description" content="${desc}" />
+${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : ''}
 <link rel="canonical" href="${canonical}" />
 <link rel="icon" href="/favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -181,52 +258,361 @@ function renderPage(a) {
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/navbar-styles.css" />
 <style>
-  :root { --navy:#001a57; --sixers-blue:#006bb6; --sixers-red:#ed174c; --cream:#ffffff; --ink:#0d0f1a; --mid:#64748b; --border-light:#e4e8f0; --card-bg:#ffffff; }
-  *,*::before,*::after{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{background:var(--cream);color:var(--ink);font-family:"Lexend",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;margin-top:64px;}
-  a{color:inherit;}
-  .article-wrap{max-width:760px;margin:0 auto;padding:2.5rem 2rem 5rem;}
-  .article-back{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.85rem;font-weight:600;color:var(--sixers-blue);text-decoration:none;margin-bottom:1.75rem;}
-  .article-back:hover{text-decoration:underline;}
-  .article-header{text-align:center;margin-bottom:2rem;}
-  .article-tag{display:inline-flex;font-size:0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:4px 11px;border-radius:999px;margin-bottom:1rem;}
-  .article-title{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:700;letter-spacing:-0.02em;line-height:1.15;margin:0 0 0.75rem;}
-  .article-meta{display:flex;gap:0.5rem;font-size:0.85rem;color:var(--mid);justify-content:center;}
-  .article-excerpt{font-size:1.1rem;line-height:1.6;color:var(--mid);margin:1.5rem 0 0;font-weight:500;}
-  .article-body p{font-size:1.05rem;line-height:1.75;color:var(--ink);margin:0 0 1.5rem;white-space:pre-wrap;}
-  .tweet-embed-wrap{margin:1.25rem 0;background:#f8fafc;border:1px solid var(--border-light);border-radius:14px;padding:1rem 1.25rem 0.5rem;overflow:hidden;}
-  .tweet-embed-wrap .twitter-tweet{margin:0 auto !important;}
-  .tweet-fallback-card{font-size:0.85rem;color:var(--mid);}
-  .tweet-fallback-card a{color:var(--sixers-blue);font-weight:600;text-decoration:none;}
-  .tweet-fallback-card a:hover{text-decoration:underline;}
-  .grades-section{margin:2.5rem 0;}
-  .grades-heading{font-size:1.3rem;font-weight:700;margin:0 0 1.25rem;}
-  .grade-card{border:1px solid var(--border-light);border-radius:12px;padding:1.1rem 1.25rem;margin-bottom:1rem;display:flex;gap:1rem;align-items:flex-start;}
-  .grade-pill{flex-shrink:0;width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;}
-  .grade-card-body{flex:1;min-width:0;}
-  .grade-card-name{font-size:1rem;font-weight:700;margin:0 0 0.2rem;}
-  .grade-card-stats{font-size:0.82rem;color:var(--mid);margin:0 0 0.5rem;}
-  .grade-card-analysis{font-size:0.92rem;line-height:1.55;color:var(--ink);margin:0;}
-  .grade-card-tweet{margin-top:0.85rem;}
-  .article-closing{font-size:1.05rem;line-height:1.75;color:var(--ink);margin-top:2rem;padding-top:1.75rem;border-top:1px solid var(--border-light);white-space:pre-wrap;}
-  .ad-slot-incontent{display:flex;flex-direction:column;align-items:center;margin:1.75rem 0 2rem;padding:0.5rem 0;min-height:280px;}
-  .ad-slot-incontent .ad-slot-label{font-size:0.6rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--mid);margin-bottom:0.45rem;}
-  .ad-slot-incontent ins{display:block;width:100%;max-width:680px;min-height:250px;}
-  .ad-slot-incontent.ad-bottom{min-height:320px;}
-  .ad-slot-incontent.ad-bottom ins{min-height:280px;}
-  @media (max-width:600px){.article-wrap{padding:1.75rem 1.1rem 3.5rem;}.grade-card{flex-direction:column;}}
+  :root {
+    --navy: #001a57;
+    --sixers-blue: #006bb6;
+    --sixers-red: #ed174c;
+    --bg: #fafbfc;
+    --surface: #ffffff;
+    --ink: #111827;
+    --ink-soft: #374151;
+    --mid: #6b7280;
+    --border: #e5e7eb;
+    --border-strong: #d1d5db;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Lexend", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin-top: 64px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+
+  /* Shell with side rails */
+  .article-page { max-width: 1280px; margin: 0 auto; padding: 0 1rem 3rem; }
+  .article-shell {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media (min-width: 1100px) {
+    .article-shell {
+      grid-template-columns: 160px minmax(0, 1fr) 160px;
+      gap: 1.5rem;
+      padding: 0 0.25rem;
+    }
+  }
+  .article-rail { display: none; }
+  @media (min-width: 1100px) {
+    .article-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: sticky;
+      top: 80px;
+      min-height: 600px;
+      padding-top: 0.5rem;
+    }
+    .article-rail .ad-slot {
+      width: 160px;
+      max-width: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .article-rail .ad-slot-label {
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 0.35rem;
+    }
+    .article-rail .ad-slot ins {
+      display: block;
+      width: 160px !important;
+      height: 600px !important;
+      min-height: 600px;
+    }
+  }
+
+  .article-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 0 3.5rem;
+    width: 100%;
+  }
+  @media (max-width: 640px) {
+    .article-wrap { padding: 1.25rem 0.15rem 2.75rem; }
+  }
+
+  .article-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--sixers-blue);
+    text-decoration: none;
+    margin-bottom: 1.75rem;
+  }
+  .article-back:hover { opacity: 0.8; }
+
+  /* Editorial header — left aligned, not centered */
+  .article-header {
+    text-align: left;
+    margin: 0 0 1.75rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .article-tag {
+    display: inline-block;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--tag-color, var(--sixers-blue));
+    margin: 0 0 0.85rem;
+  }
+  .article-title {
+    font-size: clamp(1.65rem, 4vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.18;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+  }
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.875rem;
+    color: var(--mid);
+    font-weight: 500;
+  }
+  .meta-sep {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--border-strong);
+    display: inline-block;
+  }
+  .article-excerpt {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin: 1.15rem 0 0;
+    font-weight: 400;
+  }
+
+  .article-hero {
+    margin: 0 0 0.35rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #f3f4f6;
+  }
+  .article-hero img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+  }
+  .article-photo-credit {
+    font-size: 0.75rem;
+    color: var(--mid);
+    margin: 0 0 1.75rem;
+    text-align: left;
+  }
+
+  .article-body p {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    margin: 0 0 1.25rem;
+    white-space: pre-wrap;
+  }
+
+  .tweet-embed-wrap {
+    margin: 1.5rem 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem 0.4rem;
+    overflow: hidden;
+  }
+  .tweet-embed-wrap .twitter-tweet { margin: 0 auto !important; }
+  .tweet-fallback-card { font-size: 0.85rem; color: var(--mid); }
+  .tweet-fallback-card a { color: var(--sixers-blue); font-weight: 600; text-decoration: none; }
+
+  /* Grades */
+  .grades-section { margin: 2.25rem 0 1.5rem; }
+  .grades-heading {
+    font-size: 1.125rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.25rem;
+    color: var(--ink);
+  }
+  .grades-subhead {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin: 1.75rem 0 0.75rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .grades-subhead:first-of-type { margin-top: 0.25rem; }
+
+  .grade-card {
+    display: flex;
+    gap: 0.95rem;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.05rem;
+    margin-bottom: 0.65rem;
+  }
+  .grade-card.grade-muted { background: #f9fafb; opacity: 0.92; }
+  .grade-pill {
+    flex-shrink: 0;
+    min-width: 46px;
+    height: 46px;
+    padding: 0 0.3rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #fff !important;
+    letter-spacing: -0.02em;
+  }
+  .grade-card-body { flex: 1; min-width: 0; }
+  .grade-card-name {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 0.2rem;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .grade-card-stats {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--mid);
+    margin: 0 0 0.45rem;
+    line-height: 1.45;
+  }
+  .grade-card-analysis {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin: 0;
+    white-space: pre-wrap;
+  }
+  .grade-card-tweet { margin-top: 0.75rem; }
+
+  .bottom-line {
+    margin: 2rem 0 0;
+    padding: 1.1rem 1.15rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .bottom-line-label {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sixers-blue);
+    margin-bottom: 0.4rem;
+  }
+  .bottom-line p {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    white-space: pre-wrap;
+  }
+
+  /* In-content ads */
+  .ad-slot-incontent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 1.75rem 0;
+    padding: 0.75rem 0;
+    min-height: 280px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: #f8f9fb;
+  }
+  .ad-slot-incontent .ad-slot-label {
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.4rem;
+  }
+  .ad-slot-incontent ins {
+    display: block;
+    width: 100%;
+    max-width: 680px;
+    min-height: 250px;
+  }
+  .ad-slot-incontent.ad-bottom { min-height: 320px; width: 100%; }
+  .ad-slot-incontent.ad-bottom ins { min-height: 280px; width: 100%; }
+
+  @media (max-width: 640px) {
+    .grade-card { padding: 0.9rem; gap: 0.75rem; }
+    .grade-pill { min-width: 42px; height: 42px; font-size: 0.9rem; }
+    .article-title { font-size: 1.5rem; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <div class="article-wrap" id="article-root">
+<main class="article-page">
+  <div class="article-shell">
+    <!-- Left vertical (desktop) — same pattern as homepage rails -->
+    <aside class="article-rail article-rail-left" aria-label="Advertisement">
+      <div class="ad-slot ad-slot-article-leftvert">
+        <span class="ad-slot-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block;width:160px;height:600px"
+             data-ad-client="ca-pub-8046070602394287"
+             data-ad-slot="5093881597"
+             data-ad-format="vertical"
+             data-full-width-responsive="false"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </aside>
+
+    <div class="article-wrap" id="article-root">
 ${renderArticleBody(a)}
+    </div>
+
+    <!-- Right vertical (desktop) -->
+    <aside class="article-rail article-rail-right" aria-label="Advertisement">
+      <div class="ad-slot ad-slot-article-rightvert">
+        <span class="ad-slot-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block;width:160px;height:600px"
+             data-ad-client="ca-pub-8046070602394287"
+             data-ad-slot="1513408431"
+             data-ad-format="vertical"
+             data-full-width-responsive="false"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </aside>
   </div>
 </main>
 <script src="/nav.js"></script>
 <script>
-// Safety net: re-push any unfilled units if the inline scripts raced the library
 (function () {
   function pushPending() {
     try {
@@ -237,9 +623,10 @@ ${renderArticleBody(a)}
     } catch (e) {}
   }
   pushPending();
-  setTimeout(pushPending, 500);
-  setTimeout(pushPending, 1500);
-  setTimeout(pushPending, 3000);
+  setTimeout(pushPending, 400);
+  setTimeout(pushPending, 1200);
+  setTimeout(pushPending, 2500);
+  setTimeout(pushPending, 5000);
 })();
 </script>
 ${needsTwitterWidget ? '<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>' : ''}
@@ -247,8 +634,6 @@ ${needsTwitterWidget ? '<script async src="https://platform.twitter.com/widgets.
 </html>
 `;
 }
-
-// --- Sitemap ----------------------------------------------------------------
 
 function renderSitemap(articles) {
   const staticPages = [

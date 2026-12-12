@@ -25,7 +25,7 @@ const SITE_URL = 'https://sixershoops.com';
 const OUT_ROOT = path.resolve('article');
 
 const CATEGORY_COLORS = { 'Player Grades': '#1e7d46', 'Analysis': '#006BB6', 'Opinion': '#b06b00', 'Preview': '#ED174C', 'Recap': '#475569', 'News': '#0077cc' };
-const GRADE_COLORS = { 'A+': '#1a6b3c', 'A': '#1e7d46', 'A-': '#2d8f56', 'B+': '#006BB6', 'B': '#0077cc', 'B-': '#2a85d0', 'C+': '#b06b00', 'C': '#c27800', 'D+': '#b83232', 'D': '#a02828', 'F': '#7a1a1a', 'INC': '#6b21a8' };
+const GRADE_COLORS = { 'A+': '#1f5c3a', 'A': '#2a6b45', 'A-': '#356f4c', 'B+': '#1a4f8c', 'B': '#255a96', 'B-': '#3a6aa0', 'C+': '#8a6a1f', 'C': '#8a6a1f', 'C-': '#8a6a1f', 'D+': '#8b2e2e', 'D': '#7a2828', 'D-': '#6a2222', 'F': '#4a1a1a', 'INC': '#4a4a4a', 'DNP': '#6a6a6a' };
 
 function escapeHtml(str) {
   return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -214,13 +214,16 @@ function renderArticleBody(a) {
     html += '<aside class="bottom-line"><span class="bottom-line-label">Bottom line</span><p>' + escapeHtml(a.closing) + '</p></aside>';
   }
 
-  // Bottom multiplex
-  html += adUnitHtml(
-    '2938491544',
-    'data-ad-format="autorelaxed"',
-    'ad-bottom',
-    'display:block;min-height:280px;width:100%'
-  );
+  // Bottom multiplex — explicit box so AdSense has a real container to fill
+  html += '<div class="ad-slot-incontent ad-bottom" id="ad-bottom-multiplex">' +
+    '<span class="ad-slot-label">Advertisement</span>' +
+    '<ins class="adsbygoogle"' +
+    ' style="display:block;width:100%;min-height:280px"' +
+    ' data-ad-client="ca-pub-8046070602394287"' +
+    ' data-ad-slot="2938491544"' +
+    ' data-ad-format="autorelaxed"></ins>' +
+    '<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>' +
+    '</div>';
 
   return html;
 }
@@ -259,34 +262,34 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
 <link rel="stylesheet" href="/navbar-styles.css" />
 <style>
   :root {
-    --navy: #001a57;
-    --sixers-blue: #006bb6;
-    --sixers-red: #ed174c;
-    --bg: #fafbfc;
+    --ink: #1a1a1a;
+    --ink-soft: #2c2c2c;
+    --mid: #5a5a5a;
+    --muted: #7a7a7a;
+    --line: #d0d0d0;
+    --line-soft: #e8e8e8;
+    --paper: #f7f5f0;
     --surface: #ffffff;
-    --ink: #111827;
-    --ink-soft: #374151;
-    --mid: #6b7280;
-    --border: #e5e7eb;
-    --border-strong: #d1d5db;
+    --sixers-blue: #003da5;
+    --sixers-red: #c8102e;
+    --navy: #001a57;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    background: var(--bg);
+    background: var(--paper);
     color: var(--ink);
-    font-family: "Lexend", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Times New Roman", Times, Georgia, serif;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
     margin-top: 64px;
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: 18px;
+    line-height: 1.55;
   }
   a { color: inherit; }
 
-  /* Shell with side rails */
-  .article-page { max-width: 1280px; margin: 0 auto; padding: 0 1rem 3rem; }
+  /* Shell + side rails */
+  .article-page { max-width: 1280px; margin: 0 auto; padding: 0 1rem 3.5rem; }
   .article-shell {
     display: grid;
     grid-template-columns: 1fr;
@@ -296,8 +299,7 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
   @media (min-width: 1100px) {
     .article-shell {
       grid-template-columns: 160px minmax(0, 1fr) 160px;
-      gap: 1.5rem;
-      padding: 0 0.25rem;
+      gap: 1.75rem;
     }
   }
   .article-rail { display: none; }
@@ -309,7 +311,7 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
       position: sticky;
       top: 80px;
       min-height: 600px;
-      padding-top: 0.5rem;
+      padding-top: 0.25rem;
     }
     .article-rail .ad-slot {
       width: 160px;
@@ -319,12 +321,13 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
       align-items: center;
     }
     .article-rail .ad-slot-label {
+      font-family: system-ui, -apple-system, sans-serif;
       font-size: 0.55rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--mid);
-      margin-bottom: 0.35rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
     }
     .article-rail .ad-slot ins {
       display: block;
@@ -337,55 +340,61 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
   .article-wrap {
     max-width: 680px;
     margin: 0 auto;
-    padding: 2rem 0 3.5rem;
+    padding: 1.75rem 0 3rem;
     width: 100%;
   }
   @media (max-width: 640px) {
-    .article-wrap { padding: 1.25rem 0.15rem 2.75rem; }
+    .article-wrap { padding: 1.1rem 0.1rem 2.5rem; }
+    body { font-size: 17px; }
   }
 
   .article-back {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    font-size: 0.8125rem;
+    gap: 0.35rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--sixers-blue);
     text-decoration: none;
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.01em;
   }
-  .article-back:hover { opacity: 0.8; }
+  .article-back:hover { text-decoration: underline; }
 
-  /* Editorial header — left aligned, not centered */
+  /* Header — newspaper-style, left aligned */
   .article-header {
     text-align: left;
-    margin: 0 0 1.75rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border);
+    margin: 0 0 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid var(--ink);
   }
   .article-tag {
     display: inline-block;
-    font-size: 0.6875rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.68rem;
     font-weight: 700;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--tag-color, var(--sixers-blue));
-    margin: 0 0 0.85rem;
+    color: var(--sixers-red);
+    margin: 0 0 0.7rem;
   }
   .article-title {
-    font-size: clamp(1.65rem, 4vw, 2.35rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.18;
-    margin: 0 0 0.85rem;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: clamp(1.75rem, 4.2vw, 2.45rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    margin: 0 0 0.7rem;
     color: var(--ink);
   }
   .article-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.55rem;
-    font-size: 0.875rem;
+    gap: 0.5rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.8rem;
     color: var(--mid);
     font-weight: 500;
   }
@@ -393,187 +402,219 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
     width: 3px;
     height: 3px;
     border-radius: 50%;
-    background: var(--border-strong);
+    background: var(--line);
     display: inline-block;
   }
   .article-excerpt {
-    font-size: 1.0625rem;
-    line-height: 1.65;
+    font-size: 1.05rem;
+    line-height: 1.55;
     color: var(--ink-soft);
-    margin: 1.15rem 0 0;
-    font-weight: 400;
+    margin: 1rem 0 0;
+    font-style: italic;
   }
 
+  /* Hero image — never crop/distort */
   .article-hero {
-    margin: 0 0 0.35rem;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: #f3f4f6;
+    margin: 0 0 0.4rem;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
   }
   .article-hero img {
     display: block;
     width: 100%;
-    max-height: 420px;
-    object-fit: cover;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center top;
   }
   .article-photo-credit {
-    font-size: 0.75rem;
-    color: var(--mid);
-    margin: 0 0 1.75rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin: 0 0 1.5rem;
     text-align: left;
   }
 
   .article-body p {
-    font-size: 1.0625rem;
-    line-height: 1.8;
+    font-size: 1.05rem;
+    line-height: 1.7;
     color: var(--ink-soft);
-    margin: 0 0 1.25rem;
+    margin: 0 0 1.15rem;
     white-space: pre-wrap;
   }
 
   .tweet-embed-wrap {
-    margin: 1.5rem 0;
+    margin: 1.35rem 0;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 0.85rem 1rem 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    padding: 0.75rem 0.9rem 0.35rem;
     overflow: hidden;
   }
   .tweet-embed-wrap .twitter-tweet { margin: 0 auto !important; }
-  .tweet-fallback-card { font-size: 0.85rem; color: var(--mid); }
+  .tweet-fallback-card {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+    color: var(--mid);
+  }
   .tweet-fallback-card a { color: var(--sixers-blue); font-weight: 600; text-decoration: none; }
 
-  /* Grades */
-  .grades-section { margin: 2.25rem 0 1.5rem; }
+  /* Grades — square, print-like */
+  .grades-section { margin: 2rem 0 1.25rem; }
   .grades-heading {
-    font-size: 1.125rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin: 0 0 1.25rem;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    margin: 0 0 1rem;
     color: var(--ink);
+    padding-bottom: 0.45rem;
+    border-bottom: 2px solid var(--ink);
   }
   .grades-subhead {
-    font-size: 0.6875rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.68rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--mid);
-    margin: 1.75rem 0 0.75rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid var(--border);
+    margin: 1.6rem 0 0.65rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--line);
   }
-  .grades-subhead:first-of-type { margin-top: 0.25rem; }
+  .grades-subhead:first-of-type { margin-top: 0.15rem; }
 
   .grade-card {
     display: flex;
-    gap: 0.95rem;
+    gap: 0.9rem;
     align-items: flex-start;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1rem 1.05rem;
-    margin-bottom: 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    padding: 0.95rem 1rem;
+    margin-bottom: 0.55rem;
   }
-  .grade-card.grade-muted { background: #f9fafb; opacity: 0.92; }
+  .grade-card.grade-muted {
+    background: #f3f1ec;
+    opacity: 1;
+  }
   .grade-pill {
     flex-shrink: 0;
-    min-width: 46px;
-    height: 46px;
-    padding: 0 0.3rem;
-    border-radius: 8px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 0.25rem;
+    border-radius: 0;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-family: system-ui, -apple-system, sans-serif;
     font-weight: 800;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     color: #fff !important;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
   .grade-card-body { flex: 1; min-width: 0; }
   .grade-card-name {
-    font-size: 1rem;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 1.05rem;
     font-weight: 700;
-    margin: 0 0 0.2rem;
-    letter-spacing: -0.015em;
+    margin: 0 0 0.15rem;
     color: var(--ink);
   }
   .grade-card-stats {
-    font-size: 0.8125rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.78rem;
     font-weight: 500;
-    color: var(--mid);
-    margin: 0 0 0.45rem;
-    line-height: 1.45;
+    color: var(--muted);
+    margin: 0 0 0.4rem;
+    line-height: 1.4;
   }
   .grade-card-analysis {
-    font-size: 0.9375rem;
+    font-size: 0.98rem;
     font-weight: 400;
-    line-height: 1.65;
+    line-height: 1.55;
     color: var(--ink-soft);
     margin: 0;
     white-space: pre-wrap;
   }
-  .grade-card-tweet { margin-top: 0.75rem; }
+  .grade-card-tweet { margin-top: 0.65rem; }
 
   .bottom-line {
-    margin: 2rem 0 0;
-    padding: 1.1rem 1.15rem;
+    margin: 1.75rem 0 0;
+    padding: 1rem 1.05rem;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    border: 1px solid var(--line);
+    border-radius: 0;
   }
   .bottom-line-label {
     display: block;
-    font-size: 0.6875rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.68rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--sixers-blue);
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.35rem;
   }
   .bottom-line p {
     margin: 0;
     font-size: 1.02rem;
-    line-height: 1.7;
+    line-height: 1.6;
     color: var(--ink-soft);
     white-space: pre-wrap;
   }
 
-  /* In-content ads */
+  /* Ads */
   .ad-slot-incontent {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 1.75rem 0;
-    padding: 0.75rem 0;
+    justify-content: center;
+    margin: 1.5rem 0;
+    padding: 1rem 0.5rem;
     min-height: 280px;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: #f8f9fb;
+    width: 100%;
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+    background: #f0eee8;
+    box-sizing: border-box;
   }
   .ad-slot-incontent .ad-slot-label {
+    font-family: system-ui, -apple-system, sans-serif;
     font-size: 0.55rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--mid);
+    color: var(--muted);
     margin-bottom: 0.4rem;
   }
   .ad-slot-incontent ins {
     display: block;
-    width: 100%;
+    width: 100% !important;
     max-width: 680px;
     min-height: 250px;
   }
-  .ad-slot-incontent.ad-bottom { min-height: 320px; width: 100%; }
-  .ad-slot-incontent.ad-bottom ins { min-height: 280px; width: 100%; }
+  .ad-slot-incontent.ad-bottom {
+    min-height: 320px;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    width: 100%;
+  }
+  .ad-slot-incontent.ad-bottom ins {
+    min-height: 280px;
+    width: 100% !important;
+  }
 
   @media (max-width: 640px) {
-    .grade-card { padding: 0.9rem; gap: 0.75rem; }
-    .grade-pill { min-width: 42px; height: 42px; font-size: 0.9rem; }
-    .article-title { font-size: 1.5rem; }
+    .grade-card { padding: 0.85rem 0.8rem; gap: 0.7rem; }
+    .grade-pill { min-width: 40px; height: 40px; font-size: 0.85rem; }
+    .article-title { font-size: 1.55rem; }
+    .ad-slot-incontent { min-height: 250px; padding: 0.85rem 0.25rem; }
+    .ad-slot-incontent.ad-bottom { min-height: 300px; }
   }
-</style>
+</style></style>
 </head>
 <body>
 <main class="article-page">
@@ -616,17 +657,41 @@ ${renderArticleBody(a)}
 (function () {
   function pushPending() {
     try {
-      var slots = document.querySelectorAll('ins.adsbygoogle:not([data-adsbygoogle-status])');
-      if (!slots.length) return;
       window.adsbygoogle = window.adsbygoogle || [];
-      slots.forEach(function () { window.adsbygoogle.push({}); });
+      var slots = document.querySelectorAll('ins.adsbygoogle');
+      slots.forEach(function (el) {
+        if (el.getAttribute('data-adsbygoogle-status')) return;
+        window.adsbygoogle.push({});
+      });
     } catch (e) {}
   }
-  pushPending();
-  setTimeout(pushPending, 400);
-  setTimeout(pushPending, 1200);
-  setTimeout(pushPending, 2500);
-  setTimeout(pushPending, 5000);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', pushPending);
+  } else {
+    pushPending();
+  }
+  setTimeout(pushPending, 300);
+  setTimeout(pushPending, 1000);
+  setTimeout(pushPending, 2000);
+  setTimeout(pushPending, 4000);
+  setTimeout(pushPending, 7000);
+  // Re-push bottom multiplex when it scrolls near view (lazy fill)
+  try {
+    var bottom = document.getElementById('ad-bottom-multiplex');
+    if (bottom && 'IntersectionObserver' in window) {
+      var once = false;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && !once) {
+            once = true;
+            pushPending();
+            setTimeout(pushPending, 500);
+          }
+        });
+      }, { rootMargin: '200px' });
+      io.observe(bottom);
+    }
+  } catch (e) {}
 })();
 </script>
 ${needsTwitterWidget ? '<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>' : ''}

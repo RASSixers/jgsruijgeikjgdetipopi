@@ -31,7 +31,7 @@
     --muted: #7a7a7a;
     --line: #d0d0d0;
     --line-soft: #e8e8e8;
-    --paper: #f7f5f0;
+    --paper: #ffffff;
     --surface: #ffffff;
     --sixers-blue: #003da5;
     --sixers-red: #c8102e;
@@ -40,7 +40,7 @@
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    background: var(--paper);
+    background: #ffffff;
     color: var(--ink);
     font-family: "Times New Roman", Times, Georgia, serif;
     min-height: 100vh;
@@ -260,7 +260,7 @@
     margin-bottom: 0.55rem;
   }
   .grade-card.grade-muted {
-    background: #f3f1ec;
+    background: #fafafa;
     opacity: 1;
   }
   .grade-pill {
@@ -296,14 +296,14 @@
   }
   .grade-card-analysis {
     font-family: "Times New Roman", Times, Georgia, serif;
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 400;
-    font-style: italic;
-    line-height: 1.5;
-    color: #4a4a4a;
-    margin: 0.55rem 0 0;
-    padding: 0.55rem 0 0 0.75rem;
-    border-left: 2px solid var(--line);
+    font-style: normal;
+    line-height: 1.55;
+    color: #222222;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    border: none;
     white-space: pre-wrap;
   }
   .grade-card-tweet { margin-top: 0.65rem; }
@@ -333,16 +333,12 @@
     white-space: pre-wrap;
   }
 
-  /* Ads — do not force size on <ins>; AdSense needs a free box, especially on mobile */
+  /* Ads */
   .ad-slot-incontent {
     display: block;
     margin: 1.5rem 0;
-    padding: 0.85rem 0;
+    padding: 0.75rem 0;
     width: 100%;
-    max-width: 100%;
-    border-top: 1px solid var(--line-soft);
-    border-bottom: 1px solid var(--line-soft);
-    background: transparent;
     text-align: center;
     overflow: visible;
   }
@@ -354,32 +350,28 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.45rem;
   }
   .ad-slot-incontent ins.adsbygoogle {
     display: block;
+  }
+  /* Multiplex: keep wrapper dumb so AdSense can size itself */
+  .ad-bottom-wrap {
+    display: block;
     width: 100%;
-    max-width: 100%;
+    margin: 2rem 0 1rem;
+    padding: 0;
+    clear: both;
+    overflow: visible;
   }
-  .ad-slot-incontent.ad-bottom {
-    margin-top: 2rem;
-    margin-bottom: 0.5rem;
-    min-height: 100px; /* reserve a little space without constraining the unit */
-  }
-  .ad-slot-incontent.ad-mid {
-    min-height: 90px;
+  .ad-bottom-wrap ins.adsbygoogle {
+    display: block;
   }
 
   @media (max-width: 640px) {
     .grade-card { padding: 0.85rem 0.8rem; gap: 0.7rem; }
     .grade-pill { min-width: 40px; height: 40px; font-size: 0.85rem; }
     .article-title { font-size: 1.55rem; }
-    .ad-slot-incontent {
-      margin-left: -0.1rem;
-      margin-right: -0.1rem;
-      width: calc(100% + 0.2rem);
-      max-width: none;
-    }
   }
 </style></style>
 </head>
@@ -401,7 +393,7 @@
     </aside>
 
     <div class="article-wrap" id="article-root">
-<a href="/" class="article-back"><span aria-hidden="true">←</span> Sixers Hoops</a><header class="article-header"><span class="article-tag" style="--tag-color:#1e7d46">Player Grades</span><h1 class="article-title">Sixers Player Grades: Sixers Spoil Knicks Ring Night, 106-100</h1><div class="article-meta"><span class="meta-author">SixersHoops</span><span class="meta-sep" aria-hidden="true"></span><time>October 20, 2026</time></div></header><section class="grades-section"><h2 class="grades-heading">Player Grades</h2><h3 class="grades-subhead">Starters</h3><article class="grade-card"><div class="grade-pill" style="background:#1f5c3a;">A+</div><div class="grade-card-body"><h3 class="grade-card-name">Tyrese Maxey</h3><p class="grade-card-stats">40 min, 28 pts (9-19 FG, 2-9 3P, 8-9 FT), 4 reb, 5 ast, 2 TO, 3 stl, 3 blk, +11</p><p class="grade-card-analysis">He set the tone in transition, got to the line at will, and made plays on both ends. Philly’s best player tonight by a wide margin.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#356f4c;">A-</div><div class="grade-card-body"><h3 class="grade-card-name">Jaylen Brown</h3><p class="grade-card-stats">35 min, 19 pts (7-14 FG, 2-4 3P, 3-4 FT), 8 reb, 6 ast, 2 TO, 1 stl, 1 blk, +17</p><p class="grade-card-analysis">He was a huge piece in his Sixers debut. He scored efficiently, attacked mismatches, and played a real connective role as a playmaker.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#255a96;">B</div><div class="grade-card-body"><h3 class="grade-card-name">VJ Edgecombe</h3><p class="grade-card-stats">35 min, 9 pts (4-10 FG, 0-3 3P, 1-2 FT), 4 reb, 1 ast, 1 TO, 1 stl, 0</p><p class="grade-card-analysis">Did not have a particularly good night on offense but he did play well on defense.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#356f4c;">A-</div><div class="grade-card-body"><h3 class="grade-card-name">LeBron James</h3><p class="grade-card-stats">34 min, 14 pts (5-13 FG, 0-3 3P, 4-6 FT), 9 reb, 7 ast, 1 TO, 1 stl, 1 blk, -2</p><p class="grade-card-analysis">Lebron kept the offense flowing and rarely turned the ball over. The scoring wasn’t sharp, but his control of the game mattered.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#1a4f8c;">B+</div><div class="grade-card-body"><h3 class="grade-card-name">Joel Embiid</h3><p class="grade-card-stats">33 min, 13 pts (4-15 FG, 2-7 3P, 3-4 FT), 11 reb, 6 ast, 4 TO, 2 stl, 3 blk, +13</p><p class="grade-card-analysis">He struggled to find his shot and was careless with the ball at times. His rim protection gave the Sixers the defensive edge anyway.</p></div></article><div class="ad-slot-incontent ad-mid"><span class="ad-slot-label">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="4424456898" data-ad-layout="in-article" data-ad-format="fluid"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><h3 class="grades-subhead">Bench</h3><article class="grade-card"><div class="grade-pill" style="background:#1a4f8c;">B+</div><div class="grade-card-body"><h3 class="grade-card-name">Kentavious Caldwell-Pope</h3><p class="grade-card-stats">26 min, 10 pts (3-8 FG, 2-6 3P, 2-2 FT), 4 reb, 1 ast, 0 TO, 1 blk, +3</p><p class="grade-card-analysis">Steady veteran minutes, with minimal mistakes and a couple of timely makes in the 4th quarter.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#1f5c3a;">A+</div><div class="grade-card-body"><h3 class="grade-card-name">Anfernee Simons</h3><p class="grade-card-stats">25 min, 13 pts (5-10 FG, 3-8 3P, 0-0 FT), 2 reb, 0 ast, 0 TO, -5</p><p class="grade-card-analysis">He gave the second unit real spacing and didn’t force anything. An efficient, well-timed scoring punch especially in the 3rd quarter to give the Sixers a small lead.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#8a6a1f;">C</div><div class="grade-card-body"><h3 class="grade-card-name">Adem Bona</h3><p class="grade-card-stats">10 min, 0 pts (0-0 FG, 0-0 3P, 0-0 FT), 3 reb, 1 ast, 0 TO, 1 blk, -1</p><p class="grade-card-analysis">He didn’t to do too much and struggled a bit on both defense and offense tonight, the team was better with him on the floor.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#4a4a4a;">INC</div><div class="grade-card-body"><h3 class="grade-card-name">Jabari Walker</h3><p class="grade-card-stats">3 min, 0 pts (0-0 FG, 0-0 3P, 0-0 FT), 0 reb, 1 ast, 0 TO, -6</p><p class="grade-card-analysis">He only played a few minutes and made one nice pass. Too small a sample to grade.</p></div></article><h3 class="grades-subhead">Did not play</h3><article class="grade-card grade-muted"><div class="grade-pill" style="background:#6a6a6a;">DNP</div><div class="grade-card-body"><h3 class="grade-card-name">Caleb Love</h3><p class="grade-card-stats">COACH'S DECISION</p></div></article><article class="grade-card grade-muted"><div class="grade-pill" style="background:#6a6a6a;">DNP</div><div class="grade-card-body"><h3 class="grade-card-name">Justin Edwards</h3><p class="grade-card-stats">COACH'S DECISION</p></div></article><article class="grade-card grade-muted"><div class="grade-pill" style="background:#6a6a6a;">DNP</div><div class="grade-card-body"><h3 class="grade-card-name">Labaron Philon Jr.</h3><p class="grade-card-stats">COACH'S DECISION</p></div></article><article class="grade-card grade-muted"><div class="grade-pill" style="background:#6a6a6a;">DNP</div><div class="grade-card-body"><h3 class="grade-card-name">Rayan Rupert</h3><p class="grade-card-stats">COACH'S DECISION</p></div></article></section><div class="ad-slot-incontent ad-bottom" id="ad-bottom-multiplex"><span class="ad-slot-label">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-8046070602394287" data-ad-slot="2938491544"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<a href="/" class="article-back"><span aria-hidden="true">←</span> Sixers Hoops</a><header class="article-header"><span class="article-tag" style="--tag-color:#1e7d46">Player Grades</span><h1 class="article-title">Sixers Player Grades: Sixers Spoil Knicks Ring Night, 106-100</h1><div class="article-meta"><span class="meta-author">SixersHoops</span><span class="meta-sep" aria-hidden="true"></span><time>October 20, 2026</time></div></header><section class="grades-section"><h2 class="grades-heading">Player Grades</h2><h3 class="grades-subhead">Starters</h3><article class="grade-card"><div class="grade-pill" style="background:#1f5c3a;">A+</div><div class="grade-card-body"><h3 class="grade-card-name">Tyrese Maxey</h3><p class="grade-card-stats">40 min, 28 pts (9-19 FG, 2-9 3P, 8-9 FT), 4 reb, 5 ast, 2 TO, 3 stl, 3 blk, +11</p><p class="grade-card-analysis">He set the tone in transition, got to the line at will, and made plays on both ends. Philly’s best player tonight by a wide margin.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#356f4c;">A-</div><div class="grade-card-body"><h3 class="grade-card-name">Jaylen Brown</h3><p class="grade-card-stats">35 min, 19 pts (7-14 FG, 2-4 3P, 3-4 FT), 8 reb, 6 ast, 2 TO, 1 stl, 1 blk, +17</p><p class="grade-card-analysis">He was a huge piece in his Sixers debut. He scored efficiently, attacked mismatches, and played a real connective role as a playmaker.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#255a96;">B</div><div class="grade-card-body"><h3 class="grade-card-name">VJ Edgecombe</h3><p class="grade-card-stats">35 min, 9 pts (4-10 FG, 0-3 3P, 1-2 FT), 4 reb, 1 ast, 1 TO, 1 stl, 0</p><p class="grade-card-analysis">Did not have a particularly good night on offense but he did play well on defense.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#356f4c;">A-</div><div class="grade-card-body"><h3 class="grade-card-name">LeBron James</h3><p class="grade-card-stats">34 min, 14 pts (5-13 FG, 0-3 3P, 4-6 FT), 9 reb, 7 ast, 1 TO, 1 stl, 1 blk, -2</p><p class="grade-card-analysis">Lebron kept the offense flowing and rarely turned the ball over. The scoring wasn’t sharp, but his control of the game mattered.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#1a4f8c;">B+</div><div class="grade-card-body"><h3 class="grade-card-name">Joel Embiid</h3><p class="grade-card-stats">33 min, 13 pts (4-15 FG, 2-7 3P, 3-4 FT), 11 reb, 6 ast, 4 TO, 2 stl, 3 blk, +13</p><p class="grade-card-analysis">He struggled to find his shot and was careless with the ball at times. His rim protection gave the Sixers the defensive edge anyway.</p></div></article><div class="ad-slot-incontent ad-mid"><span class="ad-slot-label">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="4424456898" data-ad-layout="in-article" data-ad-format="fluid"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><h3 class="grades-subhead">Bench</h3><article class="grade-card"><div class="grade-pill" style="background:#1a4f8c;">B+</div><div class="grade-card-body"><h3 class="grade-card-name">Kentavious Caldwell-Pope</h3><p class="grade-card-stats">26 min, 10 pts (3-8 FG, 2-6 3P, 2-2 FT), 4 reb, 1 ast, 0 TO, 1 blk, +3</p><p class="grade-card-analysis">Steady veteran minutes, with minimal mistakes and a couple of timely makes in the 4th quarter.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#1f5c3a;">A+</div><div class="grade-card-body"><h3 class="grade-card-name">Anfernee Simons</h3><p class="grade-card-stats">25 min, 13 pts (5-10 FG, 3-8 3P, 0-0 FT), 2 reb, 0 ast, 0 TO, -5</p><p class="grade-card-analysis">He gave the second unit real spacing and didn’t force anything. An efficient, well-timed scoring punch especially in the 3rd quarter to give the Sixers a small lead.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#8a6a1f;">C</div><div class="grade-card-body"><h3 class="grade-card-name">Adem Bona</h3><p class="grade-card-stats">10 min, 0 pts (0-0 FG, 0-0 3P, 0-0 FT), 3 reb, 1 ast, 0 TO, 1 blk, -1</p><p class="grade-card-analysis">He didn’t to do too much and struggled a bit on both defense and offense tonight, the team was better with him on the floor.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#4a4a4a;">INC</div><div class="grade-card-body"><h3 class="grade-card-name">Jabari Walker</h3><p class="grade-card-stats">3 min, 0 pts (0-0 FG, 0-0 3P, 0-0 FT), 0 reb, 1 ast, 0 TO, -6</p><p class="grade-card-analysis">He only played a few minutes and made one nice pass. Too small a sample to grade.</p></div></article><h3 class="grades-subhead">Did not play</h3><article class="grade-card grade-muted"><div class="grade-pill" style="background:#6a6a6a;">DNP</div><div class="grade-card-body"><h3 class="grade-card-name">Caleb Love</h3><p class="grade-card-stats">COACH'S DECISION</p></div></article><article class="grade-card grade-muted"><div class="grade-pill" style="background:#6a6a6a;">DNP</div><div class="grade-card-body"><h3 class="grade-card-name">Justin Edwards</h3><p class="grade-card-stats">COACH'S DECISION</p></div></article><article class="grade-card grade-muted"><div class="grade-pill" style="background:#6a6a6a;">DNP</div><div class="grade-card-body"><h3 class="grade-card-name">Labaron Philon Jr.</h3><p class="grade-card-stats">COACH'S DECISION</p></div></article><article class="grade-card grade-muted"><div class="grade-pill" style="background:#6a6a6a;">DNP</div><div class="grade-card-body"><h3 class="grade-card-name">Rayan Rupert</h3><p class="grade-card-stats">COACH'S DECISION</p></div></article></section><div class="ad-bottom-wrap" id="ad-bottom-multiplex"><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-8046070602394287" data-ad-slot="2938491544"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </div>
 
     <!-- Right vertical (desktop) -->
@@ -422,26 +414,21 @@
 <script src="/nav.js"></script>
 <script>
 (function () {
-  function pushPending() {
+  // Units already call push() inline. Only retry truly unfilled ones after library loads.
+  function retryUnfilled() {
     try {
-      window.adsbygoogle = window.adsbygoogle || [];
+      if (!window.adsbygoogle) return;
       document.querySelectorAll('ins.adsbygoogle').forEach(function (el) {
         if (el.getAttribute('data-adsbygoogle-status')) return;
-        // skip zero-size boxes (hidden rails on mobile)
         var r = el.getBoundingClientRect();
-        if (r.width < 2 && r.height < 2) return;
+        if (r.width < 2) return; // hidden (e.g. side rails on mobile)
         window.adsbygoogle.push({});
       });
     } catch (e) {}
   }
-  function run() {
-    pushPending();
-    setTimeout(pushPending, 600);
-    setTimeout(pushPending, 1800);
-    setTimeout(pushPending, 4000);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
-  else run();
+  // Wait for adsbygoogle.js; don't immediately double-push
+  setTimeout(retryUnfilled, 2000);
+  setTimeout(retryUnfilled, 5000);
 })();
 </script>
 

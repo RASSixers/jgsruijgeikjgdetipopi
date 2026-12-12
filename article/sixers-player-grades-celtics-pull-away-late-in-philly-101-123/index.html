@@ -31,7 +31,7 @@
     --muted: #7a7a7a;
     --line: #d0d0d0;
     --line-soft: #e8e8e8;
-    --paper: #f7f5f0;
+    --paper: #ffffff;
     --surface: #ffffff;
     --sixers-blue: #003da5;
     --sixers-red: #c8102e;
@@ -40,7 +40,7 @@
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    background: var(--paper);
+    background: #ffffff;
     color: var(--ink);
     font-family: "Times New Roman", Times, Georgia, serif;
     min-height: 100vh;
@@ -260,7 +260,7 @@
     margin-bottom: 0.55rem;
   }
   .grade-card.grade-muted {
-    background: #f3f1ec;
+    background: #fafafa;
     opacity: 1;
   }
   .grade-pill {
@@ -296,14 +296,14 @@
   }
   .grade-card-analysis {
     font-family: "Times New Roman", Times, Georgia, serif;
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 400;
-    font-style: italic;
-    line-height: 1.5;
-    color: #4a4a4a;
-    margin: 0.55rem 0 0;
-    padding: 0.55rem 0 0 0.75rem;
-    border-left: 2px solid var(--line);
+    font-style: normal;
+    line-height: 1.55;
+    color: #222222;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    border: none;
     white-space: pre-wrap;
   }
   .grade-card-tweet { margin-top: 0.65rem; }
@@ -333,16 +333,12 @@
     white-space: pre-wrap;
   }
 
-  /* Ads — do not force size on <ins>; AdSense needs a free box, especially on mobile */
+  /* Ads */
   .ad-slot-incontent {
     display: block;
     margin: 1.5rem 0;
-    padding: 0.85rem 0;
+    padding: 0.75rem 0;
     width: 100%;
-    max-width: 100%;
-    border-top: 1px solid var(--line-soft);
-    border-bottom: 1px solid var(--line-soft);
-    background: transparent;
     text-align: center;
     overflow: visible;
   }
@@ -354,32 +350,28 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.45rem;
   }
   .ad-slot-incontent ins.adsbygoogle {
     display: block;
+  }
+  /* Multiplex: keep wrapper dumb so AdSense can size itself */
+  .ad-bottom-wrap {
+    display: block;
     width: 100%;
-    max-width: 100%;
+    margin: 2rem 0 1rem;
+    padding: 0;
+    clear: both;
+    overflow: visible;
   }
-  .ad-slot-incontent.ad-bottom {
-    margin-top: 2rem;
-    margin-bottom: 0.5rem;
-    min-height: 100px; /* reserve a little space without constraining the unit */
-  }
-  .ad-slot-incontent.ad-mid {
-    min-height: 90px;
+  .ad-bottom-wrap ins.adsbygoogle {
+    display: block;
   }
 
   @media (max-width: 640px) {
     .grade-card { padding: 0.85rem 0.8rem; gap: 0.7rem; }
     .grade-pill { min-width: 40px; height: 40px; font-size: 0.85rem; }
     .article-title { font-size: 1.55rem; }
-    .ad-slot-incontent {
-      margin-left: -0.1rem;
-      margin-right: -0.1rem;
-      width: calc(100% + 0.2rem);
-      max-width: none;
-    }
   }
 </style></style>
 </head>
@@ -401,7 +393,7 @@
     </aside>
 
     <div class="article-wrap" id="article-root">
-<a href="/" class="article-back"><span aria-hidden="true">←</span> Sixers Hoops</a><header class="article-header"><span class="article-tag" style="--tag-color:#1e7d46">Player Grades</span><h1 class="article-title">Sixers Player Grades: Celtics Pull Away Late in Philly, 101-123</h1><div class="article-meta"><span class="meta-author">SixersHoops</span><span class="meta-sep" aria-hidden="true"></span><time>November 10, 2026</time></div></header><section class="grades-section"><h2 class="grades-heading">Player Grades</h2><h3 class="grades-subhead">Starters</h3><article class="grade-card"><div class="grade-pill" style="background:#2a6b45;">A</div><div class="grade-card-body"><h3 class="grade-card-name">Tyrese Maxey</h3><p class="grade-card-stats">34 min, 24 pts (8-12 FG, 3-4 3P, 5-5 FT), 1 reb, 4 ast, 2 TO, -11</p><p class="grade-card-analysis">He was the one constant bright spot on a tough night. Scored efficiently, knocked down threes, and kept trying to push the pace even as the Celtics took control. Carried the offense when almost everyone else stalled.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#8a6a1f;">C+</div><div class="grade-card-body"><h3 class="grade-card-name">VJ Edgecombe</h3><p class="grade-card-stats">32 min, 8 pts (4-11 FG, 0-4 3P, 0-0 FT), 4 reb, 5 ast, 1 TO, 1 stl, 1 blk, -13</p><p class="grade-card-analysis">Competed hard and filled the stat sheet with assists and some defensive activity. The shot was not falling but the effort and playmaking stayed consistent.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#8a6a1f;">C+</div><div class="grade-card-body"><h3 class="grade-card-name">Joel Embiid</h3><p class="grade-card-stats">31 min, 16 pts (2-9 FG, 1-3 3P, 11-13 FT), 6 reb, 1 ast, 2 TO, -8</p><p class="grade-card-analysis">Lived at the free throw line and still finished with solid numbers, but the overall rhythm was off. The Celtics made life difficult inside and the usual dominance never fully arrived.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#3a6aa0;">B-</div><div class="grade-card-body"><h3 class="grade-card-name">LeBron James</h3><p class="grade-card-stats">29 min, 11 pts (4-12 FG, 1-6 3P, 2-2 FT), 8 reb, 5 ast, 1 TO, -17</p><p class="grade-card-analysis">The playmaking was there but the scoring touch was not. Rebounded well and kept looking for teammates, yet the overall impact felt muted against Boston’s length.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#8a6a1f;">C</div><div class="grade-card-body"><h3 class="grade-card-name">Jaylen Brown</h3><p class="grade-card-stats">26 min, 13 pts (4-9 FG, 1-4 3P, 4-6 FT), 5 reb, 2 ast, 4 TO, 2 stl, 1 blk, -27</p><p class="grade-card-analysis">Foul trouble limited his minutes and disrupted his rhythm from the start. Tried to stay aggressive but the turnovers and defensive issues piled up in a tough matchup against his former team.</p></div></article><div class="ad-slot-incontent ad-mid"><span class="ad-slot-label">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="4424456898" data-ad-layout="in-article" data-ad-format="fluid"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><h3 class="grades-subhead">Bench</h3><article class="grade-card"><div class="grade-pill" style="background:#3a6aa0;">B-</div><div class="grade-card-body"><h3 class="grade-card-name">Dean Wade</h3><p class="grade-card-stats">23 min, 8 pts (3-5 FG, 2-4 3P, 0-0 FT), 9 reb, 0 ast, 0 TO, -10</p><p class="grade-card-analysis">Quietly effective on the glass and did the little things. Grabbed rebounds and stayed solid in limited minutes without forcing the issue.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#356f4c;">A-</div><div class="grade-card-body"><h3 class="grade-card-name">Anfernee Simons</h3><p class="grade-card-stats">18 min, 17 pts (7-13 FG, 3-7 3P, 0-0 FT), 3 reb, 0 ast, 0 TO, -10</p><p class="grade-card-analysis">Came off the bench and provided real scoring punch. Hit shots with confidence and gave the second unit a spark that was otherwise missing. One of the few positives in a lopsided result.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#7a2828;">D</div><div class="grade-card-body"><h3 class="grade-card-name">Kentavious Caldwell-Pope</h3><p class="grade-card-stats">16 min, 0 pts (0-2 FG, 0-2 3P, 0-0 FT), 0 reb, 2 ast, 0 TO, 1 blk, -15</p><p class="grade-card-analysis">Quiet night with almost no scoring impact. The usual defensive presence was there in stretches but the overall contribution was minimal.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#8b2e2e;">D+</div><div class="grade-card-body"><h3 class="grade-card-name">Jabari Walker</h3><p class="grade-card-stats">15 min, 2 pts (1-3 FG, 0-1 3P, 0-0 FT), 4 reb, 0 ast, 1 TO, -5</p><p class="grade-card-analysis">Limited production in limited minutes. Could not find the same energy or rebounding impact that has shown up in other games.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#4a1a1a;">F</div><div class="grade-card-body"><h3 class="grade-card-name">Justin Edwards</h3><p class="grade-card-stats">6 min, 0 pts (0-0 FG, 0-0 3P, 0-0 FT), 0 reb, 0 ast, 1 TO, +2</p><p class="grade-card-analysis">Was not beneficial on the floor at all.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#4a4a4a;">INC</div><div class="grade-card-body"><h3 class="grade-card-name">Labaron Philon Jr.</h3><p class="grade-card-stats">6 min, 2 pts (0-1 FG, 0-0 3P, 2-2 FT), 1 reb, 3 ast, 1 TO, +2</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#4a4a4a;">INC</div><div class="grade-card-body"><h3 class="grade-card-name">Rayan Rupert</h3><p class="grade-card-stats">6 min, 0 pts (0-2 FG, 0-2 3P, 0-0 FT), 1 reb, 1 ast, 0 TO, 1 stl, +2</p></div></article></section><div class="ad-slot-incontent ad-bottom" id="ad-bottom-multiplex"><span class="ad-slot-label">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-8046070602394287" data-ad-slot="2938491544"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<a href="/" class="article-back"><span aria-hidden="true">←</span> Sixers Hoops</a><header class="article-header"><span class="article-tag" style="--tag-color:#1e7d46">Player Grades</span><h1 class="article-title">Sixers Player Grades: Celtics Pull Away Late in Philly, 101-123</h1><div class="article-meta"><span class="meta-author">SixersHoops</span><span class="meta-sep" aria-hidden="true"></span><time>November 10, 2026</time></div></header><section class="grades-section"><h2 class="grades-heading">Player Grades</h2><h3 class="grades-subhead">Starters</h3><article class="grade-card"><div class="grade-pill" style="background:#2a6b45;">A</div><div class="grade-card-body"><h3 class="grade-card-name">Tyrese Maxey</h3><p class="grade-card-stats">34 min, 24 pts (8-12 FG, 3-4 3P, 5-5 FT), 1 reb, 4 ast, 2 TO, -11</p><p class="grade-card-analysis">He was the one constant bright spot on a tough night. Scored efficiently, knocked down threes, and kept trying to push the pace even as the Celtics took control. Carried the offense when almost everyone else stalled.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#8a6a1f;">C+</div><div class="grade-card-body"><h3 class="grade-card-name">VJ Edgecombe</h3><p class="grade-card-stats">32 min, 8 pts (4-11 FG, 0-4 3P, 0-0 FT), 4 reb, 5 ast, 1 TO, 1 stl, 1 blk, -13</p><p class="grade-card-analysis">Competed hard and filled the stat sheet with assists and some defensive activity. The shot was not falling but the effort and playmaking stayed consistent.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#8a6a1f;">C+</div><div class="grade-card-body"><h3 class="grade-card-name">Joel Embiid</h3><p class="grade-card-stats">31 min, 16 pts (2-9 FG, 1-3 3P, 11-13 FT), 6 reb, 1 ast, 2 TO, -8</p><p class="grade-card-analysis">Lived at the free throw line and still finished with solid numbers, but the overall rhythm was off. The Celtics made life difficult inside and the usual dominance never fully arrived.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#3a6aa0;">B-</div><div class="grade-card-body"><h3 class="grade-card-name">LeBron James</h3><p class="grade-card-stats">29 min, 11 pts (4-12 FG, 1-6 3P, 2-2 FT), 8 reb, 5 ast, 1 TO, -17</p><p class="grade-card-analysis">The playmaking was there but the scoring touch was not. Rebounded well and kept looking for teammates, yet the overall impact felt muted against Boston’s length.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#8a6a1f;">C</div><div class="grade-card-body"><h3 class="grade-card-name">Jaylen Brown</h3><p class="grade-card-stats">26 min, 13 pts (4-9 FG, 1-4 3P, 4-6 FT), 5 reb, 2 ast, 4 TO, 2 stl, 1 blk, -27</p><p class="grade-card-analysis">Foul trouble limited his minutes and disrupted his rhythm from the start. Tried to stay aggressive but the turnovers and defensive issues piled up in a tough matchup against his former team.</p></div></article><div class="ad-slot-incontent ad-mid"><span class="ad-slot-label">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="4424456898" data-ad-layout="in-article" data-ad-format="fluid"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><h3 class="grades-subhead">Bench</h3><article class="grade-card"><div class="grade-pill" style="background:#3a6aa0;">B-</div><div class="grade-card-body"><h3 class="grade-card-name">Dean Wade</h3><p class="grade-card-stats">23 min, 8 pts (3-5 FG, 2-4 3P, 0-0 FT), 9 reb, 0 ast, 0 TO, -10</p><p class="grade-card-analysis">Quietly effective on the glass and did the little things. Grabbed rebounds and stayed solid in limited minutes without forcing the issue.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#356f4c;">A-</div><div class="grade-card-body"><h3 class="grade-card-name">Anfernee Simons</h3><p class="grade-card-stats">18 min, 17 pts (7-13 FG, 3-7 3P, 0-0 FT), 3 reb, 0 ast, 0 TO, -10</p><p class="grade-card-analysis">Came off the bench and provided real scoring punch. Hit shots with confidence and gave the second unit a spark that was otherwise missing. One of the few positives in a lopsided result.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#7a2828;">D</div><div class="grade-card-body"><h3 class="grade-card-name">Kentavious Caldwell-Pope</h3><p class="grade-card-stats">16 min, 0 pts (0-2 FG, 0-2 3P, 0-0 FT), 0 reb, 2 ast, 0 TO, 1 blk, -15</p><p class="grade-card-analysis">Quiet night with almost no scoring impact. The usual defensive presence was there in stretches but the overall contribution was minimal.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#8b2e2e;">D+</div><div class="grade-card-body"><h3 class="grade-card-name">Jabari Walker</h3><p class="grade-card-stats">15 min, 2 pts (1-3 FG, 0-1 3P, 0-0 FT), 4 reb, 0 ast, 1 TO, -5</p><p class="grade-card-analysis">Limited production in limited minutes. Could not find the same energy or rebounding impact that has shown up in other games.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#4a1a1a;">F</div><div class="grade-card-body"><h3 class="grade-card-name">Justin Edwards</h3><p class="grade-card-stats">6 min, 0 pts (0-0 FG, 0-0 3P, 0-0 FT), 0 reb, 0 ast, 1 TO, +2</p><p class="grade-card-analysis">Was not beneficial on the floor at all.</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#4a4a4a;">INC</div><div class="grade-card-body"><h3 class="grade-card-name">Labaron Philon Jr.</h3><p class="grade-card-stats">6 min, 2 pts (0-1 FG, 0-0 3P, 2-2 FT), 1 reb, 3 ast, 1 TO, +2</p></div></article><article class="grade-card"><div class="grade-pill" style="background:#4a4a4a;">INC</div><div class="grade-card-body"><h3 class="grade-card-name">Rayan Rupert</h3><p class="grade-card-stats">6 min, 0 pts (0-2 FG, 0-2 3P, 0-0 FT), 1 reb, 1 ast, 0 TO, 1 stl, +2</p></div></article></section><div class="ad-bottom-wrap" id="ad-bottom-multiplex"><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-8046070602394287" data-ad-slot="2938491544"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </div>
 
     <!-- Right vertical (desktop) -->
@@ -422,26 +414,21 @@
 <script src="/nav.js"></script>
 <script>
 (function () {
-  function pushPending() {
+  // Units already call push() inline. Only retry truly unfilled ones after library loads.
+  function retryUnfilled() {
     try {
-      window.adsbygoogle = window.adsbygoogle || [];
+      if (!window.adsbygoogle) return;
       document.querySelectorAll('ins.adsbygoogle').forEach(function (el) {
         if (el.getAttribute('data-adsbygoogle-status')) return;
-        // skip zero-size boxes (hidden rails on mobile)
         var r = el.getBoundingClientRect();
-        if (r.width < 2 && r.height < 2) return;
+        if (r.width < 2) return; // hidden (e.g. side rails on mobile)
         window.adsbygoogle.push({});
       });
     } catch (e) {}
   }
-  function run() {
-    pushPending();
-    setTimeout(pushPending, 600);
-    setTimeout(pushPending, 1800);
-    setTimeout(pushPending, 4000);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
-  else run();
+  // Wait for adsbygoogle.js; don't immediately double-push
+  setTimeout(retryUnfilled, 2000);
+  setTimeout(retryUnfilled, 5000);
 })();
 </script>
 

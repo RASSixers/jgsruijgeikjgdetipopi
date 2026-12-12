@@ -93,6 +93,19 @@ function formatDate(iso) {
   return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 }
 
+function adUnitHtml(slot, extraAttrs, extraClass) {
+  // Static HTML must include both the <ins> and an immediate push — no JS hydration required for ads.
+  const attrs = extraAttrs || 'data-ad-format="auto" data-full-width-responsive="true"';
+  const cls = extraClass ? ' ad-slot-incontent ' + extraClass : ' ad-slot-incontent';
+  return (
+    '<div class="' + cls.trim() + '">' +
+      '<span class="ad-slot-label">Advertisement</span>' +
+      '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="' + slot + '" ' + attrs + '></ins>' +
+      '<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>' +
+    '</div>'
+  );
+}
+
 function renderArticleBody(a) {
   const color = CATEGORY_COLORS[a.category] || '#006bb6';
   const date = formatDate(a.createdAt);
@@ -104,6 +117,9 @@ function renderArticleBody(a) {
   html += '<div class="article-meta"><span>Sixers Hoops Staff</span><span>&middot;</span><span>' + escapeHtml(date) + '</span></div>';
   if (a.excerpt) html += '<p class="article-excerpt">' + escapeHtml(a.excerpt) + '</p>';
   html += '</div>';
+
+  // Top in-content ad (same slot as dynamic article.html)
+  html += adUnitHtml('1541649393', 'data-ad-format="auto" data-full-width-responsive="true"', 'ad-top');
 
   if (a.intro) html += '<div class="article-body"><p>' + escapeHtml(a.intro) + '</p></div>';
   if (a.tweetUrl) html += tweetEmbedHtml(a.tweetUrl);
@@ -125,7 +141,14 @@ function renderArticleBody(a) {
     html += '</div>';
   }
 
+  // Mid in-article ad (same slot as dynamic article.html)
+  html += adUnitHtml('4424456898', 'data-ad-layout="in-article" data-ad-format="fluid"', 'ad-mid');
+
   if (a.closing) html += '<div class="article-closing">' + escapeHtml(a.closing) + '</div>';
+
+  // Bottom multiplex (same slot as dynamic article.html)
+  html += adUnitHtml('2938491544', 'data-ad-format="autorelaxed"', 'ad-bottom');
+
   return html;
 }
 
@@ -187,6 +210,11 @@ function renderPage(a) {
   .grade-card-analysis{font-size:0.92rem;line-height:1.55;color:var(--ink);margin:0;}
   .grade-card-tweet{margin-top:0.85rem;}
   .article-closing{font-size:1.05rem;line-height:1.75;color:var(--ink);margin-top:2rem;padding-top:1.75rem;border-top:1px solid var(--border-light);white-space:pre-wrap;}
+  .ad-slot-incontent{display:flex;flex-direction:column;align-items:center;margin:1.75rem 0 2rem;padding:0.5rem 0;min-height:280px;}
+  .ad-slot-incontent .ad-slot-label{font-size:0.6rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--mid);margin-bottom:0.45rem;}
+  .ad-slot-incontent ins{display:block;width:100%;max-width:680px;min-height:250px;}
+  .ad-slot-incontent.ad-bottom{min-height:320px;}
+  .ad-slot-incontent.ad-bottom ins{min-height:280px;}
   @media (max-width:600px){.article-wrap{padding:1.75rem 1.1rem 3.5rem;}.grade-card{flex-direction:column;}}
 </style>
 </head>
@@ -197,6 +225,23 @@ ${renderArticleBody(a)}
   </div>
 </main>
 <script src="/nav.js"></script>
+<script>
+// Safety net: re-push any unfilled units if the inline scripts raced the library
+(function () {
+  function pushPending() {
+    try {
+      var slots = document.querySelectorAll('ins.adsbygoogle:not([data-adsbygoogle-status])');
+      if (!slots.length) return;
+      window.adsbygoogle = window.adsbygoogle || [];
+      slots.forEach(function () { window.adsbygoogle.push({}); });
+    } catch (e) {}
+  }
+  pushPending();
+  setTimeout(pushPending, 500);
+  setTimeout(pushPending, 1500);
+  setTimeout(pushPending, 3000);
+})();
+</script>
 ${needsTwitterWidget ? '<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>' : ''}
 </body>
 </html>

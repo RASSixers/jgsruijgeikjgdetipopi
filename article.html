@@ -137,6 +137,7 @@
     align-items: center;
     margin: 1.75rem 0 2rem;
     padding: 0.5rem 0;
+    min-height: 280px; /* reserve space so AdSense has room to fill + reduce CLS */
   }
   .ad-slot-incontent .ad-slot-label {
     font-size: 0.6rem;
@@ -150,7 +151,14 @@
     display: block;
     width: 100%;
     max-width: 680px;
-    min-height: 90px;
+    min-height: 250px; /* was 90px — too small, often prevented fill */
+  }
+  /* Multiplex / bottom units can be a bit taller */
+  .ad-slot-incontent.ad-bottom {
+    min-height: 320px;
+  }
+  .ad-slot-incontent.ad-bottom ins {
+    min-height: 280px;
   }
   .article-back {
     display: inline-flex;
@@ -575,6 +583,33 @@ function ensureAdsbygoogle() {
 }
 ensureAdsbygoogle();
 
+/** Push every unfilled AdSense unit on the page (side rails + in-content). Safe to call multiple times. */
+function pushAllAds() {
+  try {
+    ensureAdsbygoogle();
+    var slots = document.querySelectorAll('ins.adsbygoogle:not([data-adsbygoogle-status])');
+    if (!slots.length) return;
+    // adsbygoogle must exist as an array before we push
+    window.adsbygoogle = window.adsbygoogle || [];
+    slots.forEach(function () {
+      window.adsbygoogle.push({});
+    });
+  } catch (e) {}
+}
+
+// Ensure side-rail ads (static HTML) also get pushed even if their inline scripts raced the library
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function () {
+    pushAllAds();
+    setTimeout(pushAllAds, 500);
+    setTimeout(pushAllAds, 1500);
+  });
+} else {
+  pushAllAds();
+  setTimeout(pushAllAds, 500);
+  setTimeout(pushAllAds, 1500);
+}
+
 const NEWS_COLLECTION = 'editorial_articles';
 const CATEGORY_COLORS = {'Player Grades':'#1e7d46','Analysis':'#006BB6','Opinion':'#b06b00','Preview':'#ED174C','Recap':'#475569','News':'#0077cc'};
 const GRADE_COLORS = {'A+':'#1a6b3c','A':'#1e7d46','A-':'#2d8f56','B+':'#006BB6','B':'#0077cc','B-':'#2a85d0','C+':'#b06b00','C':'#c27800','D+':'#b83232','D':'#a02828','F':'#7a1a1a','INC':'#6b21a8'};
@@ -939,19 +974,13 @@ function renderArticle(a, more) {
 
   document.getElementById('article-root').innerHTML = html;
 
-  // Push AdSense units after they are in the DOM (innerHTML scripts do not execute)
-  function pushInContentAds() {
-    try {
-      ensureAdsbygoogle();
-      var adSlots = document.querySelectorAll('#article-root ins.adsbygoogle:not([data-adsbygoogle-status])');
-      adSlots.forEach(function () {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      });
-    } catch (e) {}
-  }
-  pushInContentAds();
-  setTimeout(pushInContentAds, 400);
-  setTimeout(pushInContentAds, 1200);
+  // Push AdSense units after they are in the DOM (innerHTML does not execute <script> tags).
+  // Call immediately + several retries so we catch the adsbygoogle.js load race.
+  pushAllAds();
+  setTimeout(pushAllAds, 300);
+  setTimeout(pushAllAds, 800);
+  setTimeout(pushAllAds, 1800);
+  setTimeout(pushAllAds, 3500);
 
   var gradeTweets = (allGrades || []).some(function (g) { return g && g.tweetUrl; });
   var needsWidgets = !!(a.tweetUrl || (bodyParsed && bodyParsed.tweetUrls && bodyParsed.tweetUrls.length) || gradeTweets);

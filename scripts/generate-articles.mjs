@@ -211,9 +211,8 @@ function renderArticleBody(a) {
     html += '<aside class="bottom-line"><span class="bottom-line-label">Bottom line</span><p>' + escapeHtml(a.closing) + '</p></aside>';
   }
 
-  // Bottom multiplex — exact AdSense unit code
-  html += '<div class="ad-slot-incontent ad-bottom" id="ad-bottom-multiplex">' +
-    '<span class="ad-slot-label">Advertisement</span>' +
+  // Bottom multiplex — official AdSense snippet (only one push, no extra ins styles)
+  html += '<div class="ad-bottom-wrap" id="ad-bottom-multiplex">' +
     '<ins class="adsbygoogle"' +
     ' style="display:block"' +
     ' data-ad-format="autorelaxed"' +
@@ -265,7 +264,7 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
     --muted: #7a7a7a;
     --line: #d0d0d0;
     --line-soft: #e8e8e8;
-    --paper: #f7f5f0;
+    --paper: #ffffff;
     --surface: #ffffff;
     --sixers-blue: #003da5;
     --sixers-red: #c8102e;
@@ -274,7 +273,7 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    background: var(--paper);
+    background: #ffffff;
     color: var(--ink);
     font-family: "Times New Roman", Times, Georgia, serif;
     min-height: 100vh;
@@ -494,7 +493,7 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
     margin-bottom: 0.55rem;
   }
   .grade-card.grade-muted {
-    background: #f3f1ec;
+    background: #fafafa;
     opacity: 1;
   }
   .grade-pill {
@@ -530,14 +529,14 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
   }
   .grade-card-analysis {
     font-family: "Times New Roman", Times, Georgia, serif;
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 400;
-    font-style: italic;
-    line-height: 1.5;
-    color: #4a4a4a;
-    margin: 0.55rem 0 0;
-    padding: 0.55rem 0 0 0.75rem;
-    border-left: 2px solid var(--line);
+    font-style: normal;
+    line-height: 1.55;
+    color: #222222;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    border: none;
     white-space: pre-wrap;
   }
   .grade-card-tweet { margin-top: 0.65rem; }
@@ -567,16 +566,12 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
     white-space: pre-wrap;
   }
 
-  /* Ads — do not force size on <ins>; AdSense needs a free box, especially on mobile */
+  /* Ads */
   .ad-slot-incontent {
     display: block;
     margin: 1.5rem 0;
-    padding: 0.85rem 0;
+    padding: 0.75rem 0;
     width: 100%;
-    max-width: 100%;
-    border-top: 1px solid var(--line-soft);
-    border-bottom: 1px solid var(--line-soft);
-    background: transparent;
     text-align: center;
     overflow: visible;
   }
@@ -588,32 +583,28 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.45rem;
   }
   .ad-slot-incontent ins.adsbygoogle {
     display: block;
+  }
+  /* Multiplex: keep wrapper dumb so AdSense can size itself */
+  .ad-bottom-wrap {
+    display: block;
     width: 100%;
-    max-width: 100%;
+    margin: 2rem 0 1rem;
+    padding: 0;
+    clear: both;
+    overflow: visible;
   }
-  .ad-slot-incontent.ad-bottom {
-    margin-top: 2rem;
-    margin-bottom: 0.5rem;
-    min-height: 100px; /* reserve a little space without constraining the unit */
-  }
-  .ad-slot-incontent.ad-mid {
-    min-height: 90px;
+  .ad-bottom-wrap ins.adsbygoogle {
+    display: block;
   }
 
   @media (max-width: 640px) {
     .grade-card { padding: 0.85rem 0.8rem; gap: 0.7rem; }
     .grade-pill { min-width: 40px; height: 40px; font-size: 0.85rem; }
     .article-title { font-size: 1.55rem; }
-    .ad-slot-incontent {
-      margin-left: -0.1rem;
-      margin-right: -0.1rem;
-      width: calc(100% + 0.2rem);
-      max-width: none;
-    }
   }
 </style></style>
 </head>
@@ -656,26 +647,21 @@ ${renderArticleBody(a)}
 <script src="/nav.js"></script>
 <script>
 (function () {
-  function pushPending() {
+  // Units already call push() inline. Only retry truly unfilled ones after library loads.
+  function retryUnfilled() {
     try {
-      window.adsbygoogle = window.adsbygoogle || [];
+      if (!window.adsbygoogle) return;
       document.querySelectorAll('ins.adsbygoogle').forEach(function (el) {
         if (el.getAttribute('data-adsbygoogle-status')) return;
-        // skip zero-size boxes (hidden rails on mobile)
         var r = el.getBoundingClientRect();
-        if (r.width < 2 && r.height < 2) return;
+        if (r.width < 2) return; // hidden (e.g. side rails on mobile)
         window.adsbygoogle.push({});
       });
     } catch (e) {}
   }
-  function run() {
-    pushPending();
-    setTimeout(pushPending, 600);
-    setTimeout(pushPending, 1800);
-    setTimeout(pushPending, 4000);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
-  else run();
+  // Wait for adsbygoogle.js; don't immediately double-push
+  setTimeout(retryUnfilled, 2000);
+  setTimeout(retryUnfilled, 5000);
 })();
 </script>
 ${needsTwitterWidget ? '<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>' : ''}

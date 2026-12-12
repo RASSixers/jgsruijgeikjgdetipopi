@@ -743,9 +743,8 @@ function renderArticle(a, more) {
   }
 
   // Article Top Ad
-  html += '<div style="margin:1.75rem 0 2rem;text-align:center;">' +
+  html += '<div class="ad-slot ad-top" style="margin:1.75rem 0 2rem;text-align:center;min-height:90px;">' +
     '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="1541649393" data-ad-format="auto" data-full-width-responsive="true"></ins>' +
-    '<script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>' +
     '</div>';
 
   // Body: prefer intro, fall back to body/content for older docs
@@ -802,9 +801,8 @@ function renderArticle(a, more) {
   var grades = graded; // for tweet widget detection below
 
   // In-Article Ad
-  html += '<div style="margin:2.5rem 0;">' +
+  html += '<div class="ad-slot ad-mid" style="margin:2.5rem 0;min-height:100px;">' +
     '<ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-8046070602394287" data-ad-slot="4424456898"></ins>' +
-    '<script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>' +
     '</div>';
 
   if (a.closing) {
@@ -812,14 +810,22 @@ function renderArticle(a, more) {
   }
 
   // Article Bottom Multiplex
-  html += '<div style="margin:2.75rem 0 1.5rem;">' +
+  html += '<div class="ad-slot ad-bottom" style="margin:2.75rem 0 1.5rem;min-height:120px;">' +
     '<ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-8046070602394287" data-ad-slot="2938491544"></ins>' +
-    '<script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>' +
     '</div>';
 
   html += renderMore(more);
 
   document.getElementById('article-root').innerHTML = html;
+
+  // Push AdSense units after they are in the DOM (innerHTML scripts do not execute)
+  try {
+    ensureAdsbygoogle();
+    var adSlots = document.querySelectorAll('#article-root ins.adsbygoogle');
+    adSlots.forEach(function () {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    });
+  } catch (e) {}
 
   var gradeTweets = (allGrades || []).some(function (g) { return g && g.tweetUrl; });
   var needsWidgets = !!(a.tweetUrl || (bodyParsed && bodyParsed.tweetUrls && bodyParsed.tweetUrls.length) || gradeTweets);

@@ -880,7 +880,7 @@ function renderArticle(a, more) {
   let html = '<a href="/" class="article-back">← Back to Sixers Hoops</a>';
 
   html += '<div class="article-header">';
-  html += '<span class="article-tag" style="color:' + color + ';border:1px solid ' + color + '33;background:' + color + '14;">' + escapeHtml(a.category || 'News') + '</span>';
+  // Category tag ("Player Grades" red text) intentionally omitted
   html += '<h1 class="article-title">' + escapeHtml(a.title) + '</h1>';
   html += '<div class="article-meta">' +
     '<span>' + escapeHtml(author) + '</span>' +
@@ -1002,10 +1002,9 @@ function renderArticle(a, more) {
     html += '<aside class="bottom-line"><span class="bottom-line-label">Bottom Line</span><p>' + escapeHtml(a.closing) + '</p></aside>';
   }
 
-  // Article Bottom Multiplex
-  html += '<div class="ad-slot-incontent ad-bottom">' +
-    '<span class="ad-slot-label">Advertisement</span>' +
-    '<ins class="adsbygoogle" style="display:block;min-height:280px;width:100%" data-ad-format="autorelaxed" data-ad-client="ca-pub-8046070602394287" data-ad-slot="2938491544"></ins>' +
+  // Article Bottom Multiplex — official AdSense unit
+  html += '<div class="ad-slot-incontent ad-bottom" id="ad-bottom-multiplex">' +
+    '<ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-8046070602394287" data-ad-slot="2938491544"></ins>' +
     '</div>';
 
   html += renderMore(more);

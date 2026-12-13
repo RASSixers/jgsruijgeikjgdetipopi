@@ -120,13 +120,12 @@ function gradeCardHtml(g, muted) {
 }
 
 function renderArticleBody(a) {
-  const color = CATEGORY_COLORS[a.category] || '#006bb6';
   const date = formatDate(a.createdAt);
   const author = a.author || 'Sixers Hoops Staff';
 
   let html = '<a href="/" class="article-back"><span aria-hidden="true">←</span> Sixers Hoops</a>';
   html += '<header class="article-header">';
-  html += '<span class="article-tag" style="--tag-color:' + color + '">' + escapeHtml(a.category || 'News') + '</span>';
+  // Category tag ("Player Grades" red text) intentionally omitted
   html += '<h1 class="article-title">' + escapeHtml(a.title) + '</h1>';
   html += '<div class="article-meta"><span class="meta-author">' + escapeHtml(author) + '</span><span class="meta-sep" aria-hidden="true"></span><time>' + escapeHtml(date) + '</time></div>';
   if (a.excerpt) html += '<p class="article-excerpt">' + escapeHtml(a.excerpt) + '</p>';
@@ -211,8 +210,9 @@ function renderArticleBody(a) {
     html += '<aside class="bottom-line"><span class="bottom-line-label">Bottom line</span><p>' + escapeHtml(a.closing) + '</p></aside>';
   }
 
-  // Bottom multiplex — official AdSense snippet (only one push, no extra ins styles)
+  // Bottom multiplex — official AdSense snippet (exact unit the site is approved for)
   html += '<div class="ad-bottom-wrap" id="ad-bottom-multiplex">' +
+    '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8046070602394287" crossorigin="anonymous"></script>' +
     '<ins class="adsbygoogle"' +
     ' style="display:block"' +
     ' data-ad-format="autorelaxed"' +
@@ -364,16 +364,6 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
     margin: 0 0 1.5rem;
     padding-bottom: 1.25rem;
     border-bottom: 2px solid var(--ink);
-  }
-  .article-tag {
-    display: inline-block;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--sixers-red);
-    margin: 0 0 0.7rem;
   }
   .article-title {
     font-family: "Times New Roman", Times, Georgia, serif;
@@ -606,7 +596,7 @@ ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />` : '
     .grade-pill { min-width: 40px; height: 40px; font-size: 0.85rem; }
     .article-title { font-size: 1.55rem; }
   }
-</style></style>
+</style>
 </head>
 <body>
 <main class="article-page">

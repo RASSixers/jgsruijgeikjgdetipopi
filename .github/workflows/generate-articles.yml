@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '*/15 * * * *'   # every 15 minutes -- catches new/edited articles
   workflow_dispatch: {}       # lets you trigger it manually from the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/generate-articles.mjs'
+      - '.github/workflows/generate-articles.yml'
 
 permissions:
   contents: write

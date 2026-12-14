@@ -2559,6 +2559,11 @@ async function saveArticle(status) {
     }
     try { updatePreview(); } catch (e) {}
     if (status === 'published') {
+      // Kick GitHub Actions so the static page (new format) builds ASAP.
+      // Set a fine-scoped PAT once in the browser (stays in localStorage, not in the repo):
+      //   localStorage.setItem('SH_GITHUB_REGEN_TOKEN', 'ghp_xxxxxxxx')
+      // Token needs: repo scope (or public_repo) + permission to trigger workflows on this repo.
+      try { triggerStaticArticleRegen(); } catch (e) { console.warn('regen trigger', e); }
       clearEditor();
       switchTab('list');
     }
@@ -2571,6 +2576,34 @@ async function saveArticle(status) {
       btn.disabled = false;
     }
   }
+}
+
+/** Ask GitHub to regenerate static article pages (repository_dispatch). */
+function triggerStaticArticleRegen() {
+  var token = '';
+  try { token = localStorage.getItem('SH_GITHUB_REGEN_TOKEN') || ''; } catch (e) {}
+  if (!token) {
+    console.info('[SixersHoops] No SH_GITHUB_REGEN_TOKEN in localStorage — static pages will refresh on the next scheduled Action (every 5 min).');
+    return;
+  }
+  fetch('https://api.github.com/repos/RASSixers/jgsruijgeikjgdetipopi/dispatches', {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/vnd.github+json',
+      'Authorization': 'Bearer ' + token,
+      'X-GitHub-Api-Version': '2022-11-28',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ event_type: 'regenerate-articles' })
+  }).then(function (res) {
+    if (res.status === 204 || res.ok) {
+      toast('Static pages regenerating… (usually ~1 min)');
+    } else {
+      console.warn('[SixersHoops] Regen dispatch failed', res.status);
+    }
+  }).catch(function (err) {
+    console.warn('[SixersHoops] Regen dispatch error', err);
+  });
 }
 (function () {
   var pub = document.getElementById('publish-btn');

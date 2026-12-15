@@ -663,6 +663,71 @@
     .modal-body { padding: 1.4rem; }
     .wrap { padding: 1rem 1.25rem 3rem; }
   }
+
+  /* ─── ADS (match standings style) ─────────── */
+  .ad-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1.15rem auto;
+    padding: 1.15rem 1rem;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .ad-slot-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.45rem;
+    font-weight: 600;
+  }
+  .ad-slot ins {
+    display: block;
+    width: 100%;
+    max-width: 728px;
+    min-height: 90px;
+  }
+  .ad-slot-roster-bottom {
+    margin: 1.75rem auto 0.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+  .roster-rail {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .roster-rail-side {
+    display: none;
+  }
+  .roster-rail-side .ad-slot {
+    margin: 0;
+    padding: 0.75rem 0.35rem;
+    border: none;
+    background: transparent;
+    position: sticky;
+    top: 80px;
+  }
+  .roster-rail-side ins {
+    max-width: 160px;
+    min-height: 600px;
+    width: 160px;
+  }
+  @media (min-width: 1280px) {
+    .roster-rail {
+      grid-template-columns: 160px minmax(0, 1fr) 160px;
+      gap: 1rem;
+    }
+    .roster-rail-side { display: block; }
+    .wrap { max-width: 1400px; }
+  }
+
 </style>
 </head>
 <body>
@@ -683,45 +748,95 @@
 </header>
 
 <main class="wrap">
+  <div class="roster-rail">
+    <!-- Desktop left vertical -->
+    <aside class="roster-rail-side" aria-label="Advertisement">
+      <div class="ad-slot ad-slot-roster-leftvert">
+        <span class="ad-slot-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-8046070602394287"
+             data-ad-slot="3852860222"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </aside>
 
-  <div class="section-label">
-    <span>Active Roster</span>
-    <span class="line"></span>
-    <span class="count" id="rcount">–</span>
-  </div>
+    <div class="roster-rail-main">
+      <div class="section-label">
+        <span>Active Roster</span>
+        <span class="line"></span>
+        <span class="count" id="rcount">–</span>
+      </div>
 
-  <div class="toolbar">
-    <div class="search">
-      <i class="fas fa-search"></i>
-      <input id="q" type="text" placeholder="Search players, college, position…" />
+      <div class="toolbar">
+        <div class="search">
+          <i class="fas fa-search"></i>
+          <input id="q" type="text" placeholder="Search players, college, position…" />
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="guards">Guards</button>
+          <button class="filter-btn" data-filter="forwards">Forwards</button>
+          <button class="filter-btn" data-filter="centers">Centers</button>
+          <button class="filter-btn" data-filter="two-way">Two-Way</button>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" style="display:none"><h3>No Players Found</h3><p>Try a different search or filter.</p></div>
+
+      <div id="twoWaySection" style="display:none">
+        <div class="section-label" style="margin-top:2.75rem">
+          <span>Two-Way</span>
+          <span class="line"></span>
+          <span class="count" id="twcount">–</span>
+        </div>
+        <div class="grid" id="gridTwoWay"></div>
+      </div>
+
+      <div class="section-label" style="margin-top:3rem">
+        <span>Front Office</span>
+        <span class="line"></span>
+        <span class="count">06</span>
+      </div>
+
+      <div class="fo-grid">
+        <div class="fo"><div class="av">JH</div><div class="info"><div class="nm">Josh Harris</div><div class="rl">Managing Partner</div></div></div>
+        <div class="fo"><div class="av">MG</div><div class="info"><div class="nm">Mike Gansey</div><div class="rl">President of Basketball Operations</div></div></div>
+        <div class="fo"><div class="av">NN</div><div class="info"><div class="nm">Nick Nurse</div><div class="rl">Head Coach</div></div></div>
+        <div class="fo"><div class="av">PD</div><div class="info"><div class="nm">Peter Dinwiddie</div><div class="rl">Chief Executive Officer</div></div></div>
+        <div class="fo"><div class="av">JN</div><div class="info"><div class="nm">Jameer Nelson</div><div class="rl">General Manager</div></div></div>
+        <div class="fo"><div class="av">RH</div><div class="info"><div class="nm">Rico Hines</div><div class="rl">Assistant Coach</div></div></div>
+      </div>
+
+      <!-- Bottom multiplex -->
+      <div class="ad-slot ad-slot-roster-bottom" aria-label="Advertisement">
+        <span class="ad-slot-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-format="autorelaxed"
+             data-ad-client="ca-pub-8046070602394287"
+             data-ad-slot="1388505105"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
     </div>
-    <div class="filters">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="guards">Guards</button>
-      <button class="filter-btn" data-filter="forwards">Forwards</button>
-      <button class="filter-btn" data-filter="centers">Centers</button>
-      <button class="filter-btn" data-filter="two-way">Two-Way</button>
-    </div>
+
+    <!-- Desktop right vertical -->
+    <aside class="roster-rail-side" aria-label="Advertisement">
+      <div class="ad-slot ad-slot-roster-rightvert">
+        <span class="ad-slot-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-8046070602394287"
+             data-ad-slot="6733853638"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </aside>
   </div>
-
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" style="display:none"><h3>No Players Found</h3><p>Try a different search or filter.</p></div>
-
-  <div class="section-label" style="margin-top:3rem">
-    <span>Front Office</span>
-    <span class="line"></span>
-    <span class="count">06</span>
-  </div>
-
-  <div class="fo-grid">
-    <div class="fo"><div class="av">JH</div><div class="info"><div class="nm">Josh Harris</div><div class="rl">Managing Partner</div></div></div>
-    <div class="fo"><div class="av">MG</div><div class="info"><div class="nm">Mike Gansey</div><div class="rl">President of Basketball Operations</div></div></div>
-    <div class="fo"><div class="av">NN</div><div class="info"><div class="nm">Nick Nurse</div><div class="rl">Head Coach</div></div></div>
-    <div class="fo"><div class="av">PD</div><div class="info"><div class="nm">Peter Dinwiddie</div><div class="rl">Chief Executive Officer</div></div></div>
-    <div class="fo"><div class="av">JN</div><div class="info"><div class="nm">Jameer Nelson</div><div class="rl">General Manager</div></div></div>
-    <div class="fo"><div class="av">RH</div><div class="info"><div class="nm">Rico Hines</div><div class="rl">Assistant Coach</div></div></div>
-  </div>
-
 </main>
 
 <div class="modal" id="modal">
@@ -765,7 +880,9 @@ const ROSTER_EXTRAS = {
   "Dean Wade": { salary: 9000000, awards: [], careerHighs:{points:25,rebounds:13,assists:7} },
   "Kentavious Caldwell-Pope": { salary: 2449421, awards: ["2× NBA Champion (2020, 2023)"], careerHighs:{points:43,rebounds:11,assists:8} },
   "Justin Edwards": { salary: 2411090, awards: [], careerHighs:{points:25,rebounds:7,assists:4} },
-  "Adem Bona": { salary: 2296271, awards: [], careerHighs:{points:17,rebounds:11,assists:2} }
+  "Adem Bona": { salary: 2296271, awards: [], careerHighs:{points:17,rebounds:11,assists:2} },
+  "Caleb Love": { salary: 1631126, isTwoWay: true, awards: [], careerHighs:{points:0,rebounds:0,assists:0} },
+  "Rayan Rupert": { salary: 1641712, isTwoWay: true, awards: [], careerHighs:{points:0,rebounds:0,assists:0} }
 };
 
 
@@ -938,7 +1055,7 @@ async function loadRosterFromEspn() {
     console.warn("ESPN roster failed", err);
     ROSTER = Object.keys(ROSTER_EXTRAS).map(name => {
       const e = ROSTER_EXTRAS[name];
-      return { name, id: name, pos: "—", cat: "forwards", jersey: "—", age: "—", ht: "—", wt: "—", college: "—", drafted: "—", exp: "—", salary: e.salary, awards: e.awards || [], careerHighs: e.careerHighs || {}, headshot: "", status: "active" };
+      return { name, id: name, pos: "—", cat: "forwards", jersey: "—", age: "—", ht: "—", wt: "—", college: "—", drafted: "—", exp: "—", salary: e.salary, awards: e.awards || [], careerHighs: e.careerHighs || {}, headshot: "", isTwoWay: !!e.isTwoWay, status: "active" };
     });
   }
 }
@@ -946,6 +1063,7 @@ async function loadRosterFromEspn() {
 
 function renderHero(){
   const total = ROSTER.length;
+  const standard = ROSTER.filter(p => !p.isTwoWay);
   const ages = ROSTER.map(p => Number(p.age)).filter(n => isFinite(n) && n > 0);
   const avgAge = ages.length ? (ages.reduce((a, b) => a + b, 0) / ages.length).toFixed(1) : "—";
   const heights = ROSTER.map(p => (p.heightInches != null ? Number(p.heightInches) : heightToInches(p.ht))).filter(n => isFinite(n) && n > 0);
@@ -953,7 +1071,7 @@ function renderHero(){
   $('#mPlayers').textContent = total;
   $('#mAge').textContent = avgAge;
   $('#mHt').textContent = avgHt;
-  $('#rcount').textContent = String(total).padStart(2, '0') + ' Players';
+  $('#rcount').textContent = String(standard.length).padStart(2, '0') + ' Players';
 }
 
 function cardHTML(p,i){
@@ -985,21 +1103,69 @@ function cardHTML(p,i){
     </div>`;
 }
 
+function matchesQuery(p){
+  if(!query) return true;
+  const q=query.toLowerCase();
+  return `${p.name} ${p.college} ${p.pos}`.toLowerCase().includes(q);
+}
+
 function render(){
-  const list=ROSTER.filter(p=>{
-    if(query){
-      const q=query.toLowerCase();
-      if(!`${p.name} ${p.college} ${p.pos}`.toLowerCase().includes(q)) return false;
-    }
+  const grid=$('#grid'), empty=$('#empty');
+  const twoWaySec=$('#twoWaySection');
+  const twoWayGrid=$('#gridTwoWay');
+  const twoWayCount=$('#twcount');
+
+  // Standard roster: never includes two-way when browsing All / position filters
+  let mainList=ROSTER.filter(p=>{
+    if(!matchesQuery(p)) return false;
+    if(filter==='two-way') return false;
+    if(p.isTwoWay) return false;
     if(filter==='all') return true;
-    if(filter==='two-way') return !!p.isTwoWay;
     return p.cat===filter;
   });
-  const grid=$('#grid'), empty=$('#empty');
-  if(!list.length){grid.style.display='none';empty.style.display='block';return;}
-  grid.style.display='grid';empty.style.display='none';
-  grid.innerHTML=list.map((p,i)=>cardHTML(p,ROSTER.indexOf(p))).join('');
-  $$('#grid .card').forEach(c=>c.addEventListener('click',()=>openModal(ROSTER[+c.dataset.i])));
+
+  // Two-way section
+  let twoWayList=ROSTER.filter(p=>{
+    if(!p.isTwoWay) return false;
+    if(!matchesQuery(p)) return false;
+    if(filter==='two-way' || filter==='all') return true;
+    // Position filters: still show two-way players who match that position in the section below
+    return p.cat===filter;
+  });
+
+  if(filter==='two-way'){
+    // Only show two-way block; hide main grid
+    mainList = [];
+  }
+
+  if(!mainList.length && !twoWayList.length){
+    grid.style.display='none';
+    empty.style.display='block';
+    if(twoWaySec) twoWaySec.style.display='none';
+    return;
+  }
+  empty.style.display='none';
+
+  if(mainList.length){
+    grid.style.display='grid';
+    grid.innerHTML=mainList.map(p=>cardHTML(p,ROSTER.indexOf(p))).join('');
+    $$('#grid .card').forEach(c=>c.addEventListener('click',()=>openModal(ROSTER[+c.dataset.i])));
+  } else {
+    grid.style.display='none';
+    grid.innerHTML='';
+  }
+
+  if(twoWaySec && twoWayGrid){
+    if(twoWayList.length){
+      twoWaySec.style.display='block';
+      if(twoWayCount) twoWayCount.textContent = String(twoWayList.length).padStart(2,'0');
+      twoWayGrid.innerHTML=twoWayList.map(p=>cardHTML(p,ROSTER.indexOf(p))).join('');
+      $$('#gridTwoWay .card').forEach(c=>c.addEventListener('click',()=>openModal(ROSTER[+c.dataset.i])));
+    } else {
+      twoWaySec.style.display='none';
+      twoWayGrid.innerHTML='';
+    }
+  }
 }
 
 function openModal(p){
@@ -1016,16 +1182,6 @@ function openModal(p){
     <div class="eyebrow">${p.cat.toUpperCase()}</div>
     <div class="nm">${p.name}</div>
     <div class="tags">${tags}</div>`;
-  const awardsHTML = p.awards && p.awards.length
-    ? `<ul class="awards">${p.awards.map(a=>`<li>${a}</li>`).join('')}</ul>`
-    : `<div class="no-awards">No major awards yet.</div>`;
-  const ch = (p.careerHighs && (p.careerHighs.points||p.careerHighs.rebounds||p.careerHighs.assists))
-    ? `<div class="sect"><div class="sect-title">Career Highs</div>
-        <div class="ch-grid">
-          <div class="ch"><span class="v">${p.careerHighs.points}</span><span class="k">Points</span></div>
-          <div class="ch"><span class="v">${p.careerHighs.rebounds}</span><span class="k">Rebounds</span></div>
-          <div class="ch"><span class="v">${p.careerHighs.assists}</span><span class="k">Assists</span></div>
-        </div></div>` : '';
   const salaryRow = p.salary != null
     ? `<div class="info-cell"><div class="k">2026-27 Salary</div><div class="v sm">${fmt$(p.salary)}</div></div>`
     : `<div class="info-cell"><div class="k">2026-27 Salary</div><div class="v sm">Two-Way</div></div>`;
@@ -1039,10 +1195,9 @@ function openModal(p){
         <div class="info-cell"><div class="k">Experience</div><div class="v sm">${p.exp}</div></div>
         <div class="info-cell"><div class="k">College</div><div class="v sm">${p.college}</div></div>
         <div class="info-cell"><div class="k">Drafted</div><div class="v sm">${p.drafted}</div></div>
+        ${salaryRow}
         </div>
-    </div>
-    ${ch}
-    <div class="sect"><div class="sect-title">Achievements</div>${awardsHTML}</div>`;
+    </div>`;
   $('#modal').classList.add('active');
   document.body.style.overflow='hidden';
 }

@@ -347,6 +347,77 @@
     .hero-stats-row{gap:1.2rem;}
     .s-table th:nth-child(1),.s-table td.rk{display:none;}
   }
+
+  /* ─── ADS (match standings/roster style) ─── */
+  .ad-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1.15rem auto;
+    padding: 1.15rem 1rem;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .ad-slot-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.45rem;
+    font-weight: 600;
+  }
+  .ad-slot ins {
+    display: block;
+    width: 100%;
+    max-width: 728px;
+    min-height: 90px;
+  }
+  .ad-slot-salary-mid { margin: 1.5rem auto 1.75rem; }
+  .ad-slot-salary-bottom {
+    margin: 1.75rem auto 0.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    width: 100%;
+    max-width: 100%;
+  }
+  .ad-slot-salary-bottom ins {
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: 280px;
+  }
+  .salary-rail {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .salary-rail-side { display: none; }
+  .salary-rail-side .ad-slot {
+    margin: 0;
+    padding: 0.75rem 0.35rem;
+    border: none;
+    background: transparent;
+    position: sticky;
+    top: 80px;
+  }
+  .salary-rail-side ins {
+    max-width: 160px;
+    min-height: 600px;
+    width: 160px;
+  }
+  @media (min-width: 1280px) {
+    .salary-rail {
+      grid-template-columns: 160px minmax(0, 1fr) 160px;
+      gap: 1rem;
+    }
+    .salary-rail-side { display: block; }
+    .wrap { max-width: 1400px; }
+  }
+
 </style>
 </head>
 <body>
@@ -360,80 +431,130 @@
 </header>
 
 <main class="wrap">
+  <div class="salary-rail">
+    <aside class="salary-rail-side" aria-label="Advertisement">
+      <div class="ad-slot ad-slot-salary-leftvert">
+        <span class="ad-slot-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-8046070602394287"
+             data-ad-slot="6043588499"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </aside>
 
-  <!-- ─── OFFICIAL NBA CAP NUMBERS ─── -->
-  <div class="section-label">
-    <span>Official 2026-27 NBA Cap Numbers</span>
-    <span class="line"></span>
-  </div>
-  <div class="metric-grid">
-    <div class="metric"><span class="k">Salary Cap</span><span class="v">$165,000,000</span></div>
-    <div class="metric"><span class="k">Luxury Tax</span><span class="v">$200,428,000</span></div>
-    <div class="metric"><span class="k">First Apron</span><span class="v">$209,015,000</span></div>
-    <div class="metric"><span class="k">Second Apron</span><span class="v">$221,686,000</span></div>
-  </div>
+    <div class="salary-rail-main">
+      <!-- ─── OFFICIAL NBA CAP NUMBERS ─── -->
+      <div class="section-label">
+        <span>Official 2026-27 NBA Cap Numbers</span>
+        <span class="line"></span>
+      </div>
+      <div class="metric-grid">
+        <div class="metric"><span class="k">Salary Cap</span><span class="v">$165,000,000</span></div>
+        <div class="metric"><span class="k">Luxury Tax</span><span class="v">$200,428,000</span></div>
+        <div class="metric"><span class="k">First Apron</span><span class="v">$209,015,000</span></div>
+        <div class="metric"><span class="k">Second Apron</span><span class="v">$221,686,000</span></div>
+      </div>
 
-  <!-- ─── SIXERS CAP SNAPSHOT ─── -->
-  <div class="section-label">
-    <span>Sixers Cap Snapshot</span>
-    <span class="line"></span>
-  </div>
-  <div class="metric-grid" id="payrollCard">
-    <div class="metric blue"><span class="k">Total Payroll</span><span class="v">$207,186,472</span></div>
-    <div class="metric neg"><span class="k">Luxury Tax Room</span><span class="v">-$6,758,472</span></div>
-    <div class="metric blue"><span class="k">Under First Apron</span><span class="v">$1,828,528</span></div>
-    <div class="metric blue"><span class="k">Under Second Apron</span><span class="v">$14,499,528</span></div>
-  </div>
+      <!-- ─── SIXERS CAP SNAPSHOT ─── -->
+      <div class="section-label">
+        <span>Sixers Cap Snapshot</span>
+        <span class="line"></span>
+      </div>
+      <div class="metric-grid" id="payrollCard">
+        <div class="metric blue"><span class="k">Total Payroll</span><span class="v">$207,186,472</span></div>
+        <div class="metric neg"><span class="k">Luxury Tax Room</span><span class="v">-$6,758,472</span></div>
+        <div class="metric blue"><span class="k">Under First Apron</span><span class="v">$1,828,528</span></div>
+        <div class="metric blue"><span class="k">Under Second Apron</span><span class="v">$14,499,528</span></div>
+      </div>
 
-  <!-- ─── TRADE EXCEPTIONS ─── -->
-  <div class="section-label">
-    <span>Active Trade Exceptions</span>
-    <span class="line"></span>
-    <span class="count">03</span>
-  </div>
-  <div class="tpe-grid" style="margin-bottom:2.5rem;">
-    <div class="tpe"><span class="k">Jared McCain TPE</span><span class="v">$4,221,360</span><span class="exp">Expires 2/4/27</span></div>
-    <div class="tpe"><span class="k">Eric Gordon TPE</span><span class="v">$2,296,274</span><span class="exp">Expires 2/4/27</span></div>
-    <div class="tpe"><span class="k">Johni Broome TPE</span><span class="v">$2,150,917</span><span class="exp">Expires 7/28/27</span></div>
-  </div>
+      <!-- ─── TRADE EXCEPTIONS ─── -->
+      <div class="section-label">
+        <span>Active Trade Exceptions</span>
+        <span class="line"></span>
+        <span class="count">03</span>
+      </div>
+      <div class="tpe-grid" style="margin-bottom:1rem;">
+        <div class="tpe"><span class="k">Jared McCain TPE</span><span class="v">$4,221,360</span><span class="exp">Expires 2/4/27</span></div>
+        <div class="tpe"><span class="k">Eric Gordon TPE</span><span class="v">$2,296,274</span><span class="exp">Expires 2/4/27</span></div>
+        <div class="tpe"><span class="k">Johni Broome TPE</span><span class="v">$2,150,917</span><span class="exp">Expires 7/28/27</span></div>
+      </div>
 
-  <!-- ─── PAYROLL BREAKDOWN ─── -->
-  <div class="share-btn-row">
-    <button id="shareImgBtn" class="share-img-btn">
-      <span>Share to Social Media</span>
-    </button>
-  </div>
-  <div class="section-label">
-    <span>Payroll Breakdown</span>
-    <span class="line"></span>
-    <span class="count" id="rosterCount">12 Players</span>
-  </div>
+      <!-- Mid in-content -->
+      <div class="ad-slot ad-slot-salary-mid" aria-label="Advertisement">
+        <span class="ad-slot-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-8046070602394287"
+             data-ad-slot="3772648371"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
 
-  <div class="season-tabs" role="tablist">
-    <button class="season-tab active" data-season="2026-27">2026-27</button>
-    <button class="season-tab" data-season="2027-28">2027-28</button>
-    <button class="season-tab" data-season="2028-29">2028-29</button>
-    <button class="season-tab" data-season="2029-30">2029-30</button>
-  </div>
+      <!-- ─── PAYROLL BREAKDOWN ─── -->
+      <div class="share-btn-row">
+        <button id="shareImgBtn" class="share-img-btn">
+          <span>Share to Social Media</span>
+        </button>
+      </div>
+      <div class="section-label">
+        <span>Payroll Breakdown</span>
+        <span class="line"></span>
+        <span class="count" id="rosterCount">12 Players</span>
+      </div>
 
+      <div class="season-tabs" role="tablist">
+        <button class="season-tab active" data-season="2026-27">2026-27</button>
+        <button class="season-tab" data-season="2027-28">2027-28</button>
+        <button class="season-tab" data-season="2028-29">2028-29</button>
+        <button class="season-tab" data-season="2029-30">2029-30</button>
+      </div>
 
-  <div class="toolbar">
-    <div class="search">
-      <i class="fas fa-search"></i>
-      <input id="q" type="text" placeholder="Search players…" />
+      <div class="toolbar">
+        <div class="search">
+          <i class="fas fa-search"></i>
+          <input id="q" type="text" placeholder="Search players…" />
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="guaranteed">Guaranteed</button>
+          <button class="filter-btn" data-filter="player-option">Player Option</button>
+          <button class="filter-btn" data-filter="team-option">Team Option</button>
+          <button class="filter-btn" data-filter="non-guaranteed">Non-Guaranteed</button>
+        </div>
+      </div>
+
+      <!-- season content slots -->
+      <div id="seasonHost"></div>
+
+      <!-- Bottom multiplex -->
+      <div class="ad-slot ad-slot-salary-bottom" aria-label="Advertisement">
+        <span class="ad-slot-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-format="autorelaxed"
+             data-ad-client="ca-pub-8046070602394287"
+             data-ad-slot="1146485030"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
     </div>
-    <div class="filters">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="guaranteed">Guaranteed</button>
-      <button class="filter-btn" data-filter="player-option">Player Option</button>
-      <button class="filter-btn" data-filter="team-option">Team Option</button>
-      <button class="filter-btn" data-filter="non-guaranteed">Non-Guaranteed</button>
-    </div>
+
+    <aside class="salary-rail-side" aria-label="Advertisement">
+      <div class="ad-slot ad-slot-salary-rightvert">
+        <span class="ad-slot-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-8046070602394287"
+             data-ad-slot="4838318032"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </aside>
   </div>
-
-  <!-- season content slots -->
-  <div id="seasonHost"></div>
-
 </main>
 
 <!-- ─── SHARE IMAGE MODAL ─── -->

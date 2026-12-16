@@ -253,6 +253,77 @@
  }
 
  .social-offscreen{position:fixed; left:-10000px; top:0; pointer-events:none;}
+
+ /* ─── ADS (match standings/roster style) ─── */
+ .ad-slot {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   margin: 1.15rem auto;
+   padding: 1.15rem 1rem;
+   max-width: 100%;
+   box-sizing: border-box;
+   background: var(--card-bg);
+   border-top: 1px solid var(--border-light);
+   border-bottom: 1px solid var(--border-light);
+ }
+ .ad-slot-label {
+   font-size: 0.62rem;
+   letter-spacing: 0.12em;
+   text-transform: uppercase;
+   color: var(--mid);
+   margin-bottom: 0.45rem;
+   font-weight: 600;
+ }
+ .ad-slot ins {
+   display: block;
+   width: 100%;
+   max-width: 728px;
+   min-height: 90px;
+ }
+ .ad-slot-picks-mid { margin: 1.5rem auto 1.75rem; }
+ .ad-slot-picks-bottom {
+   margin: 1.75rem auto 0.5rem;
+   padding-top: 1.5rem;
+   padding-bottom: 1.5rem;
+   width: 100%;
+   max-width: 100%;
+ }
+ .ad-slot-picks-bottom ins {
+   max-width: 100% !important;
+   width: 100% !important;
+   min-height: 280px;
+ }
+ .picks-rail {
+   display: grid;
+   grid-template-columns: 1fr;
+   gap: 1rem;
+   align-items: start;
+ }
+ .picks-rail-side { display: none; }
+ .picks-rail-side .ad-slot {
+   margin: 0;
+   padding: 0.75rem 0.35rem;
+   border: none;
+   background: transparent;
+   position: sticky;
+   top: 80px;
+ }
+ .picks-rail-side ins {
+   max-width: 160px;
+   min-height: 600px;
+   width: 160px;
+ }
+ @media (min-width: 1280px) {
+   .picks-rail {
+     grid-template-columns: 160px minmax(0, 1fr) 160px;
+     gap: 1rem;
+   }
+   .picks-rail-side { display: block; }
+   .wrap { max-width: 1400px; }
+ }
+
 </style>
 </head>
 <body>
@@ -266,61 +337,112 @@
 </header>
 
 <main class="wrap">
+ <div class="picks-rail">
+  <aside class="picks-rail-side" aria-label="Advertisement">
+   <div class="ad-slot ad-slot-picks-leftvert">
+    <span class="ad-slot-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-8046070602394287"
+         data-ad-slot="8958751203"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+   </div>
+  </aside>
 
- <div class="section-label"><span>Tradable Capital</span><span class="line"></span></div>
- <div class="metric-grid">
- <div class="metric blue"><span class="k">Tradable Firsts</span><span class="v">1</span></div>
- <div class="metric pos"><span class="k">Tradable Seconds</span><span class="v">11</span><span class="sub">+ 1 fake (DET 31-55 prot.)</span></div>
+  <div class="picks-rail-main">
+   <div class="section-label"><span>Tradable Capital</span><span class="line"></span></div>
+   <div class="metric-grid">
+    <div class="metric blue"><span class="k">Tradable Firsts</span><span class="v">1</span></div>
+    <div class="metric pos"><span class="k">Tradable Seconds</span><span class="v">11</span><span class="sub">+ 1 fake (DET 31-55 prot.)</span></div>
+   </div>
+
+   <div class="section-label"><span>Asset Intel</span><span class="line"></span></div>
+   <div class="note-grid">
+    <div class="note"><strong>The 2028 1st — Boston Swap Rights</strong><br>Boston holds swap rights on the better of Philadelphia's own and the LA Clippers' 2028 first-round picks. If Philly's own pick lands top-8 or the Clippers' pick lands top-16, Boston can swap in its own 2028 first (net of existing Spurs protections) for the better of the two. Otherwise, Boston simply keeps the Clippers' first outright and Philadelphia retains its own pick.</div>
+    <div class="note"><strong>The 2029 Swap</strong><br>The 2029 1st-round pick includes "Swap Best" rights with the LA Clippers, Top-3 Protected. The Sixers take the better of the two picks unless the Clippers land in the Top 3.</div>
+    <div class="note"><strong>The 2028 PHI 2nd — Encumbered</strong><br>Philadelphia's own 2028 2nd is ineligible to be traded (encumbered to Brooklyn from the James Harden trade). It conveys but cannot be moved.</div>
+    <div class="note"><strong>The 2028 DET 2nd — Fake Asset</strong><br>The Detroit 2nd is 31-55 protected, meaning it only conveys as picks 56-60. With only 5 slots to convey, it is a near-certain non-conveyor and a functionally fake asset.</div>
+    <div class="note"><strong>The 2031 1st — Sent to Boston</strong><br>Philadelphia's own 2031 first-rounder was traded to Boston outright, with no protections remaining.</div>
+   </div>
+
+   <!-- Mid in-content -->
+   <div class="ad-slot ad-slot-picks-mid" aria-label="Advertisement">
+    <span class="ad-slot-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-8046070602394287"
+         data-ad-slot="3510983408"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+   </div>
+
+   <div class="share-btn-row">
+    <button id="shareImgBtn" class="share-img-btn">
+     <i class="fas fa-camera"></i>
+     <span>Export Social Image</span>
+    </button>
+   </div>
+
+   <div class="section-label"><span>All Picks</span><span class="line"></span></div>
+
+   <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filter picks">
+     <button class="filter-btn active" data-filter="own">All Owned</button>
+     <button class="filter-btn" data-filter="swap">Swap</button>
+     <button class="filter-btn" data-filter="firsts">1st Round</button>
+     <button class="filter-btn" data-filter="seconds">2nd Round</button>
+     <button class="filter-btn" data-filter="all">All</button>
+    </div>
+   </div>
+
+   <div class="table-card">
+    <div style="overflow-x:auto;">
+     <table class="p-table" id="picksTable">
+      <thead>
+       <tr>
+        <th data-sort="year">Year</th>
+        <th data-sort="round">Round</th>
+        <th data-sort="type">Status</th>
+        <th data-sort="from">From / Owner</th>
+        <th data-sort="protection">Protection</th>
+        <th>Notes</th>
+       </tr>
+      </thead>
+      <tbody id="picksBody"></tbody>
+     </table>
+    </div>
+   </div>
+
+   <p class="footnote">† Boston holds swap rights on the better of Philadelphia's own and the LA Clippers' 2028 firsts (top-8/top-16 triggers; see Asset Intel). Philadelphia's own 2028 2nd is encumbered to Brooklyn (not tradable). The 2028 DET 2nd is 31-55 protected, conveys only as picks 56-60. The incoming 2028 (GSW/OKC/MIL) and 2030 (WAS/POR/PHO) second-round picks were traded to Boston. Philadelphia's own 2031 1st was traded to Boston outright. 2029 1st includes Swap Best rights vs. LAC (Top-3 Protected). 2032 2nd is the lesser of PHI/MEM.</p>
+
+   <!-- Bottom multiplex -->
+   <div class="ad-slot ad-slot-picks-bottom" aria-label="Advertisement">
+    <span class="ad-slot-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-format="autorelaxed"
+         data-ad-client="ca-pub-8046070602394287"
+         data-ad-slot="1080261182"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+   </div>
+  </div>
+
+  <aside class="picks-rail-side" aria-label="Advertisement">
+   <div class="ad-slot ad-slot-picks-rightvert">
+    <span class="ad-slot-label">Advertisement</span>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-8046070602394287"
+         data-ad-slot="4630504286"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+   </div>
+  </aside>
  </div>
-
- <div class="section-label"><span>Asset Intel</span><span class="line"></span></div>
- <div class="note-grid">
- <div class="note"><strong>The 2028 1st — Boston Swap Rights</strong><br>Boston holds swap rights on the better of Philadelphia's own and the LA Clippers' 2028 first-round picks. If Philly's own pick lands top-8 or the Clippers' pick lands top-16, Boston can swap in its own 2028 first (net of existing Spurs protections) for the better of the two. Otherwise, Boston simply keeps the Clippers' first outright and Philadelphia retains its own pick.</div>
- <div class="note"><strong>The 2029 Swap</strong><br>The 2029 1st-round pick includes "Swap Best" rights with the LA Clippers, Top-3 Protected. The Sixers take the better of the two picks unless the Clippers land in the Top 3.</div>
- <div class="note"><strong>The 2028 PHI 2nd — Encumbered</strong><br>Philadelphia's own 2028 2nd is ineligible to be traded (encumbered to Brooklyn from the James Harden trade). It conveys but cannot be moved.</div>
- <div class="note"><strong>The 2028 DET 2nd — Fake Asset</strong><br>The Detroit 2nd is 31-55 protected, meaning it only conveys as picks 56-60. With only 5 slots to convey, it is a near-certain non-conveyor and a functionally fake asset.</div>
- <div class="note"><strong>The 2031 1st — Sent to Boston</strong><br>Philadelphia's own 2031 first-rounder was traded to Boston outright, with no protections remaining.</div>
- </div>
-
- <div class="share-btn-row">
- <button id="shareImgBtn" class="share-img-btn">
- <i class="fas fa-camera"></i>
- <span>Export Social Image</span>
- </button>
- </div>
-
- <div class="section-label"><span>All Picks</span><span class="line"></span></div>
-
- <div class="toolbar">
- <div class="filters" role="group" aria-label="Filter picks">
- <button class="filter-btn active" data-filter="own">All Owned</button>
- <button class="filter-btn" data-filter="swap">Swap</button>
- <button class="filter-btn" data-filter="firsts">1st Round</button>
- <button class="filter-btn" data-filter="seconds">2nd Round</button>
- <button class="filter-btn" data-filter="all">All</button>
- </div>
- </div>
-
- <div class="table-card">
- <div style="overflow-x:auto;">
- <table class="p-table" id="picksTable">
- <thead>
- <tr>
- <th data-sort="year">Year</th>
- <th data-sort="round">Round</th>
- <th data-sort="type">Status</th>
- <th data-sort="from">From / Owner</th>
- <th data-sort="protection">Protection</th>
- <th>Notes</th>
- </tr>
- </thead>
- <tbody id="picksBody"></tbody>
- </table>
- </div>
- </div>
-
- <p class="footnote">† Boston holds swap rights on the better of Philadelphia's own and the LA Clippers' 2028 firsts (top-8/top-16 triggers; see Asset Intel). Philadelphia's own 2028 2nd is encumbered to Brooklyn (not tradable). The 2028 DET 2nd is 31-55 protected, conveys only as picks 56-60. The incoming 2028 (GSW/OKC/MIL) and 2030 (WAS/POR/PHO) second-round picks were traded to Boston. Philadelphia's own 2031 1st was traded to Boston outright. 2029 1st includes Swap Best rights vs. LAC (Top-3 Protected). 2032 2nd is the lesser of PHI/MEM.</p>
-
 </main>
 
 <div class="share-modal-overlay" id="shareModalOverlay">

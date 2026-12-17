@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Philadelphia 76ers Salary Cap & Payroll 2026-27 | Player Contracts</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico" />
-<meta name="description" content="Philadelphia 76ers 2026-27 salary cap tracker: $207.2M total payroll, luxury tax standing, active trade exceptions, and full player-by-player contracts for Embiid, Maxey, Brown, LeBron and more through 2029-30." />
+<meta name="description" content="Philadelphia 76ers 2026-27 salary cap tracker: $207.2M payroll, luxury tax and apron standing, trade exceptions, and full multi-year contracts." />
 <meta name="keywords" content="76ers salary cap, Philadelphia 76ers payroll, Sixers contracts, Embiid salary, Maxey contract, Sixers luxury tax, NBA salary cap 2026" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
 <link rel="canonical" href="https://sixershoops.com/salary" />
@@ -698,6 +698,174 @@
     .tpe { border-right: none; border-bottom: 1px solid var(--border); }
     .tpe:last-child { border-bottom: none; }
   }
+
+  /* Cap meter layout */
+  .cap-layout {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    margin-bottom: 0.35rem;
+  }
+  @media (max-width: 780px) {
+    .cap-layout { grid-template-columns: 1fr; }
+  }
+  .cap-meter-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1rem 1rem;
+    position: sticky;
+    top: 80px;
+  }
+  .cap-meter-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin: 0 0 0.85rem;
+  }
+  .cap-meter {
+    position: relative;
+    height: 280px;
+    margin: 0 auto 0.75rem;
+    max-width: 72px;
+  }
+  .cap-meter-track {
+    position: absolute;
+    inset: 0;
+    background: #eef2f7;
+    border-radius: 8px 8px 4px 4px;
+    overflow: hidden;
+  }
+  .cap-meter-fill {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    background: var(--blue);
+    border-radius: 0 0 4px 4px;
+    transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cap-meter-fill.over-tax {
+    background: linear-gradient(
+      to top,
+      var(--blue) 0%,
+      var(--blue) var(--tax-pct, 70%),
+      var(--red) var(--tax-pct, 70%),
+      var(--red) 100%
+    );
+  }
+  .cap-meter-line {
+    position: absolute;
+    left: -6px; right: -6px;
+    height: 0;
+    border-top: 1.5px solid var(--ink);
+    z-index: 2;
+  }
+  .cap-meter-line.tax { border-color: var(--red); }
+  .cap-meter-line.apron { border-color: #64748b; border-top-style: dashed; }
+  .cap-meter-labels {
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 0; bottom: 0;
+    width: 110px;
+    pointer-events: none;
+  }
+  .cap-meter-label {
+    position: absolute;
+    left: 0;
+    transform: translateY(-50%);
+    font-size: 0.68rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .cap-meter-label .name { display: block; color: var(--mid); font-weight: 500; }
+  .cap-meter-label .val {
+    display: block;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .cap-meter-label.tax .val { color: var(--red); }
+  .cap-meter-payroll {
+    position: absolute;
+    right: calc(100% + 8px);
+    transform: translateY(-50%);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .cap-meter-payroll .name {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--blue);
+  }
+  .cap-meter-payroll .val {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--blue);
+    font-variant-numeric: tabular-nums;
+  }
+  .cap-meter-note {
+    font-size: 0.7rem;
+    color: var(--mid-2);
+    line-height: 1.4;
+    margin: 0;
+    text-align: center;
+  }
+  .snapshot-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .status-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .status-badge.tax { background: rgba(237,23,76,0.1); color: var(--red); }
+  .status-badge.apron-ok { background: rgba(0,107,182,0.1); color: var(--blue); }
+  .status-badge.apron-warn { background: rgba(180,83,9,0.12); color: var(--amber); }
+
+  .snapshot-side .metric-grid {
+    grid-template-columns: repeat(2, 1fr);
+    border: none;
+    background: transparent;
+    gap: 0.55rem;
+  }
+  .snapshot-side .metric {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+  }
+  @media (min-width: 900px) {
+    .snapshot-side .metric-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .snapshot-side .metric {
+    border-radius: 10px;
+  }
+
+  .tax-bill-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+  @media (max-width: 720px) {
+    .cap-meter-card { position: static; }
+  }
+
   @media (max-width: 720px) {
     .wrap { padding: 1rem 1rem 2.5rem; }
     .pay-table thead th,
@@ -712,7 +880,7 @@
   <div class="hero-inner">
     <p class="page-kicker">Philadelphia 76ers · Cap sheet</p>
     <h1 class="page-h1">2026-27 Salary Cap & Player Payroll</h1>
-    <p class="page-lede">Team payroll, luxury-tax standing, trade exceptions, and contract guarantees for every player on the Sixers roster — updated for the 2026-27 league year with projections through 2029-30.</p>
+    <p class="page-lede">Team payroll, luxury-tax standing, trade exceptions, and contract guarantees for the Sixers roster — with projections through 2029-30.</p>
     <div class="page-meta">
       <span>Season <strong>2026-27</strong></span>
       <span>Total payroll <strong>$207.2M</strong></span>
@@ -734,15 +902,33 @@
     <div class="metric"><span class="k">Second Apron</span><span class="v">$221,686,000</span></div>
   </div>
 
-  <!-- Sixers Cap Snapshot -->
+  <!-- Cap Position + Meter -->
   <div class="section-label">
-    <span>Sixers Cap Snapshot</span>
+    <span>Cap Position</span>
   </div>
-  <div class="metric-grid" id="payrollCard">
-    <div class="metric blue"><span class="k">Total Payroll</span><span class="v">$207,186,472</span></div>
-    <div class="metric neg"><span class="k">Luxury Tax Room</span><span class="v">-$6,758,472</span></div>
-    <div class="metric blue"><span class="k">Under First Apron</span><span class="v">$1,828,528</span></div>
-    <div class="metric blue"><span class="k">Under Second Apron</span><span class="v">$14,499,528</span></div>
+  <div class="cap-layout">
+    <div class="cap-meter-card" id="capMeterCard">
+      <p class="cap-meter-title">Payroll vs. lines</p>
+      <div class="cap-meter" id="capMeter" aria-label="Salary cap meter">
+        <div class="cap-meter-track">
+          <div class="cap-meter-fill over-tax" id="capMeterFill"></div>
+        </div>
+      </div>
+      <p class="cap-meter-note">Red marks payroll above the luxury tax line. Scale starts near $160M so bar height shows position against the lines, not total payroll.</p>
+    </div>
+    <div class="snapshot-side">
+      <div class="status-badge-row" id="statusBadges"></div>
+      <div class="metric-grid" id="payrollCard">
+        <div class="metric blue"><span class="k">Total Payroll</span><span class="v">$207,186,472</span></div>
+        <div class="metric neg"><span class="k">Luxury Tax Room</span><span class="v">-$6,758,472</span></div>
+        <div class="metric blue"><span class="k">Under First Apron</span><span class="v">$1,828,528</span></div>
+        <div class="metric blue"><span class="k">Under Second Apron</span><span class="v">$14,499,528</span></div>
+      </div>
+      <div class="tax-bill-row">
+        <div class="metric"><span class="k">Est. Tax Bill</span><span class="v">$6,932,090</span></div>
+        <div class="metric"><span class="k">Combined Cost</span><span class="v">$214.1M</span></div>
+      </div>
+    </div>
   </div>
 
   <!-- Trade Exceptions -->
@@ -829,10 +1015,6 @@
       <p>Joel Embiid, Jaylen Brown, and Tyrese Maxey sit at the top of the payroll.</p>
     </details>
     <details>
-      <summary>Does LeBron James count fully against the Sixers cap?</summary>
-      <p>He’s listed at a veteran-minimum figure. Check his row in the table for the exact number and option status used here.</p>
-    </details>
-    <details>
       <summary>Where can I see future-year contracts?</summary>
       <p>Use the season tabs above the table for 2027-28, 2028-29, and 2029-30. Those views show remaining guarantees and options still on the books.</p>
     </details>
@@ -883,6 +1065,92 @@ const CAP = {
   '2028-29': 199650000,
   '2029-30': 219615000
 };
+
+const CAP_LINES = {
+  salaryCap: 165000000,
+  luxuryTax: 200428000,
+  firstApron: 209015000,
+  secondApron: 221686000
+};
+
+const PAYROLL_2026 = 207186472;
+
+const fmtM = (n) => '$' + (n / 1e6).toFixed(1) + 'M';
+
+function buildCapMeter() {
+  const scaleMin = 160000000;
+  const scaleMax = CAP_LINES.secondApron + 8000000;
+  const range = scaleMax - scaleMin;
+  const pct = (val) => Math.max(0, Math.min(100, ((val - scaleMin) / range) * 100));
+
+  const payrollPct = pct(PAYROLL_2026);
+  const taxPct = pct(CAP_LINES.luxuryTax);
+  const firstPct = pct(CAP_LINES.firstApron);
+  const secondPct = pct(CAP_LINES.secondApron);
+  const capPct = pct(CAP_LINES.salaryCap);
+
+  const fill = document.getElementById('capMeterFill');
+  const meter = document.getElementById('capMeter');
+  if (!fill || !meter) return;
+
+  fill.style.height = payrollPct + '%';
+  const taxWithinFill = Math.max(0, Math.min(100, (taxPct / payrollPct) * 100));
+  fill.style.setProperty('--tax-pct', taxWithinFill + '%');
+
+  meter.querySelectorAll('.cap-meter-line, .cap-meter-labels, .cap-meter-payroll').forEach(el => el.remove());
+
+  const lines = [
+    { val: CAP_LINES.salaryCap, pct: capPct, name: 'Salary cap', cls: '' },
+    { val: CAP_LINES.luxuryTax, pct: taxPct, name: 'Luxury tax', cls: 'tax' },
+    { val: CAP_LINES.firstApron, pct: firstPct, name: 'First apron', cls: 'apron' },
+    { val: CAP_LINES.secondApron, pct: secondPct, name: 'Second apron', cls: 'apron' },
+  ];
+
+  lines.forEach(l => {
+    const line = document.createElement('div');
+    line.className = 'cap-meter-line ' + l.cls;
+    line.style.bottom = l.pct + '%';
+    meter.appendChild(line);
+  });
+
+  const labels = document.createElement('div');
+  labels.className = 'cap-meter-labels';
+  lines.forEach(l => {
+    const lab = document.createElement('div');
+    lab.className = 'cap-meter-label' + (l.cls ? ' ' + l.cls : '');
+    lab.style.bottom = l.pct + '%';
+    lab.innerHTML = '<span class="name">' + l.name + '</span><span class="val">' + fmtM(l.val) + '</span>';
+    labels.appendChild(lab);
+  });
+  meter.appendChild(labels);
+
+  const payrollLab = document.createElement('div');
+  payrollLab.className = 'cap-meter-payroll';
+  payrollLab.style.bottom = payrollPct + '%';
+  payrollLab.innerHTML = '<span class="name">Sixers payroll</span><span class="val">' + fmtM(PAYROLL_2026) + '</span>';
+  meter.appendChild(payrollLab);
+
+  const overTax = PAYROLL_2026 > CAP_LINES.luxuryTax;
+  const underFirst = PAYROLL_2026 < CAP_LINES.firstApron;
+  const underSecond = PAYROLL_2026 < CAP_LINES.secondApron;
+  const badges = document.getElementById('statusBadges');
+  if (badges) {
+    badges.innerHTML =
+      '<span class="status-badge ' + (overTax ? 'tax' : 'apron-ok') + '">' +
+        '<i class="fas fa-circle" style="font-size:0.45rem"></i> ' +
+        (overTax ? 'Over luxury tax' : 'Under luxury tax') +
+      '</span>' +
+      '<span class="status-badge ' + (underFirst ? 'apron-ok' : 'apron-warn') + '">' +
+        '<i class="fas fa-circle" style="font-size:0.45rem"></i> ' +
+        (underFirst ? 'Under 1st apron' : 'Over 1st apron') +
+      '</span>' +
+      '<span class="status-badge ' + (underSecond ? 'apron-ok' : 'apron-warn') + '">' +
+        '<i class="fas fa-circle" style="font-size:0.45rem"></i> ' +
+        (underSecond ? 'Under 2nd apron' : 'Over 2nd apron') +
+      '</span>';
+  }
+}
+
 
 const SEASONS = {
   '2026-27': {
@@ -1435,6 +1703,7 @@ if (shareBtn && shareOverlay) {
 function bootSalaryPage() {
   try {
     if (!document.getElementById('seasonHost')) return;
+    buildCapMeter();
     render();
   } catch (err) {
     console.error('salary render failed', err);

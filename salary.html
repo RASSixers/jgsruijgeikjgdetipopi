@@ -21,16 +21,16 @@
 <style>
 :root{--bg:#fff;--ink:#0b1220;--muted:#5b6577;--line:#e6ebf2;--soft:#f5f7fb;--blue:#006BB6;--red:#dc2626}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Lexend,system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Lexend,system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body{padding-top:64px}
-@media(max-width:480px){body{padding-top:60px}}
+
 .hero{border-bottom:1px solid var(--line);padding:2.75rem 1.25rem 2.1rem;text-align:center}
 .hero h1.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 .hero-top,.hero-bottom{margin:0;font-size:clamp(2.4rem,6vw,4rem);font-weight:700;letter-spacing:-.04em;line-height:.9}
 .hero-top{color:var(--ink)}.hero-bottom{color:var(--blue)}
 .hero-sub{margin:.85rem auto 0;max-width:32rem;color:var(--muted);font-size:.92rem}
 .updated{margin:.65rem 0 0;font-size:.78rem;color:#94a3b8;font-weight:500}
-.page{max-width:1040px;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.page{max-width:980px;margin:0 auto;padding:0 1.25rem 3rem;width:100%;box-sizing:border-box}
 .panel{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:1rem;box-shadow:0 1px 2px rgba(15,23,42,.04)}
 .panel-pad{padding:1.15rem 1.25rem}
 .panel-title{margin:0 0 .85rem;font-size:1.05rem;font-weight:700}
@@ -55,13 +55,17 @@ body{padding-top:64px}
 .meter-label b{display:block;color:var(--ink);font-weight:600;font-size:.72rem}
 .meter-label.over b{color:var(--red)}
 #taxEstimate{margin:.65rem 0 0;font-size:.82rem;color:var(--muted)}
-.tpe-list{padding:.15rem 0 .75rem}
-.tpe-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1.25rem;border-top:1px solid #eef2f7;font-size:.9rem;flex-wrap:nowrap;white-space:nowrap}
-.tpe-row:first-child{border-top:none}
-.tpe-row .name{font-weight:600;color:#0b1220;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis}
-.tpe-row .meta{display:flex;align-items:center;gap:1.25rem;flex-shrink:0;white-space:nowrap}
-.tpe-row .amt{font-variant-numeric:tabular-nums;font-weight:600;font-feature-settings:"tnum";color:#0b1220;font-size:.9rem}
-.tpe-row .exp{color:#64748b;font-size:.8rem;font-weight:500;min-width:5.5rem;text-align:right}
+.tpe-head{padding-bottom:.65rem}
+.tpe-sub{margin:.3rem 0 0;font-size:.82rem;color:#64748b;font-weight:500}
+.tpe-table-wrap{overflow-x:auto}
+.tpe-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tpe-table th{text-align:left;padding:.55rem 1.25rem;font-size:.65rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#64748b;background:#f8fafc;border-top:1px solid #eef2f7;border-bottom:1px solid #e2e8f0}
+.tpe-table th.num,.tpe-table td.num{text-align:right;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.tpe-table td{padding:.7rem 1.25rem;border-bottom:1px solid #f1f5f9;color:#0b1220;font-weight:500}
+.tpe-table td.num{font-weight:600}
+.tpe-table td.exp{color:#475569;font-weight:500}
+.tpe-table tr:last-child td{border-bottom:none}
+.tpe-table tbody tr:hover td{background:#fafbfc}
 .section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:.85rem}
 .section-head h2{margin:0;font-size:1.2rem}
 .section-head p{margin:.2rem 0 0;font-size:.85rem;color:var(--muted)}
@@ -95,12 +99,14 @@ table.data a{color:var(--ink);font-weight:600;text-decoration:none}
 table.data a:hover{color:var(--blue)}
 table.data .muted{color:#64748b;font-weight:500}
 table.data td.status{font-size:.84rem}
+table.data tr[data-status="summary"] td{font-weight:700;color:#0b1220}
+table.data tr[data-status="summary"] td.num{font-weight:700}
 table.data td.num.sal{font-weight:600;font-size:.9rem;letter-spacing:-.01em;color:#0b1220;font-feature-settings:"tnum";font-variant-numeric:tabular-nums}
 table.data .neg{color:#dc2626}
 table.data td.pos,table.data td.pct,table.data td.status{color:#0b1220;font-weight:500}
 table.data td.pct{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 table.data tr.total td{background:#f1f5f9!important;color:#0b1220!important;font-weight:700;border-top:1px solid #e2e8f0;font-size:.9rem}
-table.data tr.section td{background:#fafbfc!important;color:#475569;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding-top:.85rem;padding-bottom:.55rem}
+table.data tr.section td{background:#fafbfc!important;color:#0b1220;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding-top:.85rem;padding-bottom:.55rem}
 table.data tr.detail-row td{background:#f8fafc!important;padding:.65rem 1.2rem 1.05rem 3.6rem;border-bottom:1px solid #eef2f7;font-size:.84rem;color:#475569;line-height:1.55}
 table.data tr.detail-row td .contract-line{margin:0}
 .player-cell{display:flex;align-items:center;gap:.55rem;min-width:0}
@@ -114,7 +120,7 @@ table.data button.chev.open{background:#e0f2fe;color:var(--blue);transform:rotat
 table.data button.chev svg{width:12px;height:12px;display:block}
 table.data td{font-size:.9rem}
 table.data th{font-size:.62rem;letter-spacing:.07em}
-.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.compare-grid{display:flex;flex-direction:column;gap:1.25rem}
 
 .adv-wrap{border:1px solid #e6ebf2;border-radius:12px;overflow:hidden;background:#fff;margin-bottom:1rem}
 .adv-table{width:100%;border-collapse:collapse;font-size:.9rem}
@@ -158,29 +164,59 @@ table.data th{font-size:.62rem;letter-spacing:.07em}
 @media(max-width:800px){.compare-grid{grid-template-columns:1fr}.stats,.league{grid-template-columns:1fr 1fr}}
 .tpe-row{flex-wrap:wrap;gap:.35rem 1rem;padding:.75rem 1.1rem}.tpe-row .meta{width:100%;justify-content:space-between}.tpe-row .exp{text-align:left;min-width:0}}
 
-@media(max-width:720px){
-  .page{padding:0 .85rem 2.5rem}
-  .section-head{flex-direction:column;align-items:flex-start;gap:.65rem}
-  .tools{width:100%}
-  .tools .btn{flex:1;text-align:center}
-  .controls{gap:.4rem}
-  .controls input{min-width:0;flex:1 1 100%}
-  .tab{font-size:.8rem;padding:.45rem .7rem}
-  table.data{min-width:560px}
-  table.data th,table.data td{padding:.6rem .7rem}
-  .headshot{width:30px;height:30px}
-  .player-cell{gap:.4rem}
-  .tpe-row{padding:.75rem 1rem}
-}
-@media(max-width:520px){
-  .stats,.league{grid-template-columns:1fr}
-  .tpe-row{flex-wrap:nowrap;gap:.5rem 1rem;padding:.65rem 1rem;overflow-x:auto}
-  .tpe-row .meta{width:100%;justify-content:space-between}
-  .tpe-row .exp{text-align:left;min-width:0}
-  .hero{padding:2rem 1rem 1.6rem}
-  .hero-bottom{font-size:1.75rem}
-}
 
+
+
+
+@media (max-width: 900px) {
+  .compare-grid{flex-direction:column;gap:1.25rem}
+}
+@media (max-width: 720px) {
+  .page{padding:0 .75rem 2.5rem;max-width:100%}
+  .section-head{flex-direction:column;align-items:stretch;gap:.65rem}
+  .tools{width:100%;display:flex;gap:.4rem}
+  .tools .btn{flex:1 1 auto;text-align:center;padding:.5rem .6rem;font-size:.78rem}
+  .controls{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem}
+  .controls input{width:100%;min-width:0;flex:1 1 100%;box-sizing:border-box}
+  .chip{font-size:.72rem;padding:.4rem .65rem}
+  .tab{font-size:.78rem;padding:.45rem .65rem}
+  .tabs{gap:.3rem;flex-wrap:wrap}
+  .sticky-bar{top:0;padding:.5rem 0}
+  .table-wrap{border-radius:10px;margin-bottom:.85rem}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  table.data{min-width:520px;width:100%}
+  table.data th,table.data td{padding:.55rem .65rem;font-size:.82rem}
+  table.data th{font-size:.6rem}
+  .headshot{width:28px;height:28px}
+  .player-cell{gap:.35rem}
+  .player-cell .pname a,.player-cell .pname span.name-plain{font-size:.82rem}
+  .chev{width:20px;height:20px}
+  .chev svg{width:12px;height:12px}
+  .stats{grid-template-columns:1fr 1fr;gap:.5rem}
+  .league{grid-template-columns:1fr 1fr;gap:.5rem}
+  .panel-pad{padding:1rem}
+  .tpe-table th,.tpe-table td{padding:.55rem .85rem;font-size:.82rem}
+  .tpe-table th{font-size:.6rem}
+  .hero{padding:1.75rem .9rem 1.4rem}
+  .hero-bottom{font-size:1.6rem}
+  .hero-sub{font-size:.85rem}
+  .meter-labels{grid-template-columns:1fr 1fr;gap:.4rem}
+  .subpanel-title{font-size:.95rem;margin:.5rem 0 .65rem}
+  .faq details{font-size:.9rem}
+  .empty-slots{font-size:.8rem;padding:.6rem .85rem}
+}
+@media (max-width: 480px) {
+  .page{padding:0 .6rem 2rem}
+  .stats,.league{grid-template-columns:1fr}
+  .tools{flex-direction:column}
+  .tools .btn{width:100%}
+  table.data{min-width:480px}
+  table.data th,table.data td{padding:.5rem .55rem;font-size:.78rem}
+  .headshot{width:26px;height:26px}
+  .player-cell .pname a,.player-cell .pname span.name-plain{font-size:.78rem}
+  .tpe-table th,.tpe-table td{padding:.5rem .7rem;font-size:.78rem}
+  .meter-labels{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -219,11 +255,37 @@ table.data th{font-size:.62rem;letter-spacing:.07em}
   </section>
 
   <section class="panel" id="trade-exceptions">
-    <div class="panel-pad" style="padding-bottom:.15rem"><h2 class="panel-title" style="margin:0">Trade exceptions</h2></div>
-    <div class="tpe-list">
-      <div class="tpe-row"><span class="name">Jared McCain TPE</span><span class="meta"><span class="amt">$4,221,360</span><span class="exp">Exp. 2/4/27</span></span></div>
-      <div class="tpe-row"><span class="name">Eric Gordon TPE</span><span class="meta"><span class="amt">$2,296,274</span><span class="exp">Exp. 2/4/27</span></span></div>
-      <div class="tpe-row"><span class="name">Johni Broome TPE</span><span class="meta"><span class="amt">$2,150,917</span><span class="exp">Exp. 7/28/27</span></span></div>
+    <div class="panel-pad tpe-head">
+      <h2 class="panel-title" style="margin:0">Trade exceptions</h2>
+      <p class="tpe-sub">Remaining outgoing trade exceptions and expiration dates</p>
+    </div>
+    <div class="tpe-table-wrap">
+      <table class="tpe-table">
+        <thead>
+          <tr>
+            <th>Exception</th>
+            <th class="num">Amount</th>
+            <th class="num">Expires</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Jared McCain</td>
+            <td class="num">$4,221,360</td>
+            <td class="num exp">Feb 4, 2027</td>
+          </tr>
+          <tr>
+            <td>Eric Gordon</td>
+            <td class="num">$2,296,274</td>
+            <td class="num exp">Feb 4, 2027</td>
+          </tr>
+          <tr>
+            <td>Johni Broome</td>
+            <td class="num">$2,150,917</td>
+            <td class="num exp">Jul 28, 2027</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 

@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Philadelphia 76ers Salary Cap and Payroll 2026-27</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico" />
-<meta name="description" content="Philadelphia 76ers salary cap 2026-27: $207.2M payroll, luxury tax standing, apron room, trade exceptions, and full player contracts through 2029-30." />
+<meta name="description" content="Philadelphia 76ers salary cap 2026-27: $207.2M payroll, luxury tax standing, apron room, trade exceptions, and full player contracts through 2029-30. Compare any seasons." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://sixershoops.com/salary" />
 <meta property="og:title" content="Philadelphia 76ers Salary Cap and Payroll 2026-27" />
-<meta property="og:description" content="Sixers payroll breakdown, cap numbers, trade exceptions, and contracts through 2029-30." />
+<meta property="og:description" content="Sixers payroll breakdown, cap numbers, trade exceptions, and contracts through 2029-30. Compare seasons side by side." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://sixershoops.com/salary" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,74 +31,110 @@ body{padding-top:64px}
 .hero-sub{margin:.85rem auto 0;max-width:32rem;color:var(--muted);font-size:.92rem}
 .updated{margin:.65rem 0 0;font-size:.78rem;color:#94a3b8;font-weight:500}
 .page{max-width:1040px;margin:0 auto;padding:1.5rem 1.25rem 4rem}
-.panel{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:1rem;box-shadow:0 1px 2px rgba(15,23,42,.03),0 8px 24px rgba(15,23,42,.03)}
-.panel-pad{padding:1.25rem}
-.panel-title{margin:0 0 .9rem;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.5rem}
-.panel-title::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
-.stat{background:var(--soft);border:1px solid #e8eef5;border-radius:12px;padding:.95rem 1rem}
-.stat span{display:block;font-size:.64rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
-.stat strong{display:block;font-size:1.12rem;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.stat.blue strong{color:var(--blue)}.stat.red strong{color:var(--red)}
+.panel{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:1rem;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.panel-pad{padding:1.15rem 1.25rem}
+.panel-title{margin:0 0 .85rem;font-size:1.05rem;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+.stat{background:var(--soft);border-radius:12px;padding:.85rem 1rem}
+.stat span{display:block;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.25rem}
+.stat strong{font-size:1.15rem;font-weight:700;letter-spacing:-.02em}
+.stat.red strong{color:var(--red)}
+.league{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-top:1rem}
+.league>div{border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem}
+.league span{display:block;font-size:.7rem;color:var(--muted);font-weight:600;margin-bottom:.15rem}
+.league strong{font-size:.95rem}
 .meter-wrap{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
-.meter-head{display:flex;justify-content:space-between;gap:1rem;margin-bottom:.5rem;font-size:.8rem;color:var(--muted)}
+.meter-head{display:flex;justify-content:space-between;gap:1rem;margin-bottom:.55rem;font-size:.8rem;color:var(--muted)}
 .meter-head strong{color:var(--ink)}
-.meter{position:relative;height:14px;background:#eef2f7;border-radius:999px;overflow:hidden}
-.meter-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);border-radius:999px}
-.meter-marks{position:relative;height:18px;margin-top:.35rem}
-.meter-mark{position:absolute;top:0;transform:translateX(-50%);font-size:.65rem;color:#94a3b8;white-space:nowrap}
-.meter-mark::before{content:"";position:absolute;left:50%;top:-10px;width:1px;height:8px;background:#cbd5e1}
-.tax-est{margin-top:.75rem;font-size:.84rem;color:var(--muted)}
-.tax-est strong{color:var(--ink)}
-.league{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-top:1rem;padding:.85rem .9rem;background:#f8fafc;border:1px solid #e8eef5;border-radius:12px}
-.league span{display:block;font-size:.64rem;color:var(--muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
-.league strong{font-size:.88rem;font-weight:600;color:#334155;font-variant-numeric:tabular-nums}
-.list-row{display:grid;grid-template-columns:1fr auto auto;gap:.85rem;align-items:center;padding:.95rem 1.25rem;border-top:1px solid var(--line)}
-.list-row:first-of-type{border-top:none}.list-row:hover{background:#f8fafc}
-.list-row .name{font-weight:600}.list-row .amt{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;min-width:6.5rem}
-.list-row .exp{color:var(--muted);font-size:.78rem}
-.ad{margin:1.15rem 0;padding:1rem .5rem;text-align:center;background:#f3f6fa;border-radius:12px}
-.ad-label{display:block;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:.4rem;font-weight:600}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin:1.6rem 0 .85rem}
-.section-head h2{margin:0;font-size:1.2rem;font-weight:700;letter-spacing:-.025em}
-.section-head p{margin:.2rem 0 0;font-size:.84rem;color:var(--muted)}
-.tools{display:flex;flex-wrap:wrap;gap:.5rem}
-.btn{border:1px solid #dbe3ee;background:#fff;color:var(--ink);font:inherit;font-size:.78rem;font-weight:600;padding:.48rem .8rem;border-radius:10px;cursor:pointer}
-.btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.sticky-bar{position:sticky;top:64px;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);padding:.55rem 0 .35rem;margin:0 0 .65rem;border-bottom:1px solid transparent}
-.sticky-bar.is-stuck{border-bottom-color:var(--line)}
-.tabs{display:flex;flex-wrap:wrap;gap:.25rem;width:fit-content;max-width:100%;padding:.28rem;background:#eef2f7;border-radius:12px}
-.tab{border:none;background:transparent;color:var(--muted);font:inherit;font-size:.8rem;font-weight:600;padding:.48rem .9rem;border-radius:8px;cursor:pointer}
-.tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.meter{position:relative;height:12px;background:#eef2f7;border-radius:999px;overflow:visible}
+.meter-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);border-radius:999px;transition:width .35s ease}
+.meter-ticks{position:relative;height:0}
+.meter-tick{position:absolute;top:-2px;width:2px;height:16px;background:#94a3b8;transform:translateX(-50%);border-radius:1px}
+.meter-labels{display:flex;justify-content:space-between;margin-top:.85rem;gap:.35rem;flex-wrap:wrap}
+.meter-label{flex:1;min-width:4.5rem;text-align:center;font-size:.68rem;color:#64748b;line-height:1.3}
+.meter-label b{display:block;color:var(--ink);font-weight:600;font-size:.72rem}
+.meter-label.over b{color:var(--red)}
+#taxEstimate{margin:.65rem 0 0;font-size:.82rem;color:var(--muted)}
+.tpe-list{padding:.15rem 0 .75rem}
+.tpe-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1.25rem;border-top:1px solid #eef2f7;font-size:.9rem;flex-wrap:nowrap;white-space:nowrap}
+.tpe-row:first-child{border-top:none}
+.tpe-row .name{font-weight:600;color:#0b1220;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis}
+.tpe-row .meta{display:flex;align-items:center;gap:1.25rem;flex-shrink:0;white-space:nowrap}
+.tpe-row .amt{font-variant-numeric:tabular-nums;font-weight:600;font-feature-settings:"tnum";color:#0b1220;font-size:.9rem}
+.tpe-row .exp{color:#64748b;font-size:.8rem;font-weight:500;min-width:5.5rem;text-align:right}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:.85rem}
+.section-head h2{margin:0;font-size:1.2rem}
+.section-head p{margin:.2rem 0 0;font-size:.85rem;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.btn{border:1px solid #dbe3ee;background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;padding:.48rem .9rem;border-radius:8px;cursor:pointer}
+.btn:hover{background:#f8fafc}
+.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sticky-bar{position:sticky;top:0;z-index:40;background:#fff;padding:.6rem 0 .5rem;margin:0 0 .55rem;border-bottom:1px solid transparent}
+.sticky-bar.is-stuck{border-bottom-color:var(--line);box-shadow:0 6px 16px rgba(15,23,42,.08)}
+.tabs{display:flex;flex-wrap:wrap;gap:.35rem}
+.tab{border:none;background:#f1f5f9;color:#0b1220;font:inherit;font-size:.85rem;font-weight:600;padding:.5rem 1rem;border-radius:8px;cursor:pointer}
+.tab.active{background:#0b1220;color:#fff;box-shadow:none}
 .controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.55rem}
 .controls input{flex:1;min-width:160px;max-width:250px;border:1px solid #dbe3ee;border-radius:12px;padding:.62rem .9rem;font:inherit;font-size:.86rem}
 .chip{border:1px solid #dbe3ee;background:#fff;color:var(--muted);font:inherit;font-size:.74rem;font-weight:600;padding:.45rem .75rem;border-radius:999px;cursor:pointer}
 .chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
 .table-note{margin:0 0 .85rem;font-size:.8rem;color:#94a3b8}
-.table-wrap{border:1px solid #dbe3ee;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(15,23,42,.05);margin-bottom:1rem}
+.table-wrap{border:1px solid #e6ebf2;border-radius:12px;overflow:hidden;background:#fff;margin-bottom:1rem}
 .table-scroll{overflow-x:auto}
+#seasonHost{min-height:120px}
 table.data{width:100%;border-collapse:separate;border-spacing:0;min-width:680px}
-table.data th{text-align:left;padding:.95rem 1.2rem;font-size:.64rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;background:#0f172a;white-space:nowrap;cursor:pointer;user-select:none}
+table.data th{text-align:left;padding:.7rem 1rem;font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#475569;background:#f8fafc;border-bottom:1px solid #e2e8f0;white-space:nowrap;cursor:pointer;user-select:none}
 table.data th.num{text-align:right}
 table.data th .sort{opacity:.45;margin-left:.25rem;font-size:.7rem}
-table.data th.sorted .sort{opacity:1;color:#7dd3fc}
-table.data td{padding:1rem 1.2rem;border-bottom:1px solid #eef2f7;font-size:.92rem;vertical-align:middle}
+table.data th.sorted .sort{opacity:1;color:var(--blue)}
+table.data td{padding:.7rem 1rem;border-bottom:1px solid #eef2f7;font-size:.9rem;vertical-align:middle;color:#0b1220;line-height:1.35}
 table.data tr:last-child td{border-bottom:none}
-table.data tbody tr:nth-child(even) td{background:#fafbfd}
-table.data tbody tr:hover td{background:#eef6fc}
-table.data tbody tr.hi-cap td{background:#fff7ed}
-table.data tbody tr.hi-cap:hover td{background:#ffedd5}
+table.data tbody tr:hover td{background:#f8fafc}
 table.data .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 table.data a{color:var(--ink);font-weight:600;text-decoration:none}
 table.data a:hover{color:var(--blue)}
-table.data .muted{color:#94a3b8;font-weight:500}
-table.data td.num.sal{font-weight:700;font-size:.98rem;letter-spacing:-.015em;color:var(--ink)}
-table.data tr.total td{background:#0f172a!important;color:#fff!important;font-weight:700}
-table.data tr.section td{background:#f1f5f9!important;color:#475569;font-size:.75rem;font-weight:600}
-table.data button.linkish{border:none;background:none;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;padding:0;margin-left:.25rem}
+table.data .muted{color:#64748b;font-weight:500}
+table.data td.status{font-size:.84rem}
+table.data td.num.sal{font-weight:600;font-size:.9rem;letter-spacing:-.01em;color:#0b1220;font-feature-settings:"tnum";font-variant-numeric:tabular-nums}
+table.data .neg{color:#dc2626}
+table.data td.pos,table.data td.pct,table.data td.status{color:#0b1220;font-weight:500}
+table.data td.pct{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+table.data tr.total td{background:#f1f5f9!important;color:#0b1220!important;font-weight:700;border-top:1px solid #e2e8f0;font-size:.9rem}
+table.data tr.section td{background:#fafbfc!important;color:#475569;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding-top:.85rem;padding-bottom:.55rem}
+table.data tr.detail-row td{background:#f8fafc!important;padding:.65rem 1.2rem 1.05rem 3.6rem;border-bottom:1px solid #eef2f7;font-size:.84rem;color:#475569;line-height:1.55}
+table.data tr.detail-row td .contract-line{margin:0}
+.player-cell{display:flex;align-items:center;gap:.55rem;min-width:0}
+.player-cell img.headshot{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#e2e8f0;flex-shrink:0;border:1px solid #e2e8f0}
+.player-cell .pname{display:flex;align-items:center;gap:.35rem;min-width:0;flex-wrap:wrap}
+.player-cell .pname a,.player-cell .pname span.name-plain{font-weight:600;font-size:.9rem;letter-spacing:-.015em;color:#0b1220;text-decoration:none}
+.player-cell .pname a:hover{color:var(--blue)}
+table.data button.chev{border:none;background:#f1f5f9;color:#64748b;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex-shrink:0;transition:background .15s,color .15s,transform .15s}
+table.data button.chev:hover{background:#e2e8f0;color:var(--ink)}
+table.data button.chev.open{background:#e0f2fe;color:var(--blue);transform:rotate(90deg)}
+table.data button.chev svg{width:12px;height:12px;display:block}
+table.data td{font-size:.9rem}
+table.data th{font-size:.62rem;letter-spacing:.07em}
 .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+.adv-wrap{border:1px solid #e6ebf2;border-radius:12px;overflow:hidden;background:#fff;margin-bottom:1rem}
+.adv-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.adv-table th{text-align:left;padding:.7rem 1.1rem;font-size:.62rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748b;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+.adv-table th.num,.adv-table td.num{text-align:right;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.adv-table td{padding:.55rem 1.1rem;border-bottom:1px solid #f1f5f9;color:var(--ink)}
+.adv-table tr.sep td{border-bottom:none;padding-top:.35rem;padding-bottom:.15rem;background:#fff}
+.adv-table tr.summary td{background:#f8fafc;font-weight:600}
+.adv-table tr.total td{background:#f1f5f9;font-weight:700}
+.adv-table .neg{color:#dc2626}
+.adv-table .pos{color:#059669}
+.adv-table .hold{background:#fefce8}
+.adv-table .hold td{background:#fefce8}
+.adv-table .muted{color:#94a3b8;font-weight:500}
+.compare-picks{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.85rem;padding:.65rem .9rem;background:#f8fafc;border:1px solid #e6ebf2;border-radius:10px}
+.compare-picks{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.75rem}
+.compare-picks label{font-size:.8rem;font-weight:600;color:var(--muted)}
+.compare-picks select{border:1px solid #dbe3ee;border-radius:8px;padding:.4rem .65rem;font:inherit;font-size:.84rem;background:#fff}
 .subpanel-title{margin:1.1rem 0 .55rem;font-size:.85rem;font-weight:700}
-.empty-slots{border:1px dashed #dbe3ee;border-radius:12px;padding:.85rem 1rem;color:var(--muted);font-size:.88rem;margin-bottom:1rem;background:#fafbfc}
+.empty-slots{border:1px solid #eef2f7;border-radius:10px;padding:.7rem 1rem;color:#94a3b8;font-size:.84rem;margin-bottom:1rem;background:#fafbfc}
 .faq{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
 .faq h2{margin:0 0 .35rem;font-size:1.15rem}
 .faq-lead{margin:0 0 1rem;color:var(--muted);font-size:.9rem}
@@ -107,6 +143,9 @@ table.data button.linkish{border:none;background:none;color:var(--blue);font:inh
 .faq summary{font-weight:600;cursor:pointer;font-size:.92rem;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
 .faq p{margin:.5rem 0 0;color:var(--muted);font-size:.88rem;line-height:1.55}
+.faq-more-wrap{text-align:center;margin-top:.75rem}
+.faq-more-wrap .btn{min-width:10rem}
+.faq-batch[hidden]{display:none}
 .glossary{margin-top:2rem}
 .glossary h2{font-size:1.05rem;margin:0 0 .75rem}
 .glossary dl{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -114,14 +153,34 @@ table.data button.linkish{border:none;background:none;color:var(--blue);font:inh
 .glossary div:first-child{border-top:none}
 .glossary dt{font-weight:700;font-size:.9rem}
 .glossary dd{margin:.25rem 0 0;color:var(--muted);font-size:.86rem;line-height:1.5}
-.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:1rem;z-index:100}
-.modal-bg.open{display:flex}
-.modal{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:1.25rem;border:1px solid var(--line);box-shadow:0 20px 50px rgba(15,23,42,.2)}
-.modal h3{margin:0 0 .5rem;font-size:1.05rem}
-.modal p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.55}
-.modal .close{margin-top:1rem}
+.ad{margin:1.5rem 0;text-align:center}
+.ad-label{display:block;font-size:.65rem;color:#94a3b8;margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.06em}
 @media(max-width:800px){.compare-grid{grid-template-columns:1fr}.stats,.league{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.stats,.league{grid-template-columns:1fr}.list-row{grid-template-columns:1fr auto}.list-row .exp{grid-column:1/-1}}
+.tpe-row{flex-wrap:wrap;gap:.35rem 1rem;padding:.75rem 1.1rem}.tpe-row .meta{width:100%;justify-content:space-between}.tpe-row .exp{text-align:left;min-width:0}}
+
+@media(max-width:720px){
+  .page{padding:0 .85rem 2.5rem}
+  .section-head{flex-direction:column;align-items:flex-start;gap:.65rem}
+  .tools{width:100%}
+  .tools .btn{flex:1;text-align:center}
+  .controls{gap:.4rem}
+  .controls input{min-width:0;flex:1 1 100%}
+  .tab{font-size:.8rem;padding:.45rem .7rem}
+  table.data{min-width:560px}
+  table.data th,table.data td{padding:.6rem .7rem}
+  .headshot{width:30px;height:30px}
+  .player-cell{gap:.4rem}
+  .tpe-row{padding:.75rem 1rem}
+}
+@media(max-width:520px){
+  .stats,.league{grid-template-columns:1fr}
+  .tpe-row{flex-wrap:nowrap;gap:.5rem 1rem;padding:.65rem 1rem;overflow-x:auto}
+  .tpe-row .meta{width:100%;justify-content:space-between}
+  .tpe-row .exp{text-align:left;min-width:0}
+  .hero{padding:2rem 1rem 1.6rem}
+  .hero-bottom{font-size:1.75rem}
+}
+
 </style>
 </head>
 <body>
@@ -130,7 +189,7 @@ table.data button.linkish{border:none;background:none;color:var(--blue);font:inh
   <h1 class="vh">Philadelphia 76ers Salary Cap and Player Payroll 2026-27</h1>
   <p class="hero-top" aria-hidden="true">SIXERS</p>
   <p class="hero-bottom" aria-hidden="true">SALARY CAP</p>
-  <p class="hero-sub">2026-27 payroll, luxury tax standing, trade exceptions, and multi-year contracts.</p>
+  <p class="hero-sub">2026-27 payroll, luxury tax standing, trade exceptions, and multi-year contracts. Compare any seasons.</p>
   <p class="updated" id="lastUpdated">Updated —</p>
 </header>
 <main class="page">
@@ -138,15 +197,9 @@ table.data button.linkish{border:none;background:none;color:var(--blue);font:inh
     <h2 class="panel-title">Cap overview</h2>
     <div class="stats">
       <div class="stat"><span>Total payroll</span><strong id="kpiPayroll">—</strong></div>
-      <div class="stat red"><span>Luxury tax room</span><strong id="kpiTaxRoom">—</strong></div>
-      <div class="stat blue"><span>Under first apron</span><strong id="kpiApron1">—</strong></div>
-      <div class="stat blue"><span>Under second apron</span><strong id="kpiApron2">—</strong></div>
-    </div>
-    <div class="meter-wrap">
-      <div class="meter-head"><span>Payroll vs tax and aprons</span><strong id="meterLabel">—</strong></div>
-      <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
-      <div class="meter-marks" id="meterMarks"></div>
-      <p class="tax-est" id="taxEstimate"></p>
+      <div class="stat"><span>Tax room</span><strong id="kpiTaxRoom">—</strong></div>
+      <div class="stat"><span>1st apron room</span><strong id="kpiApron1">—</strong></div>
+      <div class="stat"><span>2nd apron room</span><strong id="kpiApron2">—</strong></div>
     </div>
     <div class="league">
       <div><span>Salary cap</span><strong>$165,000,000</strong></div>
@@ -154,13 +207,24 @@ table.data button.linkish{border:none;background:none;color:var(--blue);font:inh
       <div><span>First apron</span><strong>$209,015,000</strong></div>
       <div><span>Second apron</span><strong>$221,686,000</strong></div>
     </div>
+    <div class="meter-wrap">
+      <div class="meter-head"><span>Payroll vs tax and aprons</span><strong id="meterLabel">—</strong></div>
+      <div class="meter">
+        <div class="meter-fill" id="meterFill"></div>
+        <div class="meter-ticks" id="meterTicks"></div>
+      </div>
+      <div class="meter-labels" id="meterLabels"></div>
+      <p id="taxEstimate"></p>
+    </div>
   </section>
 
   <section class="panel" id="trade-exceptions">
-    <div class="panel-pad" style="padding-bottom:.35rem"><h2 class="panel-title" style="margin:0">Trade exceptions</h2></div>
-    <div class="list-row"><span class="name">Jared McCain TPE</span><span class="amt">$4,221,360</span><span class="exp">Expires 2/4/27</span></div>
-    <div class="list-row"><span class="name">Eric Gordon TPE</span><span class="amt">$2,296,274</span><span class="exp">Expires 2/4/27</span></div>
-    <div class="list-row"><span class="name">Johni Broome TPE</span><span class="amt">$2,150,917</span><span class="exp">Expires 7/28/27</span></div>
+    <div class="panel-pad" style="padding-bottom:.15rem"><h2 class="panel-title" style="margin:0">Trade exceptions</h2></div>
+    <div class="tpe-list">
+      <div class="tpe-row"><span class="name">Jared McCain TPE</span><span class="meta"><span class="amt">$4,221,360</span><span class="exp">Exp. 2/4/27</span></span></div>
+      <div class="tpe-row"><span class="name">Eric Gordon TPE</span><span class="meta"><span class="amt">$2,296,274</span><span class="exp">Exp. 2/4/27</span></span></div>
+      <div class="tpe-row"><span class="name">Johni Broome TPE</span><span class="meta"><span class="amt">$2,150,917</span><span class="exp">Exp. 7/28/27</span></span></div>
+    </div>
   </section>
 
   <div class="ad"><span class="ad-label">Advertisement</span>
@@ -174,10 +238,13 @@ table.data button.linkish{border:none;background:none;color:var(--blue);font:inh
         <h2>Payroll</h2>
         <p id="rosterCount">—</p>
       </div>
-      <div class="tools"><button type="button" class="btn" id="compareBtn">Compare 26-27 / 27-28</button></div>
+      <div class="tools">
+        <button type="button" class="btn" id="advancedBtn">Advanced</button>
+        <button type="button" class="btn" id="compareBtn">Compare seasons</button>
+      </div>
     </div>
     <div class="sticky-bar" id="stickyBar">
-      <div class="tabs" role="tablist">
+      <div class="tabs" role="tablist" id="seasonTabs">
         <button class="tab active" type="button" data-season="2026-27">2026-27</button>
         <button class="tab" type="button" data-season="2027-28">2027-28</button>
         <button class="tab" type="button" data-season="2028-29">2028-29</button>
@@ -192,36 +259,97 @@ table.data button.linkish{border:none;background:none;color:var(--blue);font:inh
       <button class="chip" type="button" data-filter="team-option">Team option</button>
       <button class="chip" type="button" data-filter="non-guaranteed">Non-guaranteed</button>
     </div>
-    <p class="table-note">Click headers to sort. 15%+ of cap rows are highlighted. Use info for contract notes.</p>
-    <div id="seasonHost"></div>
+<div id="seasonHost"></div>
+    <div id="advancedHost" hidden></div>
     <div id="compareHost" class="compare-grid" hidden></div>
   </section>
 
   <section class="glossary" id="glossary">
-    <h2>Glossary</h2>
+    <h2>Salary cap glossary</h2>
     <dl>
-      <div id="glossary-cap"><dt>Salary cap</dt><dd>League baseline for many contract and acquisition rules. Teams can exceed it in specific situations.</dd></div>
+      <div id="glossary-cap"><dt>Salary cap</dt><dd>League-wide limit on team payroll for a season. Soft cap with exceptions and acquisition rules. Teams can exceed it in specific situations.</dd></div>
       <div id="glossary-tax"><dt>Luxury tax</dt><dd>Higher threshold. Teams finishing over this line pay a tax based on how far over they are.</dd></div>
       <div id="glossary-apron"><dt>Apron</dt><dd>Harder spending lines above the tax. First and second apron status changes trade and signing flexibility.</dd></div>
       <div id="glossary-tpe"><dt>Trade exception (TPE)</dt><dd>Lets a team absorb incoming salary from a prior trade up to the remaining amount until expiration.</dd></div>
       <div id="glossary-bird"><dt>Bird rights</dt><dd>Tenure rules that can help a team re-sign its own free agent above the cap in ways other clubs cannot.</dd></div>
       <div id="glossary-ng"><dt>Non-guaranteed</dt><dd>Salary that may be waived or only partly protected depending on the contract schedule.</dd></div>
-      <div id="glossary-twoway"><dt>Two-way contract</dt><dd>Splits eligibility between the NBA club and G League affiliate, with different treatment from standard deals.</dd></div>
+      <div id="glossary-twoway"><dt>Two-way contract</dt><dd>Splits eligibility between the NBA club and G League affiliate. Cap hit is treated as $0 for standard payroll tracking on this page.</dd></div>
       <div id="glossary-dead"><dt>Dead money / stretch</dt><dd>Salary still counting after a waiver or release, sometimes spread over future seasons.</dd></div>
     </dl>
   </section>
 
   <section class="faq" id="faq">
     <h2>Sixers salary cap FAQ</h2>
-    <p class="faq-lead">These are questions Sixers fans have asked about Philadelphia payroll, the luxury tax, aprons, trade exceptions, and multi-year contracts. If you would like a question added, email <a href="mailto:info@sixershoops.com">info@sixershoops.com</a>.</p>
-    <details open><summary>What is the Sixers total payroll for 2026-27?</summary><p>See the <a href="#cap-overview">cap overview</a> and <a href="#payroll">payroll table</a>. Current total payroll on this tracker is about $207.2 million.</p></details>
-    <details><summary>Are the Sixers over the NBA luxury tax?</summary><p>Yes on current figures. The <a href="#cap-overview">apron meter</a> shows payroll versus the tax line and estimates a simplified first-time tax bill.</p></details>
-    <details><summary>What are the first and second aprons?</summary><p>Read the <a href="#glossary-apron">apron glossary entry</a>. Room under each apron is shown in the cap overview cards.</p></details>
-    <details><summary>What trade exceptions do the Sixers have?</summary><p>See the <a href="#trade-exceptions">trade exceptions</a> list. Definition: <a href="#glossary-tpe">TPE</a>.</p></details>
-    <details><summary>Where can I see future-year Sixers contracts?</summary><p>Use the season tabs in the <a href="#payroll">payroll section</a>, or turn on compare mode for 2026-27 vs 2027-28.</p></details>
-    <details><summary>What is a non-guaranteed contract?</summary><p><a href="#glossary-ng">Non-guaranteed</a> salary may be waived or only partly protected. Filter the table by Non-guaranteed to list them.</p></details>
-    <details><summary>Do two-way players show up separately?</summary><p>Yes. Two-way deals appear in their own section under the main table. See <a href="#glossary-twoway">two-way contract</a>.</p></details>
-    <details><summary>Is dead money included?</summary><p>When present in the data, dead money appears as its own section. Glossary: <a href="#glossary-dead">dead money / stretch</a>.</p></details>
+    <p class="faq-lead">Answers to common questions about the Philadelphia 76ers payroll, NBA salary cap, luxury tax, aprons, trade exceptions, free agency, and multi-year contracts. Email <a href="mailto:info@sixershoops.com">info@sixershoops.com</a> to suggest a question.</p>
+
+    <div class="faq-batch" data-batch="0">
+      <details open><summary>What is the Sixers total payroll for 2026-27?</summary><p>See the <a href="#cap-overview">cap overview</a> and <a href="#payroll">payroll table</a>. Current total payroll on this tracker is about $207.2 million for standard contracts.</p></details>
+      <details><summary>Are the Sixers over the NBA luxury tax?</summary><p>Yes on current figures. The <a href="#cap-overview">apron meter</a> shows payroll versus the tax line and estimates a simplified first-time tax bill.</p></details>
+      <details><summary>What are the first and second aprons?</summary><p>Read the <a href="#glossary-apron">apron glossary entry</a>. Room under each apron is shown in the cap overview cards. Crossing an apron restricts certain trades, signings, and mid-level exceptions.</p></details>
+      <details><summary>What trade exceptions do the Sixers have?</summary><p>See the <a href="#trade-exceptions">trade exceptions</a> list. Definition: <a href="#glossary-tpe">TPE</a>. Each exception has an expiration date and a remaining balance.</p></details>
+      <details><summary>Where can I see future-year Sixers contracts?</summary><p>Use the season tabs in the <a href="#payroll">payroll section</a>, or click Compare seasons for 2026-27 vs 2027-28 side by side.</p></details>
+      <details><summary>What is a non-guaranteed contract?</summary><p><a href="#glossary-ng">Non-guaranteed</a> salary may be waived or only partly protected. Filter the table by Non-guaranteed to list them.</p></details>
+      <details><summary>Do two-way players show up separately?</summary><p>Yes. Two-way deals appear in their own section under the main table with salary listed as $0. See <a href="#glossary-twoway">two-way contract</a>.</p></details>
+      <details><summary>Is dead money included?</summary><p>When present in the data, dead money appears as its own section. Glossary: <a href="#glossary-dead">dead money / stretch</a>.</p></details>
+      <details><summary>How is the NBA salary cap set each year?</summary><p>The salary cap is derived from projected basketball-related income (BRI). The league announces official figures each summer. This page uses projected 2026-27 figures for modeling.</p></details>
+      <details><summary>What is the difference between the luxury tax and the aprons?</summary><p>The luxury tax is a financial penalty line. The first and second aprons are harder soft-cap barriers that change what a team can do in trades and free agency.</p></details>
+    </div>
+
+    <div class="faq-batch" data-batch="1" hidden>
+      <details><summary>Can the Sixers use the mid-level exception?</summary><p>Availability of the taxpayer mid-level or room mid-level depends on tax and apron status. Check payroll vs tax and apron room in the <a href="#cap-overview">cap overview</a>.</p></details>
+      <details><summary>What happens if the Sixers go over the second apron?</summary><p>Second-apron teams face the strictest restrictions: limited trade flexibility, no aggregation of salaries in certain deals, and other hard rules until the team gets back under the line.</p></details>
+      <details><summary>How do player options and team options affect the cap?</summary><p>A player option lets the player decide whether to return; a team option lets the club decide. Until decided, the salary usually still counts on that season’s tab when listed.</p></details>
+      <details><summary>What is Bird rights and why does it matter for the Sixers?</summary><p><a href="#glossary-bird">Bird rights</a> allow a team to re-sign its own free agent above the salary cap using the Bird exception, often up to the max.</p></details>
+      <details><summary>How are trade exceptions created?</summary><p>When a team trades away more salary than it takes back (within the rules), it can receive a trade exception. The exception lasts one year from the trade date.</p></details>
+      <details><summary>Do two-way contracts count against the salary cap?</summary><p>Two-way contracts have a fixed, lower compensation structure and do not count the same way as standard NBA contracts. On this page they are listed separately with a $0 salary for standard payroll totals.</p></details>
+      <details><summary>What is the Sixers projected payroll for 2027-28?</summary><p>Open the 2027-28 tab or use Compare seasons. Only contracts still on the books appear; free-agent decisions will change the final number.</p></details>
+      <details><summary>How often is this salary cap page updated?</summary><p>Typically within 24–48 hours of official news, faster around the trade deadline and free agency. The Updated stamp at the top shows the last refresh.</p></details>
+      <details><summary>What does guaranteed vs non-guaranteed salary mean for waiving a player?</summary><p>Guaranteed money is owed (or becomes dead money if waived). Non-guaranteed money can often be waived without the full amount sticking, subject to the contract’s guarantee schedule.</p></details>
+      <details><summary>Can the Sixers stretch a contract?</summary><p>Under the stretch provision, certain waived salaries can be spread over multiple seasons (typically twice the remaining years plus one), creating multi-year dead money.</p></details>
+    </div>
+
+    <div class="faq-batch" data-batch="2" hidden>
+      <details><summary>What is the veteran minimum exception?</summary><p>Teams can sign veterans to the minimum salary using a minimum salary exception even when over the cap. The amount depends on years of service.</p></details>
+      <details><summary>How do I compare Sixers payroll across seasons?</summary><p>Click Compare seasons for a side-by-side view of 2026-27 and 2027-28, or use the season tabs one at a time.</p></details>
+      <details><summary>Why do some future years show fewer players?</summary><p>Only money already on the books appears. Free agents, unsigned picks, and declined options will not show until new contracts are signed.</p></details>
+      <details><summary>What is a cap hold?</summary><p>A cap hold is a placeholder amount that counts against the cap for a free agent the team still has rights to. Cap holds can be renounced to create room. Turn on Advanced in the payroll section to see listed holds.</p></details>
+      <details><summary>What is hard capping?</summary><p>A team becomes hard-capped at the first apron if it uses certain exceptions (for example the full mid-level or biannual in specific situations). Hard-capped teams cannot exceed the first apron for that season.</p></details>
+      <details><summary>How is luxury tax calculated for the Sixers?</summary><p>Tax is based on how far over the tax line the team finishes. Rates escalate in bands for first-time taxpayers; repeat offenders pay higher rates. This page shows a simplified first-time estimate.</p></details>
+      <details><summary>What is the difference between salary cap and luxury tax?</summary><p>The salary cap is the soft limit teams plan around; the luxury tax is a higher line that triggers payments when exceeded. Teams can be over the cap and still under the tax.</p></details>
+      <details><summary>Can the Sixers sign free agents while over the cap?</summary><p>Yes, using exceptions such as the mid-level, bi-annual, veteran minimum, or Bird rights for their own free agents, subject to apron rules.</p></details>
+      <details><summary>What is Early Bird and Non-Bird rights?</summary><p>Weaker forms of Bird rights that still allow a team to re-sign its own free agent above the cap, but with lower maximum raises and salary than full Bird.</p></details>
+      <details><summary>What is a bi-annual exception?</summary><p>An exception available every other year that lets teams sign a player above the cap for a limited amount and years. Using it can hard-cap a team at the first apron.</p></details>
+    </div>
+
+    <div class="faq-batch" data-batch="3" hidden>
+      <details><summary>What is the room mid-level exception?</summary><p>Teams with cap room get a larger mid-level exception than taxpayer teams. Amount and years are set in the CBA and change with the cap.</p></details>
+      <details><summary>What is the taxpayer mid-level exception?</summary><p>Teams over the tax line but under the first apron can use a smaller taxpayer mid-level. Teams above the first apron generally cannot use it.</p></details>
+      <details><summary>How do trade rules change above the aprons?</summary><p>Above the first and especially the second apron, teams face tighter matching rules, limits on taking back salary, and restrictions on aggregating contracts in trades.</p></details>
+      <details><summary>What is aggregation in NBA trades?</summary><p>Aggregation means combining multiple outgoing salaries to match one incoming salary. Second-apron teams are restricted from aggregating in many cases.</p></details>
+      <details><summary>Do the Sixers have full Bird rights on their stars?</summary><p>Core players on long-term deals typically carry full Bird rights for re-signing. Check individual contract notes via the arrow next to each name for structure details.</p></details>
+      <details><summary>What is a rookie-scale contract?</summary><p>First-round picks sign standardized rookie-scale deals with team options on the third and fourth years. Amounts are set by draft position and the CBA.</p></details>
+      <details><summary>When do team options have to be decided?</summary><p>Team options on rookie-scale deals are typically decided by late October of the prior year (for the following season). Exact dates are set in the CBA and contract.</p></details>
+      <details><summary>What is a player option vs a team option?</summary><p>Player option: the player chooses to return or become a free agent. Team option: the club chooses whether to keep the player at the option salary.</p></details>
+      <details><summary>How does a buyout affect the Sixers cap?</summary><p>A buyout can reduce the amount that sticks to the cap if the player agrees to less than the remaining guarantee. Partial guarantees and stretch provisions also matter.</p></details>
+      <details><summary>What is the Sixers tax apron situation right now?</summary><p>Use the <a href="#cap-overview">cap overview</a> meter and room cards for current payroll vs tax, first apron, and second apron. Advanced mode adds tax room and apron space rows in the table.</p></details>
+    </div>
+
+    <div class="faq-batch" data-batch="4" hidden>
+      <details><summary>Philadelphia 76ers salary cap 2026-27 — where is the full breakdown?</summary><p>This page is the Sixers salary cap tracker for 2026-27: payroll table, tax and apron room, trade exceptions, and multi-year contracts through 2029-30.</p></details>
+      <details><summary>Sixers luxury tax amount — how much will they pay?</summary><p>The estimated tax payment is shown in the cap overview and in Advanced table rows. It is a simplified first-time taxpayer model and can change with roster moves.</p></details>
+      <details><summary>Sixers trade exceptions 2026 — what are they worth?</summary><p>Current TPEs are listed under <a href="#trade-exceptions">Trade exceptions</a> with remaining balance and expiration date.</p></details>
+      <details><summary>Who is the highest-paid Sixers player?</summary><p>Sort the payroll table by Salary (default is highest first). Joel Embiid and Jaylen Brown are the top salaries on the current 2026-27 sheet.</p></details>
+      <details><summary>Sixers cap space — do they have any?</summary><p>With current payroll and holds, the team is over the cap. Cap space figures (including renouncing holds) appear when you turn on Advanced.</p></details>
+      <details><summary>Sixers free agency outlook and cap sheet</summary><p>Future-year tabs show only committed money. Empty slots and expiring deals shape free-agency flexibility; compare seasons to see the drop-off after 2026-27.</p></details>
+      <details><summary>What is the NBA second apron punishment?</summary><p>Second-apron teams face the harshest limits on trades, sign-and-trades, mid-level use, and cash. Staying under the second apron preserves flexibility.</p></details>
+      <details><summary>How does the Sixers payroll compare year over year?</summary><p>Click Compare seasons for 2026-27 vs 2027-28, or switch tabs to 2028-29 and 2029-30 to see committed salary decline as deals expire.</p></details>
+      <details><summary>Are Sixers two-way players on the salary cap sheet?</summary><p>Yes, in a separate two-way section with $0 listed for standard payroll tracking. They do not count like standard roster salaries.</p></details>
+      <details><summary>Where can I learn NBA salary cap rules for Sixers fans?</summary><p>Start with the glossary and FAQ on this page, then official CBA summaries. This tracker focuses on Philadelphia numbers and practical roster impact.</p></details>
+    </div>
+
+    <div class="faq-more-wrap">
+      <button type="button" class="btn" id="faqMoreBtn">Show more questions</button>
+    </div>
   </section>
 
   <div class="ad"><span class="ad-label">Advertisement</span>
@@ -230,38 +358,34 @@ table.data button.linkish{border:none;background:none;color:var(--blue);font:inh
   </div>
 </main>
 
-<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true">
-  <div class="modal">
-    <h3 id="modalTitle">Player</h3>
-    <p id="modalBody"></p>
-    <button type="button" class="btn close" id="modalClose">Close</button>
-  </div>
-</div>
 <script>
-
 const CAP = {
-  '2026-27':165000000, '2027-28':181500000, '2028-29':199650000, '2029-30':219615000
+  '2026-27': 165000000,
+  '2027-28': 181500000,
+  '2028-29': 199650000,
+  '2029-30': 219615000
 };
 const TAX = 200428000;
 const APRON1 = 209015000;
 const APRON2 = 221686000;
+
 const SEASONS = {
-  '2026-27':{
-    rows:[
-      {rk:1, name:'Joel Embiid', slug:'joel-embiid', pos:'C', salary:57985752, status:'guaranteed'},
-      {rk:2, name:'Jaylen Brown', slug:'jaylen-brown', pos:'SF', salary:57736350, status:'guaranteed'},
-      {rk:3, name:'Tyrese Maxey', slug:'tyrese-maxey', pos:'PG', salary:40770520, status:'guaranteed'},
-      {rk:4, name:'VJ Edgecombe', pos:'SG', salary:11663880, status:'guaranteed'},
-      {rk:5, name:'Dean Wade', pos:'PF', salary:9000000, status:'guaranteed'},
-      {rk:6, name:'Anfernee Simons', pos:'SG', salary:6000000, status:'guaranteed'},
-      {rk:7, name:'LeBron James', slug:'lebron-james', pos:'SF', salary:3876529, status:'guaranteed', note:'Signed via the Veteran Minimum Exception. Carries a player option for 2027-28 worth <strong>$4,070,355</strong>.'},
-      {rk:8, name:'Labaron Philon Jr.', pos:'PG', salary:3597120, status:'guaranteed'},
-      {rk:9, name:'Dominick Barlow', pos:'PF', salary:3415000, status:'guaranteed'},
-      {rk:10, name:'Ariel Hukporti', pos:'C', salary:3400000, status:'guaranteed'},
-      {rk:11, name:'Jabari Walker', pos:'PF', salary:2584539, status:'non-guaranteed'},
-      {rk:12, name:'Kentavious Caldwell-Pope', slug:'kentavious-caldwell-pope', pos:'SG', salary:2449421, status:'guaranteed', note:'Signed via a portion of the Minimum Salary Exception after a Grizzlies buyout.'},
-      {rk:13, name:'Justin Edwards', pos:'SG', salary:2411090, status:'guaranteed'},
-      {rk:14, name:'Adem Bona', pos:'C', salary:2296271, status:'guaranteed'},
+  '2026-27': {
+    rows: [
+      { rk: 1, name: 'Joel Embiid', slug: 'joel-embiid', pos: 'C', salary: 57985752, status: 'guaranteed' },
+      { rk: 2, name: 'Jaylen Brown', slug: 'jaylen-brown', pos: 'SF', salary: 57736350, status: 'guaranteed' },
+      { rk: 3, name: 'Tyrese Maxey', slug: 'tyrese-maxey', pos: 'PG', salary: 40770520, status: 'guaranteed' },
+      { rk: 4, name: 'VJ Edgecombe', pos: 'SG', salary: 11663880, status: 'guaranteed' },
+      { rk: 5, name: 'Dean Wade', pos: 'PF', salary: 9000000, status: 'guaranteed' },
+      { rk: 6, name: 'Anfernee Simons', pos: 'SG', salary: 6000000, status: 'guaranteed' },
+      { rk: 7, name: 'LeBron James', slug: 'lebron-james', pos: 'SF', salary: 3876529, status: 'guaranteed' },
+      { rk: 8, name: 'Labaron Philon Jr.', pos: 'PG', salary: 3597120, status: 'guaranteed' },
+      { rk: 9, name: 'Dominick Barlow', pos: 'PF', salary: 3415000, status: 'guaranteed' },
+      { rk: 10, name: 'Ariel Hukporti', pos: 'C', salary: 3400000, status: 'guaranteed' },
+      { rk: 11, name: 'Jabari Walker', pos: 'PF', salary: 2584539, status: 'non-guaranteed' },
+      { rk: 12, name: 'Kentavious Caldwell-Pope', slug: 'kentavious-caldwell-pope', pos: 'SG', salary: 2449421, status: 'guaranteed' },
+      { rk: 13, name: 'Justin Edwards', pos: 'SG', salary: 2411090, status: 'guaranteed' },
+      { rk: 14, name: 'Adem Bona', pos: 'C', salary: 2296271, status: 'guaranteed' }
     ],
     twoway: [
       { name: 'Rayan Rupert', pos: 'SG' },
@@ -269,46 +393,86 @@ const SEASONS = {
       { name: 'Tacko Fall', pos: 'C' }
     ]
   },
-  '2027-28':{
-    rows:[
-      {rk:1, name:'Joel Embiid', slug:'joel-embiid', pos:'C', salary:62548416, status:'guaranteed'},
-      {rk:2, name:'Tyrese Maxey', slug:'tyrese-maxey', pos:'PG', salary:43582280, status:'guaranteed'},
-      {rk:3, name:'VJ Edgecombe', pos:'SG', salary:12219840, status:'team-option'},
-      {rk:4, name:'Dean Wade', pos:'PF', salary:9450000, status:'guaranteed'},
-      {rk:5, name:'LeBron James', slug:'lebron-james', pos:'SF', salary:4070355, status:'player-option'},
-      {rk:6, name:'Justin Edwards', pos:'SG', salary:2616754, status:'team-option'},
-      {rk:7, name:'Adem Bona', pos:'C', salary:2486995, status:'team-option'},
+  '2027-28': {
+    rows: [
+      { rk: 1, name: 'Joel Embiid', slug: 'joel-embiid', pos: 'C', salary: 62548416, status: 'guaranteed' },
+      { rk: 2, name: 'Tyrese Maxey', slug: 'tyrese-maxey', pos: 'PG', salary: 43582280, status: 'guaranteed' },
+      { rk: 3, name: 'VJ Edgecombe', pos: 'SG', salary: 12219840, status: 'team-option' },
+      { rk: 4, name: 'Dean Wade', pos: 'PF', salary: 9450000, status: 'guaranteed' },
+      { rk: 5, name: 'LeBron James', slug: 'lebron-james', pos: 'SF', salary: 4070355, status: 'player-option' },
+      { rk: 6, name: 'Justin Edwards', pos: 'SG', salary: 2616754, status: 'team-option' },
+      { rk: 7, name: 'Adem Bona', pos: 'C', salary: 2486995, status: 'team-option' }
     ]
   },
-  '2028-29':{
-    rows:[
-      {rk:1, name:'Joel Embiid', slug:'joel-embiid', pos:'C', salary:67181632, status:'guaranteed'},
-      {rk:2, name:'Tyrese Maxey', slug:'tyrese-maxey', pos:'PG', salary:46394040, status:'guaranteed'},
-      {rk:3, name:'VJ Edgecombe', pos:'SG', salary:15445878, status:'team-option'},
-      {rk:4, name:'Dean Wade', pos:'PF', salary:9922500, status:'guaranteed'},
+  '2028-29': {
+    rows: [
+      { rk: 1, name: 'Joel Embiid', slug: 'joel-embiid', pos: 'C', salary: 67181632, status: 'guaranteed' },
+      { rk: 2, name: 'Tyrese Maxey', slug: 'tyrese-maxey', pos: 'PG', salary: 46394040, status: 'guaranteed' },
+      { rk: 3, name: 'VJ Edgecombe', pos: 'SG', salary: 15445878, status: 'team-option' },
+      { rk: 4, name: 'Dean Wade', pos: 'PF', salary: 9922500, status: 'guaranteed' }
     ]
   },
-  '2029-30':{
-    rows:[
-      {rk:1, name:'Dean Wade', pos:'PF', salary:10418625, status:'guaranteed'},
+  '2029-30': {
+    rows: [
+      { rk: 1, name: 'Dean Wade', pos: 'PF', salary: 10418625, status: 'guaranteed' }
     ]
-  },
+  }
 };
+
+
+const CAP_HOLDS = [
+  { name: 'Kyle Lowry', salary: 2449421 },
+  { name: 'MarJon Beauchamp', salary: 2185116 },
+  { name: 'Jeff Dowtin Jr.', salary: 2185116 },
+  { name: 'Jalen Hood-Schifino', salary: 2185116 },
+  { name: 'Tyrese Martin', salary: 2185116 }
+];
+
 const STATUS_LABEL = {
   guaranteed: 'Guaranteed',
   'player-option': 'Player Option',
   'team-option': 'Team Option',
   'non-guaranteed': 'Non-Guaranteed'
 };
+
+const PLAYER_IDS = {
+  'Joel Embiid': 203954,
+  'Jaylen Brown': 1627759,
+  'Tyrese Maxey': 1630178,
+  'VJ Edgecombe': 1642845,
+  'Dean Wade': 1629731,
+  'Anfernee Simons': 1629014,
+  'LeBron James': 2544,
+  'Labaron Philon Jr.': 1642889,
+  'Dominick Barlow': 1631230,
+  'Ariel Hukporti': 1630574,
+  'Jabari Walker': 1631133,
+  'Kentavious Caldwell-Pope': 203484,
+  'Justin Edwards': 1642348,
+  'Adem Bona': 1641737,
+  'Rayan Rupert': 1641712,
+  'Caleb Love': 1631126,
+  'Tacko Fall': 1629605
+};
+
 const CONTRACT_NOTES = {
-  'Joel Embiid': 'Top salary on the books. Primary multi-year cap driver.',
-  'Jaylen Brown': 'Large forward salary on current books.',
-  'Tyrese Maxey': 'Core guard contract with multi-year money still active.',
-  'VJ Edgecombe': 'Young wing on a team-control style deal.',
-  'Dean Wade': 'Veteran forward money that also appears in future tabs.',
-  'LeBron James': 'Veteran minimum style listing for 2026-27.',
-  'Kentavious Caldwell-Pope': 'Veteran wing salary on the current-year sheet.',
-  'Anfernee Simons': 'Guard salary listed on the 2026-27 books.'
+  'Joel Embiid': 'Signed a three year 193 million dollar max extension with the 76ers in September 2024',
+  'Jaylen Brown': 'Signed a five year 285 million dollar designated veteran extension with the Celtics in 2023',
+  'Tyrese Maxey': 'Signed a five year 204 million dollar max extension with the 76ers in July 2024',
+  'VJ Edgecombe': 'Signed a four year rookie scale contract with the 76ers in July 2025 after being drafted third overall',
+  'Dean Wade': 'Signed a four year 38.7 million dollar contract with the 76ers in July 2026',
+  'Anfernee Simons': 'Signed a two year 12.3 million dollar contract with the 76ers in July 2026',
+  'LeBron James': 'Signed a two year 7.9 million dollar veteran minimum contract with the 76ers in July 2026',
+  'Labaron Philon Jr.': 'Signed a four year rookie scale contract with the 76ers in July 2026 after being drafted 22nd overall',
+  'Dominick Barlow': 'Signed a two year standard contract with the 76ers in February 2026 after converting from a two way deal',
+  'Ariel Hukporti': 'Signed a one year 3.4 million dollar contract with the 76ers in July 2026',
+  'Jabari Walker': 'Signed a two year minimum contract with the 76ers in February 2026 after converting from a two way deal',
+  'Kentavious Caldwell-Pope': 'Signed a one year veteran minimum contract with the 76ers in August 2026',
+  'Justin Edwards': 'Signed a three year 7.08 million dollar contract with the 76ers in July 2025',
+  'Adem Bona': 'Signed a three year second round rookie contract with the 76ers in 2024',
+  'Caleb Love': 'Signed a two way contract with the 76ers in July 2026',
+  'Rayan Rupert': 'Signed a two way contract with the 76ers in July 2026',
+  'Tacko Fall': 'Signed a two way contract with the 76ers in October 2026'
 };
 
 const fmt = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US');
@@ -320,6 +484,9 @@ let query = '';
 let sortKey = 'salary';
 let sortDir = 'desc';
 let compareOn = false;
+let advancedOn = false;
+let openNotes = new Set();
+let faqBatch = 0;
 
 function estimateTax(over) {
   if (over <= 0) return 0;
@@ -346,29 +513,46 @@ function setUpdated() {
 }
 
 function renderMeter(payroll) {
-  const max = APRON2 * 1.02;
+  const max = APRON2 * 1.05;
   const fill = document.getElementById('meterFill');
   if (fill) fill.style.width = Math.min(100, (payroll / max) * 100) + '%';
   const label = document.getElementById('meterLabel');
   if (label) label.textContent = fmtM(payroll) + ' payroll';
-  const marks = document.getElementById('meterMarks');
-  if (marks) {
-    marks.innerHTML = [
-      ['Cap', 165000000], ['Tax', TAX], ['A1', APRON1], ['A2', APRON2]
-    ].map(([name, val]) => {
-      const left = Math.min(100, (val / max) * 100);
-      return '<span class="meter-mark" style="left:' + left + '%">' + name + '</span>';
+
+  const marks = [
+    { name: 'Cap', val: 165000000 },
+    { name: 'Tax', val: TAX },
+    { name: '1st apron', val: APRON1 },
+    { name: '2nd apron', val: APRON2 }
+  ];
+
+  const ticks = document.getElementById('meterTicks');
+  if (ticks) {
+    ticks.innerHTML = marks.map(m => {
+      const left = Math.min(100, (m.val / max) * 100);
+      return '<span class="meter-tick" style="left:' + left + '%" title="' + m.name + '"></span>';
     }).join('');
   }
+
+  const labels = document.getElementById('meterLabels');
+  if (labels) {
+    labels.innerHTML = marks.map(m => {
+      const over = payroll > m.val;
+      return '<div class="meter-label' + (over ? ' over' : '') + '"><b>' + m.name + '</b>' + fmtM(m.val) + (over ? ' · over' : '') + '</div>';
+    }).join('');
+  }
+
   const over = payroll - TAX;
   const taxEl = document.getElementById('taxEstimate');
   if (taxEl) {
-    if (over <= 0) taxEl.innerHTML = 'Tax estimate: <strong>none</strong> (under the tax line on these figures).';
-    else {
+    if (over <= 0) {
+      taxEl.innerHTML = 'Tax estimate: <strong>none</strong> (under the tax line on these figures).';
+    } else {
       const bill = estimateTax(over);
       taxEl.innerHTML = 'Tax estimate if this holds: about <strong>' + fmt(bill) + '</strong> as a simplified first-time taxpayer model on ' + fmt(over) + ' over the line. Repeat-tax rates can be higher.';
     }
   }
+
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = fmt(v); };
   set('kpiPayroll', payroll);
   set('kpiTaxRoom', TAX - payroll);
@@ -378,10 +562,26 @@ function renderMeter(payroll) {
   if (taxRoomEl && taxRoomEl.parentElement) taxRoomEl.parentElement.classList.toggle('red', (TAX - payroll) < 0);
 }
 
+function headshotUrl(name) {
+  const id = PLAYER_IDS[name];
+  if (!id) return '';
+  return 'https://cdn.nba.com/headshots/nba/latest/260x190/' + id + '.png';
+}
+
 function playerCell(r) {
-  const name = r.slug ? ('<a href="/players/' + r.slug + '.html">' + r.name + '</a>') : r.name;
-  if (!CONTRACT_NOTES[r.name]) return name;
-  return name + ' <button type="button" class="linkish" data-note="' + r.name.replace(/"/g, '') + '">info</button>';
+  const hasNote = !!CONTRACT_NOTES[r.name];
+  const isOpen = openNotes.has(r.name);
+  const hs = headshotUrl(r.name);
+  const img = hs
+    ? '<img class="headshot" src="' + hs + '" alt="" width="36" height="36" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
+    : '<span class="headshot" style="display:inline-block;width:36px;height:36px;border-radius:50%;background:#e2e8f0"></span>';
+  const nameHtml = r.slug
+    ? ('<a href="/players/' + r.slug + '.html">' + r.name + '</a>')
+    : ('<span class="name-plain">' + r.name + '</span>');
+  const chev = hasNote
+    ? '<button type="button" class="chev' + (isOpen ? ' open' : '') + '" data-note="' + r.name.replace(/"/g, '&quot;') + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-label="Contract details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>'
+    : '<span style="width:22px;flex-shrink:0"></span>';
+  return '<div class="player-cell">' + chev + img + '<div class="pname">' + nameHtml + '</div></div>';
 }
 
 function sortedRows(rows, cap) {
@@ -405,17 +605,22 @@ function headHTML() {
     const arrow = sortKey === key ? (sortDir === 'asc' ? '▲' : '▼') : '↕';
     return '<th class="' + (cls || '') + sorted + '" data-sort="' + key + '">' + label + '<span class="sort">' + arrow + '</span></th>';
   }
-  return '<thead><tr>' + col('name','Player','') + '<th>Pos</th>' + col('salary','Salary','num') + col('pct','% Cap','num') + col('status','Status','') + '</tr></thead>';
+  return '<thead><tr>' + col('name', 'Player', '') + '<th>Pos</th>' + col('salary', 'Salary', 'num') + col('pct', '% Cap', 'num') + col('status', 'Status', '') + '</tr></thead>';
 }
 
 function bodyRows(rows, cap) {
   return sortedRows(rows, cap).map(r => {
     const pct = cap ? (r.salary / cap) * 100 : 0;
-    const hi = pct >= 15 ? ' hi-cap' : '';
-    return '<tr class="' + hi.trim() + '" data-status="' + r.status + '" data-name="' + (r.name || '').toLowerCase() + '">' +
-      '<td>' + playerCell(r) + '</td><td>' + (r.pos || '-') + '</td>' +
-      '<td class="num sal">' + fmt(r.salary) + '</td><td class="num muted">' + (pct ? pct.toFixed(1) + '%' : '-') + '</td>' +
-      '<td class="muted">' + (STATUS_LABEL[r.status] || r.status) + '</td></tr>';
+    const note = CONTRACT_NOTES[r.name];
+    const isOpen = openNotes.has(r.name);
+    let html = '<tr data-status="' + r.status + '" data-name="' + (r.name || '').toLowerCase() + '">' +
+      '<td>' + playerCell(r) + '</td><td class="pos">' + (r.pos || '-') + '</td>' +
+      '<td class="num sal">' + fmt(r.salary) + '</td><td class="num pct">' + (pct ? pct.toFixed(1) + '%' : '-') + '</td>' +
+      '<td class="status">' + (STATUS_LABEL[r.status] || r.status) + '</td></tr>';
+    if (note) {
+      html += '<tr class="detail-row" data-detail-for="' + r.name.replace(/"/g, '&quot;') + '" data-name="' + (r.name || '').toLowerCase() + '" data-status="' + r.status + '"' + (isOpen ? '' : ' hidden') + '><td colspan="5"><p class="contract-line">' + note + '</p></td></tr>';
+    }
+    return html;
   }).join('');
 }
 
@@ -428,24 +633,24 @@ function guaranteeSummary(rows) {
   return { guaranteed, possible };
 }
 
-function buildSeason(key) {
+function buildSeason(key, showAdvanced) {
   const s = SEASONS[key];
   const cap = CAP[key];
   if (!s || !s.rows) return '<p class="table-note">No data.</p>';
 
-  const total = s.rows.reduce((a,b)=>a+(b.salary||0),0);
-  const deadTotal = (s.deadMoney||[]).reduce((a,b)=>a+(b.salary||0),0);
-  const adjTotal = (s.adjustments||[]).reduce((a,b)=>a+(b.salary||0),0);
+  const total = s.rows.reduce((a, b) => a + (b.salary || 0), 0);
+  const deadTotal = (s.deadMoney || []).reduce((a, b) => a + (b.salary || 0), 0);
+  const adjTotal = (s.adjustments || []).reduce((a, b) => a + (b.salary || 0), 0);
   const g = guaranteeSummary(s.rows);
 
   let extra = '';
   if (s.deadMoney && s.deadMoney.length) {
     extra += '<tr class="section"><td colspan="5">Dead money / stretch (' + fmt(deadTotal) + ')</td></tr>';
-    extra += s.deadMoney.map(r => '<tr data-status="dead" data-name="' + (r.name||'').toLowerCase() + '"><td>' + r.name + '</td><td>' + (r.pos||'-') + '</td><td class="num sal">' + fmt(r.salary) + '</td><td class="num muted">-</td><td class="muted">Dead money</td></tr>').join('');
+    extra += s.deadMoney.map(r => '<tr data-status="dead" data-name="' + (r.name || '').toLowerCase() + '"><td>' + r.name + '</td><td>' + (r.pos || '-') + '</td><td class="num sal">' + fmt(r.salary) + '</td><td class="num muted">-</td><td class="muted">Dead money</td></tr>').join('');
   }
   if (s.adjustments && s.adjustments.length) {
     extra += '<tr class="section"><td colspan="5">Tax adjustments (' + fmt(adjTotal) + ')</td></tr>';
-    extra += s.adjustments.map(r => '<tr data-status="adj" data-name="' + (r.name||'').toLowerCase() + '"><td>' + r.name + '</td><td>' + (r.pos||'-') + '</td><td class="num sal">' + fmt(r.salary) + '</td><td class="num muted">-</td><td class="muted">' + (r.badge||'Adj') + '</td></tr>').join('');
+    extra += s.adjustments.map(r => '<tr data-status="adj" data-name="' + (r.name || '').toLowerCase() + '"><td>' + r.name + '</td><td>' + (r.pos || '-') + '</td><td class="num sal">' + fmt(r.salary) + '</td><td class="num muted">-</td><td class="muted">' + (r.badge || 'Adj') + '</td></tr>').join('');
   }
 
   const grand = total + deadTotal + adjTotal;
@@ -456,21 +661,82 @@ function buildSeason(key) {
 
   let twowayHTML = '';
   if (s.twoway && s.twoway.length) {
-    const trows = s.twoway.map(p => '<tr data-status="twoway" data-name="' + (p.name||'').toLowerCase() + '"><td>' + p.name + '</td><td>' + (p.pos||'-') + '</td><td class="num muted">Two-way</td><td class="num muted">-</td><td class="muted">Two-way</td></tr>').join('');
+    const trows = s.twoway.map(p => {
+      const row = { name: p.name, pos: p.pos, status: 'twoway', salary: 0 };
+      const note = CONTRACT_NOTES[p.name];
+      const isOpen = openNotes.has(p.name);
+      let html = '<tr data-status="twoway" data-name="' + (p.name || '').toLowerCase() + '">' +
+        '<td>' + playerCell(row) + '</td><td class="pos">' + (p.pos || '-') + '</td>' +
+        '<td class="num sal">$0</td><td class="num pct">-</td><td class="status">Two-way</td></tr>';
+      if (note) {
+        html += '<tr class="detail-row" data-detail-for="' + p.name.replace(/"/g, '&quot;') + '" data-name="' + (p.name || '').toLowerCase() + '" data-status="twoway"' + (isOpen ? '' : ' hidden') + '><td colspan="5"><p class="contract-line">' + note + '</p></td></tr>';
+      }
+      return html;
+    }).join('');
     twowayHTML = '<h3 class="subpanel-title" id="twoway">Two-way contracts</h3><div class="table-wrap"><div class="table-scroll"><table class="data"><thead><tr><th>Player</th><th>Pos</th><th class="num">Salary</th><th class="num">% Cap</th><th>Status</th></tr></thead><tbody>' + trows + '</tbody></table></div></div>';
   }
+
+  let advRows = '';
+  if (showAdvanced) {
+    const taxRoom = TAX - grand;
+    const taxBill = estimateTax(Math.max(0, grand - TAX));
+    const holdsTotal = (typeof CAP_HOLDS !== 'undefined' ? CAP_HOLDS : []).reduce((a,b)=>a+(b.salary||0),0);
+    const withHolds = grand + holdsTotal;
+    advRows += '<tr class="section"><td colspan="5">Cap summary</td></tr>';
+    advRows += '<tr data-status="summary"><td colspan="2">Dead money</td><td class="num">' + fmt(deadTotal) + '</td><td></td><td></td></tr>';
+    advRows += '<tr data-status="summary"><td colspan="2">Total salaries</td><td class="num sal">' + fmt(grand) + '</td><td></td><td></td></tr>';
+    advRows += '<tr data-status="summary"><td colspan="2">Luxury tax line</td><td class="num muted">' + fmt(TAX) + '</td><td></td><td></td></tr>';
+    advRows += '<tr data-status="summary"><td colspan="2">Luxury tax room</td><td class="num' + (taxRoom < 0 ? ' neg' : '') + '">' + fmt(taxRoom) + '</td><td></td><td></td></tr>';
+    advRows += '<tr data-status="summary"><td colspan="2">Est. luxury tax payment</td><td class="num">' + fmt(taxBill) + '</td><td></td><td></td></tr>';
+    advRows += '<tr data-status="summary"><td colspan="2">First apron space</td><td class="num' + ((APRON1-grand) < 0 ? ' neg' : '') + '">' + fmt(APRON1 - grand) + '</td><td></td><td></td></tr>';
+    advRows += '<tr data-status="summary"><td colspan="2">Second apron space</td><td class="num' + ((APRON2-grand) < 0 ? ' neg' : '') + '">' + fmt(APRON2 - grand) + '</td><td></td><td></td></tr>';
+    if (typeof CAP_HOLDS !== 'undefined' && CAP_HOLDS.length) {
+      advRows += '<tr class="section"><td colspan="5">Cap holds</td></tr>';
+      CAP_HOLDS.forEach(h => {
+        advRows += '<tr data-status="hold" data-name="' + (h.name||'').toLowerCase() + '"><td colspan="2">' + h.name + '</td><td class="num">' + fmt(h.salary) + '</td><td></td><td class="muted">Cap hold</td></tr>';
+      });
+      advRows += '<tr data-status="summary"><td colspan="2">Cap holds total</td><td class="num">' + fmt(holdsTotal) + '</td><td></td><td></td></tr>';
+      advRows += '<tr class="total"><td colspan="2">Salaries + cap holds</td><td class="num">' + fmt(withHolds) + '</td><td></td><td></td></tr>';
+    }
+  }
+
+  // Always show distance to tax / aprons (basic view)
+  const taxRoom = TAX - grand;
+  const apron1Room = APRON1 - grand;
+  const apron2Room = APRON2 - grand;
+  let baseSummary =
+    '<tr class="section"><td colspan="5">Cap distance</td></tr>' +
+    '<tr data-status="summary"><td colspan="2">Luxury tax line</td><td class="num">' + fmt(TAX) + '</td><td></td><td></td></tr>' +
+    '<tr data-status="summary"><td colspan="2">Luxury tax room</td><td class="num' + (taxRoom < 0 ? ' neg' : '') + '">' + fmt(taxRoom) + '</td><td></td><td></td></tr>' +
+    '<tr data-status="summary"><td colspan="2">First apron space</td><td class="num' + (apron1Room < 0 ? ' neg' : '') + '">' + fmt(apron1Room) + '</td><td></td><td></td></tr>' +
+    '<tr data-status="summary"><td colspan="2">Second apron space</td><td class="num' + (apron2Room < 0 ? ' neg' : '') + '">' + fmt(apron2Room) + '</td><td></td><td></td></tr>' +
+    '';
 
   return '<div class="table-wrap"><div class="table-scroll"><table class="data" id="payTable">' +
     headHTML() +
     '<tbody>' + bodyRows(s.rows, cap) + extra +
     '<tr class="total"><td colspan="2">Total payroll</td><td class="num">' + fmt(grand) + '</td><td></td><td></td></tr>' +
-    '<tr class="section"><td colspan="5">Guaranteed on this tab: ' + fmt(g.guaranteed) + ' · Total possible listed: ' + fmt(g.possible) + '</td></tr>' +
+    (showAdvanced ? advRows : baseSummary) +
     '</tbody></table></div></div>' + slotsHTML + twowayHTML;
 }
 
 function applyFilters() {
   document.querySelectorAll('#seasonHost tbody tr, #compareHost tbody tr').forEach(tr => {
-    if (tr.classList.contains('total') || tr.classList.contains('section')) { tr.style.display = ''; return; }
+    if (tr.classList.contains('total') || tr.classList.contains('section')) {
+      tr.style.display = '';
+      return;
+    }
+    if (tr.classList.contains('detail-row')) {
+      const forName = tr.getAttribute('data-detail-for');
+      const name = (tr.dataset.name || '');
+      const st = tr.dataset.status || '';
+      const okQ = !query || name.includes(query);
+      const okF = filter === 'all' || st === filter;
+      const shouldShow = okQ && okF && openNotes.has(forName);
+      tr.hidden = !shouldShow;
+      tr.style.display = shouldShow ? '' : 'none';
+      return;
+    }
     const name = tr.dataset.name || '';
     const st = tr.dataset.status || '';
     const okQ = !query || name.includes(query);
@@ -480,7 +746,7 @@ function applyFilters() {
 }
 
 function bindTableSort() {
-  document.querySelectorAll('#payTable th[data-sort]').forEach(th => {
+  document.querySelectorAll('#payTable th[data-sort], #compareHost th[data-sort]').forEach(th => {
     th.addEventListener('click', () => {
       const key = th.getAttribute('data-sort');
       if (sortKey === key) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
@@ -488,42 +754,69 @@ function bindTableSort() {
       render();
     });
   });
-  document.querySelectorAll('button.linkish').forEach(btn => {
-    btn.addEventListener('click', () => openNote(btn.getAttribute('data-note')));
+  document.querySelectorAll('button.chev').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const name = btn.getAttribute('data-note');
+      if (openNotes.has(name)) openNotes.delete(name);
+      else openNotes.add(name);
+      render();
+    });
   });
 }
 
-function openNote(name) {
-  document.getElementById('modalTitle').textContent = name;
-  document.getElementById('modalBody').textContent = CONTRACT_NOTES[name] || 'No extra contract notes yet.';
-  document.getElementById('modalBg').classList.add('open');
-}
 
 function render() {
   const host = document.getElementById('seasonHost');
   const compareHost = document.getElementById('compareHost');
+  const advancedHost = document.getElementById('advancedHost');
   if (!host) return;
-  if (compareOn) {
-    host.hidden = true;
-    compareHost.hidden = false;
-    compareHost.innerHTML = '<div><h3 class="subpanel-title">2026-27</h3>' + buildSeason('2026-27') + '</div><div><h3 class="subpanel-title">2027-28</h3>' + buildSeason('2027-28') + '</div>';
+
+  try {
+    const s = SEASONS[currentSeason] || SEASONS['2026-27'];
+    const n = s && s.rows ? s.rows.length : 0;
+    const rc = document.getElementById('rosterCount');
+    if (rc) rc.textContent = n + ' players';
+
+    if (advancedHost) {
+      advancedHost.hidden = true;
+      advancedHost.innerHTML = '';
+    }
+
+    if (compareOn && compareHost) {
+      advancedOn = false;
+      const ab = document.getElementById('advancedBtn');
+      if (ab) ab.classList.remove('on');
+      host.hidden = true;
+      host.innerHTML = '';
+      compareHost.hidden = false;
+      compareHost.innerHTML =
+        '<div><h3 class="subpanel-title">2026-27</h3>' + buildSeason('2026-27', false) + '</div>' +
+        '<div><h3 class="subpanel-title">2027-28</h3>' + buildSeason('2027-28', false) + '</div>';
+      bindTableSort();
+      applyFilters();
+      return;
+    }
+
+    if (compareHost) {
+      compareHost.hidden = true;
+      compareHost.innerHTML = '';
+    }
+    host.hidden = false;
+    host.removeAttribute('hidden');
+    host.innerHTML = buildSeason(currentSeason, advancedOn);
     bindTableSort();
     applyFilters();
-    return;
+
+    const payroll = (s.rows || []).reduce((a, b) => a + (b.salary || 0), 0)
+      + (s.deadMoney || []).reduce((a, b) => a + (b.salary || 0), 0)
+      + (s.adjustments || []).reduce((a, b) => a + (b.salary || 0), 0);
+    if (currentSeason === '2026-27') renderMeter(payroll);
+  } catch (err) {
+    console.error('salary render error', err);
+    host.hidden = false;
+    host.removeAttribute('hidden');
+    host.innerHTML = '<p style="padding:1rem;color:#b91c1c">Could not render payroll table. Check the console for details.</p>';
   }
-  host.hidden = false;
-  compareHost.hidden = true;
-  host.innerHTML = buildSeason(currentSeason);
-  const s = SEASONS[currentSeason];
-  const n = s && s.rows ? s.rows.length : 0;
-  const rc = document.getElementById('rosterCount');
-  if (rc) rc.textContent = n + ' standard contracts on this tab';
-  const payroll = (s.rows || []).reduce((a,b)=>a+(b.salary||0),0)
-    + (s.deadMoney||[]).reduce((a,b)=>a+(b.salary||0),0)
-    + (s.adjustments||[]).reduce((a,b)=>a+(b.salary||0),0);
-  if (currentSeason === '2026-27') renderMeter(payroll);
-  applyFilters();
-  bindTableSort();
 }
 
 document.querySelectorAll('.tab').forEach(btn => {
@@ -532,10 +825,11 @@ document.querySelectorAll('.tab').forEach(btn => {
     btn.classList.add('active');
     currentSeason = btn.dataset.season;
     compareOn = false;
-    document.getElementById('compareBtn').classList.remove('on');
+    document.getElementById('compareBtn')?.classList.remove('on');
     render();
   });
 });
+
 document.querySelectorAll('.chip').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
@@ -544,23 +838,55 @@ document.querySelectorAll('.chip').forEach(btn => {
     applyFilters();
   });
 });
+
 const q = document.getElementById('q');
 if (q) q.addEventListener('input', e => { query = (e.target.value || '').toLowerCase(); applyFilters(); });
+
 document.getElementById('compareBtn').addEventListener('click', () => {
   compareOn = !compareOn;
   document.getElementById('compareBtn').classList.toggle('on', compareOn);
+  if (compareOn) {
+    advancedOn = false;
+    document.getElementById('advancedBtn')?.classList.remove('on');
+  }
   render();
 });
-document.getElementById('modalClose').addEventListener('click', () => document.getElementById('modalBg').classList.remove('open'));
-document.getElementById('modalBg').addEventListener('click', e => { if (e.target.id === 'modalBg') e.currentTarget.classList.remove('open'); });
+document.getElementById('advancedBtn').addEventListener('click', () => {
+  advancedOn = !advancedOn;
+  document.getElementById('advancedBtn').classList.toggle('on', advancedOn);
+  if (advancedOn) {
+    compareOn = false;
+    document.getElementById('compareBtn')?.classList.remove('on');
+  }
+  render();
+});
+
+const faqMoreBtn = document.getElementById('faqMoreBtn');
+const faqBatches = document.querySelectorAll('.faq-batch');
+if (faqMoreBtn) {
+  faqMoreBtn.addEventListener('click', () => {
+    faqBatch += 1;
+    const next = document.querySelector('.faq-batch[data-batch="' + faqBatch + '"]');
+    if (next) {
+      next.hidden = false;
+      if (faqBatch >= faqBatches.length - 1) {
+        faqMoreBtn.hidden = true;
+      } else {
+        faqMoreBtn.textContent = 'Show more questions';
+      }
+    } else {
+      faqMoreBtn.hidden = true;
+    }
+  });
+}
+
 const sticky = document.getElementById('stickyBar');
 window.addEventListener('scroll', () => {
-  if (sticky) sticky.classList.toggle('is-stuck', sticky.getBoundingClientRect().top <= 64);
+  if (sticky) sticky.classList.toggle('is-stuck', sticky.getBoundingClientRect().top <= 1);
 }, { passive: true });
 
 setUpdated();
 render();
-
 </script>
 </body>
 </html>

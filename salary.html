@@ -902,7 +902,7 @@ async function drawShareCard(canvas, mode, opts) {
   opts = opts || {};
   const og = mode === 'og';
   const summary = mode === 'summary';
-  try { await Promise.all(['400', '600', '700'].map(w => document.fonts.load(w + ' 16px Lexend'))); } catch (_) {}
+  try { await Promise.all(['400', '500', '600', '700'].map(w => document.fonts.load(w + ' 16px Lexend'))); } catch (_) {}
 
   const season = SEASONS['2026-27'];
   const rows = (season.rows || [])
@@ -910,36 +910,43 @@ async function drawShareCard(canvas, mode, opts) {
     .slice()
     .sort((a, b) => b.salary - a.salary);
   const extras = []
-    .concat((season.deadMoney || []).map(r => ({ name: r.name, pos: '', salary: r.salary, kind: 'other', tag: 'Dead Money' })))
-    .concat((season.adjustments || []).map(r => ({ name: r.name, pos: '', salary: r.salary, kind: 'other', tag: r.badge || 'Adjustment' })));
+    .concat((season.deadMoney || []).map(r => ({ name: r.name, pos: '', salary: r.salary, tag: 'Dead Money' })))
+    .concat((season.adjustments || []).map(r => ({ name: r.name, pos: '', salary: r.salary, tag: r.badge || 'Adjustment' })));
   const payroll = baseSeasonPayroll('2026-27');
   const capVal = CAP['2026-27'];
-  const all = rows.map(r => ({ name: r.name, pos: r.pos, salary: r.salary, kind: r.status, tag: STATUS_LABEL[r.status] || r.status })).concat(extras);
+  const all = rows.map(r => ({ name: r.name, pos: r.pos, salary: r.salary, tag: STATUS_LABEL[r.status] || r.status })).concat(extras);
   const list = summary ? all.slice(0, 5) : all;
+  const twoWay = (!summary && !og && season.twoway) ? season.twoway.map(p => ({ name: p.name, pos: p.pos, salary: 0, tag: 'Two-way' })) : [];
 
   if (!og && !opts.noImages) {
-    await Promise.all(all.map(async (r) => { r.img = await loadShareImage(shareHeadshotSources(r.name)); }));
+    await Promise.all(all.concat(twoWay).map(async (r) => { r.img = await loadShareImage(shareHeadshotSources(r.name)); }));
   }
 
   const FONT = 'Lexend, system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
   const INK = '#0b1220', BLUE = '#006BB6', RED = '#dc2626', GREEN = '#16a34a', ORANGE = '#d97706';
-  const LINE = '#dde4ee', SOFT = '#f4f6fa', PAGE = '#f7f9fc', NAVY = '#0b1220';
-  const SC = 2;
-  const W = og ? 1200 : 1080, M = 48, ROW = 58;
-  const panelW = W - 2 * M;
-  const BAN = 232, PA_H = 450, BAND = 140;
-  const nRows = list.length;
-  const PB_H = summary ? (70 + 36 + nRows * ROW + 26) : (70 + 36 + nRows * ROW + 76);
-  const panelAY = BAN + 28;
-  const panelBY = panelAY + PA_H + 24;
-  const bandY = panelBY + PB_H + 36;
-  const H = og ? 630 : bandY + BAND;
+  const LINE = '#dfe5ee', ROWLINE = '#edf1f6', SOFT = '#f4f6fa', HEAD = '#f6f8fb';
+  const SC = 2, M = 54, ROW = 56;
+  const W = og ? 1200 : 1080;
+  const innerW = W - 2 * M;
+  const dateStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+  // ---- vertical layout (computed before the canvas is sized) ----
+  const tableTop = 476;
+  const bodyRows = list.length;
+  const tableH = 40 + bodyRows * ROW + (summary ? 0 : (ROW + 34 + 4 * 48));
+  const tableBottom = tableTop + tableH;
+  const twLabelY = tableBottom + 50, twTop = twLabelY + 16;
+  const twBottom = twoWay.length ? twTop + 40 + twoWay.length * ROW : tableBottom;
+  const footY = twBottom + 56;
+  const H = og ? 630 : footY + 184;
 
   canvas.width = W * SC;
   canvas.height = H * SC;
   const ctx = canvas.getContext('2d');
   ctx.scale(SC, SC);
   ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
 
   const setLS = (px) => { if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; };
   const text = (str, x, y, size, weight, color, align, ls) => {
@@ -958,189 +965,165 @@ async function drawShareCard(canvas, mode, opts) {
     return w;
   };
   const fillRR = (x, y, w, h, r, color) => { ctx.fillStyle = color; roundRect(ctx, x, y, w, h, r); ctx.fill(); };
-  const panel = (x, y, w, h) => {
-    fillRR(x, y, w, h, 12, '#ffffff');
-    ctx.strokeStyle = LINE; ctx.lineWidth = 1;
-    roundRect(ctx, x + .5, y + .5, w - 1, h - 1, 12); ctx.stroke();
+  const room = (v, ok) => (v < 0 ? RED : ok);
+
+  const sectionLabel = (label, y) => {
+    const lw = tw(label, 11, 600, 1.2);
+    text(label, M, y, 11, 600, INK, 'left', 1.2);
+    ctx.fillStyle = LINE;
+    ctx.fillRect(M + lw + 16, y - 4, W - M - (M + lw + 16), 1);
   };
-  const pill = (label, rightX, y, h, bg, fg, size, ls) => {
-    const w = tw(label, size, 700, ls) + 24;
-    fillRR(rightX - w, y, w, h, h / 2, bg);
-    text(label, rightX - w / 2, y + h / 2 + size * 0.36, size, 700, fg, 'center', ls);
+  const statCards = (items, top, h, cols, filled) => {
+    const gap = 12, cw = (innerW - gap * (cols - 1)) / cols;
+    items.forEach((it, i) => {
+      const x = M + (i % cols) * (cw + gap), y = top + Math.floor(i / cols) * (h + gap);
+      if (filled) fillRR(x, y, cw, h, 8, SOFT);
+      ctx.save();
+      roundRect(ctx, x, y, cw, h, filled ? 8 : 0);
+      ctx.clip();
+      ctx.fillStyle = it.bar;
+      ctx.fillRect(x, y, 3, h);
+      ctx.restore();
+      text(it.label, x + 16, y + (h > 90 ? 34 : 28), h > 90 ? 12 : 10.5, 600, INK, 'left', 0.8);
+      text(it.value, x + 16, y + (h > 90 ? 70 : 58), h > 90 ? 28 : 23, 700, it.color, 'left', -0.3);
+    });
   };
-  const accentCard = (x, y, w, h, bar) => {
-    fillRR(x, y, w, h, 8, SOFT);
-    ctx.save(); roundRect(ctx, x, y, w, h, 8); ctx.clip();
-    ctx.fillStyle = bar; ctx.fillRect(x, y, 4, h);
-    ctx.restore();
-  };
-  const avatar = (im, name, cx, cy, r, bg, fg, ring) => {
-    if (ring) { ctx.fillStyle = ring.color; ctx.beginPath(); ctx.arc(cx, cy, r + ring.w, 0, Math.PI * 2); ctx.fill(); }
+  const avatar = (im, name, cx, cy, r, ring) => {
+    if (ring) { ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(cx, cy, r + ring, 0, Math.PI * 2); ctx.fill(); }
     ctx.save();
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
-    ctx.fillStyle = bg; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+    ctx.fillStyle = '#dde7f4'; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
     if (im) {
       const iw = im.naturalWidth, ih = im.naturalHeight, side = Math.min(iw, ih);
       ctx.drawImage(im, (iw - side) / 2, 0, side, side, cx - r, cy - r, r * 2, r * 2);
     } else {
       const ini = name.split(' ').filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase();
-      text(ini, cx, cy + r * 0.34, r * 0.8, 700, fg, 'center', 0);
+      text(ini, cx, cy + r * 0.34, r * 0.74, 700, INK, 'center', 0);
     }
     ctx.restore();
-  };
-  const taxState = payroll > TAX;
-  const taxHead = (taxState ? 'Over the luxury tax by ' : 'Under the luxury tax by ') + fmt(Math.abs(TAX - payroll));
-  const room = (v, ok) => (v < 0 ? RED : ok);
-  const dateStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-
-  const wordmark = (x, y, color, size) => {
-    fillRR(x, y - size * 0.82, size * 0.62, size * 0.62, 3, BLUE);
-    text('SIXERSHOOPS', x + size * 0.62 + 12, y - 1, size, 700, color, 'left', 3);
+    ctx.strokeStyle = '#cfdbea'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(cx, cy, r - 0.5, 0, Math.PI * 2); ctx.stroke();
   };
 
-  ctx.fillStyle = og ? '#ffffff' : PAGE;
-  ctx.fillRect(0, 0, W, H);
+  // ---- header (matches the reference: centered, flat, no gradient) ----
+  const titleY = og ? 96 : 95;
+  text('SixersHoops', W / 2, titleY, og ? 56 : 52, 700, INK, 'center', -1);
+  const subY = og ? 138 : 130;
+  const s1 = '2026\u201327', s2 = 'SALARY CAP BREAKDOWN';
+  const w1 = tw(s1, 24, 700, 0), w2 = tw(s2, 24, 700, 1.5), gap = 14;
+  const sx = W / 2 - (w1 + gap + w2) / 2;
+  text(s1, sx, subY, 24, 700, BLUE, 'left', 0);
+  text(s2, sx + w1 + gap, subY, 24, 700, INK, 'left', 1.5);
+  ctx.fillStyle = '#d9e0ea';
+  ctx.fillRect(W / 2 - 32, subY + 22, 64, 3);
+
+  const official = [
+    { label: 'SALARY CAP', value: fmt(capVal), bar: BLUE, color: INK },
+    { label: 'LUXURY TAX', value: fmt(TAX), bar: BLUE, color: INK },
+    { label: 'FIRST APRON', value: fmt(APRON1), bar: BLUE, color: INK },
+    { label: 'SECOND APRON', value: fmt(APRON2), bar: BLUE, color: INK }
+  ];
+  const snap = [
+    { label: 'TOTAL PAYROLL', value: fmt(payroll), bar: BLUE, color: BLUE },
+    { label: 'TAX ROOM', value: fmt(TAX - payroll), bar: room(TAX - payroll, GREEN), color: room(TAX - payroll, GREEN) },
+    { label: '1ST APRON ROOM', value: fmt(APRON1 - payroll), bar: room(APRON1 - payroll, ORANGE), color: room(APRON1 - payroll, ORANGE) },
+    { label: '2ND APRON ROOM', value: fmt(APRON2 - payroll), bar: room(APRON2 - payroll, BLUE), color: room(APRON2 - payroll, BLUE) }
+  ];
 
   if (og) {
-    // ---------- social preview 1200x630 ----------
-    wordmark(60, 74, INK, 14);
-    text('SIXERS', 60, 252, 70, 700, INK, 'left', -1.5);
-    text('SALARY CAP', 60, 324, 70, 700, BLUE, 'left', -1.5);
-    ctx.fillStyle = BLUE; ctx.fillRect(60, 352, 72, 4);
-    text(taxHead, 60, 398, 18, 600, taxState ? RED : GREEN, 'left', 0);
-    text('2026\u201327 SEASON  \u00b7  UPDATED ' + dateStr.toUpperCase(), 60, 428, 12, 600, INK, 'left', 1.2);
-
-    const rx = 590, rw = W - rx - 56, cw = (rw - 16) / 2, ch = 132;
-    [
-      ['TOTAL PAYROLL', fmt(payroll), BLUE, INK],
-      ['TAX ROOM', fmt(TAX - payroll), room(TAX - payroll, GREEN), room(TAX - payroll, INK)],
-      ['1ST APRON ROOM', fmt(APRON1 - payroll), room(APRON1 - payroll, ORANGE), room(APRON1 - payroll, INK)],
-      ['2ND APRON ROOM', fmt(APRON2 - payroll), room(APRON2 - payroll, BLUE), room(APRON2 - payroll, INK)]
-    ].forEach((k, i) => {
-      const x = rx + (i % 2) * (cw + 16), y = 56 + Math.floor(i / 2) * (ch + 16);
-      accentCard(x, y, cw, ch, k[2]);
-      text(k[0], x + 26, y + 48, 12.5, 600, INK, 'left', 1);
-      text(k[1], x + 26, y + 100, 31, 700, k[3], 'left', -0.5);
-    });
-    const my = 56 + 2 * (ch + 16) + 36, max = APRON2 * 1.05;
-    text('Payroll vs Tax and Aprons', rx, my, 14, 500, INK, 'left', 0);
-    text(fmtM(payroll) + ' payroll', rx + rw, my, 14, 700, INK, 'right', 0);
-    fillRR(rx, my + 16, rw, 16, 8, '#e8edf4');
-    fillRR(rx, my + 16, Math.max(16, Math.min(1, payroll / max) * rw), 16, 8, BLUE);
-    [capVal, TAX, APRON1, APRON2].forEach(v => { ctx.fillStyle = '#94a3b8'; ctx.fillRect(rx + Math.min(1, v / max) * rw - 1.5, my + 12, 3, 24); });
-
-    ctx.fillStyle = NAVY; ctx.fillRect(0, 540, W, 90);
-    text('SixersHoops', 60, 593, 26, 700, '#ffffff', 'left', -0.5);
-    text('sixershoops.com/salary', W - 60, 592, 17, 600, '#ffffff', 'right', 0);
+    sectionLabel('OFFICIAL 2026\u201327 NBA CAP NUMBERS', 196);
+    statCards(official, 212, 92, 4, true);
+    sectionLabel('SIXERS CAP SNAPSHOT', 352);
+    statCards(snap, 368, 92, 4, false);
+    ctx.fillStyle = '#d9e0ea'; ctx.fillRect(W / 2 - 32, 548, 64, 3);
+    text('sixershoops.com/salary', W / 2, 594, 18, 600, INK, 'center', 0);
     return;
   }
 
-  // ---------- banner (white) ----------
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, BAN);
-  wordmark(M, 56, INK, 13);
-  text('2026\u201327 SEASON', W - M, 54, 13, 700, BLUE, 'right', 2);
-  const t1 = 'SIXERS', t2 = 'SALARY CAP';
-  text(t1, M, 146, 78, 700, INK, 'left', -2);
-  text(t2, M + tw(t1, 78, 700, -2) + 22, 146, 78, 700, BLUE, 'left', -2);
-  text(taxHead, M, 186, 18, 600, taxState ? RED : GREEN, 'left', 0);
-  text('UPDATED ' + dateStr.toUpperCase(), W - M, 186, 12, 600, INK, 'right', 1.2);
-  ctx.fillStyle = LINE; ctx.fillRect(0, BAN - 1, W, 1);
-  ctx.fillStyle = BLUE; ctx.fillRect(M, BAN - 4, 72, 4);
+  sectionLabel('OFFICIAL 2026\u201327 NBA CAP NUMBERS', 200);
+  statCards(official, 216, 80, 4, true);
+  sectionLabel('SIXERS CAP SNAPSHOT', 330);
+  statCards(snap, 344, 80, 4, false);
+  sectionLabel(summary ? 'TOP CONTRACTS' : '2026\u201327 ROSTER PAYROLL', 460);
 
-  // ---------- panel A ----------
-  panel(M, panelAY, panelW, PA_H);
-  const ax = M + 28, aw = panelW - 56;
-  text('Cap Overview', ax, panelAY + 52, 22, 700, INK, 'left', -0.4);
-  const kpiY = panelAY + 74, kw = (aw - 36) / 4;
-  [
-    ['TOTAL PAYROLL', fmt(payroll), BLUE, INK],
-    ['TAX ROOM', fmt(TAX - payroll), room(TAX - payroll, GREEN), room(TAX - payroll, INK)],
-    ['1ST APRON ROOM', fmt(APRON1 - payroll), room(APRON1 - payroll, ORANGE), room(APRON1 - payroll, INK)],
-    ['2ND APRON ROOM', fmt(APRON2 - payroll), room(APRON2 - payroll, BLUE), room(APRON2 - payroll, INK)]
-  ].forEach((k, i) => {
-    const x = ax + i * (kw + 12);
-    accentCard(x, kpiY, kw, 92, k[2]);
-    text(k[0], x + 20, kpiY + 32, 10.5, 600, INK, 'left', 0.9);
-    text(k[1], x + 20, kpiY + 68, 21, 700, k[3], 'left', -0.3);
-  });
-  const offY = kpiY + 92 + 16;
-  [['Salary Cap', fmt(capVal)], ['Luxury Tax', fmt(TAX)], ['First Apron', fmt(APRON1)], ['Second Apron', fmt(APRON2)]].forEach((k, i) => {
-    const x = ax + i * (kw + 12);
-    if (i > 0) { ctx.fillStyle = LINE; ctx.fillRect(x - 6, offY + 6, 1, 44); }
-    text(k[0], x + 20, offY + 24, 11, 600, INK, 'left', 0);
-    text(k[1], x + 20, offY + 48, 16, 700, INK, 'left', -0.2);
-  });
-  const mY = offY + 58 + 22;
-  ctx.fillStyle = LINE; ctx.fillRect(ax, mY, aw, 1);
-  text('Payroll vs Tax and Aprons', ax, mY + 28, 14, 500, INK, 'left', 0);
-  text(fmtM(payroll) + ' payroll', ax + aw, mY + 28, 14, 700, INK, 'right', 0);
-  const barY = mY + 42, barH = 16, max = APRON2 * 1.05;
-  fillRR(ax, barY, aw, barH, 8, '#e8edf4');
-  fillRR(ax, barY, Math.max(barH, Math.min(1, payroll / max) * aw), barH, 8, BLUE);
-  const marks = [['Cap', capVal], ['Tax', TAX], ['1st Apron', APRON1], ['2nd Apron', APRON2]];
-  marks.forEach(m => { ctx.fillStyle = '#94a3b8'; ctx.fillRect(ax + Math.min(1, m[1] / max) * aw - 1.5, barY - 4, 3, barH + 8); });
-  const lY = barY + barH + 22, lw = (aw - 36) / 4;
-  marks.forEach((m, i) => {
-    const x = ax + i * (lw + 12), over = payroll > m[1], c = over ? RED : INK;
-    fillRR(x, lY, lw, 82, 8, SOFT);
-    text(m[0], x + lw / 2, lY + 26, 13, 700, c, 'center', 0);
-    text(fmt(Math.abs(m[1] - payroll)), x + lw / 2, lY + 52, 16, 600, c, 'center', -0.2);
-    text(over ? 'over' : 'to reach', x + lw / 2, lY + 71, 11.5, 500, c, 'center', 0);
-  });
-
-  // ---------- panel B ----------
-  panel(M, panelBY, panelW, PB_H);
-  const bx = M + 28, bRight = M + panelW - 28;
-  text(summary ? 'Top Contracts' : '2026\u201327 Payroll', bx, panelBY + 52, 22, 700, INK, 'left', -0.4);
-  text(summary ? 'Top 5 of ' + all.length : all.length + ' contracts', bRight, panelBY + 50, 13, 600, INK, 'right', 0);
-  const statusRight = bRight, pctRight = bRight - 170, salRight = pctRight - 96, nameX = bx + 58;
-  const hdrY = panelBY + 70;
-  fillRR(bx - 10, hdrY, panelW - 36, 36, 8, SOFT);
-  text('PLAYER', bx + 4, hdrY + 23, 10.5, 600, INK, 'left', 1);
-  text('SALARY', salRight, hdrY + 23, 10.5, 600, INK, 'right', 1);
-  text('% CAP', pctRight, hdrY + 23, 10.5, 600, INK, 'right', 1);
-  text('STATUS', statusRight - 6, hdrY + 23, 10.5, 600, INK, 'right', 1);
-  const PILL = {
-    'guaranteed': ['#dbeafe', BLUE], 'non-guaranteed': ['#fde2e8', '#e11d48'],
-    'player-option': ['#fef3c7', '#b45309'], 'team-option': ['#fef3c7', '#b45309'], 'other': ['#eef2f7', INK]
+  // ---- tables (same structure as the page) ----
+  const posX = M + 430, salRight = M + 680, pctRight = M + 776, statusX = M + 812, nameX = M + 70;
+  const frame = (top, h, draw) => {
+    ctx.save();
+    roundRect(ctx, M, top, innerW, h, 12);
+    ctx.clip();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(M, top, innerW, h);
+    draw();
+    ctx.restore();
+    ctx.strokeStyle = LINE; ctx.lineWidth = 1;
+    roundRect(ctx, M + .5, top + .5, innerW - 1, h - 1, 12);
+    ctx.stroke();
   };
-  list.forEach((r, i) => {
-    const y = hdrY + 36 + i * ROW;
-    if (i > 0) { ctx.fillStyle = '#edf1f6'; ctx.fillRect(bx - 10, y, panelW - 36, 1); }
-    avatar(r.img, r.name, bx + 22, y + ROW / 2, 20, '#dde7f4', INK, null);
-    ctx.strokeStyle = '#cfdbea'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(bx + 22, y + ROW / 2, 19.5, 0, Math.PI * 2); ctx.stroke();
-    text(r.name, nameX + 4, y + 35, 16.5, 600, INK, 'left', 0);
-    if (r.pos) {
-      const nw = tw(r.name, 16.5, 600, 0), pw = tw(r.pos, 9.5, 700, 0.6) + 18;
-      fillRR(nameX + 4 + nw + 10, y + 19, pw, 20, 10, '#eef2f7');
-      text(r.pos, nameX + 4 + nw + 10 + pw / 2, y + 33, 9.5, 700, INK, 'center', 0.6);
+  const headerRow = (top) => {
+    ctx.fillStyle = HEAD; ctx.fillRect(M, top, innerW, 40);
+    ctx.fillStyle = LINE; ctx.fillRect(M, top + 39, innerW, 1);
+    text('PLAYER', M + 20, top + 25, 10.5, 600, INK, 'left', 1);
+    text('POS', posX, top + 25, 10.5, 600, INK, 'left', 1);
+    text('SALARY', salRight, top + 25, 10.5, 600, INK, 'right', 1);
+    text('% CAP', pctRight, top + 25, 10.5, 600, INK, 'right', 1);
+    text('STATUS', statusX, top + 25, 10.5, 600, INK, 'left', 1);
+  };
+  const playerRow = (r, y, first) => {
+    if (!first) { ctx.fillStyle = ROWLINE; ctx.fillRect(M, y, innerW, 1); }
+    avatar(r.img, r.name, M + 38, y + ROW / 2, 19, 0);
+    const base = y + ROW / 2 + 5.5;
+    text(r.name, nameX, base, 16, 600, INK, 'left', -0.1);
+    text(r.pos || '', posX, base, 14, 500, INK, 'left', 0);
+    text(fmt(r.salary), salRight, base, 16, 700, INK, 'right', 0);
+    text(r.salary ? (r.salary / capVal * 100).toFixed(1) + '%' : '-', pctRight, base, 14.5, 500, INK, 'right', 0);
+    text(r.tag, statusX, base, 14, 500, INK, 'left', 0);
+  };
+
+  frame(tableTop, tableH, () => {
+    headerRow(tableTop);
+    list.forEach((r, i) => playerRow(r, tableTop + 40 + i * ROW, i === 0));
+    if (!summary) {
+      const ty = tableTop + 40 + bodyRows * ROW;
+      ctx.fillStyle = SOFT; ctx.fillRect(M, ty, innerW, ROW);
+      ctx.fillStyle = LINE; ctx.fillRect(M, ty, innerW, 1);
+      text('Total Payroll', M + 20, ty + ROW / 2 + 5.5, 16, 700, INK, 'left', 0);
+      text(fmt(payroll), salRight, ty + ROW / 2 + 6, 17, 700, INK, 'right', 0);
+      const cy = ty + ROW;
+      ctx.fillStyle = HEAD; ctx.fillRect(M, cy, innerW, 34);
+      ctx.fillStyle = LINE; ctx.fillRect(M, cy, innerW, 1); ctx.fillRect(M, cy + 33, innerW, 1);
+      text('CAP DISTANCE', M + 20, cy + 21, 10.5, 600, INK, 'left', 1.2);
+      [
+        ['Luxury Tax Line', TAX, false],
+        ['Luxury Tax Room', TAX - payroll, true],
+        ['First Apron Space', APRON1 - payroll, true],
+        ['Second Apron Space', APRON2 - payroll, true]
+      ].forEach((d, i) => {
+        const ry = cy + 34 + i * 48;
+        if (i > 0) { ctx.fillStyle = ROWLINE; ctx.fillRect(M, ry, innerW, 1); }
+        text(d[0], M + 20, ry + 29, 15, 600, INK, 'left', 0);
+        text(fmt(d[1]), salRight, ry + 29, 15, 700, d[2] && d[1] < 0 ? RED : INK, 'right', 0);
+      });
     }
-    text(fmt(r.salary), salRight, y + 35, 16.5, 700, INK, 'right', 0);
-    text(r.salary ? (r.salary / capVal * 100).toFixed(1) + '%' : '-', pctRight, y + 35, 15, 500, INK, 'right', 0);
-    const pc = PILL[r.kind] || PILL.other;
-    pill(String(r.tag).toUpperCase(), statusRight - 2, y + 17, 26, pc[0], pc[1], 9.5, 0.7);
   });
-  if (!summary) {
-    const ty = hdrY + 36 + nRows * ROW;
-    ctx.fillStyle = INK; ctx.fillRect(bx - 10, ty + 4, panelW - 36, 2);
-    text('TOTAL PAYROLL', bx + 4, ty + 46, 13, 700, INK, 'left', 1.2);
-    text(fmt(payroll), salRight, ty + 48, 22, 700, INK, 'right', -0.3);
-    text((payroll / capVal * 100).toFixed(1) + '%', pctRight, ty + 47, 15, 600, INK, 'right', 0);
+
+  if (twoWay.length) {
+    sectionLabel('TWO-WAY CONTRACTS', twLabelY);
+    frame(twTop, 40 + twoWay.length * ROW, () => {
+      headerRow(twTop);
+      twoWay.forEach((r, i) => playerRow(r, twTop + 40 + i * ROW, i === 0));
+    });
   }
 
-  // ---------- footer band with player icons ----------
-  ctx.fillStyle = NAVY; ctx.fillRect(0, bandY, W, BAND);
-  ctx.fillStyle = BLUE; ctx.fillRect(0, bandY, W, 4);
-  text('SixersHoops', M, bandY + 70, 30, 700, '#ffffff', 'left', -0.6);
-  text('sixershoops.com/salary', M, bandY + 100, 15, 500, 'rgba(255,255,255,.78)', 'left', 0);
-  const strip = all.slice(0, 8), R = 28, step = 40;
+  // ---- footer: divider, player icons, url ----
+  ctx.fillStyle = '#d9e0ea';
+  ctx.fillRect(W / 2 - 32, footY, 64, 3);
+  const strip = all.slice(0, 8), R = 22, step = 30;
   const stripW = R * 2 + (strip.length - 1) * step;
-  let sx = W - M - stripW + R;
-  strip.forEach((r) => {
-    avatar(r.img, r.name, sx, bandY + 74, R, '#1d3a63', '#ffffff', { w: 3, color: NAVY });
-    sx += step;
-  });
+  let cx = W / 2 - stripW / 2 + R;
+  strip.forEach((r) => { avatar(r.img, r.name, cx, footY + 54, R, 3); cx += step; });
+  text('sixershoops.com/salary', W / 2, footY + 118, 18, 600, INK, 'center', 0);
+  text('Updated ' + dateStr, W / 2, footY + 144, 12.5, 500, INK, 'center', 0);
 }
 
 /* ---------- share modal ---------- */

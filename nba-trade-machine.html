@@ -1109,7 +1109,7 @@
         .tm-toast-card {
             background: #fff; border-radius: 16px;
             border: 1px solid #e8ebf2;
-            box-shadow: 0 24px 64px rgba(15,23,42,.22), 0 4px 16px rgba(15,23,42,.08);
+            box-shadow: 0 8px 24px rgba(15,23,42,.12);
             max-width: 380px; width: 100%;
             padding: 1.35rem 1.4rem 1.2rem;
             font-family: Lexend, system-ui, sans-serif;
@@ -2017,7 +2017,7 @@
         .team-tab.active {
             background: #ffffff;
             color: var(--sixers-blue);
-            box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 2px 8px -4px rgba(0,107,182,.25);
+            box-shadow: none;
         }
         .team-tab:hover:not(.active) { background: rgba(255,255,255,.6); color: var(--ink); }
 
@@ -2527,12 +2527,12 @@
             background: #0066cc;
             color: #fff;
             border-color: transparent;
-            box-shadow: 0 1px 2px rgba(0, 102, 204, .2), 0 4px 14px rgba(0, 102, 204, .22);
+            box-shadow: none;
         }
         .board-btn-primary:hover {
             background: #0057b0;
             transform: none;
-            box-shadow: 0 2px 4px rgba(0, 102, 204, .2), 0 8px 20px rgba(0, 102, 204, .28);
+            box-shadow: none;
         }
         .board-btn-primary:active {
             transform: translateY(0);
@@ -3286,6 +3286,98 @@ html.dark-mode .player-item:hover {
 }
 html.dark-mode h1, html.dark-mode h2, html.dark-mode h3 {
   color: #fff !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   HARD BAN: no gradients of any kind on this page
+   (kills theme.css / navbar-styles.css gradient surfaces too)
+   ═══════════════════════════════════════════════════════════════ */
+html, body,
+html.dark-mode, html.dark-mode body {
+    background-image: none !important;
+    background: #f4f6f9 !important;
+}
+html.dark-mode, html.dark-mode body {
+    background: #0b0d12 !important;
+}
+/* Strip gradient background-images everywhere except real media */
+*:not(img):not(svg):not(video):not(canvas) {
+    /* only kill gradient functions, not solid colors */
+}
+body, .page, .main, .container, .team-card, .card, .panel,
+.team-card-header, .team-card-footer, .team-tabs, .team-tab,
+.player-item, .pick-item, .modal, .modal-card, .empty-state,
+.sh-hero, .btn-primary, .btn-analyze, .btn-ghost, .btn-danger,
+.tool-btn, .fa-add-btn, .section-label, .roster-section-label,
+.picks-section-label, .result-badge, .selected-badge,
+.apron-pill, .hold-pop-tag, .tm-chip, .tm-pos {
+    background-image: none !important;
+}
+/* Explicit solid fills for surfaces that theme.css gradients onto */
+.team-card {
+    background: #ffffff !important;
+}
+html.dark-mode .team-card {
+    background: #141820 !important;
+}
+.team-card-header {
+    background: #ffffff !important;
+}
+html.dark-mode .team-card-header {
+    background: #141820 !important;
+}
+.team-tabs {
+    background: #f1f5f9 !important;
+}
+html.dark-mode .team-tabs {
+    background: #1a1f2a !important;
+}
+.team-tab.active {
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+html.dark-mode .team-tab.active {
+    background: #1e2430 !important;
+}
+/* Kill soft multi-shadow glows that read as gradient chrome */
+.btn-primary, .btn-analyze, .tool-btn.primary, .fa-add-btn,
+.team-tab.active, .card, .team-card, .modal-card {
+    box-shadow: none !important;
+}
+/* Solid status colors only */
+.tm-chip, .tm-pos, .result-badge, .selected-badge, .apron-pill {
+    background-image: none !important;
+}
+
+body::before, body::after, .page::before, .page::after,
+.hero::before, .hero::after, main::before, main::after {
+    background-image: none !important;
+    background: none !important;
+    content: none !important;
+    display: none !important;
+}
+
+
+/* Kill external theme/navbar gradients that leak onto this page */
+.auth-modal-header,
+html.dark-mode .hero,
+html.dark-mode .news-section,
+html.dark-mode .updates-section,
+.hero,
+.news-section,
+.updates-section,
+.feature-cards-section,
+.standings-mini-card {
+    background-image: none !important;
+}
+.auth-modal-header {
+    background: #f8fafc !important;
+}
+html.dark-mode .hero,
+html.dark-mode .news-section,
+html.dark-mode .updates-section {
+    background: #0a0a0a !important;
 }
 
 /* ─── FLAT / INJURY-REPORT STYLE OVERRIDES (no AI gradients) ─── */

@@ -198,6 +198,7 @@ table.data th{font-size:.62rem;letter-spacing:.07em}
 .meter-label button.info-btn b{display:block;color:var(--ink);font-weight:600;font-size:.72rem}
 .meter-label.over button.info-btn b{color:var(--red)}
 .share-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem}
+.share-row-top{justify-content:center;margin:.25rem 0 .85rem}
 .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s}
 .modal-backdrop[hidden]{display:none}
 .modal-backdrop.open{opacity:1;pointer-events:auto}
@@ -368,6 +369,7 @@ html body main.page .faq details>summary{display:block!important}
   .share-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.75rem}
   .share-row .btn{width:100%;padding:.6rem .3rem;font-size:.76rem;text-align:center}
   .share-row .btn-share{grid-column:1/-1}
+  .share-row-top .btn{grid-column:1/-1}
   .share-actions .btn-share{grid-column:1/-1}
   .share-modal{border-radius:18px}
   .share-stage{min-height:200px;margin:0 1rem}
@@ -440,10 +442,6 @@ html body main.page .faq details>summary{display:block!important}
       <label class="whatif-toggle"><input type="checkbox" id="waiveNG" /> Waive non-guaranteed</label>
       <label class="whatif-toggle"><input type="checkbox" id="renounceHolds" /> Renounce cap holds</label>
       <p class="whatif-note" id="whatIfNote">Toggles recalculate payroll, tax room, and apron space for planning. They do not change the table roster.</p>
-    </div>
-    <div class="share-row">
-      <button type="button" class="btn btn-share" id="shareCardBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>Share to Social Media</button>
-      <button type="button" class="btn" id="copyShareBtn">Copy Page Link</button>
     </div>
   </section>
 
@@ -554,6 +552,10 @@ html body main.page .faq details>summary{display:block!important}
         <button class="chip" type="button" data-filter="team-option"><span class="full">Team Option</span><span class="abbr">TO</span></button>
         <button class="chip" type="button" data-filter="non-guaranteed"><span class="full">Non-Guaranteed</span><span class="abbr">Non-Gty</span></button>
       </div>
+    </div>
+    <div class="share-row share-row-top">
+      <button type="button" class="btn btn-share" id="shareCardBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>Share to Social Media</button>
+      <button type="button" class="btn" id="copyShareBtn">Copy Page Link</button>
     </div>
 <div id="seasonHost"></div>
     <div id="advancedHost" hidden></div>
@@ -945,7 +947,7 @@ async function drawShareCard(canvas, mode, opts) {
   const twLabelY = tableBottom + 50, twTop = twLabelY + 16;
   const twBottom = twoWay.length ? twTop + 40 + twoWay.length * ROW : tableBottom;
   const footY = twBottom + 56;
-  const H = og ? 630 : footY + 184;
+  const H = og ? 630 : footY + 108;
 
   canvas.width = W * SC;
   canvas.height = H * SC;
@@ -1138,12 +1140,8 @@ async function drawShareCard(canvas, mode, opts) {
   // ---- footer: divider, player icons, url ----
   ctx.fillStyle = '#d9e0ea';
   ctx.fillRect(W / 2 - 32, footY, 64, 3);
-  const strip = all.filter(r => r.img).slice(0, 8), R = 25, step = 62;
-  const stripW = R * 2 + (strip.length - 1) * step;
-  let cx = W / 2 - stripW / 2 + R;
-  strip.forEach((r) => { avatar(r.img, r.name, cx, footY + 54, R, 3); cx += step; });
-  text('sixershoops.com/salary', W / 2, footY + 118, 18, 600, INK, 'center', 0);
-  text('Updated ' + dateStr, W / 2, footY + 144, 12.5, 500, INK, 'center', 0);
+  text('sixershoops.com/salary', W / 2, footY + 46, 18, 600, INK, 'center', 0);
+  text('Updated ' + dateStr, W / 2, footY + 72, 12.5, 500, INK, 'center', 0);
 }
 
 /* ---------- share modal ---------- */

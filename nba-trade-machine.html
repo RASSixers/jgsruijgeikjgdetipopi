@@ -619,6 +619,16 @@
 
         .player-info { flex: 1; min-width: 0; }
         .player-name { font-family: 'Lexend', sans-serif; font-size: .9rem; font-weight: 800; letter-spacing: .04em; color: var(--ink); line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .player-stats-line {
+            display: flex; flex-wrap: wrap; gap: .35rem .55rem;
+            margin-top: 3px; font-family: 'Lexend', sans-serif;
+            font-size: .68rem; font-weight: 600; color: #64748b;
+            letter-spacing: .02em; line-height: 1.25;
+        }
+        .player-stats-line .ps-item { white-space: nowrap; }
+        .player-stats-line .ps-item b { color: #0f172a; font-weight: 700; }
+        .player-stats-line.loading { color: #94a3b8; font-weight: 500; }
+        .player-stats-line.err { color: #94a3b8; font-weight: 500; }
         .player-details { font-family: 'Lexend', sans-serif; font-size: .68rem; color: var(--mid); margin-top: 1px; }
         .player-salary { font-family: 'Lexend', sans-serif; font-size: .88rem; font-weight: 700; color: var(--sixers-blue); flex-shrink: 0; }
 
@@ -4819,15 +4829,15 @@ picks: [
                 { name: "Vasilije Micic", salary: 666667, note: "Dead money" }
             ],
 picks: [
-                { id:'mil-pk01', name:'2028 Least fav Own/WAS/BKN/POR/PHI/PHO 1st', round:1, protections:'Complex', owner:'MIL', year:2028, tradeEligible:false },
-                { id:'mil-pk02', name:'2030 Fav MIA / least Own/POR 1st', round:1, protections:'Complex', owner:'MIL', year:2030, tradeEligible:false },
-                { id:'mil-pk03', name:'2031 Own 1st', round:1, protections:'Unprotected', owner:'MIL', year:2031, tradeEligible:true },
-                { id:'mil-pk04', name:'2031 MIA 1st', round:1, protections:'Unprotected', owner:'MIL', year:2031, tradeEligible:true },
-                { id:'mil-pk05', name:'2032 Own 1st', round:1, protections:'Unprotected', owner:'MIL', year:2032, tradeEligible:true },
+                { id:'mil-pk01', name:'2028 Least favorable of Own/WAS/BKN/POR/PHI/PHO 1st', round:1, protections:'Complex / Not tradeable', owner:'MIL', year:2028, tradeEligible:false },
+                { id:'mil-pk02', name:'2030 Favorable of MIA / Least favorable of Own/POR 1st', round:1, protections:'Complex / Not tradeable', owner:'MIL', year:2030, tradeEligible:false },
+                { id:'mil-pk03', name:'2031 Own 1st (Forfeited — investigation)', round:1, protections:'Forfeited', owner:'MIL', year:2031, tradeEligible:false },
+                { id:'mil-pk04', name:'2031 MIA 1st (unprotected)', round:1, protections:'Unprotected', owner:'MIL', year:2031, tradeEligible:true },
+                { id:'mil-pk05', name:'2032 Own 1st (Forfeited — investigation)', round:1, protections:'Forfeited', owner:'MIL', year:2032, tradeEligible:false },
                 { id:'mil-pk06', name:'2033 Own 1st', round:1, protections:'Unprotected', owner:'MIL', year:2033, tradeEligible:true },
-                { id:'mil-pk07', name:'2033 MIA 1st', round:1, protections:'Unprotected', owner:'MIL', year:2033, tradeEligible:true },
+                { id:'mil-pk07', name:'2033 MIA 1st (unprotected)', round:1, protections:'Unprotected', owner:'MIL', year:2033, tradeEligible:true },
                 { id:'mil-pk08', name:'2027 Own 2nd', round:2, protections:'Unprotected', owner:'MIL', year:2027, tradeEligible:true },
-                { id:'mil-pk09', name:'2027 Lesser BKN/DAL 2nd', round:2, protections:'Unprotected', owner:'MIL', year:2027, tradeEligible:true }
+                { id:'mil-pk09', name:'2027 Lesser of BKN/DAL 2nd', round:2, protections:'Unprotected', owner:'MIL', year:2027, tradeEligible:true }
             ],
             tpes: [
                 { id:'mil-exc01', amount:15044000, expires:'4/11/27', source:"Non-taxpayer Mid-Level", type:'exception' },
@@ -7837,7 +7847,139 @@ picks: [
         slider.style.background = 'var(--border-light)';
     }
 
-    function addFASigning(teamId) {
+
+    // ─── LIVE PLAYER STATS (season averages, Fanapo-style) ───────────────
+    const __tmStatsCache = Object.create(null); // name -> { pts, reb, ast, stl, blk, min, gp } | null
+    const __tmStatsPending = Object.create(null);
+    let __tmStatsIndex = null; // nameLower -> balldontlie id
+    let __tmStatsIndexPromise = null;
+
+    function tmNormName(n) {
+        return String(n || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    async function tmEnsureStatsIndex() {
+        if (__tmStatsIndex) return __tmStatsIndex;
+        if (__tmStatsIndexPromise) return __tmStatsIndexPromise;
+        __tmStatsIndexPromise = (async () => {
+            try {
+                // Prefer a single league-averages pull via balldontlie (CORS-friendly)
+                const season = 2025; // 2025-26
+                const url = 'https://api.balldontlie.io/v1/season_averages?season=' + season + '&per_page=100';
+                // balldontlie free tier needs pagination + player join; use search per player instead for reliability
+                __tmStatsIndex = {};
+                return __tmStatsIndex;
+            } catch (e) {
+                __tmStatsIndex = {};
+                return __tmStatsIndex;
+            }
+        })();
+        return __tmStatsIndexPromise;
+    }
+
+    async function tmFetchPlayerStats(playerName) {
+        const key = tmNormName(playerName);
+        if (!key) return null;
+        if (key in __tmStatsCache) return __tmStatsCache[key];
+        if (__tmStatsPending[key]) return __tmStatsPending[key];
+
+        __tmStatsPending[key] = (async () => {
+            try {
+                // 1) ESPN player search (public, CORS-friendly)
+                const searchUrl = 'https://site.api.espn.com/apis/common/v3/search?region=us&lang=en&query=' +
+                    encodeURIComponent(playerName) + '&limit=8&type=player';
+                const sr = await fetch(searchUrl, { headers: { 'Accept': 'application/json' } });
+                if (!sr.ok) throw new Error('search ' + sr.status);
+                const sj = await sr.json();
+                const items = (sj && sj.items) || [];
+                const nbaItems = items.filter(function (it) {
+                    return it && (it.league === 'nba' || (it.leagueRelationships && it.leagueRelationships.some(function (r) {
+                        return (r.displayName || '').toUpperCase() === 'NBA' || (r.core && r.core.abbreviation === 'NBA');
+                    })));
+                });
+                const pool = nbaItems.length ? nbaItems : items;
+                if (!pool.length) { __tmStatsCache[key] = null; return null; }
+                const target = tmNormName(playerName);
+                let best = pool[0];
+                for (var i = 0; i < pool.length; i++) {
+                    if (tmNormName(pool[i].displayName || pool[i].shortName || '') === target) {
+                        best = pool[i];
+                        break;
+                    }
+                }
+                const espnId = best.id;
+                if (!espnId) { __tmStatsCache[key] = null; return null; }
+
+                // 2) Overview stats (labels: GP MIN FG% 3P% FT% REB AST BLK STL PF TO PTS)
+                const ovUrl = 'https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/' +
+                    encodeURIComponent(espnId) + '/overview';
+                const orr = await fetch(ovUrl, { headers: { 'Accept': 'application/json' } });
+                if (!orr.ok) throw new Error('overview ' + orr.status);
+                const oj = await orr.json();
+                const labels = (oj.statistics && oj.statistics.labels) || [];
+                const splits = (oj.statistics && oj.statistics.splits) || [];
+                const reg = splits.find(function (s) { return /regular/i.test(s.displayName || ''); }) || splits[0];
+                if (!reg || !reg.stats) { __tmStatsCache[key] = null; return null; }
+                const map = {};
+                for (var j = 0; j < labels.length; j++) {
+                    map[String(labels[j]).toUpperCase()] = reg.stats[j];
+                }
+                const stats = {
+                    pts: map['PTS'], reb: map['REB'], ast: map['AST'],
+                    stl: map['STL'], blk: map['BLK'], tov: map['TO'],
+                    min: map['MIN'], gp: map['GP'],
+                    fg_pct: map['FG%'], fg3_pct: map['3P%'], ft_pct: map['FT%']
+                };
+                __tmStatsCache[key] = stats;
+                return stats;
+            } catch (e) {
+                __tmStatsCache[key] = null;
+                return null;
+            } finally {
+                delete __tmStatsPending[key];
+            }
+        })();
+        return __tmStatsPending[key];
+    }
+
+    function tmFmtStat(v, digits) {
+        if (v == null || v === '' || isNaN(Number(v))) return '—';
+        const n = Number(v);
+        return (digits === 0 || (digits == null && Number.isInteger(n))) ? String(Math.round(n)) : n.toFixed(digits == null ? 1 : digits);
+    }
+
+    function tmStatsHtmlPlaceholder(name) {
+        const safe = String(name || '').replace(/"/g, '&quot;');
+        return '<div class="player-stats-line loading" data-tm-stats="' + safe + '">Loading stats…</div>';
+    }
+
+    function tmStatsHtmlFromData(stats) {
+        if (!stats) return '<div class="player-stats-line err">No 2025-26 stats</div>';
+        return '<div class="player-stats-line">' +
+            '<span class="ps-item"><b>' + tmFmtStat(stats.pts) + '</b> PTS</span>' +
+            '<span class="ps-item"><b>' + tmFmtStat(stats.reb) + '</b> REB</span>' +
+            '<span class="ps-item"><b>' + tmFmtStat(stats.ast) + '</b> AST</span>' +
+            '<span class="ps-item"><b>' + tmFmtStat(stats.stl) + '</b> STL</span>' +
+            '<span class="ps-item"><b>' + tmFmtStat(stats.blk) + '</b> BLK</span>' +
+            (stats.gp != null ? '<span class="ps-item"><b>' + tmFmtStat(stats.gp, 0) + '</b> GP</span>' : '') +
+            '</div>';
+    }
+
+    function tmHydrateStatsIn(root) {
+        if (!root) return;
+        const nodes = root.querySelectorAll('.player-stats-line[data-tm-stats]');
+        nodes.forEach(function (el) {
+            const name = el.getAttribute('data-tm-stats');
+            if (!name) return;
+            tmFetchPlayerStats(name).then(function (stats) {
+                if (!el.isConnected) return;
+                el.outerHTML = tmStatsHtmlFromData(stats);
+            });
+        });
+    }
+
+    
+        function addFASigning(teamId) {
         const t = teams.find(t => t.id === teamId);
         if (!t) return;
         const state    = faSearchState[teamId] || {};
@@ -7883,6 +8025,7 @@ picks: [
                 grid.appendChild(card);
             }
             card.innerHTML = buildTeamCard(t);
+            try { tmHydrateStatsIn(card); } catch (e) {}
         });
         updateStats();
         grid.querySelectorAll('.team-card-add-slot').forEach(function (el) { el.remove(); });
@@ -7906,7 +8049,7 @@ picks: [
         const t = teams.find(t => t.id === teamId);
         if (!t) return;
         const card = document.querySelector(`[data-team-id="${teamId}"]`);
-        if (card) card.innerHTML = buildTeamCard(t);
+        if (card) { card.innerHTML = buildTeamCard(t); try { tmHydrateStatsIn(card); } catch (e) {} }
     }
 
     // ─── BUILD TEAM CARD HTML ────────────────────────────────────────────────
@@ -8033,6 +8176,7 @@ picks: [
                                 <span style="font-family:'Lexend',sans-serif;font-size:.55rem;font-weight:800;letter-spacing:.04em;border-radius:3px;padding:1px 5px;background:rgba(5,150,105,.12);color:#047857;border:1px solid rgba(5,150,105,.25);">from ${fromAbbr}</span>
                             </div>
                             <div style="font-family:'Lexend',sans-serif;font-size:.6rem;color:#64748b;margin-top:2px;">${formatContractLabel(p)}</div>
+                            ${typeof tmStatsHtmlPlaceholder === 'function' ? tmStatsHtmlPlaceholder(p.name) : ''}
                             ${destBtns}
                         </div>
                         <div class="player-salary" style="color:#059669;">${fmtM(p.salary)}</div>
@@ -8175,6 +8319,7 @@ picks: [
                         <div style="display:flex;align-items:center;gap:.35rem;margin-top:2px;flex-wrap:wrap;">
                             ${meta.contract}
                         </div>
+                        ${typeof tmStatsHtmlPlaceholder === 'function' ? tmStatsHtmlPlaceholder(p.name) : ''}
                     </div>
                     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
                         <div class="player-salary">${fmtM(p.salary)}</div>

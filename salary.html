@@ -13,13 +13,13 @@
 <meta property="og:description" content="Sixers 2026-27 payroll, luxury tax standing, and apron room. Live cap sheet on SixersHoops." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://sixershoops.com/salary" />
-<meta property="og:image" content="https://sixershoops.com/salary-og.svg" />
+<meta property="og:image" content="https://sixershoops.com/salary-og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Philadelphia 76ers Salary Cap 2026-27" />
 <meta name="twitter:description" content="Payroll, tax room, and apron status for the Sixers. Full contracts and trade exceptions." />
-<meta name="twitter:image" content="https://sixershoops.com/salary-og.svg" />
+<meta name="twitter:image" content="https://sixershoops.com/salary-og.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -96,6 +96,7 @@ html{scroll-behavior:smooth}
 .chip .abbr{display:none}
 .mpos{display:none}
 .pname-col{min-width:0}
+.player-cell .headshot.ph{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;min-width:36px;border-radius:50%;background:#e2e8f0;color:#0b1220;font-size:.68rem;font-weight:700;flex-shrink:0}
 .chip{border:1px solid #dbe3ee;background:#fff;color:var(--muted);font:inherit;font-size:.74rem;font-weight:600;padding:.45rem .75rem;border-radius:999px;cursor:pointer}
 .chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
 .table-note{margin:0 0 .85rem;font-size:.8rem;color:#0b1220}
@@ -763,60 +764,180 @@ function closeApronModal() {
   setTimeout(() => { backdrop.hidden = true; }, 200);
 }
 
-function downloadShareCard() {
+async function drawShareCard(canvas, mode) {
+  const og = mode === 'og';
+  try { await Promise.all(['400', '600', '700'].map(w => document.fonts.load(w + ' 16px Lexend'))); } catch (_) {}
+
+  const season = SEASONS['2026-27'];
+  const rows = (season.rows || [])
+    .filter(r => !(waiveNonGuaranteed && r.status === 'non-guaranteed'))
+    .slice()
+    .sort((a, b) => b.salary - a.salary);
+  const extras = []
+    .concat((season.deadMoney || []).map(r => ({ name: r.name, pos: '', salary: r.salary, tag: 'Dead Money' })))
+    .concat((season.adjustments || []).map(r => ({ name: r.name, pos: '', salary: r.salary, tag: r.badge || 'Adjustment' })));
   const payroll = baseSeasonPayroll('2026-27');
-  const taxRoom = TAX - payroll;
-  const a1 = APRON1 - payroll;
-  const a2 = APRON2 - payroll;
-  const canvas = document.createElement('canvas');
-  canvas.width = 1200;
-  canvas.height = 630;
+
+  const W = og ? 1200 : 1080, M = og ? 60 : 54, SC = 2, ROW = 44;
+  const FONT = 'Lexend, system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
+  const INK = '#0b1220', BLUE = '#006BB6', RED = '#dc2626', GREEN = '#16a34a', ORANGE = '#d97706';
+  const n = rows.length + extras.length;
+  const tableTop = 474;
+  const H = og ? 630 : tableTop + 34 + n * ROW + 70 + 120;
+
+  canvas.width = W * SC;
+  canvas.height = H * SC;
   const ctx = canvas.getContext('2d');
-  // background
-  ctx.fillStyle = '#0b1220';
-  ctx.fillRect(0, 0, 1200, 630);
-  // accent bar
-  ctx.fillStyle = '#006BB6';
-  ctx.fillRect(0, 0, 12, 630);
-  // title
+  ctx.scale(SC, SC);
+  ctx.textBaseline = 'alphabetic';
+
+  const setLS = (px) => { if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; };
+  const text = (str, x, y, size, weight, color, align, ls) => {
+    ctx.font = weight + ' ' + size + 'px ' + FONT;
+    ctx.fillStyle = color;
+    ctx.textAlign = align || 'left';
+    setLS(ls || 0);
+    ctx.fillText(str, x, y);
+    setLS(0);
+  };
+  const width = (str, size, weight, ls) => {
+    ctx.font = weight + ' ' + size + 'px ' + FONT;
+    setLS(ls || 0);
+    const w = ctx.measureText(str).width;
+    setLS(0);
+    return w;
+  };
+
   ctx.fillStyle = '#ffffff';
-  ctx.font = '700 42px Lexend, system-ui, sans-serif';
-  ctx.fillText('Philadelphia 76ers', 64, 100);
-  ctx.fillStyle = '#7dd3fc';
-  ctx.font = '700 36px Lexend, system-ui, sans-serif';
-  ctx.fillText('2026-27 Salary Cap', 64, 150);
-  // cards
-  const cards = [
-    { label: 'Total Payroll', value: fmt(payroll) },
-    { label: 'Tax Room', value: fmt(taxRoom) },
-    { label: '1st Apron Room', value: fmt(a1) },
-    { label: '2nd Apron Room', value: fmt(a2) }
-  ];
-  cards.forEach((c, i) => {
-    const x = 64 + (i % 2) * 540;
-    const y = 210 + Math.floor(i / 2) * 140;
-    ctx.fillStyle = '#142033';
-    roundRect(ctx, x, y, 500, 110, 16);
-    ctx.fill();
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '600 18px Lexend, system-ui, sans-serif';
-    ctx.fillText(c.label.toUpperCase(), x + 28, y + 40);
-    ctx.fillStyle = c.value.startsWith('-') ? '#f87171' : '#ffffff';
-    ctx.font = '700 36px Lexend, system-ui, sans-serif';
-    ctx.fillText(c.value, x + 28, y + 82);
-  });
-  ctx.fillStyle = '#64748b';
-  ctx.font = '500 20px Lexend, system-ui, sans-serif';
-  ctx.fillText('sixershoops.com/salary', 64, 580);
+  ctx.fillRect(0, 0, W, H);
+
+  // header
+  text('SixersHoops', W / 2, og ? 100 : 95, og ? 56 : 52, 700, INK, 'center', -1);
+  const subY = og ? 148 : 130;
+  const sub1 = '2026\u201327', sub2 = 'SALARY CAP BREAKDOWN';
+  const w1 = width(sub1, 24, 700, 0), w2 = width(sub2, 24, 700, 1.5), gap = 16;
+  const sx = W / 2 - (w1 + gap + w2) / 2;
+  text(sub1, sx, subY, 24, 700, BLUE, 'left', 0);
+  text(sub2, sx + w1 + gap, subY, 24, 700, INK, 'left', 1.5);
+  ctx.fillStyle = '#d9e0ea';
+  ctx.fillRect(W / 2 - 32, subY + 24, 64, 3);
+
+  const sectionHeader = (label, y) => {
+    const lw = width(label, 11, 600, 1.2);
+    text(label, M, y, 11, 600, INK, 'left', 1.2);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillRect(M + lw + 14, y - 4, W - M - (M + lw + 14), 1);
+  };
+
+  const cardH = og ? 118 : 80;
+  const cards = (items, top) => {
+    const gapX = 12, cw = (W - 2 * M - gapX * 3) / 4;
+    items.forEach((it, i) => {
+      const x = M + i * (cw + gapX);
+      ctx.fillStyle = '#f5f7fb';
+      roundRect(ctx, x, top, cw, cardH, 10);
+      ctx.fill();
+      ctx.save();
+      roundRect(ctx, x, top, cw, cardH, 10);
+      ctx.clip();
+      ctx.fillStyle = it.bar;
+      ctx.fillRect(x, top, 4, cardH);
+      ctx.restore();
+      text(it.label, x + 20, top + (og ? 38 : 28), og ? 12 : 10.5, 600, INK, 'left', 0.8);
+      text(it.value, x + 20, top + (og ? 86 : 59), og ? 32 : 23, 700, it.color, 'left', -0.3);
+    });
+  };
+
+  const offY = og ? 232 : 200;
+  sectionHeader('OFFICIAL 2026\u201327 NBA CAP NUMBERS', offY);
+  cards([
+    { label: 'SALARY CAP', value: fmt(CAP['2026-27']), bar: BLUE, color: INK },
+    { label: 'LUXURY TAX', value: fmt(TAX), bar: BLUE, color: INK },
+    { label: 'FIRST APRON', value: fmt(APRON1), bar: BLUE, color: INK },
+    { label: 'SECOND APRON', value: fmt(APRON2), bar: BLUE, color: INK }
+  ], offY + 16);
+
+  const snapY = og ? 418 : 330;
+  sectionHeader('SIXERS CAP SNAPSHOT', snapY);
+  const room = (v, ok) => (v < 0 ? RED : ok);
+  cards([
+    { label: 'TOTAL PAYROLL', value: fmt(payroll), bar: BLUE, color: BLUE },
+    { label: 'LUXURY TAX ROOM', value: fmt(TAX - payroll), bar: room(TAX - payroll, GREEN), color: room(TAX - payroll, GREEN) },
+    { label: 'FIRST APRON ROOM', value: fmt(APRON1 - payroll), bar: room(APRON1 - payroll, ORANGE), color: room(APRON1 - payroll, ORANGE) },
+    { label: 'SECOND APRON ROOM', value: fmt(APRON2 - payroll), bar: room(APRON2 - payroll, BLUE), color: room(APRON2 - payroll, BLUE) }
+  ], snapY + 16);
+
+  if (!og) {
+    sectionHeader('2026\u201327 ROSTER PAYROLL', 460);
+    const salaryRight = W - M - 200, statusRight = W - M - 18, nameX = M + 62;
+    ctx.fillStyle = '#eef2fa';
+    ctx.fillRect(M, tableTop, W - 2 * M, 34);
+    text('#', M + 18, tableTop + 22, 10.5, 600, INK, 'left', 1);
+    text('PLAYER', nameX, tableTop + 22, 10.5, 600, INK, 'left', 1);
+    text('SALARY', salaryRight, tableTop + 22, 10.5, 600, INK, 'right', 1);
+    text('STATUS', statusRight, tableTop + 22, 10.5, 600, INK, 'right', 1);
+
+    const PILL = {
+      'guaranteed': { bg: '#dbeafe', fg: BLUE },
+      'non-guaranteed': { bg: '#fde2e8', fg: '#e11d48' },
+      'player-option': { bg: '#fef3c7', fg: '#b45309' },
+      'team-option': { bg: '#fef3c7', fg: '#b45309' },
+      'other': { bg: '#eef2fa', fg: INK }
+    };
+    const list = rows.map(r => ({ name: r.name, pos: r.pos, salary: r.salary, kind: r.status, tag: STATUS_LABEL[r.status] || r.status }))
+      .concat(extras.map(r => ({ name: r.name, pos: '', salary: r.salary, kind: 'other', tag: r.tag })));
+
+    list.forEach((r, i) => {
+      const y = tableTop + 34 + i * ROW;
+      if (i % 2 === 1) { ctx.fillStyle = '#fafbfd'; ctx.fillRect(M, y, W - 2 * M, ROW); }
+      text(String(i + 1).padStart(2, '0'), M + 18, y + 27, 12, 600, INK, 'left', 0);
+      text(r.name, nameX, y + 27, 15, 600, INK, 'left', 0);
+      if (r.pos) {
+        const nw = width(r.name, 15, 600, 0);
+        const pw = width(r.pos, 9, 700, 0.6) + 16;
+        ctx.fillStyle = '#eef2fa';
+        roundRect(ctx, nameX + nw + 10, y + 13, pw, 18, 9);
+        ctx.fill();
+        text(r.pos, nameX + nw + 10 + pw / 2, y + 26, 9, 700, INK, 'center', 0.6);
+      }
+      text(fmt(r.salary), salaryRight, y + 27, 15, 700, BLUE, 'right', 0);
+      const pc = PILL[r.kind] || PILL.other;
+      const label = String(r.tag).toUpperCase();
+      const lw = width(label, 9.5, 700, 0.7) + 24;
+      ctx.fillStyle = pc.bg;
+      roundRect(ctx, statusRight - lw + 8, y + 11, lw, 22, 11);
+      ctx.fill();
+      text(label, statusRight - lw / 2 + 8, y + 26, 9.5, 700, pc.fg, 'center', 0.7);
+    });
+
+    const totalY = tableTop + 34 + list.length * ROW;
+    ctx.fillStyle = INK;
+    ctx.fillRect(M, totalY, W - 2 * M, 2);
+    text('TOTAL PAYROLL', nameX, totalY + 40, 13, 700, INK, 'left', 1);
+    text(fmt(payroll), salaryRight, totalY + 42, 22, 700, INK, 'right', 0);
+
+    ctx.fillStyle = '#d9e0ea';
+    ctx.fillRect(W / 2 - 32, H - 96, 64, 3);
+    text('sixershoops.com/salary', W / 2, H - 52, 18, 600, INK, 'center', 0);
+  } else {
+    text('sixershoops.com/salary', W / 2, 606, 18, 600, INK, 'center', 0);
+  }
+}
+
+async function downloadShareCard() {
+  const canvas = document.createElement('canvas');
+  await drawShareCard(canvas, 'full');
   canvas.toBlob((blob) => {
     if (!blob) return;
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = 'sixers-salary-cap-2026-27.png';
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
-  });
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }, 'image/png');
 }
 
 function roundRect(ctx, x, y, w, h, r) {
@@ -894,9 +1015,10 @@ function playerCell(r) {
   const hasNote = !!CONTRACT_NOTES[r.name];
   const isOpen = openNotes.has(r.name);
   const hs = headshotUrl(r.name);
+  const initials = (r.name || '').split(' ').filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase();
   const img = mq.matches ? '' : hs
-    ? '<img class="headshot" src="' + hs + '" alt="" width="36" height="36" loading="lazy" onerror="this.style.opacity=\'0\'">'
-    : '<span class="headshot" style="display:inline-block;width:36px;height:36px;border-radius:50%;background:#e2e8f0"></span>';
+    ? '<img class="headshot" src="' + hs + '" alt="" width="36" height="36" decoding="async" referrerpolicy="no-referrer" data-pid="' + PLAYER_IDS[r.name] + '" data-ini="' + initials + '">'
+    : '<span class="headshot ph">' + initials + '</span>';
   const nameHtml = r.slug
     ? ('<a href="/players/' + r.slug + '.html">' + r.name + '</a>')
     : ('<span class="name-plain">' + r.name + '</span>');
@@ -1216,6 +1338,19 @@ window.addEventListener('scroll', () => {
 
 
 if (mq.addEventListener) mq.addEventListener('change', render); else if (mq.addListener) mq.addListener(render);
+document.addEventListener('error', (e) => {
+  const im = e.target;
+  if (!im || im.tagName !== 'IMG' || !im.classList.contains('headshot')) return;
+  if (!im.dataset.retry) {
+    im.dataset.retry = '1';
+    im.src = 'https://cdn.nba.com/headshots/nba/latest/1040x760/' + im.dataset.pid + '.png';
+    return;
+  }
+  const ph = document.createElement('span');
+  ph.className = 'headshot ph';
+  ph.textContent = im.dataset.ini || '';
+  im.replaceWith(ph);
+}, true);
 document.getElementById('waiveNG')?.addEventListener('change', (e) => {
   waiveNonGuaranteed = !!e.target.checked;
   render();

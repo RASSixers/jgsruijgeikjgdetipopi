@@ -105,9 +105,10 @@
         /* ─── SECTION LABEL ──────────────────── */
         .section-label {
             font-family: 'Lexend', sans-serif;
-            font-weight: 800; font-size: .65rem; letter-spacing: .18em; color: var(--mid);
+            font-weight: 700; font-size: .68rem; letter-spacing: .08em; color: #64748b;
+            text-transform: uppercase;
             display: flex; align-items: center; gap: .6rem;
-            margin-bottom: 1rem;
+            margin-bottom: .85rem;
         }
         .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border-light); }
 
@@ -202,7 +203,7 @@
         .btn-danger:hover { background: rgba(237,23,76,.06); border-color: var(--sixers-red); }
         .btn-analyze {
             display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
-            background: linear-gradient(180deg, #1a7aef 0%, #0066cc 100%);
+            background: #006BB6;
             color: #fff; font-family: 'Lexend', sans-serif; font-weight: 700;
             font-size: .95rem; letter-spacing: .03em;
             padding: .85rem 2rem; border-radius: 999px; border: none; cursor: pointer;
@@ -210,7 +211,7 @@
             box-shadow: 0 1px 2px rgba(0, 102, 204, .2), 0 6px 18px rgba(0, 102, 204, .28);
         }
         .btn-analyze:hover {
-            background: linear-gradient(180deg, #2a88f5 0%, #0057b0 100%);
+            background: #0057a0;
             transform: translateY(-1px);
             box-shadow: 0 2px 4px rgba(0, 102, 204, .22), 0 10px 28px rgba(0, 102, 204, .32);
         }
@@ -1109,7 +1110,7 @@
         .tm-toast-overlay.show .tm-toast-card { transform: none; }
         .tm-toast-icon {
             width: 48px; height: 48px; border-radius: 14px;
-            background: linear-gradient(145deg, #e8f1fb, #dbeafe);
+            background: #f0f7ff;
             border: 1px solid #bfdbfe;
             display: flex; align-items: center; justify-content: center;
             margin: 0 auto .85rem; color: #0066cc;
@@ -1892,7 +1893,7 @@
 
         /* Board: lighter, more refined surface */
         .tm-board {
-            background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+            background: #ffffff;
             border: 1px solid #e8ecf3;
             border-radius: 18px;
             padding: 1.5rem 1.5rem 1.75rem;
@@ -1914,7 +1915,7 @@
             border-bottom: 1px dashed #e6eaf2;
         }
         .cba-bar-title {
-            background: linear-gradient(135deg, #001a57, #006BB6);
+            background: #006BB6;
             -webkit-background-clip: text; background-clip: text;
             color: transparent;
             font-size: .9rem; letter-spacing: .22em;
@@ -3280,7 +3281,7 @@ html.dark-mode h1, html.dark-mode h2, html.dark-mode h3 {
 
 </head>
 <body>
-<div id="tm-admin-gate" style="display:none;position:fixed;inset:0;z-index:9999;background:#f4f6f9;align-items:center;justify-content:center;padding:1.5rem;font-family:Lexend,system-ui,sans-serif;">
+<div id="tm-admin-gate" style="display:none !important;position:fixed;inset:0;z-index:9999;background:#f4f6f9;align-items:center;justify-content:center;padding:1.5rem;font-family:Lexend,system-ui,sans-serif;">
   <div style="max-width:440px;text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:2rem 1.5rem;">
     <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#006BB6;margin-bottom:0.5rem;">NBA Trade Machine</div>
     <h1 style="margin:0 0 0.6rem;font-size:1.35rem;font-weight:800;letter-spacing:-0.02em;color:#0f172a;">Coming soon</h1>
@@ -3292,9 +3293,10 @@ html.dark-mode h1, html.dark-mode h2, html.dark-mode h3 {
 (function(){
   var OWNER = 'rhatus13@gmail.com';
   function showGate() {
+    // Public: do not show coming-soon gate
     var g = document.getElementById('tm-admin-gate');
-    if (g) { g.style.display = 'flex'; }
-    document.documentElement.style.overflow = 'hidden';
+    if (g) { g.style.display = 'none'; }
+    document.documentElement.style.overflow = '';
   }
   function hideGate() {
     var g = document.getElementById('tm-admin-gate');
@@ -3302,11 +3304,7 @@ html.dark-mode h1, html.dark-mode h2, html.dark-mode h3 {
     document.documentElement.style.overflow = '';
   }
   function check(user) {
-    if (user && user.email && user.email.toLowerCase() === OWNER) {
-      hideGate();
-      return;
-    }
-    showGate();
+    hideGate();
   }
   function waitAuth(n) {
     n = n || 0;
@@ -8421,20 +8419,85 @@ picks: [
                 // EXTENSIONS panel
         const extActive = t.activeTab === 'extensions' ? 'active' : '';
         let extContent = '';
-        extContent = `<div class="empty-state" style="padding:2.5rem 1.25rem;text-align:center;">
-                <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;font-weight:800;letter-spacing:0.04em;color:#0f172a;margin-bottom:0.35rem;">Coming Soon</div>
-                <div class="empty-state-text" style="color:#64748b;max-width:280px;margin:0 auto;line-height:1.5;">This section is being rebuilt and is not available yet.</div>
+        if (!t.abbr || !data || !data.players) {
+            extContent = `<div class="empty-state"><div class="empty-state-text">Select a team to manage extensions.</div></div>`;
+        } else {
+            const offers = t.extensionOffers || {};
+            const rosterPlayers = (data.players || []).filter(p => !(t.selectedPlayers || []).includes(p.id));
+            let listHtml = '';
+            rosterPlayers.forEach(p => {
+                const offer = offers[p.id];
+                const limits = (typeof computeExtensionLimits === 'function') ? computeExtensionLimits(p) : { maxNewYears: 0, yearsLeft: 0 };
+                const canExt = limits.maxNewYears >= 1;
+                listHtml += `<div class="player-item" style="display:flex;align-items:center;gap:.55rem;padding:.55rem .7rem;border-bottom:1px solid #f1f5f9;">
+                    <div style="flex:1;min-width:0;">
+                        <div style="font-weight:700;font-size:.88rem;color:#0f172a;">${p.name}</div>
+                        <div style="font-size:.72rem;color:#64748b;margin-top:2px;">${p.contractYears || '?'}Y · ${typeof fmtM === 'function' ? fmtM(p.salary) : p.salary}${offer ? ' · Offer: ' + fmtM(offer.avgSalary || 0) + ' × ' + (offer.years || 0) + 'Y' : ''}</div>
+                    </div>
+                    ${canExt ? `<button type="button" class="btn-ghost" style="padding:.35rem .7rem;font-size:.72rem;" onclick="openExtensionOffer(${t.id}, '${p.id}')">Extend</button>` : `<span style="font-size:.7rem;color:#94a3b8;">Maxed</span>`}
+                    ${offer ? `<button type="button" class="fa-remove-btn" onclick="clearExtensionOffer(${t.id}, '${p.id}')" title="Clear offer">✕</button>` : ''}
+                </div>`;
+            });
+            extContent = `<div class="fa-panel">
+                <div class="fa-info-bar">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    <span>Regular extensions only (not extend-and-trade). CBA max length rules apply. Offers are tracked for this session.</span>
+                </div>
+                <div style="border:1px solid #e6ebf2;border-radius:10px;overflow:hidden;background:#fff;">${listHtml || '<div class="empty-state-text" style="padding:1rem;">No rostered players.</div>'}</div>
             </div>`;
+        }
 
         
         const faActive = t.activeTab === 'fa' ? 'active' : '';
         let faContent = '';
-        faContent = `<div class="empty-state" style="padding:2.5rem 1.25rem;text-align:center;">
-                <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;font-weight:800;letter-spacing:0.04em;color:#0f172a;margin-bottom:0.35rem;">Coming Soon</div>
-                <div class="empty-state-text" style="color:#64748b;max-width:280px;margin:0 auto;line-height:1.5;">This section is being rebuilt and is not available yet.</div>
+        {
+            const signings = t.faSignings || [];
+            let signingsHtml = signings.map(s => {
+                const satCls = (s.type === 'sat' || s.type === 'sign-and-trade') ? ' sat' : '';
+                return `<div class="fa-signing-item${satCls}">
+                    <div class="fa-signing-info">
+                        <div class="fa-signing-name">${s.name}</div>
+                        <div class="fa-signing-detail">${s.position || ''} · ${typeof fmtM === 'function' ? fmtM(s.salary) : s.salary}/yr · ${s.years || 1}Y · ${(s.type || 'direct').toUpperCase()}</div>
+                    </div>
+                    <button type="button" class="fa-remove-btn" onclick="removeFASigning(${t.id}, '${s.id}')">✕</button>
+                </div>`;
+            }).join('');
+            faContent = `<div class="fa-panel">
+                <div class="fa-info-bar">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    <span>Search any rostered player as an FA target. Choose Direct or Sign-and-Trade. Salary counts toward the receiving team's post-trade sheet.</span>
+                </div>
+                <div class="fa-add-form">
+                    <input id="fa-search-${t.id}" class="fa-input" type="text" placeholder="Search player..." oninput="faSearch(${t.id})" onfocus="faSearchFocus(${t.id})" onblur="faSearchBlur(${t.id})" autocomplete="off" />
+                    <div id="fa-results-${t.id}" style="display:none;position:relative;z-index:5;max-height:180px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;margin-top:-.2rem;"></div>
+                    <div id="fa-selected-chip-${t.id}" style="display:none;font-size:.8rem;font-weight:700;color:#006BB6;"></div>
+                    <div style="display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;">
+                        <label style="font-size:.72rem;color:#64748b;font-weight:600;">Salary</label>
+                        <input id="fa-salary-${t.id}" type="range" class="fa-slider" min="1121040" max="62000000" step="50000" value="10000000" oninput="updateSalLabel(${t.id})" style="flex:1;" />
+                        <span id="fa-sal-label-${t.id}" style="font-size:.8rem;font-weight:700;min-width:3.2rem;">$10.0M/yr</span>
+                    </div>
+                    <div class="fa-type-row">
+                        <select id="fa-type-${t.id}" class="fa-select">
+                            <option value="direct">Direct FA</option>
+                            <option value="sat">Sign-and-Trade</option>
+                        </select>
+                        <select id="fa-years-${t.id}" class="fa-select">
+                            <option value="1">1 year</option>
+                            <option value="2">2 years</option>
+                            <option value="3" selected>3 years</option>
+                            <option value="4">4 years</option>
+                        </select>
+                    </div>
+                    <button type="button" class="fa-add-btn" onclick="addFASigning(${t.id})">Add Signing</button>
+                </div>
+                <div class="fa-signings-list">${signingsHtml || '<div style="font-size:.8rem;color:#94a3b8;padding:.4rem 0;">No FA signings yet.</div>'}</div>
             </div>`;
+        }
 
         
+        panels += `<div class="team-tab-panel ${extActive}">${extContent}</div>`;
+        panels += `<div class="team-tab-panel ${faActive}">${faContent}</div>`;
+
         const sheetActive = t.activeTab === 'sheet' ? 'active' : '';
         let sheetContent = '';
         if (!t.abbr || !data || !data.players) {

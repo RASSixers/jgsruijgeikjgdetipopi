@@ -3526,10 +3526,10 @@ html.dark-mode h1, html.dark-mode h2, html.dark-mode h3 {
     <script>
     // ─── CBA CONSTANTS 2026-27 ──────────────────────────────────────────────
     const CBA = {
-        salaryCap:    165_000_000,
-        luxuryTax:    201_000_000,
-        firstApron:   209_000_000,
-        secondApron:  222_000_000,
+        salaryCap:    164_961_000,
+        luxuryTax:    200_428_000,
+        firstApron:   209_015_000,
+        secondApron:  221_686_000,
         cashLimit:      8_495_000,
         minSalary:      1_200_000,
         biAnnual:       5_000_000,
@@ -4253,6 +4253,7 @@ function playerHeadshotHtml(name, abbr, playerObj){
     let TEAM_DATA = {
         'ATL': {
             teamSalary: 198473650,
+            cashRemaining: 8345000,
             players: [
                 { id:'atl-01', name:"Jalen Johnson", position:'SF', salary:30000000, contractType:'Guaranteed', contractYears:4, contractDetails:["2026-27: $30,000,000", "2027-28: $30,000,000", "2028-29: $30,000,000", "2029-30: $30,000,000"] , guaranteedYears:4, optionYears:0, guaranteedRemaining:120000000, contractNotes:["Guaranteed remaining: $120,000,000"]},
                 { id:'atl-02', name:"Dyson Daniels", position:'PG', salary:25000000, contractType:'Guaranteed', contractYears:4, contractDetails:["2026-27: $25,000,000", "2027-28: $25,000,000", "2028-29: $25,000,000", "2029-30: $25,000,000"] , guaranteedYears:4, optionYears:0, guaranteedRemaining:100000000, contractNotes:["Guaranteed remaining: $100,000,000"]},
@@ -4301,6 +4302,7 @@ picks: [
         },
         'BOS': {
             teamSalary: 198722406,
+            cashRemaining: 8495000,
             players: [
                 { id:'bos-01', name:"Jayson Tatum", position:'PF', salary:58456566, contractType:'Guaranteed', contractYears:4, contractDetails:["2026-27: $58,456,566", "2027-28: $62,786,682", "2028-29: $67,116,798", "2029-30: $71,446,914 (Player Option)"] , guaranteedYears:3, optionYears:1, guaranteedRemaining:188360046, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $188,360,046"], futureOption:'Player Option'},
                 { id:'bos-02', name:"Paul George", position:'SF', salary:54126380, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $54,126,380", "2027-28: $56,586,670 (Player Option)"] , guaranteedYears:1, optionYears:1, guaranteedRemaining:54126380, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $54,126,380"], futureOption:'Player Option'},
@@ -4347,6 +4349,7 @@ picks: [
         },
         'BKN': {
             teamSalary: 160056358,
+            cashRemaining: 8495000,
             players: [
                 { id:'bkn-01', name:"Michael Porter Jr.", position:'SF', salary:40806150, contractType:'Guaranteed', contractYears:1, contractDetails:["2026-27: $40,806,150 (Partial)"] , guaranteedYears:1, optionYears:0, partialGuarantee:true, partialAmount:12000000, guaranteedRemaining:12000000, contractNotes:["Guaranteed remaining: $12,000,000"]},
                 { id:'bkn-02', name:"Julius Randle", position:'PF', salary:33333334, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $33,333,334", "2027-28: $35,802,468 (Player Option)"] , guaranteedYears:1, optionYears:1, guaranteedRemaining:33333334, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $33,333,334"], futureOption:'Player Option'},
@@ -4407,6 +4410,7 @@ picks: [
         },
         'CHA': {
             teamSalary: 174547971,
+            cashRemaining: 8495000,
             players: [
                 { id:'cha-01', name:"Coby White", position:'SG', salary:26811593, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $22,839,506", "2027-28: $24,666,667", "2028-29: $26,493,827"] , guaranteedYears:3, optionYears:0, guaranteedRemaining:74000000, contractNotes:["Guaranteed remaining: $74,000,000"], restriction: 'recently-signed', restrictionUntil: '2027-01-15', restrictionNote: 'Signing (Free Agent)'},
                 { id:'cha-02', name:"Naz Reid", position:'C', salary:23275862, contractType:'Guaranteed', contractYears:4, contractDetails:["2026-27: $23,275,862", "2027-28: $25,000,000", "2028-29: $26,724,138", "2029-30: $28,448,276 (Player Option)"] , guaranteedYears:3, optionYears:1, guaranteedRemaining:75000000, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $75,000,000"], futureOption:'Player Option'},
@@ -4475,6 +4479,7 @@ picks: [
         },
         'CHI': {
             teamSalary: 165770083,
+            cashRemaining: 6495000,
             players: [
                 { id:'chi-01', name:"Josh Giddey", position:'PG', salary:25000000, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $25,000,000", "2027-28: $25,000,000", "2028-29: $25,000,000"] , guaranteedYears:3, optionYears:0, guaranteedRemaining:75000000, contractNotes:["Guaranteed remaining: $75,000,000"]},
                 { id:'chi-02', name:"Nicolas Claxton", position:'C', salary:23320738, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $23,147,727", "2027-28: $20,943,184"] , guaranteedYears:2, optionYears:0, guaranteedRemaining:44090911, contractNotes:["Guaranteed remaining: $44,090,911"]},
@@ -4524,6 +4529,7 @@ picks: [
         },
         'CLE': {
             teamSalary: 208969955,
+            cashRemaining: 8495000,
             players: [
                 { id:'cle-01', name:"Donovan Mitchell", position:'SG', salary:50105628, contractType:'Guaranteed', contractYears:5, contractDetails:["2026-27: $50,105,628", "2027-28: $60,911,900", "2028-29: $65,784,852", "2029-30: $70,657,804", "2030-31: $75,530,756 (Player Option)"] , guaranteedYears:4, optionYears:1, guaranteedRemaining:247460184, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $247,460,184"], futureOption:'Player Option'},
                 { id:'cle-02', name:"Evan Mobley", position:'PF', salary:50105628, contractType:'Guaranteed', contractYears:4, contractDetails:["2026-27: $50,105,628", "2027-28: $53,817,156", "2028-29: $57,528,684", "2029-30: $61,240,212"] , guaranteedYears:4, optionYears:0, guaranteedRemaining:222691680, contractNotes:["Guaranteed remaining: $222,691,680"]},
@@ -4566,6 +4572,7 @@ picks: [
         },
         'DAL': {
             teamSalary: 190515516,
+            cashRemaining: 8495000,
             players: [
                 { id:'dal-01', name:"Kyrie Irving", position:'PG', salary:39491282, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $39,491,282", "2027-28: $42,416,562 (Player Option)"] , guaranteedYears:1, optionYears:1, guaranteedRemaining:39491282, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $39,491,282"], futureOption:'Player Option'},
                 { id:'dal-02', name:"P.J. Washington", position:'PF', salary:19813044, contractType:'Guaranteed', contractYears:4, contractDetails:["2026-27: $19,813,044", "2027-28: $21,398,088", "2028-29: $22,983,132", "2029-30: $24,568,176"] , guaranteedYears:4, optionYears:0, guaranteedRemaining:88762440, contractNotes:["Guaranteed remaining: $88,762,440"]},
@@ -4615,6 +4622,7 @@ picks: [
         },
         'DEN': {
             teamSalary: 218127179,
+            cashRemaining: 8495000,
             players: [
                 { id:'den-01', name:"Nikola Jokić", position:'C', salary:59033114, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $59,033,114", "2027-28: $62,841,702 (Player Option)"] , guaranteedYears:1, optionYears:1, guaranteedRemaining:59033114, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $59,033,114"], futureOption:'Player Option'},
                 { id:'den-02', name:"Jamal Murray", position:'PG', salary:50105628, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $50,105,628", "2027-28: $53,817,156", "2028-29: $57,528,684"] , guaranteedYears:3, optionYears:0, guaranteedRemaining:161451468, contractNotes:["Guaranteed remaining: $161,451,468"]},
@@ -4657,6 +4665,7 @@ picks: [
         },
         'DET': {
             teamSalary: 194498178,
+            cashRemaining: 8495000,
             players: [
                 { id:'det-01', name:"Cade Cunningham", position:'PG', salary:50105628, contractType:'Guaranteed', contractYears:4, contractDetails:["2026-27: $50,105,628", "2027-28: $53,817,156", "2028-29: $57,528,684", "2029-30: $61,240,212"] , guaranteedYears:4, optionYears:0, guaranteedRemaining:222691680, contractNotes:["Guaranteed remaining: $222,691,680"]},
                 { id:'det-02', name:"Jalen Duren", position:'C', salary:40160643, contractType:'Guaranteed', contractYears:5, contractDetails:["2026-27: $40,160,643", "2027-28: $36,947,792", "2028-29: $38,955,824", "2029-30: $40,963,856", "2030-31: $42,971,885"] , guaranteedYears:5, optionYears:0, guaranteedRemaining:200000000, contractNotes:["Guaranteed remaining: $200,000,000"]},
@@ -4709,6 +4718,7 @@ picks: [
         },
         'GSW': {
             teamSalary: 220838432,
+            cashRemaining: 8495000,
             players: [
                 { id:'gsw-01', name:"Stephen Curry", position:'PG', salary:62587158, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $62,587,158", "2027-28: $55,700,000", "2028-29: $60,156,000 (Player Option)"] , guaranteedYears:2, optionYears:1, guaranteedRemaining:118287158, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $118,287,158"], futureOption:'Player Option', restriction: 'extension', restrictionUntil: '2027-03-25', restrictionNote: 'Extension'},
                 { id:'gsw-02', name:"Jimmy Butler", position:'SF', salary:56832773, contractType:'Guaranteed', contractYears:1, contractDetails:["2026-27: $56,832,773"] , guaranteedYears:1, optionYears:0, guaranteedRemaining:56832773, contractNotes:["Guaranteed remaining: $56,832,773"]},
@@ -4747,6 +4757,7 @@ picks: [
         },
         'MIA': {
             teamSalary: 206189256,
+            cashRemaining: 8495000,
             players: [
                 { id:'mia-01', name:"Giannis Antetokounmpo", position:'PF', salary:58456566, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $58,456,566", "2027-28: $62,786,682 (Player Option)"] , guaranteedYears:1, optionYears:1, guaranteedRemaining:58456566, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $58,456,566"], futureOption:'Player Option'},
                 { id:'mia-02', name:"Bam Adebayo", position:'C', salary:49488300, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $49,800,000", "2027-28: $53,784,000", "2028-29: $57,768,000 (Player Option)"] , guaranteedYears:2, optionYears:1, guaranteedRemaining:103584000, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $103,584,000"], futureOption:'Player Option'},
@@ -4781,6 +4792,7 @@ picks: [
         },
         'MIL': {
             teamSalary: 184907616,
+            cashRemaining: 8495000,
             players: [
                 { id:'mil-01', name:"Tyler Herro", position:'SG', salary:33000000, contractType:'Guaranteed', contractYears:1, contractDetails:["2026-27: $33,000,000"] , guaranteedYears:1, optionYears:0, guaranteedRemaining:33000000, contractNotes:["Guaranteed remaining: $33,000,000"]},
                 { id:'mil-02', name:"Myles Turner", position:'C', salary:26584164, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $26,584,164", "2027-28: $27,850,077", "2028-29: $29,115,990 (Player Option)"] , guaranteedYears:2, optionYears:1, guaranteedRemaining:54434241, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $54,434,241"], futureOption:'Player Option'},
@@ -4828,6 +4840,7 @@ picks: [
         },
         'MIN': {
             teamSalary: 215400684,
+            cashRemaining: 4495000,
             players: [
                 { id:'min-01', name:"Anthony Edwards", position:'SG', salary:48924624, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $48,924,624", "2027-28: $52,298,736", "2028-29: $55,672,848"] , guaranteedYears:3, optionYears:0, guaranteedRemaining:156896208, contractNotes:["Guaranteed remaining: $156,896,208"]},
                 { id:'min-02', name:"LaMelo Ball", position:'PG', salary:41240250, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $40,770,520", "2027-28: $43,582,280", "2028-29: $46,394,040"] , guaranteedYears:3, optionYears:0, guaranteedRemaining:130746840, contractNotes:["Guaranteed remaining: $130,746,840"]},
@@ -4864,6 +4877,7 @@ picks: [
         },
         'NOP': {
             teamSalary: 196369877,
+            cashRemaining: 8495000,
             players: [
                 { id:'nop-01', name:"Zion Williamson", position:'PF', salary:42166510, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $42,166,510", "2027-28: $44,886,930"] , guaranteedYears:2, optionYears:0, guaranteedRemaining:87053440, contractNotes:["Guaranteed remaining: $87,053,440"]},
                 { id:'nop-02', name:"Jordan Poole", position:'SG', salary:34044642, contractType:'Guaranteed', contractYears:1, contractDetails:["2026-27: $34,044,642"] , guaranteedYears:1, optionYears:0, guaranteedRemaining:34044642, contractNotes:["Guaranteed remaining: $34,044,642"]},
@@ -4910,6 +4924,7 @@ picks: [
         },
         'NYK': {
             teamSalary: 218412232,
+            cashRemaining: 8495000,
             players: [
                 { id:'nyk-01', name:"Karl-Anthony Towns", position:'C', salary:57078728, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $57,078,728", "2027-28: $61,015,192 (Player Option)"] , guaranteedYears:1, optionYears:1, guaranteedRemaining:57078728, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $57,078,728"], futureOption:'Player Option'},
                 { id:'nyk-02', name:"OG Anunoby", position:'SF', salary:42500000, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $42,500,000", "2027-28: $45,431,034", "2028-29: $48,362,068 (Player Option)"] , guaranteedYears:2, optionYears:1, guaranteedRemaining:87931034, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $87,931,034"], futureOption:'Player Option'},
@@ -4956,6 +4971,7 @@ picks: [
         },
         'SAC': {
             teamSalary: 197280038,
+            cashRemaining: 8495000,
             players: [
                 { id:'sac-01', name:"Zach LaVine", position:'SG', salary:48967380, contractType:'Guaranteed', contractYears:1, contractDetails:["2026-27: $48,967,380"] , guaranteedYears:1, optionYears:0, guaranteedRemaining:48967380, contractNotes:["Guaranteed remaining: $48,967,380"]},
                 { id:'sac-02', name:"Domantas Sabonis", position:'C', salary:45472000, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $45,472,000", "2027-28: $48,608,000"] , guaranteedYears:2, optionYears:0, guaranteedRemaining:94080000, contractNotes:["Guaranteed remaining: $94,080,000"]},
@@ -5000,6 +5016,7 @@ picks: [
         },
         'SAS': {
             teamSalary: 198279967,
+            cashRemaining: 8495000,
             players: [
                 { id:'sas-01', name:"De'Aaron Fox", position:'PG', salary:49488300, contractType:'Guaranteed', contractYears:4, contractDetails:["2026-27: $49,800,000", "2027-28: $53,784,000", "2028-29: $57,768,000", "2029-30: $61,752,000"] , guaranteedYears:4, optionYears:0, guaranteedRemaining:223104000, contractNotes:["Guaranteed remaining: $223,104,000"]},
                 { id:'sas-02', name:"Devin Vassell", position:'SG', salary:27500000, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $27,000,000", "2027-28: $24,652,174", "2028-29: $27,000,000"] , guaranteedYears:3, optionYears:0, guaranteedRemaining:78652174, contractNotes:["Guaranteed remaining: $78,652,174"]},
@@ -5047,6 +5064,7 @@ picks: [
         },
         'TOR': {
             teamSalary: 201188889,
+            cashRemaining: 8495000,
             players: [
                 { id:'tor-01', name:"Kawhi Leonard", position:'SF', salary:50300000, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $50,300,000", "2027-28: $56,097,561", "2028-29: $58,902,439 (Player Option)"] , guaranteedYears:2, optionYears:1, guaranteedRemaining:106397561, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $106,397,561"], futureOption:'Player Option'},
                 { id:'tor-02', name:"Scottie Barnes", position:'PF', salary:41754790, contractType:'Guaranteed', contractYears:4, contractDetails:["2026-27: $41,754,690", "2027-28: $44,847,630", "2028-29: $47,940,570", "2029-30: $51,033,510"] , guaranteedYears:4, optionYears:0, guaranteedRemaining:185576400, contractNotes:["Guaranteed remaining: $185,576,400"]},
@@ -5088,6 +5106,7 @@ picks: [
         },
         'UTA': {
             teamSalary: 180515680,
+            cashRemaining: 4495000,
             players: [
                 { id:'uta-01', name:"Jaren Jackson Jr.", position:'C', salary:49000000, contractType:'Guaranteed', contractYears:4, contractDetails:["2026-27: $49,000,000", "2027-28: $50,500,000", "2028-29: $52,000,000", "2029-30: $53,500,000 (Player Option)"] , guaranteedYears:3, optionYears:1, guaranteedRemaining:151500000, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $151,500,000"], futureOption:'Player Option'},
                 { id:'uta-02', name:"Lauri Markkanen", position:'PF', salary:46113154, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $46,113,154", "2027-28: $49,824,681", "2028-29: $53,536,209"] , guaranteedYears:3, optionYears:0, guaranteedRemaining:149474044, contractNotes:["Guaranteed remaining: $149,474,044"]},
@@ -5139,6 +5158,7 @@ picks: [
         },
         'HOU': {
             teamSalary: 200413923,
+            cashRemaining: 8495000,
             players: [
                 { id:'hou-01', name:"Kevin Durant", position:'SF', salary:43902439, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $43,902,439", "2027-28: $46,097,561 (Player Option)"] , guaranteedYears:1, optionYears:1, guaranteedRemaining:43902439, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $43,902,439"], futureOption:'Player Option'},
                 { id:'hou-02', name:"Alperen Şengün", position:'C', salary:35642202, contractType:'Guaranteed', contractYears:4, contractDetails:["2026-27: $35,642,202", "2027-28: $37,339,450", "2028-29: $39,036,697", "2029-30: $39,036,697 (Player Option)"] , guaranteedYears:3, optionYears:1, guaranteedRemaining:112018349, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $112,018,349"], futureOption:'Player Option'},
@@ -5176,6 +5196,7 @@ picks: [
         },
         'IND': {
             teamSalary: 206299932,
+            cashRemaining: 8495000,
             players: [
                 { id:'ind-01', name:"Tyrese Haliburton", position:'PG', salary:48924624, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $48,924,624", "2027-28: $52,298,736", "2028-29: $55,672,848"] , guaranteedYears:3, optionYears:0, guaranteedRemaining:156896208, contractNotes:["Guaranteed remaining: $156,896,208"]},
                 { id:'ind-02', name:"Pascal Siakam", position:'PF', salary:48924624, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $48,924,624", "2027-28: $52,298,736"] , guaranteedYears:2, optionYears:0, guaranteedRemaining:101223360, contractNotes:["Guaranteed remaining: $101,223,360"]},
@@ -5218,6 +5239,7 @@ picks: [
         },
         'LAC': {
             teamSalary: 185362823,
+            cashRemaining: 6395000,
             players: [
                 { id:'lac-01', name:"Darius Garland", position:'PG', salary:42166510, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $42,166,510", "2027-28: $44,886,930"] , guaranteedYears:2, optionYears:0, guaranteedRemaining:87053440, contractNotes:["Guaranteed remaining: $87,053,440"]},
                 { id:'lac-02', name:"Brandon Ingram", position:'SF', salary:40000000, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $40,000,000", "2027-28: $41,904,762 (Player Option)"] , guaranteedYears:1, optionYears:1, guaranteedRemaining:40000000, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $40,000,000"], futureOption:'Player Option', restriction: 'recently-traded', restrictionUntil: '2026-11-14', restrictionNote: 'Aggregate Trade'},
@@ -5267,6 +5289,7 @@ picks: [
         },
         'LAL': {
             teamSalary: 196696242,
+            cashRemaining: 8495000,
             players: [
                 { id:'lal-01', name:"Luka Dončić", position:'PG', salary:49488300, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $49,800,000", "2027-28: $53,784,000", "2028-29: $57,768,000 (Player Option)"] , guaranteedYears:2, optionYears:1, guaranteedRemaining:103584000, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $103,584,000"], futureOption:'Player Option'},
                 { id:'lal-02', name:"Austin Reaves", position:'SG', salary:41240250, contractType:'Guaranteed', contractYears:4, contractDetails:["2026-27: $41,240,250", "2027-28: $44,539,470", "2028-29: $47,838,690", "2029-30: $51,137,910 (Player Option)"] , guaranteedYears:3, optionYears:1, guaranteedRemaining:133618410, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $133,618,410"], futureOption:'Player Option', restriction: 'recently-signed', restrictionUntil: '2027-01-15', restrictionNote: 'Signing (Free Agent)'},
@@ -5304,6 +5327,7 @@ picks: [
         },
         'MEM': {
             teamSalary: 154772336,
+            cashRemaining: 8495000,
             players: [
                 { id:'mem-01', name:"Jerami Grant", position:'PF', salary:34206898, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $34,206,898", "2027-28: $36,413,790 (Player Option)"] , guaranteedYears:1, optionYears:1, guaranteedRemaining:34206898, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $34,206,898"], futureOption:'Player Option'},
                 { id:'mem-02', name:"Isaiah Stewart", position:'C', salary:15000000, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $15,000,000", "2027-28: $15,000,000 (Player Option)"] , guaranteedYears:1, optionYears:1, guaranteedRemaining:15000000, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $15,000,000"], futureOption:'Player Option'},
@@ -5371,6 +5395,7 @@ picks: [
         },
         'OKC': {
             teamSalary: 214279492,
+            cashRemaining: 8495000,
             players: [
                 { id:'okc-01', name:"Chet Holmgren", position:'C', salary:41240250, contractType:'Guaranteed', contractYears:5, contractDetails:["2026-27: $41,500,000", "2027-28: $44,820,000", "2028-29: $48,140,000", "2029-30: $51,460,000", "2030-31: $54,780,000"] , guaranteedYears:5, optionYears:0, guaranteedRemaining:240700000, contractNotes:["Guaranteed remaining: $240,700,000"]},
                 { id:'okc-02', name:"Jalen Williams", position:'SF', salary:41240250, contractType:'Guaranteed', contractYears:5, contractDetails:["2026-27: $41,500,000", "2027-28: $44,820,000", "2028-29: $48,140,000", "2029-30: $51,460,000", "2030-31: $54,780,000"] , guaranteedYears:5, optionYears:0, guaranteedRemaining:240700000, contractNotes:["Guaranteed remaining: $240,700,000"]},
@@ -5430,6 +5455,7 @@ picks: [
         },
         'ORL': {
             teamSalary: 217865321,
+            cashRemaining: 8495000,
             players: [
                 { id:'orl-01', name:"Franz Wagner", position:'SF', salary:41754790, contractType:'Guaranteed', contractYears:4, contractDetails:["2026-27: $41,754,690", "2027-28: $44,847,630", "2028-29: $47,940,570", "2029-30: $51,033,510"] , guaranteedYears:4, optionYears:0, guaranteedRemaining:185576400, contractNotes:["Guaranteed remaining: $185,576,400"]},
                 { id:'orl-02', name:"Paolo Banchero", position:'PF', salary:41240250, contractType:'Guaranteed', contractYears:5, contractDetails:["2026-27: $41,500,000", "2027-28: $44,820,000", "2028-29: $48,140,000", "2029-30: $51,460,000", "2030-31: $54,780,000 (Player Option)"] , guaranteedYears:4, optionYears:1, guaranteedRemaining:185920000, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $185,920,000"], futureOption:'Player Option'},
@@ -5474,6 +5500,7 @@ picks: [
         },
         'PHI': {
             teamSalary: 207186472,
+            cashRemaining: 7495000,
             players: [
                 { id:'phi-01', name:"Joel Embiid", position:'C', salary:57985752, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $58,100,000", "2027-28: $62,748,000", "2028-29: $67,396,000 (Player Option)"], guaranteedYears:2, optionYears:1, guaranteedRemaining:120848000, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $120,848,000"], futureOption:'Player Option'},
                 { id:'phi-02', name:"Jaylen Brown", position:'SF', salary:57736350, contractType:'Guaranteed', contractYears:3, contractDetails:["2026-27: $57,078,728", "2027-28: $61,015,192", "2028-29: $64,951,656"] , guaranteedYears:3, optionYears:0, guaranteedRemaining:183045576, contractNotes:["Guaranteed remaining: $183,045,576"]},
@@ -5524,6 +5551,7 @@ picks: [
         },
         'PHX': {
             teamSalary: 216225505,
+            cashRemaining: 8495000,
             players: [
                 { id:'phx-01', name:"Devin Booker", position:'SG', salary:57078728, contractType:'Guaranteed', contractYears:4, contractDetails:["2026-27: $57,078,728", "2027-28: $61,015,192", "2028-29: $64,065,952", "2029-30: $69,191,228 (Player Option)"] , guaranteedYears:3, optionYears:1, guaranteedRemaining:182159872, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $182,159,872"], futureOption:'Player Option'},
                 { id:'phx-02', name:"Jalen Green", position:'SG', salary:36251166, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $36,251,166", "2027-28: $36,000,000 (Player Option)"] , guaranteedYears:1, optionYears:1, guaranteedRemaining:36251166, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $36,251,166"], futureOption:'Player Option'},
@@ -5568,6 +5596,7 @@ picks: [
         },
         'POR': {
             teamSalary: 192093473,
+            cashRemaining: 8495000,
             players: [
                 { id:'por-01', name:"Ja Morant", position:'PG', salary:42166510, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $42,166,510", "2027-28: $44,886,930"] , guaranteedYears:2, optionYears:0, guaranteedRemaining:87053440, contractNotes:["Guaranteed remaining: $87,053,440"]},
                 { id:'por-02', name:"Jrue Holiday", position:'SG', salary:34800000, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $34,800,000", "2027-28: $37,200,000 (Player Option)"] , guaranteedYears:1, optionYears:1, guaranteedRemaining:34800000, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $34,800,000"], futureOption:'Player Option'},
@@ -5618,6 +5647,7 @@ picks: [
         },
         'WAS': {
             teamSalary: 192013104,
+            cashRemaining: 8495000,
             players: [
                 { id:'was-01', name:"Anthony Davis", position:'C', salary:58456566, contractType:'Guaranteed', contractYears:2, contractDetails:["2026-27: $58,456,566", "2027-28: $62,786,682 (Player Option)"] , guaranteedYears:1, optionYears:1, guaranteedRemaining:58456566, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $58,456,566"], futureOption:'Player Option'},
                 { id:'was-02', name:"Trae Young", position:'PG', salary:49488300, contractType:'Guaranteed', contractYears:4, contractDetails:["2026-27: $49,488,300", "2027-28: $50,478,066", "2028-29: $54,437,130", "2029-30: $58,396,194 (Player Option)"] , guaranteedYears:3, optionYears:1, guaranteedRemaining:154403496, contractNotes:["Player option year(s) marked from guarantee schedule", "Guaranteed remaining: $154,403,496"], futureOption:'Player Option', restriction: 'recently-signed', restrictionUntil: '2026-12-15', restrictionNote: 'Signing (Free Agent)'},
@@ -8796,7 +8826,10 @@ picks: [
     function setCashOut(teamId, val) {
         const t = teams.find(x => x.id === teamId);
         if (!t) return;
-        t.cashOut = Math.min(CBA.cashLimit, Math.max(0, Number(val) || 0));
+        const data = t.abbr && TEAM_DATA[t.abbr] ? TEAM_DATA[t.abbr] : null;
+        const teamLimit = (data && data.cashRemaining != null) ? Number(data.cashRemaining) : CBA.cashLimit;
+        const limit = Math.min(CBA.cashLimit, teamLimit);
+        t.cashOut = Math.min(limit, Math.max(0, Number(val) || 0));
         renderAll();
     }
 
@@ -9241,8 +9274,10 @@ picks: [
             }
 
             // ── Cash limit (Art. VII §8(a)) ───────────────────────────────
-            if (cashOut > CBA.cashLimit) {
-                violations.push({ type: 'error', msg: `${name}: Cash over limit (sent $${fmtFull(cashOut)} / limit $${fmtFull(CBA.cashLimit)}).` });
+            const teamCashRem = (data && data.cashRemaining != null) ? Number(data.cashRemaining) : CBA.cashLimit;
+            const effectiveCashLimit = Math.min(CBA.cashLimit, teamCashRem);
+            if (cashOut > effectiveCashLimit) {
+                violations.push({ type: 'error', msg: `${name}: Cash over limit (sent $${fmtFull(cashOut)} / remaining $${fmtFull(effectiveCashLimit)}).` });
             }
 
             // ── TPE absorption blocked when finishing at/above First Apron ─

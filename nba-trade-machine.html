@@ -105,7 +105,7 @@
         /* ─── SECTION LABEL ──────────────────── */
         .section-label {
             font-family: 'Lexend', sans-serif;
-            font-weight: 700; font-size: .68rem; letter-spacing: .08em; color: #64748b;
+            font-weight: 700; font-size: .68rem; letter-spacing: .02em; color: #64748b;
             text-transform: uppercase;
             display: flex; align-items: center; gap: .6rem;
             margin-bottom: .85rem;
@@ -145,7 +145,7 @@
         .cba-bar-title {
             font-family: 'Lexend', sans-serif;
             font-size: .8rem; font-weight: 800;
-            letter-spacing: .18em;
+            letter-spacing: .04em;
             color: #1f2a44; flex-shrink: 0; margin-right: 1rem;
         }
         .cba-stat { display: flex; flex-direction: column; gap: 3px; }
@@ -158,7 +158,7 @@
         .cba-stat-key {
             font-family: 'Lexend', sans-serif;
             font-size: .62rem; font-weight: 600;
-            color: #8693a8; letter-spacing: .14em;
+            color: #8693a8; letter-spacing: .04em;
         }
         .cba-divider { width: 1px; height: 28px; background: #e6eaf2; flex-shrink: 0; }
 
@@ -172,14 +172,14 @@
             background: #0066cc; color: white;
             font-family: 'Lexend', sans-serif; font-weight: 600;
             font-size: .875rem; letter-spacing: .02em;
-            padding: .65rem 1.25rem; border-radius: 999px; border: none; cursor: pointer;
-            transition: background .15s ease, box-shadow .15s ease, transform .15s ease;
-            box-shadow: 0 1px 2px rgba(0, 102, 204, .2), 0 4px 12px rgba(0, 102, 204, .18);
+            padding: .65rem 1.25rem; border-radius: 8px; border: none; cursor: pointer;
+            transition: background .15s ease;
+            box-shadow: none;
         }
         .btn-primary:hover {
             background: #0057b0;
-            transform: translateY(-1px);
-            box-shadow: 0 2px 4px rgba(0, 102, 204, .2), 0 8px 18px rgba(0, 102, 204, .25);
+            transform: none;
+            box-shadow: none;
         }
         .btn-primary:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
         
@@ -187,7 +187,7 @@
             display: inline-flex; align-items: center; gap: .45rem;
             background: white; color: var(--mid);
             font-family: 'Lexend', sans-serif; font-weight: 700;
-            font-size: .82rem; letter-spacing: .1em;
+            font-size: .82rem; letter-spacing: .02em;
             padding: .6rem 1.3rem; border-radius: 8px;
             border: 1px solid var(--border-light); cursor: pointer; transition: all .2s;
         }
@@ -196,7 +196,7 @@
             display: inline-flex; align-items: center; gap: .45rem;
             background: white; color: var(--sixers-red);
             font-family: 'Lexend', sans-serif; font-weight: 700;
-            font-size: .82rem; letter-spacing: .1em;
+            font-size: .82rem; letter-spacing: .02em;
             padding: .6rem 1.3rem; border-radius: 8px;
             border: 1px solid rgba(237,23,76,.2); cursor: pointer; transition: all .2s;
         }
@@ -206,14 +206,14 @@
             background: #006BB6;
             color: #fff; font-family: 'Lexend', sans-serif; font-weight: 700;
             font-size: .95rem; letter-spacing: .03em;
-            padding: .85rem 2rem; border-radius: 999px; border: none; cursor: pointer;
-            transition: background .15s ease, box-shadow .15s ease, transform .15s ease;
-            box-shadow: 0 1px 2px rgba(0, 102, 204, .2), 0 6px 18px rgba(0, 102, 204, .28);
+            padding: .85rem 2rem; border-radius: 8px; border: none; cursor: pointer;
+            transition: background .15s ease;
+            box-shadow: none;
         }
         .btn-analyze:hover {
             background: #0057a0;
-            transform: translateY(-1px);
-            box-shadow: 0 2px 4px rgba(0, 102, 204, .22), 0 10px 28px rgba(0, 102, 204, .32);
+            transform: none;
+            box-shadow: none;
         }
         
 
@@ -289,7 +289,7 @@
             font-family: 'Lexend', sans-serif;
             font-size: .62rem;
             font-weight: 600;
-            letter-spacing: .06em;
+            letter-spacing: 0;
             color: #94a3b8;
             line-height: 1;
             margin-bottom: 4px;
@@ -321,7 +321,7 @@
             transition: transform .2s, color .15s;
             display: flex; align-items: center; justify-content: center;
             width: 28px; height: 28px;
-            border-radius: 999px;
+            border-radius: 6px;
             background: #f1f5f9;
         }
         .team-card-header:hover .team-header-chevron {
@@ -392,7 +392,7 @@
             font-family: 'Lexend', sans-serif;
             font-size: .55rem;
             font-weight: 800;
-            letter-spacing: .18em;
+            letter-spacing: .04em;
             color: rgba(255,255,255,.2);
             padding: .25rem .85rem .2rem;
         }
@@ -426,7 +426,7 @@
             font-family: 'Lexend', sans-serif;
             font-size: .65rem;
             font-weight: 800;
-            letter-spacing: .1em;
+            letter-spacing: .02em;
             color: rgba(255,255,255,.25);
         }
 
@@ -452,7 +452,7 @@
         }
         .team-tab {
             font-family: 'Lexend', sans-serif; font-size: .62rem; font-weight: 800;
-            letter-spacing: .08em; color: var(--mid);
+            letter-spacing: .02em; color: var(--mid);
             padding: .55rem .7rem; border: none; background: none; cursor: pointer;
             border-bottom: 2px solid transparent; transition: all .2s; white-space: nowrap;
             position: relative; top: 1px;
@@ -496,7 +496,7 @@
             font-size: .55rem;
             font-weight: 800;
             letter-spacing: .04em;
-            border-radius: 999px;
+            border-radius: 6px;
             padding: 2px 7px;
             white-space: nowrap;
             cursor: pointer;
@@ -571,7 +571,7 @@
             font-family: 'Lexend', sans-serif;
             font-size: .55rem;
             font-weight: 800;
-            letter-spacing: .06em;
+            letter-spacing: 0;
             text-transform: uppercase;
             padding: 2px 6px;
             border-radius: 4px;
@@ -588,7 +588,7 @@
             font-family: 'Lexend', sans-serif;
             font-size: .58rem;
             font-weight: 800;
-            letter-spacing: .1em;
+            letter-spacing: .02em;
         }
         .player-list::-webkit-scrollbar { width: 4px; }
         .player-list::-webkit-scrollbar-track { background: transparent; }
@@ -618,7 +618,7 @@
         .player-item.selected .player-checkbox-check { display: block; }
 
         .player-info { flex: 1; min-width: 0; }
-        .player-name { font-family: 'Lexend', sans-serif; font-size: .9rem; font-weight: 800; letter-spacing: .04em; color: var(--ink); line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .player-name { font-family: 'Lexend', sans-serif; font-size: .88rem; font-weight: 700; letter-spacing: 0; color: var(--ink); line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .player-stats-line {
             display: flex; flex-wrap: wrap; gap: .35rem .55rem;
             margin-top: 3px; font-family: 'Lexend', sans-serif;
@@ -671,7 +671,7 @@
             font-family: Lexend, sans-serif;
             font-size: .52rem;
             font-weight: 800;
-            letter-spacing: .08em;
+            letter-spacing: .02em;
             color: #94a3b8;
             text-transform: uppercase;
         }
@@ -785,7 +785,7 @@
             margin-left: .4rem;
             font-family: 'Lexend', sans-serif;
             font-size: .58rem; font-weight: 800;
-            letter-spacing: .06em;
+            letter-spacing: 0;
             color: #fff;
             background: #dc2626;
             border-radius: 3px;
@@ -860,7 +860,7 @@
             display: flex; justify-content: space-between; align-items: center;
             background: #fafaf8;
         }
-        .footer-label { font-family: 'Lexend', sans-serif; font-size: .68rem; font-weight: 700; letter-spacing: .1em; color: var(--mid); }
+        .footer-label { font-family: 'Lexend', sans-serif; font-size: .68rem; font-weight: 700; letter-spacing: .02em; color: var(--mid); }
         .footer-value { font-family: 'Lexend', sans-serif; font-size: .9rem; font-weight: 800; color: var(--ink); }
         .footer-sending { font-family: 'Lexend', sans-serif; font-size: .72rem; color: var(--sixers-blue); font-weight: 600; }
 
@@ -882,7 +882,7 @@
         .analyze-bar-info { display: flex; gap: 2rem; flex-wrap: wrap; }
         .analyze-stat { display: flex; flex-direction: column; gap: 1px; }
         .analyze-stat-val { font-family: 'Lexend', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--ink); }
-        .analyze-stat-key { font-family: 'Lexend', sans-serif; font-size: .65rem; font-weight: 600; color: var(--mid); letter-spacing: .08em; }
+        .analyze-stat-key { font-family: 'Lexend', sans-serif; font-size: .65rem; font-weight: 600; color: var(--mid); letter-spacing: .02em; }
 
         /* ─── RESULT PANEL ───────────────────── */
         .result-panel {
@@ -901,7 +901,7 @@
         .result-badge {
             display: inline-flex; align-items: center; gap: .4rem;
             font-family: 'Lexend', sans-serif; font-size: .75rem; font-weight: 800;
-            letter-spacing: .12em;
+            letter-spacing: .03em;
             padding: .35rem .9rem; border-radius: 6px;
         }
         .result-badge.valid { background: rgba(22,163,74,.12); color: var(--green); }
@@ -948,7 +948,7 @@
         .apron-pill {
             display: inline-flex; align-items: center; gap: .3rem;
             font-family: 'Lexend', sans-serif; font-size: .6rem; font-weight: 800;
-            letter-spacing: .1em;
+            letter-spacing: .02em;
             padding: .2rem .55rem; border-radius: 4px; margin-top: .4rem;
         }
         .apron-pill.under { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
@@ -1016,8 +1016,8 @@
         }
         .confidence-pill {
             font-family: Lexend, sans-serif; font-size: .68rem; font-weight: 800;
-            letter-spacing: .08em; text-transform: uppercase;
-            padding: .3rem .65rem; border-radius: 999px;
+            letter-spacing: .02em; text-transform: uppercase;
+            padding: .3rem .65rem; border-radius: 6px;
         }
         .confidence-pill.high { background: #dcfce7; color: #166534; }
         .confidence-pill.mid { background: #fef9c3; color: #854d0e; }
@@ -1059,7 +1059,7 @@
         .cash-chip {
             font-family: 'Lexend', sans-serif; font-size: .75rem; font-weight: 700;
             letter-spacing: .02em;
-            padding: .35rem .7rem; border-radius: 999px; cursor: pointer;
+            padding: .35rem .7rem; border-radius: 6px; cursor: pointer;
             border: 1px solid #e2e8f0; background: #fff; color: #475569;
             transition: all .15s ease;
         }
@@ -1137,11 +1137,11 @@
             display: inline-flex; align-items: center; justify-content: center;
             background: #0066cc; color: #fff; border: none; cursor: pointer;
             font-family: inherit; font-weight: 700; font-size: .85rem;
-            letter-spacing: .02em; padding: .65rem 1.4rem; border-radius: 999px;
+            letter-spacing: .02em; padding: .65rem 1.4rem; border-radius: 6px;
             box-shadow: 0 4px 14px rgba(0,102,204,.28);
             transition: background .15s, transform .15s;
         }
-        .tm-toast-btn:hover { background: #0057b0; transform: translateY(-1px); }
+        .tm-toast-btn:hover { background: #0057b0; transform: none; }
 
         /* Player Actions menu */
         .pa-wrap { position: relative; }
@@ -1212,7 +1212,7 @@
         .modal-badge {
             display: inline-flex; align-items: center; gap: .4rem;
             font-family: 'Lexend', sans-serif; font-size: .75rem; font-weight: 800;
-            letter-spacing: .12em;
+            letter-spacing: .03em;
             padding: .35rem .9rem; border-radius: 6px; flex-shrink: 0;
         }
         .modal-badge.valid { background: rgba(22,163,74,.12); color: var(--green); }
@@ -1239,11 +1239,11 @@
             display: inline-flex; align-items: center; gap: .45rem;
             background: var(--navy-deep); color: white;
             font-family: 'Lexend', sans-serif; font-weight: 700;
-            font-size: .82rem; letter-spacing: .1em;
+            font-size: .82rem; letter-spacing: .02em;
             padding: .6rem 1.3rem; border-radius: 8px; border: none; cursor: pointer;
             transition: all .2s;
         }
-        .btn-share:hover { background: var(--navy); transform: translateY(-1px); }
+        .btn-share:hover { background: var(--navy); transform: none; }
 
         /* ─── FA / SIGN-AND-TRADE PANEL ──────────────────────────────── */
         .fa-panel { padding: .6rem; }
@@ -1281,7 +1281,7 @@
             display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
             background: var(--sixers-blue); color: white;
             font-family: 'Lexend', sans-serif; font-weight: 700;
-            font-size: .78rem; letter-spacing: .1em;
+            font-size: .78rem; letter-spacing: .02em;
             padding: .5rem 1rem; border-radius: 7px; border: none; cursor: pointer;
             transition: all .2s; margin-top: .1rem;
         }
@@ -1304,7 +1304,7 @@
         }
         .fa-signing-pos {
             font-size: .72rem; font-weight: 600; color: var(--mid);
-            letter-spacing: .08em;
+            letter-spacing: .02em;
         }
         .fa-signing-detail { font-size: .67rem; color: var(--mid); margin-top: 2px; }
         .fa-remove-btn {
@@ -1415,7 +1415,7 @@
         .team-tile-abbr {
             font-family: 'Lexend', sans-serif;
             font-size: .68rem; font-weight: 700;
-            letter-spacing: .08em;
+            letter-spacing: .02em;
             color: #64748b;
             position: relative; z-index: 1;
             transition: color .15s ease;
@@ -1461,7 +1461,7 @@
             font-weight: 700;
             font-size: .72rem;
             color: #0066cc;
-            letter-spacing: .06em;
+            letter-spacing: 0;
             margin-top: .35rem;
             display: inline-block;
             border-bottom: 2px solid #0066cc;
@@ -1501,7 +1501,7 @@
             font-family: 'Lexend', sans-serif;
             font-weight: 700;
             font-size: .72rem;
-            letter-spacing: .12em;
+            letter-spacing: .03em;
         }
         .sh-status.ok { color: #059669; }
         .sh-status.bad { color: #dc2626; }
@@ -1561,7 +1561,7 @@
             font-weight: 600;
             font-size: .65rem;
             color: #94a3b8;
-            letter-spacing: .06em;
+            letter-spacing: 0;
             margin-top: 2px;
         }
         .sh-col-body {
@@ -1653,7 +1653,7 @@
             font-weight: 700;
             letter-spacing: .02em;
             padding: .45rem .9rem;
-            border-radius: 999px;
+            border-radius: 6px;
             border: none;
             cursor: pointer;
             background: #0066cc;
@@ -1661,7 +1661,7 @@
             box-shadow: 0 2px 8px rgba(0,102,204,.2);
             transition: background .15s, transform .15s;
         }
-        .sh-copy-btn:hover { background: #0057b0; transform: translateY(-1px); }
+        .sh-copy-btn:hover { background: #0057b0; transform: none; }
         .sh-copy-btn-secondary {
             background: #fff;
             color: #0f172a;
@@ -1811,7 +1811,7 @@
             font-family: 'Lexend', sans-serif;
             font-weight: 900;
             font-size: .58rem;
-            letter-spacing: .14em;
+            letter-spacing: .04em;
             color: rgba(255,255,255,.55);
             text-align: left;
             border-left: 2px solid rgba(255,255,255,.18);
@@ -1837,7 +1837,7 @@
         .swap-asset-meta .swap-from {
             color: rgba(255,255,255,.35);
             font-weight: 600;
-            letter-spacing: .14em;
+            letter-spacing: .04em;
             font-size: .62rem;
         }
         .swap-asset-value {
@@ -1938,7 +1938,7 @@
         }
         .cba-stat:hover { border-left-color: var(--sixers-blue); }
         .cba-stat-val { font-size: 1.25rem; }
-        .cba-stat-key { font-size: .58rem; letter-spacing: .18em; color: #93a0b5; margin-top: 4px; }
+        .cba-stat-key { font-size: .58rem; letter-spacing: .04em; color: #93a0b5; margin-top: 4px; }
         .cba-divider { display: none; }
 
         /* Team grid: a touch more breathing room */
@@ -1957,7 +1957,7 @@
             border-color: #d2dbeb;
             box-shadow: 0 1px 2px rgba(15,23,42,.04),
                         0 18px 44px -22px rgba(0,107,182,.32);
-            transform: translateY(-1px);
+            transform: none;
         }
 
         /* Team card HEADER  -  light surface, matches site-wide card language */
@@ -2184,7 +2184,7 @@
             font-family: 'Lexend', sans-serif;
             font-weight: 800;
             font-size: .7rem;
-            letter-spacing: .14em;
+            letter-spacing: .04em;
             color: var(--mid);
         }
         .team-tile:hover .team-tile-abbr,
@@ -2205,7 +2205,7 @@
             background: white; border: 1px solid var(--border-light);
             color: var(--ink);
             font-family: 'Lexend', sans-serif; font-weight: 800;
-            font-size: .72rem; letter-spacing: .12em;
+            font-size: .72rem; letter-spacing: .03em;
             padding: .55rem .6rem; border-radius: 8px; cursor: pointer;
             transition: all .15s ease;
         }
@@ -2213,7 +2213,7 @@
             border-color: var(--sixers-blue);
             color: var(--sixers-blue);
             background: rgba(0,107,182,.04);
-            transform: translateY(-1px);
+            transform: none;
         }
         .tool-btn:disabled { opacity: .45; cursor: not-allowed; }
         .tool-btn svg { color: var(--sixers-blue); }
@@ -2247,7 +2247,7 @@
         }
         .filler-head-title {
             font-family: 'Lexend', sans-serif;
-            font-weight: 900; font-size: 1.1rem; letter-spacing: .1em;
+            font-weight: 900; font-size: 1.1rem; letter-spacing: .02em;
             color: var(--ink);
             display: flex; align-items: center; gap: .55rem;
         }
@@ -2275,7 +2275,7 @@
         }
         .filler-meta-label {
             font-family: 'Lexend', sans-serif; font-size: .58rem;
-            font-weight: 800; letter-spacing: .14em;
+            font-weight: 800; letter-spacing: .04em;
             color: var(--mid);
         }
         .filler-meta-val {
@@ -2284,7 +2284,7 @@
         }
         .filler-section-label {
             font-family: 'Lexend', sans-serif; font-size: .68rem;
-            font-weight: 800; letter-spacing: .14em;
+            font-weight: 800; letter-spacing: .04em;
             color: var(--mid); margin: .25rem 0 .5rem;
         }
         .filler-suggestion {
@@ -2310,13 +2310,13 @@
         .filler-suggestion-meta .pill {
             background: rgba(22,163,74,.12); color: #15803d;
             font-weight: 700; padding: 1px 6px; border-radius: 4px;
-            font-size: .62rem; letter-spacing: .06em;
+            font-size: .62rem; letter-spacing: 0;
         }
         .filler-suggestion-meta .pill.warn { background: rgba(202,138,4,.14); color: #a16207; }
         .filler-suggestion-apply {
             background: var(--sixers-blue); color: white; border: none;
             font-family: 'Lexend', sans-serif; font-weight: 800;
-            font-size: .72rem; letter-spacing: .1em;
+            font-size: .72rem; letter-spacing: .02em;
             padding: .5rem .85rem; border-radius: 7px; cursor: pointer;
             transition: all .15s; flex-shrink: 0;
         }
@@ -2351,8 +2351,8 @@
         .consequence-card-team .dot { width: 9px; height: 9px; border-radius: 50%; }
         .consequence-card-tier {
             font-family: 'Lexend', sans-serif; font-size: .65rem;
-            font-weight: 800; letter-spacing: .12em;
-            padding: .25rem .6rem; border-radius: 999px;
+            font-weight: 800; letter-spacing: .03em;
+            padding: .25rem .6rem; border-radius: 6px;
             background: rgba(220,38,38,.1); color: var(--red);
         }
         .consequence-card-tier.warn { background: rgba(234,88,12,.12); color: var(--orange); }
@@ -2440,7 +2440,7 @@
         .team-card-add-slot:hover {
             border-color: #006BB6;
             background: rgba(0,107,182,.04);
-            transform: translateY(-1px);
+            transform: none;
         }
         .team-card-add-slot:focus-visible {
             outline: 2px solid #006BB6;
@@ -2481,14 +2481,14 @@
         }
         .board-toolbar-label {
             font-family: 'Lexend', sans-serif;
-            font-size: .72rem; font-weight: 800; letter-spacing: .18em; color: var(--mid);
+            font-size: .72rem; font-weight: 800; letter-spacing: .04em; color: var(--mid);
         }
         .board-toolbar-actions { display: flex; align-items: center; gap: .5rem; }
         .board-btn {
             display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
             font-family: 'Lexend', sans-serif; font-weight: 600;
             font-size: .875rem; letter-spacing: .02em;
-            padding: .7rem 1.35rem; border-radius: 999px; cursor: pointer;
+            padding: .7rem 1.35rem; border-radius: 6px; cursor: pointer;
             transition: background .15s ease, box-shadow .15s ease, transform .15s ease, border-color .15s ease, color .15s ease;
             border: 1px solid transparent;
             min-height: 42px;
@@ -2505,18 +2505,18 @@
             color: #0f172a;
             border-color: #cbd5e1;
             background: #f8fafc;
-            transform: translateY(-1px);
+            transform: none;
             box-shadow: 0 4px 12px rgba(15, 23, 42, .06);
         }
 
         .mode-toggle {
             display: inline-flex; align-items: center; gap: 0;
-            background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; padding: 3px;
+            background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; padding: 3px;
         }
         .mode-btn {
             font-family: Lexend, sans-serif; font-weight: 700; font-size: .72rem;
             letter-spacing: .04em; border: none; background: transparent; color: #64748b;
-            padding: .4rem .75rem; border-radius: 999px; cursor: pointer;
+            padding: .4rem .75rem; border-radius: 6px; cursor: pointer;
         }
         .mode-btn.mode-active {
             background: #001a57; color: #fff;
@@ -2531,7 +2531,7 @@
         }
         .board-btn-primary:hover {
             background: #0057b0;
-            transform: translateY(-1px);
+            transform: none;
             box-shadow: 0 2px 4px rgba(0, 102, 204, .2), 0 8px 20px rgba(0, 102, 204, .28);
         }
         .board-btn-primary:active {
@@ -2666,7 +2666,7 @@
             font-family: Lexend, sans-serif;
             font-size: .62rem;
             font-weight: 800;
-            letter-spacing: .1em;
+            letter-spacing: .02em;
             text-transform: uppercase;
             color: #64748b;
             background: #f8fafc;
@@ -2775,7 +2775,7 @@
         .fa-modern-head-title {
             font-family: 'Lexend', sans-serif;
             font-size: .92rem; font-weight: 900;
-            letter-spacing: .14em;
+            letter-spacing: .04em;
             display: flex; align-items: center; gap: .55rem;
             position: relative; z-index: 1;
             color: var(--ink);
@@ -2786,8 +2786,8 @@
         }
         .fa-modern-head-pill {
             font-family: 'Lexend', sans-serif;
-            font-size: .65rem; font-weight: 700; letter-spacing: .08em;
-            padding: .25rem .55rem; border-radius: 999px;
+            font-size: .65rem; font-weight: 700; letter-spacing: .02em;
+            padding: .25rem .55rem; border-radius: 6px;
             background: #fff;
             border: 1px solid var(--border-light);
             color: var(--mid);
@@ -2827,7 +2827,7 @@
             display: inline-flex; align-items: center; gap: .4rem;
             background: #f0f7ff;
             border: 1px solid rgba(0,107,182,.3);
-            border-radius: 999px;
+            border-radius: 6px;
             padding: .35rem .75rem;
             font-family: 'Lexend', sans-serif;
             font-size: .8rem; font-weight: 700; letter-spacing: .04em;
@@ -2854,7 +2854,7 @@
         .fa-modern-field-label {
             font-family: 'Lexend', sans-serif;
             font-size: .6rem; font-weight: 800;
-            letter-spacing: .14em;
+            letter-spacing: .04em;
             color: var(--mid);
             margin-bottom: 2px;
         }
@@ -2877,7 +2877,7 @@
         .fa-modern-salary-label {
             font-family: 'Lexend', sans-serif;
             font-size: .65rem; font-weight: 800;
-            letter-spacing: .14em;
+            letter-spacing: .04em;
             color: var(--mid);
         }
         .fa-modern-salary-value {
@@ -2887,11 +2887,11 @@
             letter-spacing: -.01em;
             line-height: 1;
         }
-        .fa-modern-salary-value .per { font-size: .65rem; color: var(--mid); font-weight: 700; letter-spacing: .1em; margin-left: 4px; }
+        .fa-modern-salary-value .per { font-size: .65rem; color: var(--mid); font-weight: 700; letter-spacing: .02em; margin-left: 4px; }
         .fa-modern-salary-ticks {
             display: flex; justify-content: space-between;
             font-family: 'Lexend', sans-serif; font-size: .58rem;
-            color: #9ca3af; margin-top: 6px; letter-spacing: .08em;
+            color: #9ca3af; margin-top: 6px; letter-spacing: .02em;
         }
         .fa-modern-add {
             display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
@@ -2899,13 +2899,13 @@
             background: #006BB6;
             color: white;
             font-family: 'Lexend', sans-serif; font-weight: 800;
-            font-size: .85rem; letter-spacing: .12em;
+            font-size: .85rem; letter-spacing: .03em;
             padding: .7rem 1rem; border-radius: 10px; border: none; cursor: pointer;
             transition: all .2s;
             box-shadow: 0 2px 10px rgba(0,107,182,.25);
         }
         .fa-modern-add:hover {
-            transform: translateY(-1px);
+            transform: none;
             box-shadow: 0 6px 16px rgba(0,107,182,.35);
         }
         .fa-modern-list { display: flex; flex-direction: column; gap: .4rem; padding: 0 .85rem .85rem; }
@@ -2944,7 +2944,7 @@
         }
         .fa-modern-card-tag {
             font-family: 'Lexend', sans-serif; font-size: .6rem;
-            font-weight: 700; letter-spacing: .08em;
+            font-weight: 700; letter-spacing: .02em;
             background: var(--border-light); color: var(--mid);
             padding: 1px 5px; border-radius: 4px;
         }
@@ -3119,7 +3119,7 @@
         .ext-offer-head p { margin: .35rem 0 0; font-size: .78rem; color: #64748b; line-height: 1.4; }
         .ext-offer-body { padding: 1rem 1.25rem 1.15rem; }
         .ext-offer-label {
-            font-size: .62rem; font-weight: 800; letter-spacing: .08em;
+            font-size: .62rem; font-weight: 800; letter-spacing: .02em;
             text-transform: uppercase; color: #0f172a; margin-bottom: .4rem;
         }
         .ext-year-row { display: flex; gap: .4rem; margin-bottom: 1rem; flex-wrap: wrap; }
@@ -3151,7 +3151,7 @@
         .ext-meta-cell {
             background: #f8fafc; border: 1px solid #eef2f7; border-radius: 10px; padding: .55rem .65rem;
         }
-        .ext-meta-cell span { display: block; font-size: .55rem; font-weight: 800; letter-spacing: .06em; color: #64748b; text-transform: uppercase; }
+        .ext-meta-cell span { display: block; font-size: .55rem; font-weight: 800; letter-spacing: 0; color: #64748b; text-transform: uppercase; }
         .ext-meta-cell strong { display: block; margin-top: 2px; font-size: .9rem; font-weight: 800; color: #0f172a; }
         .ext-offer-actions { display: flex; gap: .5rem; }
         .ext-btn {
@@ -3165,7 +3165,7 @@
         }
         .sheet-key span {
             font-family: Lexend, sans-serif; font-size: .55rem; font-weight: 800;
-            letter-spacing: .04em; padding: 2px 7px; border-radius: 999px; border: 1px solid;
+            letter-spacing: .04em; padding: 2px 7px; border-radius: 6px; border: 1px solid;
         }
         .sheet-key .k-po { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
         .sheet-key .k-to { background: #faf5ff; color: #7e22ce; border-color: #e9d5ff; }
@@ -3287,6 +3287,117 @@ html.dark-mode .player-item:hover {
 html.dark-mode h1, html.dark-mode h2, html.dark-mode h3 {
   color: #fff !important;
 }
+
+/* ─── FLAT / INJURY-REPORT STYLE OVERRIDES (no AI gradients) ─── */
+.tm-pos {
+    font-family: 'Lexend', system-ui, sans-serif;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: #64748b;
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    text-transform: uppercase;
+}
+.tm-chip {
+    font-family: 'Lexend', system-ui, sans-serif;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 1px 6px;
+    display: inline-block;
+}
+.tm-chip-gtd {
+    color: #166534;
+    background: #f0fdf4;
+    border-color: #dcfce7;
+}
+.player-name {
+    letter-spacing: 0 !important;
+    font-weight: 700 !important;
+}
+.player-item, .pick-item {
+    border-radius: 6px !important;
+    box-shadow: none !important;
+}
+.player-item:hover, .pick-item:hover {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+}
+.player-item.selected, .pick-item.selected {
+    background: #eff6ff !important;
+    border-color: #bfdbfe !important;
+}
+.player-salary {
+    letter-spacing: 0 !important;
+}
+.player-stats-line {
+    letter-spacing: 0 !important;
+}
+.player-stats-line .ps-item b {
+    font-weight: 600;
+}
+.btn-primary, .btn-analyze, .tool-btn.primary, .fa-add-btn {
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    transform: none !important;
+    letter-spacing: 0 !important;
+    background: #006BB6 !important;
+}
+.btn-primary:hover, .btn-analyze:hover, .tool-btn.primary:hover:not(:disabled), .fa-add-btn:hover {
+    background: #0057a0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+.btn-ghost, .btn-danger {
+    border-radius: 8px !important;
+    letter-spacing: 0 !important;
+    box-shadow: none !important;
+}
+.team-tab, .team-tabs button {
+    letter-spacing: 0 !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+}
+.selected-badge, .result-badge, .modal-badge {
+    border-radius: 4px !important;
+    letter-spacing: 0 !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+.section-label, .roster-section-label, .picks-section-label, .team-header-label, .team-dropdown-section-label, .team-grid-section-label, .footer-label {
+    letter-spacing: .04em !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+}
+.card, .team-card, .panel, .modal-card {
+    box-shadow: 0 1px 2px rgba(15,23,42,.06) !important;
+}
+.pick-swap-btn, .pick-offer-swap {
+    border-radius: 6px !important;
+    letter-spacing: 0 !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+}
+.pick-swap-btn.on {
+    background: #006BB6 !important;
+    border-color: #006BB6 !important;
+    color: #fff !important;
+}
+/* kill remaining soft glow / multi-shadow buttons */
+button {
+    text-shadow: none !important;
+}
+
 </style>
 
 </head>
@@ -3454,7 +3565,7 @@ html.dark-mode h1, html.dark-mode h2, html.dark-mode h3 {
                 <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;width:100%;">
                     <input id="modalTradeName" type="text" placeholder="Name this trade (optional)"
                            style="flex:1;min-width:160px;font-family:Lexend,sans-serif;font-size:.85rem;font-weight:600;
-                                  padding:.55rem .85rem;border:1px solid #e2e8f0;border-radius:999px;color:#0f172a;outline:none;"
+                                  padding:.55rem .85rem;border:1px solid #e2e8f0;border-radius:6px;color:#0f172a;outline:none;"
                            onfocus="this.style.borderColor='#0066cc'" onblur="this.style.borderColor='#e2e8f0'">
                     <button class="btn-share" id="shareBtn" onclick="shareGraphic()">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
@@ -3633,16 +3744,16 @@ html.dark-mode h1, html.dark-mode h2, html.dark-mode h3 {
         var status = getHardCapStatus(abbr);
         if (status === 'second') {
             return '<div style="margin-top:.4rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;">' +
-                '<span style="font-family:Lexend,sans-serif;font-size:.55rem;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;">HARD-CAPPED · 2ND APRON</span>' +
+                '<span style="font-family:Lexend,sans-serif;font-size:.62rem;font-weight:600;letter-spacing:0;padding:2px 7px;border-radius:4px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;">HARD-CAPPED · 2ND APRON</span>' +
                 '<span style="font-family:Lexend,sans-serif;font-size:.55rem;font-weight:600;color:#0f172a;">Cannot exceed Second Apron · aggregation / cash limits apply</span></div>';
         }
         if (status === 'first') {
             return '<div style="margin-top:.4rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;">' +
-                '<span style="font-family:Lexend,sans-serif;font-size:.55rem;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;">HARD-CAPPED · 1ST APRON</span>' +
+                '<span style="font-family:Lexend,sans-serif;font-size:.62rem;font-weight:600;letter-spacing:0;padding:2px 7px;border-radius:4px;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;">HARD-CAPPED · 1ST APRON</span>' +
                 '<span style="font-family:Lexend,sans-serif;font-size:.55rem;font-weight:600;color:#0f172a;">Cannot exceed First Apron for 2026-27</span></div>';
         }
         return '<div style="margin-top:.4rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;">' +
-            '<span style="font-family:Lexend,sans-serif;font-size:.55rem;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;">NOT HARD-CAPPED</span>' +
+            '<span style="font-family:Lexend,sans-serif;font-size:.62rem;font-weight:600;letter-spacing:0;padding:2px 7px;border-radius:4px;background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;">NOT HARD-CAPPED</span>' +
             '<span style="font-family:Lexend,sans-serif;font-size:.55rem;font-weight:600;color:#0f172a;">No active hard-cap restriction (as of Aug 12, 2026)</span></div>';
     }
 
@@ -8224,7 +8335,7 @@ picks: [
                         <div class="player-info" style="flex:1;min-width:0;">
                             <div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;">
                                 <div class="player-name">${p.name}</div>
-                                <span style="font-family:'Lexend',sans-serif;font-size:.55rem;font-weight:800;letter-spacing:.04em;border-radius:3px;padding:1px 5px;background:rgba(5,150,105,.12);color:#047857;border:1px solid rgba(5,150,105,.25);">from ${fromAbbr}</span>
+                                <span class="tm-chip" style="color:#047857;background:#ecfdf5;border-color:#bbf7d0;">from ${fromAbbr}</span>
                             </div>
                             <div style="font-family:'Lexend',sans-serif;font-size:.6rem;color:#64748b;margin-top:2px;">${formatContractLabel(p)}</div>
                             ${typeof tmStatsHtmlPlaceholder === 'function' ? tmStatsHtmlPlaceholder(p.name, t.abbr) : ''}
@@ -8242,7 +8353,7 @@ picks: [
                         <div class="player-info">
                             <div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;">
                                 <div class="player-name">${label}</div>
-                                <span style="font-family:'Lexend',sans-serif;font-size:.55rem;font-weight:800;letter-spacing:.04em;border-radius:3px;padding:1px 5px;background:rgba(5,150,105,.12);color:#047857;border:1px solid rgba(5,150,105,.25);">from ${fromAbbr}</span>
+                                <span class="tm-chip" style="color:#047857;background:#ecfdf5;border-color:#bbf7d0;">from ${fromAbbr}</span>
                             </div>
                             <div style="font-family:'Lexend',sans-serif;font-size:.6rem;color:#64748b;margin-top:2px;">Draft pick</div>
                         </div>
@@ -8278,7 +8389,7 @@ picks: [
                         `</div></span>`;
                 })() : '';
                 const pos = (p.position && p.position !== ' - ' && p.position !== '-')
-                    ? `<span style="font-family:'Lexend',sans-serif;font-size:.58rem;font-weight:800;letter-spacing:.08em;background:#f1f5f9;color:#64748b;border-radius:3px;padding:1px 4px;">${p.position}</span>`
+                    ? `<span class="tm-pos">${p.position}</span>`
                     : '';
                 const label = (typeof shortContractLabel === 'function') ? shortContractLabel(p) : formatContractLabel(p);
                 const detailLines = (typeof formatContractYearLines === 'function')
@@ -8331,9 +8442,9 @@ picks: [
                 const dispLabel = (sch && sch.label) ? sch.label : label;
                 const thisGtd = sch ? !!sch.thisYearGtd : true;
                 const gtdChip = thisGtd
-                    ? `<span style="font-family:'Lexend',sans-serif;font-size:.58rem;font-weight:700;color:#15803d;background:#f8fafc;border:1px solid #e2e8f0;border-radius:3px;padding:1px 5px;">Guaranteed</span>`
+                    ? `<span class="tm-chip tm-chip-gtd">Guaranteed</span>`
                     : '';
-                const yearsChip = `<span style="font-family:'Lexend',sans-serif;font-size:.58rem;font-weight:700;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:3px;padding:1px 5px;">${dispLabel}</span>`;
+                const yearsChip = `<span class="tm-chip">${dispLabel}</span>`;
                 const contract = `<span style="display:inline-flex;align-items:center;gap:.3rem;flex-wrap:wrap;">
                     ${gtdChip}
                     ${yearsChip}
@@ -8356,7 +8467,7 @@ picks: [
                 rosterAvailable++;
                 const meta = playerMetaBits(p);
                 const itemStyle = isTwoWay(p) ? 'border-left:3px solid #7c3aed;' : '';
-                const twBadge = isTwoWay(p) ? `<span style="font-size:.5rem;font-weight:800;letter-spacing:.05em;color:#7c3aed;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:4px;padding:1px 5px;">TWO-WAY</span>` : '';
+                const twBadge = isTwoWay(p) ? `<span class="tm-chip" style="color:#6d28d9;background:#f5f3ff;border-color:#e9e5ff;">Two-Way</span>` : '';
                 rosterContent += `<div class="player-item" style="${itemStyle}" onclick="togglePlayer(${t.id},'${p.id}')">
                     ${playerHeadshotHtml(p.name, t.abbr, p)}
                     <div class="player-checkbox"><svg class="player-checkbox-check" xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
@@ -10610,7 +10721,7 @@ picks: [
             }).join('');
             const tone = (typeof sheetContractTone === 'function') ? sheetContractTone(p) : null;
             const typeCell = tone
-                ? '<span style="display:inline-block;font-size:.55rem;font-weight:800;padding:2px 6px;border-radius:999px;border:1px solid ' + tone.border + ';color:' + tone.color + ';background:#fff;margin-right:4px;">' + tone.tag + '</span><span style="color:' + tone.color + ';font-weight:700;">' + (sch.label || '') + '</span>'
+                ? '<span style="display:inline-block;font-size:.55rem;font-weight:800;padding:2px 6px;border-radius:6px;border:1px solid ' + tone.border + ';color:' + tone.color + ';background:#fff;margin-right:4px;">' + tone.tag + '</span><span style="color:' + tone.color + ';font-weight:700;">' + (sch.label || '') + '</span>'
                 : (sch.label || '');
             body += '<tr style="border-bottom:1px solid #f1f5f9;' + (leaving ? 'background:rgba(220,38,38,.04);' : '') + '">' +
                 '<td style="padding:6px 8px;font-weight:600;font-size:.78rem;' + (leaving ? 'color:#94a3b8;text-decoration:line-through;' : '') + '">' + p.name +
@@ -11054,7 +11165,7 @@ picks: [
                         nameHtml = clean;
                         const badgeColor = badge.indexOf('BEST') >= 0 ? '#059669' : '#c2410c';
                         const badgeBg = badge.indexOf('BEST') >= 0 ? 'rgba(5,150,105,.12)' : 'rgba(234,88,12,.12)';
-                        badgeHtml = `<span style="display:inline-flex;align-items:center;font-family:Lexend,sans-serif;font-size:.55rem;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:999px;background:${badgeBg};color:${badgeColor};white-space:nowrap;">${badge}</span>`;
+                        badgeHtml = `<span style="display:inline-flex;align-items:center;font-family:Lexend,sans-serif;font-size:.62rem;font-weight:600;letter-spacing:0;padding:2px 7px;border-radius:4px;background:${badgeBg};color:${badgeColor};white-space:nowrap;">${badge}</span>`;
                     }
                     inPicks += `<div class="sh-row pick"><span class="sh-name">${nameHtml}</span><span class="sh-sal">${badgeHtml}</span></div>`;
                 });
@@ -11185,7 +11296,7 @@ picks: [
                             const label = (typeof formatPickName === 'function') ? formatPickName(pk, t) : (pk.name || 'Pick');
                             const badge = (typeof getSwapBadge === 'function') ? getSwapBadge(pk, t) : null;
                             const badgeHtml = badge
-                                ? '<span style="margin-left:6px;font-size:.55rem;font-weight:800;letter-spacing:.05em;padding:2px 6px;border-radius:999px;background:' +
+                                ? '<span style="margin-left:6px;font-size:.55rem;font-weight:800;letter-spacing:.05em;padding:2px 6px;border-radius:6px;background:' +
                                   (badge.indexOf('BEST')>=0 ? 'rgba(5,150,105,.12)' : 'rgba(234,88,12,.12)') + ';color:' +
                                   (badge.indexOf('BEST')>=0 ? '#059669' : '#c2410c') + ';">' + badge + '</span>'
                                 : '';
@@ -11498,10 +11609,10 @@ picks: [
             </div>
             <div style="padding:0 1.25rem 1.15rem;display:flex;gap:.6rem;justify-content:flex-end;">
               <button type="button" onclick="document.getElementById('nameTradeModal').remove()"
-                style="font-family:Lexend,sans-serif;font-weight:600;font-size:.85rem;padding:.55rem 1rem;border-radius:999px;
+                style="font-family:Lexend,sans-serif;font-weight:600;font-size:.85rem;padding:.55rem 1rem;border-radius:6px;
                        border:1px solid #e2e8f0;background:#fff;color:#475569;cursor:pointer;">Cancel</button>
               <button type="button" id="confirmTradeNameBtn"
-                style="font-family:Lexend,sans-serif;font-weight:700;font-size:.85rem;padding:.55rem 1.15rem;border-radius:999px;
+                style="font-family:Lexend,sans-serif;font-weight:700;font-size:.85rem;padding:.55rem 1.15rem;border-radius:6px;
                        border:none;background:#0066cc;color:#fff;cursor:pointer;box-shadow:0 4px 12px rgba(0,102,204,.25);">
                 Create Graphic
               </button>

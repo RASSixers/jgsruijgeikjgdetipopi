@@ -1,740 +1,645 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8046070602394287"
-     crossorigin="anonymous"></script>
-
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8046070602394287" crossorigin="anonymous"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Future Draft Picks | Sixers Hoops</title>
+<title>Philadelphia 76ers Future Draft Picks | Sixers Hoops</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico" />
-<meta name="description" content="Philadelphia 76ers future draft picks — owned, incoming, swaps — with filters, sortable columns, and social export." />
-<link rel="canonical" href="sixershoops.com/future-draft-picks" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="navbar-styles.css">
-<link rel="stylesheet" href="footer-styles.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta name="description" content="Every future draft pick the Philadelphia 76ers own, owe, or can swap, with protections, trade eligibility, and notes on each pick." />
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://sixershoops.com/future-draft-picks" />
+<meta property="og:title" content="Philadelphia 76ers Future Draft Picks" />
+<meta property="og:description" content="Sixers future picks with protections, swaps, and trade eligibility. Live pick sheet on SixersHoops." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sixershoops.com/future-draft-picks" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="navbar-styles.css" />
+<link rel="stylesheet" href="footer-styles.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
 <style>
- :root{
- --navy:#001a57; --navy-deep:#0b0f1a;
- --sixers-blue:#006BB6; --sixers-blue-dark:#0057a0;
- --sixers-red:#ED174C; --gold:#c9a84c;
- --cream:#ffffff; --ink:#0d0f1a;
- --mid:#64748b; --mid-2:#94a3b8;
- --border-light:#e4e8f0; --card-bg:#ffffff; --surface-soft:#f6f8fc;
- --green:#16a34a; --red:#dc2626; --amber:#d97706;
- }
- *,*::before,*::after{box-sizing:border-box;}
- html{scroll-behavior:smooth;}
- body,html{
- margin:0; background:var(--cream); color:var(--ink);
- font-family:'Lexend',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI','Roboto',sans-serif;
- -webkit-font-smoothing:antialiased; line-height:1.5;
- overflow-x:hidden; max-width:100%;
- }
- body{padding-top:64px;}
- @media(max-width:480px){body{padding-top:60px;}}
- a{color:inherit;}
- button{font-family:inherit; cursor:pointer;}
+:root{--nav-h:64px;--bg:#fff;--ink:#0b1220;--muted:#475569;--line:#e6ebf2;--soft:#f5f7fb;--blue:#006BB6;--red:#dc2626}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Lexend,system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{padding-top:var(--nav-h)}
+html{scroll-behavior:smooth}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
- .hero{background:var(--cream); position:relative; overflow:hidden; padding:0;}
- .hero-inner{
- position:relative; z-index:1; max-width:860px; margin:0 auto;
- padding:5rem 2rem 4rem; display:flex; flex-direction:column;
- align-items:center; text-align:center;
- }
- .hero-title-top,.hero-title-bottom{
- font-size:clamp(2.4rem,6vw,4.5rem); font-weight:700;
- line-height:.95; letter-spacing:-.03em; margin:0;
- }
- .hero-title-top{color:var(--ink);}
- .hero-title-bottom{color:var(--sixers-blue);}
+/* hero */
+.hero{border-bottom:1px solid var(--line);padding:2.75rem 1.25rem 2.1rem;text-align:center}
+.hero h1.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.hero-top,.hero-bottom{margin:0;font-size:clamp(2.4rem,6vw,4rem);font-weight:700;letter-spacing:-.04em;line-height:.9}
+.hero-top{color:var(--ink)}
+.hero-bottom{color:var(--blue)}
+.hero-sub{margin:.85rem auto 0;max-width:34rem;color:var(--muted);font-size:.92rem}
 
- .share-btn-row{display:flex; justify-content:center; margin-bottom:1rem;}
- .share-img-btn{
- display:inline-flex; align-items:center; gap:.55rem;
- padding:.65rem 1.3rem;
- background:var(--sixers-blue); color:#fff; border:0;
- border-radius:999px; font-weight:600; font-size:.82rem;
- letter-spacing:-.005em; box-shadow:0 2px 10px rgba(0,107,182,.25);
- transition:all .2s;
- }
- .share-img-btn:hover{background:var(--sixers-blue-dark); transform:translateY(-1px); box-shadow:0 4px 14px rgba(0,107,182,.3);}
- .share-img-btn:active{transform:translateY(0);}
+/* layout: content column with ad rails on wide screens */
+.rail{max-width:980px;margin:0 auto;padding:1.5rem 1.25rem 3rem;width:100%}
+.rail-side{display:none}
+.rail-side .ad{margin:0;position:sticky;top:calc(var(--nav-h) + 1rem)}
+.rail-side ins.adsbygoogle{width:160px;min-height:600px}
+@media(min-width:1360px){
+  .rail{max-width:1380px;display:grid;grid-template-columns:160px minmax(0,1fr) 160px;gap:1.5rem;align-items:start}
+  .rail-side{display:block}
+}
 
- .share-modal-overlay{
- position:fixed; inset:0; background:rgba(13,15,26,.55);
- display:none; align-items:center; justify-content:center;
- padding:1.5rem; z-index:1000; backdrop-filter:blur(2px);
- }
- .share-modal-overlay.active{display:flex;}
- .share-modal{
- background:#fff; border-radius:16px; max-width:420px; width:100%;
- box-shadow:0 20px 60px rgba(0,0,0,.25);
- overflow:hidden; animation:modal-pop .18s ease;
- }
- @keyframes modal-pop{from{opacity:0;transform:scale(.96);}to{opacity:1;transform:scale(1);}}
- .share-modal-head{
- display:flex; align-items:center; justify-content:space-between;
- padding:1rem 1.25rem; border-bottom:1px solid var(--border-light);
- }
- .share-modal-head h3{margin:0; font-size:.95rem; font-weight:700; color:var(--ink);}
- .share-modal-close{
- background:transparent; border:0; color:var(--mid); font-size:1rem;
- width:28px; height:28px; border-radius:50%; display:flex;
- align-items:center; justify-content:center; transition:all .15s;
- }
- .share-modal-close:hover{background:var(--surface-soft); color:var(--ink);}
- .share-modal-body{padding:1.25rem; display:flex; flex-direction:column; gap:1rem; align-items:center;}
- .share-modal-body img{width:100%; border-radius:10px; border:1px solid var(--border-light); display:block;}
- .share-modal-actions{display:flex; gap:.6rem; width:100%;}
- .share-modal-actions button{
- flex:1; display:flex; align-items:center; justify-content:center; gap:.5rem;
- padding:.7rem .9rem; border-radius:10px; font-weight:600; font-size:.82rem;
- border:1px solid var(--border-light); background:#fff; color:var(--ink);
- transition:all .18s;
- }
- .share-modal-actions button:hover{border-color:var(--sixers-blue); color:var(--sixers-blue);}
- .share-modal-actions button.primary{background:var(--sixers-blue); border-color:var(--sixers-blue); color:#fff;}
- .share-modal-actions button.primary:hover{background:var(--sixers-blue-dark); color:#fff;}
- .share-modal-actions button.copied{background:var(--green); border-color:var(--green); color:#fff;}
- .share-modal-loading{
- display:flex; flex-direction:column; align-items:center; gap:.75rem;
- padding:2.5rem 1rem; color:var(--mid); font-size:.85rem;
- }
- .share-modal-loading i{font-size:1.4rem; color:var(--sixers-blue);}
+/* panels */
+.panel{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:1.25rem;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.panel-pad{padding:1.15rem 1.25rem}
+.panel-title{margin:0 0 .85rem;font-size:1.12rem;font-weight:700;letter-spacing:-.02em}
+.panel-sub{margin:-.55rem 0 .95rem;font-size:.84rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:1rem 1.05rem;text-align:center}
+.stat span{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:.3rem}
+.stat strong{display:block;font-size:1.9rem;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat small{display:block;margin-top:.35rem;font-size:.74rem;color:var(--muted)}
 
- .wrap{max-width:1200px; margin:0 auto; padding:1.5rem 2rem 4rem;}
- .section-label{
- font-weight:500; font-size:.7rem; letter-spacing:.06em;
- text-transform:uppercase; color:var(--mid);
- display:flex; align-items:center; gap:.7rem; margin:0 0 1rem;
- }
- .section-label .line{flex:1; height:1px; background:var(--border-light);}
+/* pick notes */
+.notes{margin:0}
+.notes div{padding:.95rem 0;border-top:1px solid var(--line)}
+.notes div:first-child{border-top:none;padding-top:0}
+.notes div:last-child{padding-bottom:0}
+.notes dt{font-weight:700;font-size:.92rem;letter-spacing:-.01em}
+.notes dd{margin:.3rem 0 0;color:var(--muted);font-size:.87rem;line-height:1.6;max-width:70ch}
 
- .metric-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
- gap:.75rem; margin-bottom:2.5rem;
- }
- .metric{
- background:var(--card-bg); border:1px solid var(--border-light);
- border-radius:12px; padding:1.15rem 1.2rem 1.1rem;
- position:relative; overflow:hidden;
- box-shadow:0 1px 2px rgba(0,0,0,.04), 0 1px 3px rgba(0,0,0,.03);
- transition:all .2s;
- }
- .metric:hover{border-color:rgba(0,107,182,.25); box-shadow:0 6px 18px rgba(0,107,182,.08); transform:translateY(-1px);}
- .metric::before{
- content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
- background:var(--sixers-blue);
- transform:scaleY(0); transform-origin:top; transition:transform .25s ease;
- }
- .metric:hover::before{transform:scaleY(1);}
- .metric .k{
- font-size:.58rem; letter-spacing:.14em; text-transform:uppercase;
- color:var(--mid); font-weight:600; display:block; margin-bottom:.5rem;
- }
- .metric .v{
- font-weight:700; font-size:1.35rem; color:var(--ink);
- letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1.1;
- display:block;
- }
- .metric .sub{font-size:.65rem; color:var(--mid-2); font-weight:500; margin-top:.4rem; display:block;}
- .metric.blue .v{color:var(--sixers-blue);}
- .metric.pos .v{color:var(--green);}
+/* section head, chips, buttons */
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:.85rem}
+.section-head h2{margin:0;font-size:1.2rem;letter-spacing:-.02em}
+.section-head p{margin:.2rem 0 0;font-size:.85rem;color:var(--muted)}
+.btn{border:1px solid #dbe3ee;background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;padding:.48rem .9rem;border-radius:8px;cursor:pointer}
+.btn:hover{background:#f8fafc}
+.btn-share{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-share:hover{background:#005a9a;border-color:#005a9a}
+.btn.copied{background:#16a34a;border-color:#16a34a;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.85rem}
+.chip{border:1px solid #dbe3ee;background:#fff;color:var(--muted);font:inherit;font-size:.78rem;font-weight:600;padding:.45rem .85rem;border-radius:999px;cursor:pointer}
+.chip:hover{background:#f8fafc}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
 
- .note{
- background:var(--surface-soft); border:1px solid var(--border-light);
- border-left:3px solid var(--sixers-blue);
- padding:1rem 1.2rem; border-radius:0 10px 10px 0;
- color:var(--ink); font-size:.88rem; line-height:1.6;
- margin-bottom:0;
- }
- .note strong{color:var(--sixers-blue);}
- .note-grid{display:grid; gap:.75rem; grid-template-columns:1fr 1fr; margin-bottom:2rem;}
- @media(max-width:600px){.note-grid{grid-template-columns:1fr;}}
+/* table */
+.table-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-bottom:1rem}
+.table-scroll{overflow-x:auto}
+table.data{width:100%;border-collapse:separate;border-spacing:0}
+table.data th{text-align:left;padding:.7rem 1rem;font-size:.7rem;font-weight:600;color:var(--ink);background:#f8fafc;border-bottom:1px solid #e2e8f0;white-space:nowrap;cursor:pointer;user-select:none}
+table.data th.sorted{color:var(--blue)}
+table.data th .sort{display:inline-block;width:.8rem;margin-left:.2rem;font-size:.6rem}
+table.data td{padding:.75rem 1rem;border-bottom:1px solid #eef2f7;font-size:.88rem;vertical-align:middle;line-height:1.35}
+table.data tbody tr:hover td{background:#f8fafc}
+table.data tr.last td{border-bottom:none}
+table.data .yr{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+table.data .rd{font-weight:600}
+table.data .pk{font-weight:500}
+table.data .muted{color:var(--muted)}
+table.data .elig{font-weight:600;color:var(--blue)}
+table.data .inelig{color:var(--muted)}
+table.data .fake{font-weight:600;color:var(--red)}
+table.data tr.sent td{color:#64748b}
+table.data tr.sent .yr{color:#64748b}
+table.data td.chev-cell{width:44px;padding-left:.4rem;padding-right:.9rem;text-align:right}
+table.data button.chev{-webkit-appearance:none;appearance:none;border:none;background:#f1f5f9;color:var(--ink);width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:0;transition:background .15s,transform .15s}
+table.data button.chev:hover{background:#e2e8f0}
+table.data button.chev.open{background:#e0f2fe;color:var(--blue);transform:rotate(90deg)}
+table.data button.chev svg{width:12px;height:12px;display:block}
+table.data tr.detail td{background:#f8fafc!important;padding:.7rem 1.2rem 1.05rem 1rem;font-size:.85rem;color:var(--muted);line-height:1.6}
+table.data tr.detail td p{margin:0;max-width:72ch}
+.mround,.mtype{display:none}
+.empty{padding:1.6rem 1rem;text-align:center;font-size:.88rem;color:var(--muted)}
+.footnote{margin:0 0 1.5rem;font-size:.8rem;color:var(--muted);line-height:1.65;max-width:80ch}
 
- .toolbar{
- display:flex; flex-wrap:wrap; gap:.6rem; align-items:center;
- padding:.85rem 1rem; background:var(--card-bg);
- border:1px solid var(--border-light); border-radius:12px;
- margin-bottom:1.5rem; box-shadow:0 1px 2px rgba(0,0,0,.03);
- }
- .filters{display:flex; gap:.35rem; flex-wrap:wrap;}
- .filter-btn{
- font-weight:500; font-size:.78rem; padding:.5rem .95rem;
- background:transparent; border:1px solid var(--border-light);
- border-radius:999px; color:var(--mid); transition:all .18s;
- }
- .filter-btn:hover{border-color:var(--sixers-blue); color:var(--sixers-blue);}
- .filter-btn.active{
- background:var(--sixers-blue); border-color:var(--sixers-blue);
- color:#fff; box-shadow:0 2px 8px rgba(0,107,182,.2);
- }
+/* ads */
+.ad{margin:1.5rem 0;text-align:center;max-width:100%;overflow:hidden}
+.ad ins.adsbygoogle{display:block;max-width:100%;margin:0 auto}
+.ad:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none}
+.ad-label{display:block;font-size:.65rem;color:var(--muted);margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.06em}
 
- .table-card{
- background:var(--card-bg); border:1px solid var(--border-light);
- border-radius:12px; overflow:hidden;
- box-shadow:0 1px 2px rgba(0,0,0,.04), 0 1px 3px rgba(0,0,0,.03);
- margin-bottom:1.5rem;
- }
- table.p-table{width:100%; border-collapse:collapse;}
- .p-table th{
- text-align:left; font-weight:500; font-size:.62rem;
- letter-spacing:.12em; text-transform:uppercase; color:var(--mid);
- padding:.85rem 1.25rem; border-bottom:1px solid var(--border-light);
- background:var(--surface-soft); cursor:pointer; white-space:nowrap; position:relative;
- }
- .p-table th:hover{color:var(--sixers-blue);}
- .p-table th.sorted-asc::after,.p-table th.sorted-desc::after{
- content:''; position:absolute; right:.5rem; top:50%;
- border:4px solid transparent;
- }
- .p-table th.sorted-asc::after{border-bottom-color:var(--sixers-blue); margin-top:-6px;}
- .p-table th.sorted-desc::after{border-top-color:var(--sixers-blue); margin-top:-2px;}
- .p-table td{
- padding:.95rem 1.25rem; border-bottom:1px solid var(--border-light);
- font-size:.88rem; color:var(--ink); vertical-align:middle;
- }
- .p-table tbody tr:last-child td{border-bottom:0;}
- .p-table tbody tr{transition:background .15s;}
- .p-table tbody tr:hover td{background:var(--surface-soft);}
- .p-table tbody tr.is-detail td{
- background:#fafbfe; color:var(--mid); font-size:.85rem;
- padding:.75rem 1.5rem; border-bottom:1px solid var(--border-light);
- border-left:3px solid var(--sixers-blue);
- }
+/* share modal */
+.share-backdrop{position:fixed;inset:0;background:rgba(11,18,32,.58);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:1100;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.share-backdrop[hidden]{display:none}
+.share-backdrop.open{opacity:1;pointer-events:auto}
+.share-modal{background:#fff;border-radius:20px;width:100%;max-width:580px;max-height:calc(100dvh - 2rem);display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(11,18,32,.35);overflow:hidden}
+.share-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.15rem 1.25rem .75rem}
+.share-head h3{margin:0;font-size:1.15rem;font-weight:700;letter-spacing:-.02em}
+.share-head p{margin:.25rem 0 0;font-size:.82rem;color:var(--muted)}
+.share-x{width:34px;height:34px;flex:none;border-radius:10px;border:1px solid #dbe3ee;background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.share-x:hover{background:#f8fafc}
+.share-stage{position:relative;margin:0 1.25rem;background:#eef2f7;border-radius:14px;padding:.75rem;overflow:auto;min-height:220px;flex:1 1 auto}
+.share-stage img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 28px rgba(15,23,42,.16)}
+.share-status{display:flex;align-items:center;justify-content:center;min-height:190px;font-size:.86rem;color:var(--muted);text-align:center;padding:1rem}
+.share-status.err{color:var(--red)}
+.spin{width:18px;height:18px;border:2px solid #cbd5e1;border-top-color:var(--blue);border-radius:50%;margin-right:.6rem;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.share-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.9rem 1.25rem 1.2rem}
+.share-actions .btn{padding:.72rem .8rem;font-size:.85rem;border-radius:10px;text-align:center}
+.share-actions .btn:disabled{opacity:.55;cursor:default}
 
- .year-cell{font-weight:700; font-size:.95rem; color:var(--sixers-blue); font-variant-numeric:tabular-nums; letter-spacing:-.01em;}
- .round-cell{font-weight:600; color:var(--ink);}
- .from-cell{color:var(--mid); font-size:.85rem; font-weight:500;}
+/* export graphic (rendered off screen) */
+.social-offscreen{position:fixed;left:-10000px;top:0;pointer-events:none}
 
- .badge{
- display:inline-block; font-size:.58rem; letter-spacing:.08em;
- font-weight:600; padding:3px 9px; border-radius:999px;
- text-transform:uppercase; border:1px solid var(--border-light);
- background:var(--surface-soft); color:var(--mid);
- }
- .badge.own{background:rgba(22,163,74,.1); color:var(--green); border-color:transparent;}
- .badge.incoming{background:rgba(0,107,182,.1); color:var(--sixers-blue); border-color:transparent;}
- .badge.swap{background:rgba(217,119,6,.12); color:var(--amber); border-color:transparent;}
- .badge.conditional{background:rgba(99,102,241,.14); color:#4338ca; border-color:transparent;}
- .badge.prot{background:rgba(217,119,6,.12); color:var(--amber); border-color:transparent;}
- .badge.unprot{background:var(--surface-soft); color:var(--mid-2); border-color:transparent;}
- .badge.fake{background:rgba(237,23,76,.08); color:var(--sixers-red); border-color:transparent;}
- .badge.encumbered{background:rgba(99,102,241,.1); color:#4338ca; border-color:transparent;}
- .badge.traded{background:rgba(237,23,76,.12); color:var(--sixers-red); border-color:transparent;}
- .badge.eligible{background:rgba(22,163,74,.12); color:var(--green); border-color:transparent;}
+/* beat any global heading/font rules from navbar-styles.css */
+html body main.rail,html body main.rail *{font-family:Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+html body main.rail h2,html body main.rail h3{color:var(--ink)!important;font-weight:700!important;text-transform:none!important;letter-spacing:-.02em!important;line-height:1.25!important;font-style:normal!important;text-shadow:none!important;background:none!important;border:0!important;padding:0!important}
+html body main.rail .panel-title{font-size:1.12rem!important}
+html body main.rail .section-head h2{font-size:1.2rem!important}
+html body main.rail :is(p,dt,dd,td,th){text-transform:none;letter-spacing:normal}
+html body main.rail .share-head h3{font-size:1.15rem!important}
 
- .notes-btn{
- appearance:none; border:1px solid var(--border-light);
- background:#fff; color:var(--sixers-blue);
- font-family:inherit; font-weight:600; font-size:.72rem; letter-spacing:.04em;
- text-transform:uppercase; padding:.3rem .7rem; border-radius:999px; cursor:pointer; transition:all .15s;
- }
- .notes-btn:hover{background:var(--sixers-blue); color:#fff; border-color:var(--sixers-blue);}
-
- .footnote{margin-top:1rem; font-size:.8rem; color:var(--mid); line-height:1.65;}
-
- @media(max-width:720px){
- .p-table th:nth-child(4),.p-table td:nth-child(4){display:none;}
- .p-table td,.p-table th{padding:.75rem .85rem;}
- .wrap{padding:1rem 1.1rem 3rem;}
- }
- @media(max-width:480px){
- .hero-inner{padding:2.8rem 1.25rem 2.4rem;}
- .p-table th:nth-child(5),.p-table td:nth-child(5){display:none;}
- }
-
- .social-offscreen{position:fixed; left:-10000px; top:0; pointer-events:none;}
-
- /* ─── ADS (match standings/roster style) ─── */
- .ad-slot {
-   display: flex;
-   flex-direction: column;
-   align-items: center;
-   justify-content: center;
-   margin: 1.15rem auto;
-   padding: 1.15rem 1rem;
-   max-width: 100%;
-   box-sizing: border-box;
-   background: var(--card-bg);
-   border-top: 1px solid var(--border-light);
-   border-bottom: 1px solid var(--border-light);
- }
- .ad-slot-label {
-   font-size: 0.62rem;
-   letter-spacing: 0.12em;
-   text-transform: uppercase;
-   color: var(--mid);
-   margin-bottom: 0.45rem;
-   font-weight: 600;
- }
- .ad-slot ins {
-   display: block;
-   width: 100%;
-   max-width: 728px;
-   min-height: 90px;
- }
- .ad-slot-picks-mid { margin: 1.5rem auto 1.75rem; }
- .ad-slot-picks-bottom {
-   margin: 1.75rem auto 0.5rem;
-   padding-top: 1.5rem;
-   padding-bottom: 1.5rem;
-   width: 100%;
-   max-width: 100%;
- }
- .ad-slot-picks-bottom ins {
-   max-width: 100% !important;
-   width: 100% !important;
-   min-height: 280px;
- }
- .picks-rail {
-   display: grid;
-   grid-template-columns: 1fr;
-   gap: 1rem;
-   align-items: start;
- }
- .picks-rail-side { display: none; }
- .picks-rail-side .ad-slot {
-   margin: 0;
-   padding: 0.75rem 0.35rem;
-   border: none;
-   background: transparent;
-   position: sticky;
-   top: 80px;
- }
- .picks-rail-side ins {
-   max-width: 160px;
-   min-height: 600px;
-   width: 160px;
- }
- @media (min-width: 1280px) {
-   .picks-rail {
-     grid-template-columns: 160px minmax(0, 1fr) 160px;
-     gap: 1rem;
-   }
-   .picks-rail-side { display: block; }
-   .wrap { max-width: 1400px; }
- }
-
+@media(max-width:800px){
+  table.data th,table.data td{padding-left:.75rem;padding-right:.75rem}
+}
+@media(max-width:640px){
+  .hero{padding:1.6rem .9rem 1.3rem}
+  .hero-top,.hero-bottom{font-size:clamp(1.9rem,9.5vw,2.4rem)}
+  .hero-sub{font-size:.84rem}
+  .rail{padding:1rem .75rem 2.25rem}
+  .panel{margin-bottom:.9rem}
+  .panel-pad{padding:1rem .85rem}
+  .panel-title{text-align:center;font-size:1rem}
+  .panel-sub{text-align:center}
+  .stats{gap:.5rem}
+  .stat{padding:.8rem .4rem}
+  .stat span{font-size:.72rem}
+  .stat strong{font-size:1.5rem}
+  .stat small{font-size:.68rem}
+  .section-head{flex-direction:column;align-items:center;text-align:center;gap:.7rem}
+  .section-head .btn-share{width:100%}
+  .chips{flex-wrap:nowrap;gap:.25rem}
+  .chip{flex:1 1 auto;min-width:0;padding:.45rem .1rem;font-size:.68rem;text-align:center;white-space:nowrap}
+  .table-scroll{overflow-x:visible}
+  table.data{table-layout:fixed}
+  .c-round,.c-type{display:none}
+  .mround,.mtype{display:block}
+  .mround{font-size:.68rem;font-weight:600;color:var(--muted)}
+  .mtype{font-size:.68rem;color:var(--muted);margin-top:.1rem}
+  table.data th,table.data td{padding:.6rem .3rem;font-size:.74rem}
+  table.data th{font-size:.62rem;white-space:normal;line-height:1.25}
+  table.data th:first-child,table.data td:first-child{padding-left:.65rem}
+  table.data th.c-year{width:15%}
+  table.data th.c-pick{width:32%}
+  table.data th.c-prot{width:24%}
+  table.data th.c-trade{width:21%}
+  table.data th.c-chev{width:8%}
+  table.data td.chev-cell{width:auto;padding:.6rem .4rem .6rem 0;text-align:center}
+  table.data button.chev{width:20px;height:20px}
+  table.data tr.detail td{padding:.6rem .75rem .9rem;font-size:.78rem}
+  .notes dt{font-size:.88rem}
+  .notes dd{font-size:.84rem}
+  .share-actions{grid-template-columns:1fr}
+  .share-stage{margin:0 1rem}
+  .share-head,.share-actions{padding-left:1rem;padding-right:1rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
 <script src="nav.js"></script>
 
 <header class="hero">
- <div class="hero-inner">
- <p class="hero-title-top">FUTURE</p>
- <p class="hero-title-bottom">DRAFT PICKS</p>
- </div>
+  <h1 class="vh">Philadelphia 76ers Future Draft Picks</h1>
+  <p class="hero-top" aria-hidden="true">FUTURE</p>
+  <p class="hero-bottom" aria-hidden="true">DRAFT PICKS</p>
+  <p class="hero-sub">Every pick the Sixers own, owe, or can swap, with protections and which ones can be traded.</p>
 </header>
 
-<main class="wrap">
- <div class="picks-rail">
-  <aside class="picks-rail-side" aria-label="Advertisement">
-   <div class="ad-slot ad-slot-picks-leftvert">
-    <span class="ad-slot-label">Advertisement</span>
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-8046070602394287"
-         data-ad-slot="8958751203"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-   </div>
+<main class="rail">
+  <aside class="rail-side" aria-label="Advertisement">
+    <div class="ad"><span class="ad-label">Advertisement</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="8958751203" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+    </div>
   </aside>
 
-  <div class="picks-rail-main">
-   <div class="section-label"><span>Tradable Capital</span><span class="line"></span></div>
-   <div class="metric-grid">
-    <div class="metric blue"><span class="k">Tradable Firsts</span><span class="v">1</span></div>
-    <div class="metric pos"><span class="k">Tradable Seconds</span><span class="v">11</span><span class="sub">+ 1 fake (DET 31-55 prot.)</span></div>
-   </div>
+  <div class="rail-main">
+    <section class="panel panel-pad" id="capital">
+      <h2 class="panel-title">Tradable draft capital</h2>
+      <div class="stats">
+        <div class="stat"><span>Tradable 1st-round picks</span><strong>1</strong></div>
+        <div class="stat"><span>Tradable 2nd-round picks</span><strong>11</strong><small>Plus 1 fake pick (DET, protected 31-55)</small></div>
+      </div>
+    </section>
 
-   <div class="section-label"><span>Asset Intel</span><span class="line"></span></div>
-   <div class="note-grid">
-    <div class="note"><strong>The 2028 1st — Boston Swap Rights</strong><br>Boston holds swap rights on the better of Philadelphia's own and the LA Clippers' 2028 first-round picks. If Philly's own pick lands top-8 or the Clippers' pick lands top-16, Boston can swap in its own 2028 first (net of existing Spurs protections) for the better of the two. Otherwise, Boston simply keeps the Clippers' first outright and Philadelphia retains its own pick.</div>
-    <div class="note"><strong>The 2029 Swap</strong><br>The 2029 1st-round pick includes "Swap Best" rights with the LA Clippers, Top-3 Protected. The Sixers take the better of the two picks unless the Clippers land in the Top 3.</div>
-    <div class="note"><strong>The 2028 PHI 2nd — Encumbered</strong><br>Philadelphia's own 2028 2nd is ineligible to be traded (encumbered to Brooklyn from the James Harden trade). It conveys but cannot be moved.</div>
-    <div class="note"><strong>The 2028 DET 2nd — Fake Asset</strong><br>The Detroit 2nd is 31-55 protected, meaning it only conveys as picks 56-60. With only 5 slots to convey, it is a near-certain non-conveyor and a functionally fake asset.</div>
-    <div class="note"><strong>The 2031 1st — Sent to Boston</strong><br>Philadelphia's own 2031 first-rounder was traded to Boston outright, with no protections remaining.</div>
-   </div>
+    <section class="panel panel-pad" id="pick-notes">
+      <h2 class="panel-title">What to know about specific picks</h2>
+      <dl class="notes">
+        <div>
+          <dt>2028 1st: Boston swap rights</dt>
+          <dd>Boston holds swap rights on the better of Philadelphia's own and the LA Clippers' 2028 first-round picks. If Philadelphia's own pick lands top-8 or the Clippers' pick lands top-16, Boston can swap in its own 2028 first (net of existing Spurs protections) for the better of the two. Otherwise, Boston simply keeps the Clippers' first outright and Philadelphia retains its own pick.</dd>
+        </div>
+        <div>
+          <dt>2029 1st: swap with the Clippers</dt>
+          <dd>The 2029 1st-round pick includes "Swap Best" rights with the LA Clippers, Top-3 Protected. The Sixers take the better of the two picks unless the Clippers land in the Top 3.</dd>
+        </div>
+        <div>
+          <dt>2028 PHI 2nd: encumbered</dt>
+          <dd>Philadelphia's own 2028 2nd is ineligible to be traded (encumbered to Brooklyn from the James Harden trade). It conveys but cannot be moved.</dd>
+        </div>
+        <div>
+          <dt>2028 DET 2nd: fake asset</dt>
+          <dd>The Detroit 2nd is 31-55 protected, meaning it only conveys as picks 56-60. With only 5 slots to convey, it is a near-certain non-conveyor and a functionally fake asset.</dd>
+        </div>
+        <div>
+          <dt>2031 1st: sent to Boston</dt>
+          <dd>Philadelphia's own 2031 first-rounder was traded to Boston outright, with no protections remaining.</dd>
+        </div>
+      </dl>
+    </section>
 
-   <!-- Mid in-content -->
-   <div class="ad-slot ad-slot-picks-mid" aria-label="Advertisement">
-    <span class="ad-slot-label">Advertisement</span>
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-8046070602394287"
-         data-ad-slot="3510983408"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-   </div>
-
-   <div class="share-btn-row">
-    <button id="shareImgBtn" class="share-img-btn">
-     <i class="fas fa-camera"></i>
-     <span>Export Social Image</span>
-    </button>
-   </div>
-
-   <div class="section-label"><span>All Picks</span><span class="line"></span></div>
-
-   <div class="toolbar">
-    <div class="filters" role="group" aria-label="Filter picks">
-     <button class="filter-btn active" data-filter="own">All Owned</button>
-     <button class="filter-btn" data-filter="swap">Swap</button>
-     <button class="filter-btn" data-filter="firsts">1st Round</button>
-     <button class="filter-btn" data-filter="seconds">2nd Round</button>
-     <button class="filter-btn" data-filter="all">All</button>
+    <div class="ad"><span class="ad-label">Advertisement</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="3510983408" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
     </div>
-   </div>
 
-   <div class="table-card">
-    <div style="overflow-x:auto;">
-     <table class="p-table" id="picksTable">
-      <thead>
-       <tr>
-        <th data-sort="year">Year</th>
-        <th data-sort="round">Round</th>
-        <th data-sort="type">Status</th>
-        <th data-sort="from">From / Owner</th>
-        <th data-sort="protection">Protection</th>
-        <th>Notes</th>
-       </tr>
-      </thead>
-      <tbody id="picksBody"></tbody>
-     </table>
+    <section id="all-picks">
+      <div class="section-head">
+        <div>
+          <h2>All picks</h2>
+          <p id="pickCount">&nbsp;</p>
+        </div>
+        <button type="button" class="btn btn-share" id="shareImgBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          Share to Social Media
+        </button>
+      </div>
+
+      <div class="chips" role="group" aria-label="Filter picks" id="chips">
+        <button class="chip active" type="button" data-filter="own">Owned</button>
+        <button class="chip" type="button" data-filter="firsts">1st round</button>
+        <button class="chip" type="button" data-filter="seconds">2nd round</button>
+        <button class="chip" type="button" data-filter="swap">Swaps</button>
+        <button class="chip" type="button" data-filter="all">All</button>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table class="data" id="picksTable">
+            <thead>
+              <tr>
+                <th class="c-year" data-sort="year" tabindex="0">Year<span class="sort"></span></th>
+                <th class="c-round" data-sort="round" tabindex="0">Round<span class="sort"></span></th>
+                <th class="c-pick" data-sort="from" tabindex="0">Pick<span class="sort"></span></th>
+                <th class="c-type" data-sort="type" tabindex="0">Type<span class="sort"></span></th>
+                <th class="c-prot" data-sort="protection" tabindex="0">Protection<span class="sort"></span></th>
+                <th class="c-trade" data-sort="trade" tabindex="0">Trade status<span class="sort"></span></th>
+                <th class="c-chev"><span class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Notes</span></th>
+              </tr>
+            </thead>
+            <tbody id="picksBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="footnote">Boston holds swap rights on the better of Philadelphia's own and the LA Clippers' 2028 firsts (top-8/top-16 triggers; see the notes above). Philadelphia's own 2028 2nd is encumbered to Brooklyn (not tradable). The 2028 DET 2nd is 31-55 protected and conveys only as picks 56-60. The incoming 2028 (GSW/OKC/MIL) and 2030 (WAS/POR/PHO) second-round picks were traded to Boston. Philadelphia's own 2031 1st was traded to Boston outright. The 2029 1st includes Swap Best rights vs. LAC (Top-3 Protected). The 2032 2nd is the lesser of PHI/MEM.</p>
+    </section>
+
+    <div class="ad"><span class="ad-label">Advertisement</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-8046070602394287" data-ad-slot="1080261182"></ins>
+      <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
     </div>
-   </div>
-
-   <p class="footnote">† Boston holds swap rights on the better of Philadelphia's own and the LA Clippers' 2028 firsts (top-8/top-16 triggers; see Asset Intel). Philadelphia's own 2028 2nd is encumbered to Brooklyn (not tradable). The 2028 DET 2nd is 31-55 protected, conveys only as picks 56-60. The incoming 2028 (GSW/OKC/MIL) and 2030 (WAS/POR/PHO) second-round picks were traded to Boston. Philadelphia's own 2031 1st was traded to Boston outright. 2029 1st includes Swap Best rights vs. LAC (Top-3 Protected). 2032 2nd is the lesser of PHI/MEM.</p>
-
-   <!-- Bottom multiplex -->
-   <div class="ad-slot ad-slot-picks-bottom" aria-label="Advertisement">
-    <span class="ad-slot-label">Advertisement</span>
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-format="autorelaxed"
-         data-ad-client="ca-pub-8046070602394287"
-         data-ad-slot="1080261182"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-   </div>
   </div>
 
-  <aside class="picks-rail-side" aria-label="Advertisement">
-   <div class="ad-slot ad-slot-picks-rightvert">
-    <span class="ad-slot-label">Advertisement</span>
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-8046070602394287"
-         data-ad-slot="4630504286"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-   </div>
+  <aside class="rail-side" aria-label="Advertisement">
+    <div class="ad"><span class="ad-label">Advertisement</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="4630504286" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+    </div>
   </aside>
- </div>
 </main>
 
-<div class="share-modal-overlay" id="shareModalOverlay">
- <div class="share-modal">
- <div class="share-modal-head">
- <h3>Share Draft Capital</h3>
- <button class="share-modal-close" id="shareModalClose" aria-label="Close">
- <i class="fas fa-xmark"></i>
- </button>
- </div>
- <div class="share-modal-body" id="shareModalBody">
- <div class="share-modal-loading">
- <i class="fas fa-circle-notch fa-spin"></i>
- <span>Generating image…</span>
- </div>
- </div>
- </div>
+<div class="share-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" hidden>
+  <div class="share-modal">
+    <div class="share-head">
+      <div>
+        <h3 id="shareModalTitle">Share to Social Media</h3>
+        <p>Preview your Sixers draft capital graphic, then download or copy it.</p>
+      </div>
+      <button type="button" class="share-x" id="shareModalClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="share-stage" id="shareStage"></div>
+    <div class="share-actions">
+      <button type="button" class="btn btn-share" id="shareDownload" disabled>Download image</button>
+      <button type="button" class="btn" id="shareCopy" disabled>Copy image</button>
+    </div>
+  </div>
 </div>
 
-<div class="social-offscreen" id="social-export-container" style="width:1200px; background:#ffffff; padding:48px 48px 36px; font-family:'Lexend',sans-serif;">
- <div style="text-align:center; margin-bottom:32px;">
- <div style="font-size:22px; font-weight:800; letter-spacing:.18em; color:#006BB6; text-transform:uppercase; margin-bottom:6px;">SixersHoops</div>
- <div style="font-size:46px; font-weight:800; color:#0d0f1a; letter-spacing:-.03em; line-height:1; margin-bottom:14px;">Future Draft Capital</div>
- <div id="social-date" style="font-size:12px; color:#64748b; letter-spacing:.06em;"></div>
- </div>
+<!-- Image rendered by html2canvas for the share graphic -->
+<div class="social-offscreen" id="social-export-container" style="width:1200px;background:#ffffff;font-family:'Lexend',sans-serif;color:#0b1220;">
+  <div style="background:#006BB6;color:#ffffff;padding:44px 56px 40px;">
+    <table style="width:100%;border-collapse:collapse;"><tr>
+      <td style="vertical-align:bottom;">
+        <div style="font-size:22px;font-weight:600;opacity:.85;margin-bottom:10px;">Philadelphia 76ers</div>
+        <div style="font-size:64px;font-weight:700;letter-spacing:-.04em;line-height:.95;">Future draft picks</div>
+      </td>
+      <td style="vertical-align:bottom;text-align:right;white-space:nowrap;">
+        <div style="font-size:26px;font-weight:700;letter-spacing:-.02em;">SixersHoops</div>
+        <div id="social-date" style="font-size:15px;font-weight:500;opacity:.85;margin-top:6px;"></div>
+      </td>
+    </tr></table>
+  </div>
 
- <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px;">
- <div style="background:transparent; border:none; padding:4px 8px 6px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:flex-start;">
- <div style="font-size:10px; font-weight:600; letter-spacing:.14em; color:#64748b; text-transform:uppercase; margin:0 0 2px 0; line-height:1.2;">Tradeable 1st Round Picks</div>
- <div style="font-size:52px; font-weight:800; color:#006BB6; line-height:0.95; margin:0; padding:0;">1</div>
- </div>
- <div style="background:transparent; border:none; padding:4px 8px 6px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:flex-start;">
- <div style="font-size:10px; font-weight:600; letter-spacing:.14em; color:#64748b; text-transform:uppercase; margin:0 0 2px 0; line-height:1.2;">Tradeable 2nd Round Picks</div>
- <div style="font-size:52px; font-weight:800; color:#16a34a; line-height:0.95; margin:0; padding:0;">11</div>
- </div>
- </div>
+  <div style="padding:36px 56px 0;">
+    <table style="width:100%;border-collapse:collapse;"><tr>
+      <td style="width:49%;background:#f5f7fb;border:1px solid #e6ebf2;border-radius:18px;padding:24px 28px;vertical-align:middle;">
+        <table style="width:100%;border-collapse:collapse;"><tr>
+          <td style="font-size:92px;font-weight:700;letter-spacing:-.05em;line-height:1;color:#006BB6;width:110px;">1</td>
+          <td style="font-size:20px;font-weight:600;line-height:1.3;">Tradable<br>1st-round pick</td>
+        </tr></table>
+      </td>
+      <td style="width:2%;"></td>
+      <td style="width:49%;background:#f5f7fb;border:1px solid #e6ebf2;border-radius:18px;padding:24px 28px;vertical-align:middle;">
+        <table style="width:100%;border-collapse:collapse;"><tr>
+          <td style="font-size:92px;font-weight:700;letter-spacing:-.05em;line-height:1;color:#0b1220;width:170px;">11</td>
+          <td style="font-size:20px;font-weight:600;line-height:1.3;">Tradable<br>2nd-round picks<div style="font-size:14px;font-weight:500;color:#475569;margin-top:4px;">Plus 1 fake pick (DET, protected 31-55)</div></td>
+        </tr></table>
+      </td>
+    </tr></table>
+  </div>
 
- <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px;">
- <div style="background:#f6f8fc; border:1px solid #e4e8f0; border-radius:12px; padding:16px;">
- <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#0d0f1a; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #e4e8f0;">1st Round Picks</div>
- <table style="width:100%; border-collapse:collapse; font-size:12px;">
- <thead><tr>
- <th style="text-align:left; font-weight:600; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:#94a3b8; padding:3px 4px 6px;">Year</th>
- <th style="text-align:left; font-weight:600; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:#94a3b8; padding:3px 4px 6px;">Pick</th>
- <th style="text-align:left; font-weight:600; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:#94a3b8; padding:3px 4px 6px;">Protection</th>
- </tr></thead>
- <tbody id="socialFirstsBody"></tbody>
- </table>
- </div>
- <div style="background:#f6f8fc; border:1px solid #e4e8f0; border-radius:12px; padding:16px;">
- <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#0d0f1a; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #e4e8f0;">2nd Round Picks</div>
- <table style="width:100%; border-collapse:collapse; font-size:12px;">
- <thead><tr>
- <th style="text-align:left; font-weight:600; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:#94a3b8; padding:3px 4px 6px;">Year</th>
- <th style="text-align:left; font-weight:600; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:#94a3b8; padding:3px 4px 6px;">Pick</th>
- <th style="text-align:left; font-weight:600; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:#94a3b8; padding:3px 4px 6px;">Note</th>
- </tr></thead>
- <tbody id="socialSecondsBody"></tbody>
- </table>
- </div>
- </div>
+  <div style="padding:34px 56px 0;">
+    <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+      <colgroup><col style="width:100px;"><col><col></colgroup>
+      <thead><tr>
+        <th style="text-align:left;font-size:15px;font-weight:600;color:#475569;padding:0 0 12px;border-bottom:2px solid #0b1220;">Year</th>
+        <th style="text-align:left;font-size:15px;font-weight:600;color:#475569;padding:0 16px 12px 0;border-bottom:2px solid #0b1220;">1st round</th>
+        <th style="text-align:left;font-size:15px;font-weight:600;color:#475569;padding:0 0 12px 16px;border-bottom:2px solid #0b1220;">2nd round</th>
+      </tr></thead>
+      <tbody id="socialMatrix"></tbody>
+    </table>
+  </div>
 
- <div style="text-align:center; padding-top:16px; border-top:1px solid #e4e8f0;">
- <div style="font-size:13px; font-weight:600; color:#006BB6; letter-spacing:.02em;">sixershoops.com/future-draft-picks</div>
- </div>
+  <div style="margin-top:30px;padding:22px 56px 28px;border-top:1px solid #e6ebf2;background:#f5f7fb;">
+    <table style="width:100%;border-collapse:collapse;"><tr>
+      <td style="font-size:14px;color:#475569;line-height:1.6;">
+        <span style="font-weight:700;color:#006BB6;">Eligible</span> can be traded.
+        <span style="font-weight:700;color:#475569;">Ineligible</span> cannot be traded.
+        <span style="font-weight:700;color:#dc2626;">Fake</span> will almost certainly not convey.
+        <span style="font-weight:700;color:#94a3b8;">Sent to Boston</span> is no longer owned.
+      </td>
+      <td style="text-align:right;white-space:nowrap;font-size:16px;font-weight:700;color:#006BB6;">sixershoops.com/future-draft-picks</td>
+    </tr></table>
+  </div>
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
- const PICKS = [
- { year: 2027, round: '1st', type: 'own', tradable: false, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
- { year: 2027, round: '2nd', type: 'own', tradable: true, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
- { year: 2027, round: '2nd', type: 'incoming', tradable: true, from: 'Most favorable of OKC/HOU/IND/MIA', protection: 'Unprotected', notes: '' },
- { year: 2027, round: '2nd', type: 'incoming', tradable: true, from: 'More favorable of GSW/PHO', protection: 'Unprotected', notes: '' },
- { year: 2028, round: '1st', type: 'conditional', tradable: false, from: "Philadelphia's own", protection: 'Boston Swap Rights', notes: "Boston holds swap rights on the better of Philadelphia's own and the LA Clippers' 2028 first-round picks. If Philadelphia's own pick lands top-8 or the Clippers' pick lands top-16, Boston may swap in its own 2028 first (net of existing Spurs protections) for the more favorable of the two. Otherwise, Boston simply takes the Clippers' 2028 first outright and Philadelphia keeps its own pick." },
- { year: 2028, round: '1st', type: 'conditional', tradable: false, from: 'Via LA Clippers', protection: 'Boston Swap Rights', notes: "Boston holds swap rights on the better of Philadelphia's own and the LA Clippers' 2028 first-round picks. If Philadelphia's own pick lands top-8 or the Clippers' pick lands top-16, Boston may swap in its own 2028 first (net of existing Spurs protections) for the more favorable of the two. Otherwise, Boston simply takes the Clippers' 2028 first outright and Philadelphia keeps its own pick." },
- { year: 2028, round: '2nd', type: 'own', tradable: false, from: "Philadelphia's own", protection: 'Unprotected', notes: 'Encumbered — ineligible to trade (James Harden trade).' },
- { year: 2028, round: '2nd', type: 'conditional', tradable: true, from: 'Via Detroit', protection: '31-55 Protected', notes: 'Conveys only as picks 56-60. Highly unlikely to convey — functionally a fake asset.' },
- { year: 2028, round: '2nd', type: 'traded', tradable: false, from: 'Most favorable of GSW/OKC/MIL', protection: 'Unprotected', notes: "Sent to the Boston Celtics. Boston will receive the most favorable of the Warriors', Thunder's, or Bucks' 2028 second-round picks." },
- { year: 2029, round: '1st', type: 'swap', tradable: false, from: 'Swap Best w/ LAC (Top-3 Prot.)', protection: 'Top-3 Protected', notes: 'Sixers hold the right to swap their 2029 1st with the Clippers. Top-3 Protected — if Clippers land Top 3, Sixers keep their own pick.' },
- { year: 2029, round: '2nd', type: 'own', tradable: true, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
- { year: 2030, round: '1st', type: 'own', tradable: false, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
- { year: 2030, round: '2nd', type: 'traded', tradable: false, from: 'Most favorable of WAS/POR/PHO', protection: 'Unprotected', notes: "Sent to the Boston Celtics. Boston will receive the most favorable of the Wizards', Trail Blazers', or Suns' 2030 second-round picks." },
- { year: 2031, round: '1st', type: 'traded', tradable: false, from: "Philadelphia's own", protection: 'Unprotected', notes: "Sent to the Boston Celtics outright, with no protections remaining." },
- { year: 2031, round: '2nd', type: 'own', tradable: true, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
- { year: 2032, round: '1st', type: 'own', tradable: false, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
- { year: 2032, round: '2nd', type: 'swap', tradable: true, from: 'Lesser of Own/MEM', protection: 'Unprotected', notes: 'Sixers receive the worse of their own 2032 2nd and the Memphis 2032 2nd.' },
- { year: 2033, round: '1st', type: 'own', tradable: true, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
- { year: 2033, round: '2nd', type: 'own', tradable: true, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
- ];
+  const PICKS = [
+    { year: 2027, round: '1st', type: 'own', tradable: false, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
+    { year: 2027, round: '2nd', type: 'own', tradable: true, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
+    { year: 2027, round: '2nd', type: 'incoming', tradable: true, from: 'Most favorable of OKC/HOU/IND/MIA', protection: 'Unprotected', notes: '' },
+    { year: 2027, round: '2nd', type: 'incoming', tradable: true, from: 'More favorable of GSW/PHO', protection: 'Unprotected', notes: '' },
+    { year: 2028, round: '1st', type: 'conditional', tradable: false, from: "Philadelphia's own", protection: 'Boston Swap Rights', notes: "Boston holds swap rights on the better of Philadelphia's own and the LA Clippers' 2028 first-round picks. If Philadelphia's own pick lands top-8 or the Clippers' pick lands top-16, Boston may swap in its own 2028 first (net of existing Spurs protections) for the more favorable of the two. Otherwise, Boston simply takes the Clippers' 2028 first outright and Philadelphia keeps its own pick." },
+    { year: 2028, round: '1st', type: 'conditional', tradable: false, from: 'Via LA Clippers', protection: 'Boston Swap Rights', notes: "Boston holds swap rights on the better of Philadelphia's own and the LA Clippers' 2028 first-round picks. If Philadelphia's own pick lands top-8 or the Clippers' pick lands top-16, Boston may swap in its own 2028 first (net of existing Spurs protections) for the more favorable of the two. Otherwise, Boston simply takes the Clippers' 2028 first outright and Philadelphia keeps its own pick." },
+    { year: 2028, round: '2nd', type: 'own', tradable: false, from: "Philadelphia's own", protection: 'Unprotected', notes: 'Encumbered — ineligible to trade (James Harden trade).' },
+    { year: 2028, round: '2nd', type: 'conditional', tradable: true, from: 'Via Detroit', protection: '31-55 Protected', notes: 'Conveys only as picks 56-60. Highly unlikely to convey — functionally a fake asset.' },
+    { year: 2028, round: '2nd', type: 'traded', tradable: false, from: 'Most favorable of GSW/OKC/MIL', protection: 'Unprotected', notes: "Sent to the Boston Celtics. Boston will receive the most favorable of the Warriors', Thunder's, or Bucks' 2028 second-round picks." },
+    { year: 2029, round: '1st', type: 'swap', tradable: false, from: 'Swap Best w/ LAC (Top-3 Prot.)', protection: 'Top-3 Protected', notes: 'Sixers hold the right to swap their 2029 1st with the Clippers. Top-3 Protected — if Clippers land Top 3, Sixers keep their own pick.' },
+    { year: 2029, round: '2nd', type: 'own', tradable: true, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
+    { year: 2030, round: '1st', type: 'own', tradable: false, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
+    { year: 2030, round: '2nd', type: 'traded', tradable: false, from: 'Most favorable of WAS/POR/PHO', protection: 'Unprotected', notes: "Sent to the Boston Celtics. Boston will receive the most favorable of the Wizards', Trail Blazers', or Suns' 2030 second-round picks." },
+    { year: 2031, round: '1st', type: 'traded', tradable: false, from: "Philadelphia's own", protection: 'Unprotected', notes: "Sent to the Boston Celtics outright, with no protections remaining." },
+    { year: 2031, round: '2nd', type: 'own', tradable: true, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
+    { year: 2032, round: '1st', type: 'own', tradable: false, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
+    { year: 2032, round: '2nd', type: 'swap', tradable: true, from: 'Lesser of Own/MEM', protection: 'Unprotected', notes: 'Sixers receive the worse of their own 2032 2nd and the Memphis 2032 2nd.' },
+    { year: 2033, round: '1st', type: 'own', tradable: true, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
+    { year: 2033, round: '2nd', type: 'own', tradable: true, from: "Philadelphia's own", protection: 'Unprotected', notes: '' },
+  ].map((p, i) => Object.assign(p, { idx: i }));
 
- const picksBody = document.getElementById('picksBody');
- const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
- const headers = Array.from(document.querySelectorAll('.p-table thead th[data-sort]'));
+  const TYPE_LABEL = { own: 'Own', incoming: 'Incoming', swap: 'Swap', conditional: 'Conditional', traded: 'Traded' };
+  const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 
- let state = { filterType: 'own', sort: { key: 'year', dir: 'asc' } };
+  // Trade status text and style for each pick
+  function tradeStatus(p) {
+    if (p.type === 'traded') return { text: 'Sent to Boston', cls: 'muted' };
+    if (!p.tradable) return { text: 'Ineligible', cls: 'inelig' };
+    if (p.round === '2nd' && p.type === 'conditional' && p.protection !== 'Boston Swap Rights') return { text: 'Fake', cls: 'fake' };
+    return { text: 'Eligible', cls: 'elig' };
+  }
 
- function badgeClass(type) {
- return { own:'own', incoming:'incoming', swap:'swap', conditional:'conditional', traded:'traded' }[type] || '';
- }
+  const body = document.getElementById('picksBody');
+  const countEl = document.getElementById('pickCount');
+  const chips = Array.from(document.querySelectorAll('#chips .chip'));
+  const heads = Array.from(document.querySelectorAll('#picksTable thead th[data-sort]'));
+  const mq = window.matchMedia('(max-width:640px)');
+  const state = { filter: 'own', key: 'year', dir: 'asc', open: new Set() };
 
- function render() {
- let rows = PICKS.filter(p => p.type !== 'traded').filter(p => {
- switch (state.filterType) {
- case 'all': return true;
- case 'own': return true;
- case 'swap': return p.type === 'swap';
- case 'firsts': return p.round === '1st';
- case 'seconds': return p.round === '2nd';
- default: return true;
- }
- });
+  function passes(p) {
+    switch (state.filter) {
+      case 'all': return true;
+      case 'own': return p.type !== 'traded';
+      case 'swap': return p.type === 'swap';
+      case 'firsts': return p.round === '1st' && p.type !== 'traded';
+      case 'seconds': return p.round === '2nd' && p.type !== 'traded';
+    }
+    return true;
+  }
 
- const { key, dir } = state.sort;
- rows.sort((a, b) => {
- let va = a[key], vb = b[key];
- if (key === 'year') { va = +va; vb = +vb; }
- else { va = String(va).toLowerCase(); vb = String(vb).toLowerCase(); }
- if (va < vb) return dir === 'asc' ? -1 : 1;
- if (va > vb) return dir === 'asc' ? 1 : -1;
- if (a.year !== b.year) return a.year - b.year;
- return String(a.round).localeCompare(String(b.round));
- });
+  function sortVal(p, key) {
+    if (key === 'year') return p.year;
+    if (key === 'trade') return tradeStatus(p).text.toLowerCase();
+    if (key === 'type') return TYPE_LABEL[p.type].toLowerCase();
+    return String(p[key]).toLowerCase();
+  }
 
- picksBody.innerHTML = '';
- rows.forEach(p => {
- const isUnprot = /unprotected/i.test(p.protection);
- const protClass = isUnprot ? 'unprot' : 'prot';
+  function el(tag, cls, html) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
 
- // Always show eligibility label for 1st-round picks
- let tradeBadge = '';
- if (p.round === '1st') {
- if (p.tradable) {
- tradeBadge = `<span class="badge eligible" style="margin-left:.4rem;">Eligible to be traded</span>`;
- } else {
- tradeBadge = `<span class="badge encumbered" style="margin-left:.4rem;">Ineligible to be traded</span>`;
- }
- } else {
- // Second-round logic (same as before)
- if (!p.tradable) {
- tradeBadge = `<span class="badge encumbered" style="margin-left:.4rem;">Ineligible to be traded</span>`;
- } else if (p.type === 'conditional' && p.protection !== 'Boston Swap Rights') {
- tradeBadge = `<span class="badge fake" style="margin-left:.4rem;">Fake</span>`;
- }
- }
+  function render() {
+    const rows = PICKS.filter(passes);
+    rows.sort((a, b) => {
+      const va = sortVal(a, state.key), vb = sortVal(b, state.key);
+      if (va < vb) return state.dir === 'asc' ? -1 : 1;
+      if (va > vb) return state.dir === 'asc' ? 1 : -1;
+      return a.year - b.year || a.idx - b.idx;
+    });
 
- const tr = document.createElement('tr');
- tr.innerHTML = `
- <td class="year-cell">${p.year}</td>
- <td class="round-cell">${p.round}</td>
- <td><span class="badge ${badgeClass(p.type)}">${p.type}</span></td>
- <td class="from-cell">${p.from}${tradeBadge}</td>
- <td>${p.protection ? `<span class="badge ${protClass}">${p.protection}</span>` : ''}</td>
- <td>${p.notes ? `<button class="notes-btn" type="button">Notes</button>` : ''}</td>
- `;
- picksBody.appendChild(tr);
- if (p.notes) {
- const d = document.createElement('tr');
- d.className = 'is-detail';
- const td = document.createElement('td');
- td.colSpan = 6;
- td.innerHTML = p.notes;
- d.appendChild(td);
- d.style.display = 'none';
- picksBody.appendChild(d);
- const btn = tr.querySelector('.notes-btn');
- btn.addEventListener('click', () => {
- const open = d.style.display === 'table-row';
- d.style.display = open ? 'none' : 'table-row';
- btn.textContent = open ? 'Notes' : 'Hide';
- });
- }
- });
- }
+    const span = mq.matches ? 5 : 7;
+    body.innerHTML = '';
+    if (!rows.length) {
+      const tr = el('tr'); const td = el('td', 'empty', 'No picks match this filter. Choose another filter to see more.');
+      td.colSpan = span; tr.appendChild(td); body.appendChild(tr);
+    }
 
- filterBtns.forEach(btn => {
- btn.addEventListener('click', () => {
- filterBtns.forEach(b => b.classList.remove('active'));
- btn.classList.add('active');
- state.filterType = btn.dataset.filter;
- render();
- });
- });
+    rows.forEach((p, n) => {
+      const ts = tradeStatus(p);
+      const isLast = n === rows.length - 1;
+      const isOpen = state.open.has(p.idx);
+      const tr = el('tr');
+      if (p.type === 'traded') tr.classList.add('sent');
+      if (isLast && !(p.notes && isOpen)) tr.classList.add('last');
 
- function updateSortIndicators() {
- headers.forEach(h => h.classList.remove('sorted-asc','sorted-desc'));
- const active = headers.find(h => h.dataset.sort === state.sort.key);
- if (active) active.classList.add(state.sort.dir === 'asc' ? 'sorted-asc' : 'sorted-desc');
- }
+      tr.innerHTML = `
+        <td class="c-year"><span class="yr">${p.year}</span><span class="mround">${p.round}</span></td>
+        <td class="c-round rd">${p.round}</td>
+        <td class="c-pick pk">${p.from}<span class="mtype">${TYPE_LABEL[p.type]}</span></td>
+        <td class="c-type muted">${TYPE_LABEL[p.type]}</td>
+        <td class="c-prot ${/unprotected/i.test(p.protection) ? 'muted' : ''}">${p.protection}</td>
+        <td class="c-trade ${ts.cls}">${ts.text}</td>
+        <td class="chev-cell"></td>`;
+      body.appendChild(tr);
 
- headers.forEach(h => {
- h.addEventListener('click', () => {
- const key = h.dataset.sort;
- if (state.sort.key === key) state.sort.dir = state.sort.dir === 'asc' ? 'desc' : 'asc';
- else { state.sort.key = key; state.sort.dir = 'asc'; }
- updateSortIndicators(); render();
- });
- });
+      if (p.notes) {
+        const btn = el('button', 'chev' + (isOpen ? ' open' : ''), CHEV);
+        btn.type = 'button';
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.setAttribute('aria-label', `Notes on ${p.year} ${p.round} (${p.from})`);
+        tr.querySelector('.chev-cell').appendChild(btn);
 
- updateSortIndicators();
- render();
+        const d = el('tr', 'detail');
+        if (isLast) d.classList.add('last');
+        const td = el('td'); td.colSpan = span;
+        const para = el('p'); para.textContent = p.notes;
+        td.appendChild(para); d.appendChild(td);
+        d.hidden = !isOpen;
+        body.appendChild(d);
 
- // Share image
- const shareBtn = document.getElementById('shareImgBtn');
- const shareOverlay = document.getElementById('shareModalOverlay');
- const shareModalClose = document.getElementById('shareModalClose');
- const shareModalBody = document.getElementById('shareModalBody');
- const exportContainer = document.getElementById('social-export-container');
- const socialFirstsBody = document.getElementById('socialFirstsBody');
- const socialSecondsBody = document.getElementById('socialSecondsBody');
- const dateEl = document.getElementById('social-date');
+        btn.addEventListener('click', () => {
+          const nowOpen = d.hidden;
+          d.hidden = !nowOpen;
+          btn.classList.toggle('open', nowOpen);
+          btn.setAttribute('aria-expanded', String(nowOpen));
+          if (nowOpen) state.open.add(p.idx); else state.open.delete(p.idx);
+          if (isLast) tr.classList.toggle('last', !nowOpen);
+        });
+      }
+    });
 
- function renderShareLoading() {
- shareModalBody.innerHTML = `<div class="share-modal-loading"><i class="fas fa-circle-notch fa-spin"></i><span>Generating image…</span></div>`;
- }
+    countEl.textContent = `Showing ${rows.length} of ${PICKS.length} picks`;
+    heads.forEach(h => {
+      const on = h.dataset.sort === state.key;
+      h.classList.toggle('sorted', on);
+      h.setAttribute('aria-sort', on ? (state.dir === 'asc' ? 'ascending' : 'descending') : 'none');
+      h.querySelector('.sort').textContent = on ? (state.dir === 'asc' ? '▲' : '▼') : '';
+    });
+  }
 
- function renderShareResult(blob) {
- const url = URL.createObjectURL(blob);
- shareModalBody.innerHTML = `
- <img src="${url}" alt="Draft picks preview" style="width:100%; border-radius:10px; border:1px solid var(--border-light);">
- <div class="share-modal-actions">
- <button id="modalCopyBtn"><i class="fas fa-copy"></i> Copy</button>
- <button class="primary" id="modalDownloadBtn"><i class="fas fa-download"></i> Download PNG</button>
- </div>`;
- document.getElementById('modalDownloadBtn').addEventListener('click', () => {
- const a = document.createElement('a');
- a.download = '76ers-future-draft-picks.png';
- a.href = url; a.click();
- });
- document.getElementById('modalCopyBtn').addEventListener('click', () => {
- const btn = document.getElementById('modalCopyBtn');
- navigator.clipboard.write([new ClipboardItem({'image/png': blob})]).then(() => {
- btn.textContent = '✓ Copied!'; btn.classList.add('copied');
- setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i> Copy'; btn.classList.remove('copied'); }, 2000);
- });
- });
- }
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    state.filter = c.dataset.filter;
+    render();
+  }));
 
- function renderShareError() {
- shareModalBody.innerHTML = `<p style="color:var(--red);text-align:center;padding:2rem;">Failed to generate image. Please try again.</p>`;
- }
+  function sortBy(h) {
+    const key = h.dataset.sort;
+    if (state.key === key) state.dir = state.dir === 'asc' ? 'desc' : 'asc';
+    else { state.key = key; state.dir = 'asc'; }
+    render();
+  }
+  heads.forEach(h => {
+    h.addEventListener('click', () => sortBy(h));
+    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sortBy(h); } });
+  });
+  if (mq.addEventListener) mq.addEventListener('change', render);
 
- function closeShareModal() { shareOverlay.classList.remove('active'); }
+  render();
 
- if (shareBtn && shareOverlay) {
- shareBtn.addEventListener('click', async () => {
- shareOverlay.classList.add('active');
- renderShareLoading();
+  /* ---------- Share graphic ---------- */
+  const shareBtn = document.getElementById('shareImgBtn');
+  const modal = document.getElementById('shareModal');
+  const stage = document.getElementById('shareStage');
+  const closeBtn = document.getElementById('shareModalClose');
+  const dlBtn = document.getElementById('shareDownload');
+  const copyBtn = document.getElementById('shareCopy');
+  const exportEl = document.getElementById('social-export-container');
+  let blob = null, blobUrl = null;
 
- if (dateEl) dateEl.textContent = 'Updated ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  function openModal() { modal.hidden = false; requestAnimationFrame(() => modal.classList.add('open')); closeBtn.focus(); }
+  function closeModal() {
+    modal.classList.remove('open');
+    setTimeout(() => { modal.hidden = true; }, 200);
+    shareBtn.focus();
+  }
+  function setStatus(msg, err) {
+    stage.innerHTML = `<div class="share-status${err ? ' err' : ''}">${err ? '' : '<span class="spin"></span>'}${msg}</div>`;
+  }
 
- const firsts = PICKS.filter(p => p.round === '1st' && p.type !== 'traded').sort((a,b) => a.year - b.year);
- const seconds = PICKS.filter(p => p.round === '2nd' && p.type !== 'traded').sort((a,b) => a.year - b.year);
+  const STATUS_COLOR = { elig: '#006BB6', inelig: '#475569', fake: '#dc2626', muted: '#94a3b8' };
+  function pickLine(p) {
+    const ts = tradeStatus(p);
+    const sent = p.type === 'traded';
+    const prot = /unprotected/i.test(p.protection) || sent ? '' :
+      `<div style="font-size:13px;color:#64748b;margin-top:2px;">${p.protection}</div>`;
+    return `<div style="margin:0 0 12px;">
+      <table style="width:100%;border-collapse:collapse;"><tr>
+        <td style="font-size:16px;font-weight:600;line-height:1.3;color:${sent ? '#94a3b8' : '#0b1220'};">${p.from}${prot}</td>
+        <td style="text-align:right;white-space:nowrap;vertical-align:top;padding-left:12px;font-size:14px;font-weight:700;color:${STATUS_COLOR[ts.cls]};">${ts.text}</td>
+      </tr></table></div>`;
+  }
+  function matrixHtml() {
+    const years = [...new Set(PICKS.map(p => p.year))].sort((a, b) => a - b);
+    const cell = (y, r, pad) => {
+      const list = PICKS.filter(p => p.year === y && p.round === r)
+        .sort((a, b) => (a.type === 'traded') - (b.type === 'traded') || a.idx - b.idx);
+      return `<td style="vertical-align:top;padding:${pad};border-bottom:1px solid #e6ebf2;">${list.map(pickLine).join('') || '<div style="font-size:15px;color:#94a3b8;">None</div>'}</td>`;
+    };
+    return years.map(y => `<tr>
+      <td style="vertical-align:top;padding:16px 0 4px;border-bottom:1px solid #e6ebf2;font-size:30px;font-weight:700;letter-spacing:-.03em;color:#0b1220;">${y}</td>
+      ${cell(y, '1st', '18px 16px 6px 0')}
+      ${cell(y, '2nd', '18px 0 6px 16px')}
+    </tr>`).join('');
+  }
 
- const firstRowHtml = (p) => `<tr>
- <td style="padding:5px 4px; border-bottom:1px solid #e4e8f0; font-weight:700; color:#006BB6; font-variant-numeric:tabular-nums; font-size:12px;">${p.year}</td>
- <td style="padding:5px 4px; border-bottom:1px solid #e4e8f0; color:#0d0f1a; font-size:11px;">${p.from}</td>
- <td style="padding:5px 4px; border-bottom:1px solid #e4e8f0; color:#64748b; font-size:10px;">${p.tradable ? 'Eligible' : 'Ineligible'}</td>
- </tr>`;
+  async function buildImage() {
+    blob = null; dlBtn.disabled = true; copyBtn.disabled = true;
+    if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
+    setStatus('Generating image…');
 
- const secondRowHtml = (p) => {
- let note = '';
- if (!p.tradable) note = 'Encumbered';
- else if (p.type === 'conditional') note = 'Fake';
- else if (p.type === 'swap') note = 'Swap worst';
- return `<tr>
- <td style="padding:5px 4px; border-bottom:1px solid #e4e8f0; font-weight:700; color:#006BB6; font-variant-numeric:tabular-nums; font-size:12px;">${p.year}</td>
- <td style="padding:5px 4px; border-bottom:1px solid #e4e8f0; color:#0d0f1a; font-size:11px;">${p.from}</td>
- <td style="padding:5px 4px; border-bottom:1px solid #e4e8f0; color:#64748b; font-size:10px;">${note}</td>
- </tr>`;
- };
+    document.getElementById('social-date').textContent =
+      'Updated ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
- socialFirstsBody.innerHTML = firsts.map(firstRowHtml).join('');
- socialSecondsBody.innerHTML = seconds.map(secondRowHtml).join('');
+    document.getElementById('socialMatrix').innerHTML = matrixHtml();
 
- try {
- const canvas = await html2canvas(exportContainer, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
- canvas.toBlob((blob) => {
- if (!blob) { renderShareError(); return; }
- renderShareResult(blob);
- }, 'image/png');
- } catch(err) {
- console.error('Export failed:', err);
- renderShareError();
- }
- });
+    try {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const canvas = await html2canvas(exportEl, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+      blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+      if (!blob) throw new Error('empty image');
+      blobUrl = URL.createObjectURL(blob);
+      stage.innerHTML = '';
+      const img = new Image();
+      img.alt = 'Sixers future draft picks graphic preview';
+      img.src = blobUrl;
+      stage.appendChild(img);
+      dlBtn.disabled = false; copyBtn.disabled = false;
+    } catch (err) {
+      console.error('Export failed:', err);
+      setStatus('The image could not be generated. Close this window and try again.', true);
+    }
+  }
 
- shareModalClose.addEventListener('click', closeShareModal);
- shareOverlay.addEventListener('click', (e) => { if (e.target === shareOverlay) closeShareModal(); });
- document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && shareOverlay.classList.contains('active')) closeShareModal(); });
- }
+  shareBtn.addEventListener('click', () => { openModal(); buildImage(); });
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+  dlBtn.addEventListener('click', () => {
+    if (!blobUrl) return;
+    const a = document.createElement('a');
+    a.download = '76ers-future-draft-picks.png';
+    a.href = blobUrl; a.click();
+  });
+  copyBtn.addEventListener('click', async () => {
+    if (!blob) return;
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      copyBtn.textContent = 'Copied'; copyBtn.classList.add('copied');
+    } catch (e) {
+      copyBtn.textContent = 'Copy not supported, use Download';
+    }
+    setTimeout(() => { copyBtn.textContent = 'Copy image'; copyBtn.classList.remove('copied'); }, 2200);
+  });
 });
 </script>
 </body>

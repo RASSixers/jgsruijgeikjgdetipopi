@@ -18,7 +18,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="navbar-styles.css" />
 <link rel="stylesheet" href="footer-styles.css" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 :root{--nav-h:64px;--bg:#fff;--ink:#0b1220;--muted:#475569;--line:#e6ebf2;--soft:#f5f7fb;--blue:#006BB6;--red:#dc2626}
 *{box-sizing:border-box}
@@ -125,6 +124,9 @@ table.data tr.detail td p{margin:0;max-width:72ch}
 .share-head p{margin:.25rem 0 0;font-size:.82rem;color:var(--muted)}
 .share-x{width:34px;height:34px;flex:none;border-radius:10px;border:1px solid #dbe3ee;background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .share-x:hover{background:#f8fafc}
+.share-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:.25rem 1.25rem .85rem;padding:4px;background:#eef2f7;border-radius:12px}
+.share-seg button{border:0;background:transparent;font:inherit;font-size:.82rem;font-weight:600;padding:.55rem .5rem;border-radius:9px;cursor:pointer;color:var(--ink)}
+.share-seg button.on{background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.14)}
 .share-stage{position:relative;margin:0 1.25rem;background:#eef2f7;border-radius:14px;padding:.75rem;overflow:auto;min-height:220px;flex:1 1 auto}
 .share-stage img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 28px rgba(15,23,42,.16)}
 .share-status{display:flex;align-items:center;justify-content:center;min-height:190px;font-size:.86rem;color:var(--muted);text-align:center;padding:1rem}
@@ -134,9 +136,6 @@ table.data tr.detail td p{margin:0;max-width:72ch}
 .share-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.9rem 1.25rem 1.2rem}
 .share-actions .btn{padding:.72rem .8rem;font-size:.85rem;border-radius:10px;text-align:center}
 .share-actions .btn:disabled{opacity:.55;cursor:default}
-
-/* export graphic (rendered off screen) */
-.social-offscreen{position:fixed;left:-10000px;top:0;pointer-events:none}
 
 /* beat any global heading/font rules from navbar-styles.css */
 html body main.rail,html body main.rail *{font-family:Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
@@ -189,6 +188,7 @@ html body main.rail .share-head h3{font-size:1.15rem!important}
   .share-actions{grid-template-columns:1fr}
   .share-stage{margin:0 1rem}
   .share-head,.share-actions{padding-left:1rem;padding-right:1rem}
+  .share-seg{margin-left:1rem;margin-right:1rem}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -321,69 +321,16 @@ html body main.rail .share-head h3{font-size:1.15rem!important}
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
       </button>
     </div>
+    <div class="share-seg" role="group" aria-label="Graphic type" id="shareSeg">
+      <button type="button" class="on" data-mode="all">All picks</button>
+      <button type="button" data-mode="firsts">1st round</button>
+      <button type="button" data-mode="seconds">2nd round</button>
+    </div>
     <div class="share-stage" id="shareStage"></div>
     <div class="share-actions">
       <button type="button" class="btn btn-share" id="shareDownload" disabled>Download image</button>
       <button type="button" class="btn" id="shareCopy" disabled>Copy image</button>
     </div>
-  </div>
-</div>
-
-<!-- Image rendered by html2canvas for the share graphic -->
-<div class="social-offscreen" id="social-export-container" style="width:1200px;background:#ffffff;font-family:'Lexend',sans-serif;color:#0b1220;">
-  <div style="background:#006BB6;color:#ffffff;padding:44px 56px 40px;">
-    <table style="width:100%;border-collapse:collapse;"><tr>
-      <td style="vertical-align:bottom;">
-        <div style="font-size:22px;font-weight:600;opacity:.85;margin-bottom:10px;">Philadelphia 76ers</div>
-        <div style="font-size:64px;font-weight:700;letter-spacing:-.04em;line-height:.95;">Future draft picks</div>
-      </td>
-      <td style="vertical-align:bottom;text-align:right;white-space:nowrap;">
-        <div style="font-size:26px;font-weight:700;letter-spacing:-.02em;">SixersHoops</div>
-        <div id="social-date" style="font-size:15px;font-weight:500;opacity:.85;margin-top:6px;"></div>
-      </td>
-    </tr></table>
-  </div>
-
-  <div style="padding:36px 56px 0;">
-    <table style="width:100%;border-collapse:collapse;"><tr>
-      <td style="width:49%;background:#f5f7fb;border:1px solid #e6ebf2;border-radius:18px;padding:24px 28px;vertical-align:middle;">
-        <table style="width:100%;border-collapse:collapse;"><tr>
-          <td style="font-size:92px;font-weight:700;letter-spacing:-.05em;line-height:1;color:#006BB6;width:110px;">1</td>
-          <td style="font-size:20px;font-weight:600;line-height:1.3;">Tradable<br>1st-round pick</td>
-        </tr></table>
-      </td>
-      <td style="width:2%;"></td>
-      <td style="width:49%;background:#f5f7fb;border:1px solid #e6ebf2;border-radius:18px;padding:24px 28px;vertical-align:middle;">
-        <table style="width:100%;border-collapse:collapse;"><tr>
-          <td style="font-size:92px;font-weight:700;letter-spacing:-.05em;line-height:1;color:#0b1220;width:170px;">11</td>
-          <td style="font-size:20px;font-weight:600;line-height:1.3;">Tradable<br>2nd-round picks<div style="font-size:14px;font-weight:500;color:#475569;margin-top:4px;">Plus 1 fake pick (DET, protected 31-55)</div></td>
-        </tr></table>
-      </td>
-    </tr></table>
-  </div>
-
-  <div style="padding:34px 56px 0;">
-    <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
-      <colgroup><col style="width:100px;"><col><col></colgroup>
-      <thead><tr>
-        <th style="text-align:left;font-size:15px;font-weight:600;color:#475569;padding:0 0 12px;border-bottom:2px solid #0b1220;">Year</th>
-        <th style="text-align:left;font-size:15px;font-weight:600;color:#475569;padding:0 16px 12px 0;border-bottom:2px solid #0b1220;">1st round</th>
-        <th style="text-align:left;font-size:15px;font-weight:600;color:#475569;padding:0 0 12px 16px;border-bottom:2px solid #0b1220;">2nd round</th>
-      </tr></thead>
-      <tbody id="socialMatrix"></tbody>
-    </table>
-  </div>
-
-  <div style="margin-top:30px;padding:22px 56px 28px;border-top:1px solid #e6ebf2;background:#f5f7fb;">
-    <table style="width:100%;border-collapse:collapse;"><tr>
-      <td style="font-size:14px;color:#475569;line-height:1.6;">
-        <span style="font-weight:700;color:#006BB6;">Eligible</span> can be traded.
-        <span style="font-weight:700;color:#475569;">Ineligible</span> cannot be traded.
-        <span style="font-weight:700;color:#dc2626;">Fake</span> will almost certainly not convey.
-        <span style="font-weight:700;color:#94a3b8;">Sent to Boston</span> is no longer owned.
-      </td>
-      <td style="text-align:right;white-space:nowrap;font-size:16px;font-weight:700;color:#006BB6;">sixershoops.com/future-draft-picks</td>
-    </tr></table>
   </div>
 </div>
 
@@ -552,8 +499,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const closeBtn = document.getElementById('shareModalClose');
   const dlBtn = document.getElementById('shareDownload');
   const copyBtn = document.getElementById('shareCopy');
-  const exportEl = document.getElementById('social-export-container');
-  let blob = null, blobUrl = null;
+  let blob = null, blobUrl = null, shareMode = 'all', buildToken = 0;
+  const seg = document.getElementById('shareSeg');
 
   function openModal() { modal.hidden = false; requestAnimationFrame(() => modal.classList.add('open')); closeBtn.focus(); }
   function closeModal() {
@@ -565,47 +512,150 @@ document.addEventListener('DOMContentLoaded', function () {
     stage.innerHTML = `<div class="share-status${err ? ' err' : ''}">${err ? '' : '<span class="spin"></span>'}${msg}</div>`;
   }
 
-  const STATUS_COLOR = { elig: '#006BB6', inelig: '#475569', fake: '#dc2626', muted: '#94a3b8' };
-  function pickLine(p) {
-    const ts = tradeStatus(p);
-    const sent = p.type === 'traded';
-    const prot = /unprotected/i.test(p.protection) || sent ? '' :
-      `<div style="font-size:13px;color:#64748b;margin-top:2px;">${p.protection}</div>`;
-    return `<div style="margin:0 0 12px;">
-      <table style="width:100%;border-collapse:collapse;"><tr>
-        <td style="font-size:16px;font-weight:600;line-height:1.3;color:${sent ? '#94a3b8' : '#0b1220'};">${p.from}${prot}</td>
-        <td style="text-align:right;white-space:nowrap;vertical-align:top;padding-left:12px;font-size:14px;font-weight:700;color:${STATUS_COLOR[ts.cls]};">${ts.text}</td>
-      </tr></table></div>`;
+  function roundRectPath(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
   }
-  function matrixHtml() {
-    const years = [...new Set(PICKS.map(p => p.year))].sort((a, b) => a - b);
-    const cell = (y, r, pad) => {
-      const list = PICKS.filter(p => p.year === y && p.round === r)
-        .sort((a, b) => (a.type === 'traded') - (b.type === 'traded') || a.idx - b.idx);
-      return `<td style="vertical-align:top;padding:${pad};border-bottom:1px solid #e6ebf2;">${list.map(pickLine).join('') || '<div style="font-size:15px;color:#94a3b8;">None</div>'}</td>`;
+
+  // Same look as the salary page graphic: canvas, all-black text, soft boxes, bordered tables.
+  async function drawShareCard(canvas, mode) {
+    try { await Promise.all(['400', '500', '600', '700'].map(w => document.fonts.load(w + ' 16px Lexend'))); } catch (_) {}
+
+    const FONT = 'Lexend, system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
+    const INK = '#0b1220', BLUE = '#006BB6';
+    const LINE = '#dfe5ee', ROWLINE = '#edf1f6', SOFT = '#f4f6fa', HEAD = '#f6f8fb';
+    const SC = 2, M = 54, ROW = 46, W = 1080, innerW = W - 2 * M;
+    const dateStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+    const byYear = (a, b) => a.year - b.year || a.idx - b.idx;
+    const roundOf = mode === 'firsts' ? '1st' : mode === 'seconds' ? '2nd' : null;
+    const owned = PICKS.filter(p => p.type !== 'traded' && (!roundOf || p.round === roundOf)).sort(byYear);
+    const gfxStatus = p => { const t = tradeStatus(p).text; return t === 'Fake' ? 'Eligible' : t; };
+    const years = owned.map(p => p.year);
+    const yearRange = Math.min(...years) + '\u2013' + Math.max(...years);
+    const subtitle = mode === 'firsts' ? ' FUTURE 1ST-ROUND PICKS' : mode === 'seconds' ? ' FUTURE 2ND-ROUND PICKS' : ' FUTURE DRAFT PICKS';
+    const tableLabel = mode === 'firsts' ? '1ST-ROUND PICKS' : mode === 'seconds' ? '2ND-ROUND PICKS' : 'ALL PICKS';
+
+    const tableTop = 386;
+    const tableH = 40 + owned.length * ROW;
+    const footY = tableTop + tableH + 56;
+    const H = footY + 108;
+
+    canvas.width = W * SC;
+    canvas.height = H * SC;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(SC, SC);
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    const setLS = px => { if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; };
+    const text = (str, x, y, size, weight, color, align, ls, maxW) => {
+      ctx.font = weight + ' ' + size + 'px ' + FONT;
+      setLS(ls || 0);
+      if (maxW) { while (size > 10 && ctx.measureText(str).width > maxW) { size -= 0.5; ctx.font = weight + ' ' + size + 'px ' + FONT; } }
+      ctx.fillStyle = color;
+      ctx.textAlign = align || 'left';
+      ctx.fillText(str, x, y);
+      setLS(0);
     };
-    return years.map(y => `<tr>
-      <td style="vertical-align:top;padding:16px 0 4px;border-bottom:1px solid #e6ebf2;font-size:30px;font-weight:700;letter-spacing:-.03em;color:#0b1220;">${y}</td>
-      ${cell(y, '1st', '18px 16px 6px 0')}
-      ${cell(y, '2nd', '18px 0 6px 16px')}
-    </tr>`).join('');
+    const tw = (str, size, weight, ls) => {
+      ctx.font = weight + ' ' + size + 'px ' + FONT; setLS(ls || 0);
+      const w = ctx.measureText(str).width; setLS(0); return w;
+    };
+    const fillRR = (x, y, w, h, r, color) => { ctx.fillStyle = color; roundRectPath(ctx, x, y, w, h, r); ctx.fill(); };
+    const sectionLabel = (label, y) => {
+      const lw = tw(label, 11, 600, 1.2);
+      text(label, M, y, 11, 600, INK, 'left', 1.2);
+      ctx.fillStyle = LINE;
+      ctx.fillRect(M + lw + 16, y - 4, W - M - (M + lw + 16), 1);
+    };
+
+    // header
+    text('SixersHoops', W / 2, 88, 56, 700, INK, 'center', -1.5);
+    {
+      const yr = yearRange, rest = subtitle, sz = 17, ls = 1.6, sy = 124;
+      const w1 = tw(yr, sz, 700, ls), w2 = tw(rest, sz, 700, ls), x0 = W / 2 - (w1 + w2) / 2;
+      text(yr, x0, sy, sz, 700, BLUE, 'left', ls);
+      text(rest, x0 + w1, sy, sz, 700, INK, 'left', ls);
+    }
+
+    // draft capital boxes
+    sectionLabel('DRAFT CAPITAL', 176);
+    {
+      const boxes = [
+        ['TRADABLE 1ST-ROUND PICKS', '1', "2033 1st (Philadelphia's own)"],
+        ['TRADABLE 2ND-ROUND PICKS', '11', 'Plus 1 fake pick (DET, protected 31-55)']
+      ].filter((b, i) => mode === 'firsts' ? i === 0 : mode === 'seconds' ? i === 1 : true);
+      const g = 14, cw = (innerW - g * (boxes.length - 1)) / boxes.length, y = 196, h = 126;
+      boxes.forEach((it, i) => {
+        const x = M + i * (cw + g);
+        fillRR(x, y, cw, h, 12, SOFT);
+        ctx.strokeStyle = LINE; ctx.lineWidth = 1; roundRectPath(ctx, x + .5, y + .5, cw - 1, h - 1, 12); ctx.stroke();
+        text(it[0], x + cw / 2, y + 34, 11, 600, INK, 'center', 1);
+        text(it[1], x + cw / 2, y + 82, 44, 700, it[1] === '1' ? BLUE : INK, 'center', -1);
+        text(it[2], x + cw / 2, y + 108, 13, 500, INK, 'center', 0);
+      });
+    }
+
+    // tables
+    const X = { year: M + 22, round: M + 96, pick: M + 168, prot: M + 560, trade: M + 764 };
+    const frame = (top, h, draw) => {
+      ctx.save();
+      roundRectPath(ctx, M, top, innerW, h, 12); ctx.clip();
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(M, top, innerW, h);
+      draw();
+      ctx.restore();
+      ctx.strokeStyle = LINE; ctx.lineWidth = 1;
+      roundRectPath(ctx, M + .5, top + .5, innerW - 1, h - 1, 12); ctx.stroke();
+    };
+    const headerRow = (top, lastLabel) => {
+      ctx.fillStyle = HEAD; ctx.fillRect(M, top, innerW, 40);
+      ctx.fillStyle = LINE; ctx.fillRect(M, top + 39, innerW, 1);
+      [['YEAR', X.year], ['ROUND', X.round], ['PICK', X.pick], ['PROTECTION', X.prot], [lastLabel, X.trade]]
+        .forEach(c => text(c[0], c[1], top + 25, 10.5, 600, INK, 'left', 1));
+    };
+    const pickRow = (p, y, first, status) => {
+      if (!first) { ctx.fillStyle = ROWLINE; ctx.fillRect(M, y, innerW, 1); }
+      const base = y + ROW / 2 + 5.5;
+      text(String(p.year), X.year, base, 16, 700, INK, 'left', 0);
+      text(p.round, X.round, base, 15, 700, INK, 'left', 0);
+      text(p.from, X.pick, base, 15, 700, INK, 'left', 0, X.prot - X.pick - 16);
+      text(p.protection, X.prot, base, 15, 700, INK, 'left', 0, X.trade - X.prot - 16);
+      text(status, X.trade, base, 15, 700, INK, 'left', 0, M + innerW - X.trade - 16);
+    };
+
+    sectionLabel(tableLabel, 366);
+    frame(tableTop, tableH, () => {
+      headerRow(tableTop, 'TRADE STATUS');
+      owned.forEach((p, i) => pickRow(p, tableTop + 40 + i * ROW, i === 0, gfxStatus(p)));
+    });
+
+    // footer
+    ctx.fillStyle = '#d9e0ea';
+    ctx.fillRect(W / 2 - 32, footY, 64, 3);
+    text('sixershoops.com/future-draft-picks', W / 2, footY + 46, 18, 600, INK, 'center', 0);
+    text('Updated ' + dateStr, W / 2, footY + 72, 12.5, 500, INK, 'center', 0);
   }
 
   async function buildImage() {
+    const my = ++buildToken;
     blob = null; dlBtn.disabled = true; copyBtn.disabled = true;
     if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
     setStatus('Generating image…');
-
-    document.getElementById('social-date').textContent =
-      'Updated ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-
-    document.getElementById('socialMatrix').innerHTML = matrixHtml();
-
     try {
-      if (document.fonts && document.fonts.ready) await document.fonts.ready;
-      const canvas = await html2canvas(exportEl, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
-      blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
-      if (!blob) throw new Error('empty image');
+      const canvas = document.createElement('canvas');
+      await drawShareCard(canvas, shareMode);
+      const out = await new Promise(res => canvas.toBlob(res, 'image/png'));
+      if (my !== buildToken) return;
+      if (!out) throw new Error('empty image');
+      blob = out;
       blobUrl = URL.createObjectURL(blob);
       stage.innerHTML = '';
       const img = new Image();
@@ -614,12 +664,20 @@ document.addEventListener('DOMContentLoaded', function () {
       stage.appendChild(img);
       dlBtn.disabled = false; copyBtn.disabled = false;
     } catch (err) {
+      if (my !== buildToken) return;
       console.error('Export failed:', err);
       setStatus('The image could not be generated. Close this window and try again.', true);
     }
   }
 
   shareBtn.addEventListener('click', () => { openModal(); buildImage(); });
+  seg.addEventListener('click', e => {
+    const b = e.target.closest('button[data-mode]');
+    if (!b || b.dataset.mode === shareMode) return;
+    shareMode = b.dataset.mode;
+    seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    buildImage();
+  });
   closeBtn.addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
@@ -627,7 +685,7 @@ document.addEventListener('DOMContentLoaded', function () {
   dlBtn.addEventListener('click', () => {
     if (!blobUrl) return;
     const a = document.createElement('a');
-    a.download = '76ers-future-draft-picks.png';
+    a.download = '76ers-future-draft-picks' + (shareMode === 'all' ? '' : '-' + shareMode) + '.png';
     a.href = blobUrl; a.click();
   });
   copyBtn.addEventListener('click', async () => {

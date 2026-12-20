@@ -96,6 +96,7 @@ html{scroll-behavior:smooth}
 .chip .abbr{display:none}
 .mpos{display:none}
 .pname-col{min-width:0}
+td.status .abbr{display:none}
 .player-cell .headshot.ph{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;min-width:36px;border-radius:50%;background:#e2e8f0;color:#0b1220;font-size:.68rem;font-weight:700;flex-shrink:0}
 .chip{border:1px solid #dbe3ee;background:#fff;color:var(--muted);font:inherit;font-size:.74rem;font-weight:600;padding:.45rem .75rem;border-radius:999px;cursor:pointer}
 .chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -207,6 +208,33 @@ table.data th{font-size:.62rem;letter-spacing:.07em}
 .modal-close{border:1px solid #dbe3ee;background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;padding:.45rem .85rem;border-radius:8px;cursor:pointer}
 .modal-close:hover{background:#f8fafc}
 
+
+.btn-share{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-share:hover{background:#005a9a;border-color:#005a9a}
+.btn:disabled{opacity:.55;cursor:default}
+.share-backdrop{position:fixed;inset:0;background:rgba(11,18,32,.58);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:1100;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.share-backdrop[hidden]{display:none}
+.share-backdrop.open{opacity:1;pointer-events:auto}
+.share-modal{background:#fff;border-radius:20px;width:100%;max-width:580px;max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(11,18,32,.35);transform:translateY(12px) scale(.98);transition:transform .22s ease;overflow:hidden}
+.share-backdrop.open .share-modal{transform:none}
+.share-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.15rem 1.25rem .5rem}
+.share-head h3{margin:0;font-size:1.15rem;font-weight:700;letter-spacing:-.02em;color:#0b1220}
+.share-head p{margin:.25rem 0 0;font-size:.82rem;color:#0b1220}
+.share-x{width:34px;height:34px;flex:none;border-radius:10px;border:1px solid #dbe3ee;background:#fff;color:#0b1220;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.share-x:hover{background:#f8fafc}
+.share-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:.5rem 1.25rem .85rem;padding:4px;background:#eef2f7;border-radius:12px}
+.share-seg button{border:0;background:transparent;font:inherit;font-size:.82rem;font-weight:600;padding:.55rem .5rem;border-radius:9px;cursor:pointer;color:#0b1220}
+.share-seg button.on{background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.14)}
+.share-stage{position:relative;margin:0 1.25rem;background:#eef2f7;border-radius:14px;padding:.75rem;overflow:auto;min-height:240px;flex:1 1 auto;-webkit-overflow-scrolling:touch}
+.share-stage img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 28px rgba(15,23,42,.16);opacity:0;transition:opacity .25s}
+.share-stage.ready img{opacity:1}
+.share-skeleton{position:absolute;inset:.75rem;border-radius:10px;background:linear-gradient(90deg,#e3e9f2 25%,#f3f6fb 50%,#e3e9f2 75%);background-size:200% 100%;animation:shareShimmer 1.2s infinite}
+.share-stage.ready .share-skeleton{display:none}
+@keyframes shareShimmer{to{background-position:-200% 0}}
+.share-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem;padding:.9rem 1.25rem .35rem}
+.share-actions .btn{display:inline-flex;align-items:center;justify-content:center;padding:.72rem .8rem;font-size:.85rem;border-radius:10px;text-align:center}
+.share-actions .btn[hidden]{display:none}
+.share-toast{min-height:1.3rem;text-align:center;margin:.1rem 0 .85rem;font-size:.8rem;font-weight:600;color:#0b1220}
 /* Page styles win over any global rules from navbar-styles.css / footer-styles.css */
 html body main.page,html body main.page *{font-family:Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
 html body main.page h2,html body main.page h3{color:#0b1220!important;font-weight:700!important;text-transform:none!important;letter-spacing:-.02em!important;line-height:1.25!important;font-style:normal!important;text-shadow:none!important;background:none!important;border:0!important;padding:0!important}
@@ -214,7 +242,7 @@ html body main.page .panel-title{font-size:1.12rem!important}
 html body main.page .section-head h2{font-size:1.2rem!important}
 html body main.page .faq h2{font-size:1.2rem!important}
 html body main.page .glossary h2{font-size:1.2rem!important}
-html body main.page .modal h3{font-size:1.1rem!important;text-align:left}
+html body main.page .modal h3,html body main.page .share-head h3{font-size:1.15rem!important;text-align:left}
 html body main.page .subpanel-title{font-size:.85rem!important}
 html body main.page :is(p,dt,dd,summary,li,td,th){color:#0b1220}
 html body main.page :is(p,dt,dd,summary,li){text-transform:none;letter-spacing:normal}
@@ -288,15 +316,17 @@ html body main.page .faq details>summary{display:block!important}
   table.data th:last-child,table.data td:last-child{padding-right:.55rem}
   table.data th{font-size:.54rem;letter-spacing:.02em;white-space:normal;line-height:1.25}
   table.data th .sort{margin-left:.1rem;font-size:.55rem}
-  table.data th:nth-child(3){width:28%}
-  table.data th:nth-child(4){width:15%}
-  table.data th:nth-child(5){width:23%}
-  table.data td.num.sal{font-size:.7rem;letter-spacing:-.02em}
-  table.data td.pct{font-size:.7rem}
-  table.data td.status{font-size:.66rem;line-height:1.25;overflow-wrap:break-word}
-  .player-cell{gap:.3rem;align-items:flex-start}
-  .player-cell .headshot,span.headshot{display:none!important}
-  .player-cell .pname a,.player-cell .pname span.name-plain{font-size:.76rem;line-height:1.25;overflow-wrap:anywhere}
+  table.data th:nth-child(3){width:25%}
+  table.data th:nth-child(4){width:13%}
+  table.data th:nth-child(5){width:15%}
+  table.data td.num.sal{font-size:.68rem;letter-spacing:-.02em}
+  table.data td.pct{font-size:.68rem}
+  table.data td.status .full{display:none}
+  table.data td.status .abbr{display:inline}
+  table.data td.status{font-size:.64rem;font-weight:600;line-height:1.25;overflow-wrap:break-word}
+  .player-cell{gap:.3rem;align-items:center}
+  table.data .player-cell img.headshot,table.data .player-cell .headshot.ph{width:28px;height:28px;min-width:28px;min-height:28px;flex:0 0 28px;font-size:.56rem}
+  .player-cell .pname a,.player-cell .pname span.name-plain{font-size:.76rem;line-height:1.25;overflow-wrap:break-word;word-break:normal}
   .mpos{display:block;font-size:.62rem;font-weight:600;color:#0b1220;margin-top:.1rem}
   table.data button.chev{width:20px;height:20px;min-width:20px;min-height:20px;margin-top:1px}
   table.data tr.detail-row td{padding:.6rem .75rem .9rem;font-size:.78rem}
@@ -325,7 +355,13 @@ html body main.page .faq details>summary{display:block!important}
   .whatif-toggle{justify-content:center;font-size:.82rem}
   .whatif-note{text-align:center;font-size:.74rem;line-height:1.45}
   .share-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.75rem}
-  .share-row .btn{width:100%;padding:.55rem .3rem;font-size:.76rem;text-align:center}
+  .share-row .btn{width:100%;padding:.6rem .3rem;font-size:.76rem;text-align:center}
+  .share-row .btn-share{grid-column:1/-1}
+  .share-actions .btn-share{grid-column:1/-1}
+  .share-modal{border-radius:18px}
+  .share-stage{min-height:200px;margin:0 1rem}
+  .share-head,.share-actions{padding-left:1rem;padding-right:1rem}
+  .share-seg{margin-left:1rem;margin-right:1rem}
   .stat button.info-btn,.league button.info-btn{font-size:inherit}
   .meter-label button.info-btn b{font-size:.74rem}
   .modal{padding:1.1rem 1.1rem 1.2rem}
@@ -334,6 +370,20 @@ html body main.page .faq details>summary{display:block!important}
   html body main.page .faq h2{font-size:1.1rem!important}
   html body main.page .glossary h2{font-size:1.1rem!important}
   html body main.page .subpanel-title{font-size:.95rem!important}
+}
+@media(max-width:360px){
+  table.data .player-cell img.headshot,table.data .player-cell .headshot.ph{width:24px;height:24px;min-width:24px;min-height:24px;flex-basis:24px}
+  table.data button.chev{width:18px;height:18px;min-width:18px;min-height:18px}
+  .player-cell{gap:.2rem}
+  table.data th,table.data td{padding-left:.22rem;padding-right:.22rem}
+  table.data th:first-child,table.data td:first-child{padding-left:.4rem}
+  table.data th:last-child,table.data td:last-child{padding-right:.4rem}
+  table.data td.num.sal{font-size:.64rem;letter-spacing:-.03em}
+  table.data td.pct{font-size:.64rem}
+  table.data td.num{font-size:.64rem;letter-spacing:-.03em}
+  table.data tr.total td{font-size:.66rem}
+  table.data th{font-size:.48rem;letter-spacing:0}
+  table.data th .sort{margin-left:0;font-size:.45rem}
 }
 </style>
 </head>
@@ -377,10 +427,39 @@ html body main.page .faq details>summary{display:block!important}
       <p class="whatif-note" id="whatIfNote">Toggles recalculate payroll, tax room, and apron space for planning. They do not change the table roster.</p>
     </div>
     <div class="share-row">
-      <button type="button" class="btn" id="shareCardBtn">Download Share Card</button>
+      <button type="button" class="btn btn-share" id="shareCardBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>Share to Social Media</button>
       <button type="button" class="btn" id="copyShareBtn">Copy Page Link</button>
     </div>
   </section>
+
+  <div class="share-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" hidden>
+    <div class="share-modal">
+      <div class="share-head">
+        <div>
+          <h3 id="shareModalTitle">Share to Social Media</h3>
+          <p>Preview your Sixers cap graphic, then download or copy it.</p>
+        </div>
+        <button type="button" class="share-x" id="shareModalClose" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="share-seg" role="tablist" aria-label="Graphic style">
+        <button type="button" class="on" data-mode="full">Full Breakdown</button>
+        <button type="button" data-mode="summary">Summary</button>
+      </div>
+      <div class="share-stage" id="shareStage">
+        <div class="share-skeleton"></div>
+        <img id="sharePreviewImg" alt="Sixers salary cap graphic preview" />
+      </div>
+      <div class="share-actions">
+        <button type="button" class="btn btn-share" id="shareDownload">Download Image</button>
+        <button type="button" class="btn" id="shareCopy">Copy Image</button>
+        <button type="button" class="btn" id="shareNative" hidden>Share&hellip;</button>
+        <button type="button" class="btn" id="shareCopyLink">Copy Link</button>
+      </div>
+      <p class="share-toast" id="shareToast" aria-live="polite"></p>
+    </div>
+  </div>
 
   <div class="modal-backdrop" id="apronModal" role="dialog" aria-modal="true" aria-labelledby="apronModalTitle" hidden>
     <div class="modal">
@@ -628,6 +707,11 @@ const CAP_HOLDS = [
   { name: 'Tyrese Martin', salary: 2185116 }
 ];
 
+const STATUS_ABBR = { guaranteed: 'Gty', 'player-option': 'PO', 'team-option': 'TO', 'non-guaranteed': 'Non-Gty' };
+function statusHtml(k) {
+  const full = STATUS_LABEL[k] || k;
+  return '<span class="full">' + full + '</span><span class="abbr">' + (STATUS_ABBR[k] || full) + '</span>';
+}
 const STATUS_LABEL = {
   guaranteed: 'Guaranteed',
   'player-option': 'Player Option',
@@ -764,8 +848,21 @@ function closeApronModal() {
   setTimeout(() => { backdrop.hidden = true; }, 200);
 }
 
-async function drawShareCard(canvas, mode) {
+function loadShareImage(url) {
+  return new Promise((resolve) => {
+    const im = new Image();
+    im.crossOrigin = 'anonymous';
+    const t = setTimeout(() => resolve(null), 7000);
+    im.onload = () => { clearTimeout(t); resolve(im); };
+    im.onerror = () => { clearTimeout(t); resolve(null); };
+    im.src = url;
+  });
+}
+
+async function drawShareCard(canvas, mode, opts) {
+  opts = opts || {};
   const og = mode === 'og';
+  const summary = mode === 'summary';
   try { await Promise.all(['400', '600', '700'].map(w => document.fonts.load(w + ' 16px Lexend'))); } catch (_) {}
 
   const season = SEASONS['2026-27'];
@@ -774,16 +871,32 @@ async function drawShareCard(canvas, mode) {
     .slice()
     .sort((a, b) => b.salary - a.salary);
   const extras = []
-    .concat((season.deadMoney || []).map(r => ({ name: r.name, pos: '', salary: r.salary, tag: 'Dead Money' })))
-    .concat((season.adjustments || []).map(r => ({ name: r.name, pos: '', salary: r.salary, tag: r.badge || 'Adjustment' })));
+    .concat((season.deadMoney || []).map(r => ({ name: r.name, pos: '', salary: r.salary, kind: 'other', tag: 'Dead Money' })))
+    .concat((season.adjustments || []).map(r => ({ name: r.name, pos: '', salary: r.salary, kind: 'other', tag: r.badge || 'Adjustment' })));
   const payroll = baseSeasonPayroll('2026-27');
+  const capVal = CAP['2026-27'];
+  const all = rows.map(r => ({ name: r.name, pos: r.pos, salary: r.salary, kind: r.status, tag: STATUS_LABEL[r.status] || r.status })).concat(extras);
+  const list = summary ? all.slice(0, 5) : all;
 
-  const W = og ? 1200 : 1080, M = og ? 60 : 54, SC = 2, ROW = 44;
+  if (!og && !opts.noImages) {
+    await Promise.all(list.map(async (r) => {
+      r.img = PLAYER_IDS[r.name] ? await loadShareImage(headshotUrl(r.name)) : null;
+    }));
+  }
+
   const FONT = 'Lexend, system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
-  const INK = '#0b1220', BLUE = '#006BB6', RED = '#dc2626', GREEN = '#16a34a', ORANGE = '#d97706';
-  const n = rows.length + extras.length;
-  const tableTop = 474;
-  const H = og ? 630 : tableTop + 34 + n * ROW + 70 + 120;
+  const INK = '#0b1220', BLUE = '#006BB6', SKY = '#5bb8ff', RED = '#dc2626', GREEN = '#16a34a';
+  const LINE = '#e6ebf2', SOFT = '#f5f7fb', BG = '#eef2f8';
+  const SC = 2;
+  const W = og ? 1200 : 1080, M = 44, ROW = 58;
+  const panelW = W - 2 * M;
+  const HERO = 280;
+  const PA_H = 434;
+  const nRows = list.length;
+  const PB_H = summary ? (70 + 36 + nRows * ROW + 26) : (70 + 36 + nRows * ROW + 76);
+  const panelAY = HERO + 24;
+  const panelBY = panelAY + PA_H + 24;
+  const H = og ? 630 : panelBY + PB_H + 24 + 118;
 
   canvas.width = W * SC;
   canvas.height = H * SC;
@@ -800,144 +913,334 @@ async function drawShareCard(canvas, mode) {
     ctx.fillText(str, x, y);
     setLS(0);
   };
-  const width = (str, size, weight, ls) => {
+  const tw = (str, size, weight, ls) => {
     ctx.font = weight + ' ' + size + 'px ' + FONT;
     setLS(ls || 0);
     const w = ctx.measureText(str).width;
     setLS(0);
     return w;
   };
+  const rr = (x, y, w, h, r) => roundRect(ctx, x, y, w, h, r);
+  const fillRR = (x, y, w, h, r, color) => { ctx.fillStyle = color; rr(x, y, w, h, r); ctx.fill(); };
+  const panel = (x, y, w, h) => {
+    ctx.save();
+    ctx.shadowColor = 'rgba(15,23,42,.10)';
+    ctx.shadowBlur = 28;
+    ctx.shadowOffsetY = 10;
+    fillRR(x, y, w, h, 22, '#ffffff');
+    ctx.restore();
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1;
+    rr(x + .5, y + .5, w - 1, h - 1, 22);
+    ctx.stroke();
+  };
+  const pill = (label, rightX, y, h, bg, fg, size, ls) => {
+    const w = tw(label, size, 700, ls) + 26;
+    fillRR(rightX - w, y, w, h, h / 2, bg);
+    text(label, rightX - w / 2, y + h / 2 + size * 0.36, size, 700, fg, 'center', ls);
+    return w;
+  };
+  const hero = (x, y, w, h, r) => {
+    ctx.save();
+    rr(x, y, w, h, r);
+    ctx.clip();
+    const g = ctx.createLinearGradient(x, y, x + w, y + h);
+    g.addColorStop(0, '#0b1220');
+    g.addColorStop(1, '#0f2a4d');
+    ctx.fillStyle = g;
+    ctx.fillRect(x, y, w, h);
+    const rg = ctx.createRadialGradient(x + w * 0.88, y + h * 0.05, 10, x + w * 0.88, y + h * 0.05, w * 0.55);
+    rg.addColorStop(0, 'rgba(0,107,182,.55)');
+    rg.addColorStop(1, 'rgba(0,107,182,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(x, y, w, h);
+    ctx.restore();
+  };
+  const taxState = payroll > TAX;
+  const room = (v) => (v < 0 ? RED : INK);
 
-  ctx.fillStyle = '#ffffff';
+  // page background
+  ctx.fillStyle = og ? SOFT : BG;
   ctx.fillRect(0, 0, W, H);
 
-  // header
-  text('SixersHoops', W / 2, og ? 100 : 95, og ? 56 : 52, 700, INK, 'center', -1);
-  const subY = og ? 148 : 130;
-  const sub1 = '2026\u201327', sub2 = 'SALARY CAP BREAKDOWN';
-  const w1 = width(sub1, 24, 700, 0), w2 = width(sub2, 24, 700, 1.5), gap = 16;
-  const sx = W / 2 - (w1 + gap + w2) / 2;
-  text(sub1, sx, subY, 24, 700, BLUE, 'left', 0);
-  text(sub2, sx + w1 + gap, subY, 24, 700, INK, 'left', 1.5);
-  ctx.fillStyle = '#d9e0ea';
-  ctx.fillRect(W / 2 - 32, subY + 24, 64, 3);
+  if (og) {
+    // ---------- social preview (1200x630) ----------
+    hero(0, 0, 520, 630, 0);
+    text('SIXERSHOOPS', 52, 76, 14, 700, 'rgba(255,255,255,.75)', 'left', 3.5);
+    text('SIXERS', 52, 238, 66, 700, '#ffffff', 'left', -1.5);
+    text('SALARY CAP', 52, 306, 66, 700, SKY, 'left', -1.5);
+    const sw = tw('2026\u201327 SEASON', 14, 700, 1.8) + 30;
+    fillRR(52, 342, sw, 36, 18, 'rgba(255,255,255,.14)');
+    text('2026\u201327 SEASON', 52 + sw / 2, 365, 14, 700, '#ffffff', 'center', 1.8);
+    text('sixershoops.com/salary', 52, 580, 18, 600, '#ffffff', 'left', 0);
 
-  const sectionHeader = (label, y) => {
-    const lw = width(label, 11, 600, 1.2);
-    text(label, M, y, 11, 600, INK, 'left', 1.2);
-    ctx.fillStyle = '#e2e8f0';
-    ctx.fillRect(M + lw + 14, y - 4, W - M - (M + lw + 14), 1);
-  };
-
-  const cardH = og ? 118 : 80;
-  const cards = (items, top) => {
-    const gapX = 12, cw = (W - 2 * M - gapX * 3) / 4;
-    items.forEach((it, i) => {
-      const x = M + i * (cw + gapX);
-      ctx.fillStyle = '#f5f7fb';
-      roundRect(ctx, x, top, cw, cardH, 10);
-      ctx.fill();
-      ctx.save();
-      roundRect(ctx, x, top, cw, cardH, 10);
-      ctx.clip();
-      ctx.fillStyle = it.bar;
-      ctx.fillRect(x, top, 4, cardH);
-      ctx.restore();
-      text(it.label, x + 20, top + (og ? 38 : 28), og ? 12 : 10.5, 600, INK, 'left', 0.8);
-      text(it.value, x + 20, top + (og ? 86 : 59), og ? 32 : 23, 700, it.color, 'left', -0.3);
+    const rx = 520 + 52, rw = W - rx - 52, cw = (rw - 18) / 2, ch = 150;
+    const kp = [
+      ['TOTAL PAYROLL', fmt(payroll), INK],
+      ['TAX ROOM', fmt(TAX - payroll), room(TAX - payroll)],
+      ['1ST APRON ROOM', fmt(APRON1 - payroll), room(APRON1 - payroll)],
+      ['2ND APRON ROOM', fmt(APRON2 - payroll), room(APRON2 - payroll)]
+    ];
+    kp.forEach((k, i) => {
+      const x = rx + (i % 2) * (cw + 18), y = 64 + Math.floor(i / 2) * (ch + 18);
+      panel(x, y, cw, ch);
+      text(k[0], x + 24, y + 48, 13, 600, INK, 'left', 1);
+      text(k[1], x + 24, y + 104, 34, 700, k[2], 'left', -0.5);
     });
+    const my = 64 + 2 * (ch + 18) + 28;
+    pill(taxState ? 'OVER THE TAX LINE' : 'UNDER THE TAX LINE', rx + tw(taxState ? 'OVER THE TAX LINE' : 'UNDER THE TAX LINE', 12, 700, 1) + 26, my, 32, taxState ? '#fee2e2' : '#dcfce7', taxState ? RED : GREEN, 12, 1);
+    text(fmtM(payroll) + ' payroll', rx + rw, my + 22, 16, 700, INK, 'right', 0);
+    const barY = my + 52, max = APRON2 * 1.05;
+    fillRR(rx, barY, rw, 16, 8, '#e2e8f0');
+    fillRR(rx, barY, Math.max(16, Math.min(1, payroll / max) * rw), 16, 8, BLUE);
+    [capVal, TAX, APRON1, APRON2].forEach(v => { ctx.fillStyle = '#64748b'; ctx.fillRect(rx + Math.min(1, v / max) * rw - 1.5, barY - 4, 3, 24); });
+    return;
+  }
+
+  // ---------- hero ----------
+  hero(0, 0, W, HERO, 0);
+  const bw = tw('SIXERSHOOPS', 14, 700, 4), bx0 = W / 2 - (bw + 22) / 2;
+  fillRR(bx0, 46, 10, 10, 5, SKY);
+  text('SIXERSHOOPS', bx0 + 22, 56, 14, 700, 'rgba(255,255,255,.8)', 'left', 4);
+  text('SIXERS', W / 2, 138, 66, 700, '#ffffff', 'center', -1.5);
+  text('SALARY CAP', W / 2, 206, 66, 700, SKY, 'center', -1.5);
+  const chip = '2026\u201327 SEASON';
+  const cwid = tw(chip, 12.5, 700, 1.8) + 30;
+  fillRR(W / 2 - cwid / 2, 228, cwid, 32, 16, 'rgba(255,255,255,.14)');
+  text(chip, W / 2, 249, 12.5, 700, '#ffffff', 'center', 1.8);
+
+  // ---------- panel A: cap overview ----------
+  panel(M, panelAY, panelW, PA_H);
+  const ax = M + 28, aw = panelW - 56;
+  text('Cap Overview', ax, panelAY + 52, 24, 700, INK, 'left', -0.4);
+  pill(taxState ? 'OVER THE TAX' : 'UNDER THE TAX', ax + aw, panelAY + 26, 34, taxState ? '#fee2e2' : '#dcfce7', taxState ? RED : GREEN, 12, 1);
+
+  const kpiY = panelAY + 78, kw = (aw - 36) / 4;
+  [
+    ['TOTAL PAYROLL', fmt(payroll), INK],
+    ['TAX ROOM', fmt(TAX - payroll), room(TAX - payroll)],
+    ['1ST APRON ROOM', fmt(APRON1 - payroll), room(APRON1 - payroll)],
+    ['2ND APRON ROOM', fmt(APRON2 - payroll), room(APRON2 - payroll)]
+  ].forEach((k, i) => {
+    const x = ax + i * (kw + 12);
+    fillRR(x, kpiY, kw, 92, 14, SOFT);
+    text(k[0], x + kw / 2, kpiY + 34, 10.5, 600, INK, 'center', 0.9);
+    text(k[1], x + kw / 2, kpiY + 68, 22, 700, k[2], 'center', -0.3);
+  });
+
+  const offY = kpiY + 92 + 14;
+  [
+    ['Salary Cap', fmt(capVal)], ['Luxury Tax', fmt(TAX)], ['First Apron', fmt(APRON1)], ['Second Apron', fmt(APRON2)]
+  ].forEach((k, i) => {
+    const x = ax + i * (kw + 12);
+    ctx.strokeStyle = LINE; ctx.lineWidth = 1;
+    rr(x + .5, offY + .5, kw - 1, 62 - 1, 12); ctx.stroke();
+    text(k[0], x + kw / 2, offY + 25, 11, 600, INK, 'center', 0);
+    text(k[1], x + kw / 2, offY + 48, 16, 700, INK, 'center', -0.2);
+  });
+
+  const mY = offY + 62 + 28;
+  ctx.fillStyle = LINE; ctx.fillRect(ax, mY - 14, aw, 1);
+  text('Payroll vs Tax and Aprons', ax, mY + 14, 14, 500, INK, 'left', 0);
+  text(fmtM(payroll) + ' payroll', ax + aw, mY + 14, 14, 700, INK, 'right', 0);
+  const barY = mY + 28, barH = 16, max = APRON2 * 1.05;
+  fillRR(ax, barY, aw, barH, 8, '#e8edf4');
+  fillRR(ax, barY, Math.max(barH, Math.min(1, payroll / max) * aw), barH, 8, BLUE);
+  const marks = [['Cap', capVal], ['Tax', TAX], ['1st Apron', APRON1], ['2nd Apron', APRON2]];
+  marks.forEach(m => { ctx.fillStyle = '#94a3b8'; ctx.fillRect(ax + Math.min(1, m[1] / max) * aw - 1.5, barY - 4, 3, barH + 8); });
+  const lY = barY + barH + 22, lw = (aw - 36) / 4;
+  marks.forEach((m, i) => {
+    const x = ax + i * (lw + 12), over = payroll > m[1];
+    const c = over ? RED : INK;
+    fillRR(x, lY, lw, 82, 12, SOFT);
+    text(m[0], x + lw / 2, lY + 26, 13, 700, c, 'center', 0);
+    text(fmt(Math.abs(m[1] - payroll)), x + lw / 2, lY + 52, 16, 600, c, 'center', -0.2);
+    text(over ? 'over' : 'to reach', x + lw / 2, lY + 71, 11.5, 500, c, 'center', 0);
+  });
+
+  // ---------- panel B: roster ----------
+  panel(M, panelBY, panelW, PB_H);
+  const bx = M + 28, bRight = M + panelW - 28;
+  text(summary ? 'Top Contracts' : '2026\u201327 Payroll', bx, panelBY + 52, 24, 700, INK, 'left', -0.4);
+  text(summary ? 'Top 5 of ' + all.length : all.length + ' contracts', bRight, panelBY + 50, 13, 600, INK, 'right', 0);
+
+  const statusRight = bRight, pctRight = bRight - 170, salRight = pctRight - 96, nameX = bx + 38 + 16;
+  const hdrY = panelBY + 70;
+  fillRR(bx - 10, hdrY, panelW - 36, 36, 10, SOFT);
+  text('PLAYER', bx + 4, hdrY + 23, 10.5, 600, INK, 'left', 1);
+  text('SALARY', salRight, hdrY + 23, 10.5, 600, INK, 'right', 1);
+  text('% CAP', pctRight, hdrY + 23, 10.5, 600, INK, 'right', 1);
+  text('STATUS', statusRight - 6, hdrY + 23, 10.5, 600, INK, 'right', 1);
+
+  const PILL = {
+    'guaranteed': ['#dbeafe', BLUE],
+    'non-guaranteed': ['#fde2e8', '#e11d48'],
+    'player-option': ['#fef3c7', '#b45309'],
+    'team-option': ['#fef3c7', '#b45309'],
+    'other': ['#eef2f7', INK]
   };
+  list.forEach((r, i) => {
+    const y = hdrY + 36 + i * ROW;
+    if (i > 0) { ctx.fillStyle = '#eef2f7'; ctx.fillRect(bx - 10, y, panelW - 36, 1); }
+    // headshot
+    const hs = 40, hx = bx + 2, hy = y + (ROW - hs) / 2;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(hx + hs / 2, hy + hs / 2, hs / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+    ctx.fillStyle = '#dde7f4'; ctx.fillRect(hx, hy, hs, hs);
+    if (r.img) {
+      const iw = r.img.naturalWidth, ih = r.img.naturalHeight;
+      ctx.drawImage(r.img, (iw - ih) / 2, 0, ih, ih, hx, hy, hs, hs);
+    } else {
+      const ini = r.name.split(' ').filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase();
+      text(ini, hx + hs / 2, hy + hs / 2 + 5, 14, 700, INK, 'center', 0);
+    }
+    ctx.restore();
+    ctx.strokeStyle = '#d3deec'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(hx + hs / 2, hy + hs / 2, hs / 2 - .5, 0, Math.PI * 2); ctx.stroke();
 
-  const offY = og ? 232 : 200;
-  sectionHeader('OFFICIAL 2026\u201327 NBA CAP NUMBERS', offY);
-  cards([
-    { label: 'SALARY CAP', value: fmt(CAP['2026-27']), bar: BLUE, color: INK },
-    { label: 'LUXURY TAX', value: fmt(TAX), bar: BLUE, color: INK },
-    { label: 'FIRST APRON', value: fmt(APRON1), bar: BLUE, color: INK },
-    { label: 'SECOND APRON', value: fmt(APRON2), bar: BLUE, color: INK }
-  ], offY + 16);
+    text(r.name, nameX + 4, y + 35, 16.5, 600, INK, 'left', 0);
+    if (r.pos) {
+      const nw = tw(r.name, 16.5, 600, 0);
+      const pw = tw(r.pos, 9.5, 700, 0.6) + 18;
+      fillRR(nameX + 4 + nw + 10, y + 19, pw, 20, 10, '#eef2f7');
+      text(r.pos, nameX + 4 + nw + 10 + pw / 2, y + 33, 9.5, 700, INK, 'center', 0.6);
+    }
+    text(fmt(r.salary), salRight, y + 35, 16.5, 700, INK, 'right', 0);
+    const pct = r.salary ? (r.salary / capVal * 100).toFixed(1) + '%' : '-';
+    text(pct, pctRight, y + 35, 15, 500, INK, 'right', 0);
+    const pc = PILL[r.kind] || PILL.other;
+    pill(String(r.tag).toUpperCase(), statusRight - 2, y + 17, 26, pc[0], pc[1], 9.5, 0.7);
+  });
 
-  const snapY = og ? 418 : 330;
-  sectionHeader('SIXERS CAP SNAPSHOT', snapY);
-  const room = (v, ok) => (v < 0 ? RED : ok);
-  cards([
-    { label: 'TOTAL PAYROLL', value: fmt(payroll), bar: BLUE, color: BLUE },
-    { label: 'LUXURY TAX ROOM', value: fmt(TAX - payroll), bar: room(TAX - payroll, GREEN), color: room(TAX - payroll, GREEN) },
-    { label: 'FIRST APRON ROOM', value: fmt(APRON1 - payroll), bar: room(APRON1 - payroll, ORANGE), color: room(APRON1 - payroll, ORANGE) },
-    { label: 'SECOND APRON ROOM', value: fmt(APRON2 - payroll), bar: room(APRON2 - payroll, BLUE), color: room(APRON2 - payroll, BLUE) }
-  ], snapY + 16);
+  if (!summary) {
+    const ty = hdrY + 36 + nRows * ROW;
+    ctx.fillStyle = INK; ctx.fillRect(bx - 10, ty + 4, panelW - 36, 2);
+    text('TOTAL PAYROLL', bx + 4, ty + 46, 13, 700, INK, 'left', 1.2);
+    text(fmt(payroll), salRight, ty + 48, 22, 700, INK, 'right', -0.3);
+    text((payroll / capVal * 100).toFixed(1) + '%', pctRight, ty + 47, 15, 600, INK, 'right', 0);
+  }
 
-  if (!og) {
-    sectionHeader('2026\u201327 ROSTER PAYROLL', 460);
-    const salaryRight = W - M - 200, statusRight = W - M - 18, nameX = M + 62;
-    ctx.fillStyle = '#eef2fa';
-    ctx.fillRect(M, tableTop, W - 2 * M, 34);
-    text('#', M + 18, tableTop + 22, 10.5, 600, INK, 'left', 1);
-    text('PLAYER', nameX, tableTop + 22, 10.5, 600, INK, 'left', 1);
-    text('SALARY', salaryRight, tableTop + 22, 10.5, 600, INK, 'right', 1);
-    text('STATUS', statusRight, tableTop + 22, 10.5, 600, INK, 'right', 1);
+  // ---------- footer ----------
+  const fy = panelBY + PB_H + 24;
+  text('sixershoops.com/salary', W / 2, fy + 58, 22, 700, INK, 'center', 0);
+  text('Updated ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), W / 2, fy + 86, 13, 500, INK, 'center', 0);
+}
 
-    const PILL = {
-      'guaranteed': { bg: '#dbeafe', fg: BLUE },
-      'non-guaranteed': { bg: '#fde2e8', fg: '#e11d48' },
-      'player-option': { bg: '#fef3c7', fg: '#b45309' },
-      'team-option': { bg: '#fef3c7', fg: '#b45309' },
-      'other': { bg: '#eef2fa', fg: INK }
-    };
-    const list = rows.map(r => ({ name: r.name, pos: r.pos, salary: r.salary, kind: r.status, tag: STATUS_LABEL[r.status] || r.status }))
-      .concat(extras.map(r => ({ name: r.name, pos: '', salary: r.salary, kind: 'other', tag: r.tag })));
+/* ---------- share modal ---------- */
+const shareState = { mode: 'full', blob: null, url: null, token: 0 };
 
-    list.forEach((r, i) => {
-      const y = tableTop + 34 + i * ROW;
-      if (i % 2 === 1) { ctx.fillStyle = '#fafbfd'; ctx.fillRect(M, y, W - 2 * M, ROW); }
-      text(String(i + 1).padStart(2, '0'), M + 18, y + 27, 12, 600, INK, 'left', 0);
-      text(r.name, nameX, y + 27, 15, 600, INK, 'left', 0);
-      if (r.pos) {
-        const nw = width(r.name, 15, 600, 0);
-        const pw = width(r.pos, 9, 700, 0.6) + 16;
-        ctx.fillStyle = '#eef2fa';
-        roundRect(ctx, nameX + nw + 10, y + 13, pw, 18, 9);
-        ctx.fill();
-        text(r.pos, nameX + nw + 10 + pw / 2, y + 26, 9, 700, INK, 'center', 0.6);
-      }
-      text(fmt(r.salary), salaryRight, y + 27, 15, 700, BLUE, 'right', 0);
-      const pc = PILL[r.kind] || PILL.other;
-      const label = String(r.tag).toUpperCase();
-      const lw = width(label, 9.5, 700, 0.7) + 24;
-      ctx.fillStyle = pc.bg;
-      roundRect(ctx, statusRight - lw + 8, y + 11, lw, 22, 11);
-      ctx.fill();
-      text(label, statusRight - lw / 2 + 8, y + 26, 9.5, 700, pc.fg, 'center', 0.7);
-    });
+function shareFileName() { return 'sixers-salary-cap-2026-27-' + shareState.mode + '.png'; }
+function shareToast(msg) {
+  const el = document.getElementById('shareToast');
+  if (!el) return;
+  el.textContent = msg;
+  clearTimeout(shareToast._t);
+  shareToast._t = setTimeout(() => { el.textContent = ''; }, 2600);
+}
 
-    const totalY = tableTop + 34 + list.length * ROW;
-    ctx.fillStyle = INK;
-    ctx.fillRect(M, totalY, W - 2 * M, 2);
-    text('TOTAL PAYROLL', nameX, totalY + 40, 13, 700, INK, 'left', 1);
-    text(fmt(payroll), salaryRight, totalY + 42, 22, 700, INK, 'right', 0);
+async function renderSharePreview() {
+  const my = ++shareState.token;
+  const stage = document.getElementById('shareStage');
+  const img = document.getElementById('sharePreviewImg');
+  const btns = document.querySelectorAll('#shareModal .share-actions .btn');
+  if (!stage || !img) return;
+  stage.classList.remove('ready');
+  btns.forEach(b => { b.disabled = true; });
+  let blob = null;
+  try {
+    let canvas = document.createElement('canvas');
+    await drawShareCard(canvas, shareState.mode);
+    try {
+      blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+    } catch (_) { blob = null; }
+    if (!blob) {
+      canvas = document.createElement('canvas');
+      await drawShareCard(canvas, shareState.mode, { noImages: true });
+      blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+    }
+  } catch (err) { blob = null; }
+  if (my !== shareState.token) return;
+  if (!blob) { shareToast('Could not build the image. Please try again.'); return; }
+  if (shareState.url) URL.revokeObjectURL(shareState.url);
+  shareState.blob = blob;
+  shareState.url = URL.createObjectURL(blob);
+  img.onload = () => stage.classList.add('ready');
+  img.src = shareState.url;
+  btns.forEach(b => { b.disabled = false; });
 
-    ctx.fillStyle = '#d9e0ea';
-    ctx.fillRect(W / 2 - 32, H - 96, 64, 3);
-    text('sixershoops.com/salary', W / 2, H - 52, 18, 600, INK, 'center', 0);
-  } else {
-    text('sixershoops.com/salary', W / 2, 606, 18, 600, INK, 'center', 0);
+  const copyBtn = document.getElementById('shareCopy');
+  if (copyBtn) copyBtn.hidden = !(navigator.clipboard && window.ClipboardItem);
+  const nativeBtn = document.getElementById('shareNative');
+  if (nativeBtn) {
+    let can = false;
+    try { can = !!(navigator.canShare && navigator.canShare({ files: [new File([blob], shareFileName(), { type: 'image/png' })] })); } catch (_) {}
+    nativeBtn.hidden = !can;
   }
 }
 
-async function downloadShareCard() {
-  const canvas = document.createElement('canvas');
-  await drawShareCard(canvas, 'full');
-  canvas.toBlob((blob) => {
-    if (!blob) return;
-    const url = URL.createObjectURL(blob);
+function openShareModal() {
+  const m = document.getElementById('shareModal');
+  if (!m) return;
+  m.hidden = false;
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => m.classList.add('open'));
+  const closeBtn = document.getElementById('shareModalClose');
+  if (closeBtn) closeBtn.focus();
+  renderSharePreview();
+}
+
+function closeShareModal() {
+  const m = document.getElementById('shareModal');
+  if (!m || m.hidden) return;
+  m.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { m.hidden = true; }, 200);
+}
+
+function wireShareModal() {
+  document.getElementById('shareCardBtn')?.addEventListener('click', openShareModal);
+  document.getElementById('shareModalClose')?.addEventListener('click', closeShareModal);
+  document.getElementById('shareModal')?.addEventListener('click', (e) => { if (e.target.id === 'shareModal') closeShareModal(); });
+  document.querySelectorAll('#shareModal .share-seg button').forEach(b => {
+    b.addEventListener('click', () => {
+      if (b.dataset.mode === shareState.mode) return;
+      shareState.mode = b.dataset.mode;
+      document.querySelectorAll('#shareModal .share-seg button').forEach(x => x.classList.toggle('on', x === b));
+      renderSharePreview();
+    });
+  });
+  document.getElementById('shareDownload')?.addEventListener('click', () => {
+    if (!shareState.url) return;
     const a = document.createElement('a');
-    a.href = url;
-    a.download = 'sixers-salary-cap-2026-27.png';
+    a.href = shareState.url;
+    a.download = shareFileName();
     document.body.appendChild(a);
     a.click();
     a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }, 'image/png');
+    shareToast('Image downloaded');
+  });
+  document.getElementById('shareCopy')?.addEventListener('click', async () => {
+    if (!shareState.blob) return;
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': shareState.blob })]);
+      shareToast('Image copied to clipboard');
+    } catch (_) { shareToast('Copy is not supported here. Use Download instead.'); }
+  });
+  document.getElementById('shareNative')?.addEventListener('click', async () => {
+    if (!shareState.blob) return;
+    try {
+      await navigator.share({
+        files: [new File([shareState.blob], shareFileName(), { type: 'image/png' })],
+        title: 'Sixers Salary Cap 2026-27',
+        text: 'Philadelphia 76ers payroll, tax room and apron space',
+        url: 'https://sixershoops.com/salary'
+      });
+    } catch (_) {}
+  });
+  document.getElementById('shareCopyLink')?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('https://sixershoops.com/salary'); shareToast('Link copied'); }
+    catch (_) { shareToast('Could not copy the link'); }
+  });
 }
 
 function roundRect(ctx, x, y, w, h, r) {
@@ -1016,7 +1319,7 @@ function playerCell(r) {
   const isOpen = openNotes.has(r.name);
   const hs = headshotUrl(r.name);
   const initials = (r.name || '').split(' ').filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase();
-  const img = mq.matches ? '' : hs
+  const img = hs
     ? '<img class="headshot" src="' + hs + '" alt="" width="36" height="36" decoding="async" referrerpolicy="no-referrer" data-pid="' + PLAYER_IDS[r.name] + '" data-ini="' + initials + '">'
     : '<span class="headshot ph">' + initials + '</span>';
   const nameHtml = r.slug
@@ -1060,7 +1363,7 @@ function bodyRows(rows, cap) {
     let html = '<tr data-status="' + r.status + '" data-name="' + (r.name || '').toLowerCase() + '">' +
       '<td>' + playerCell(r) + '</td><td class="pos pos-col">' + (r.pos || '-') + '</td>' +
       '<td class="num sal">' + fmt(r.salary) + '</td><td class="num pct">' + (pct ? pct.toFixed(1) + '%' : '-') + '</td>' +
-      '<td class="status">' + (STATUS_LABEL[r.status] || r.status) + '</td></tr>';
+      '<td class="status">' + statusHtml(r.status) + '</td></tr>';
     if (note) {
       html += '<tr class="detail-row" data-detail-for="' + r.name.replace(/"/g, '&quot;') + '" data-name="' + (r.name || '').toLowerCase() + '" data-status="' + r.status + '"' + (isOpen ? '' : ' hidden') + '><td colspan="' + ALL() + '"><p class="contract-line">' + note + '</p></td></tr>';
     }
@@ -1111,7 +1414,7 @@ function buildSeason(key, showAdvanced) {
       const isOpen = openNotes.has(p.name);
       let html = '<tr data-status="twoway" data-name="' + (p.name || '').toLowerCase() + '">' +
         '<td>' + playerCell(row) + '</td><td class="pos pos-col">' + (p.pos || '-') + '</td>' +
-        '<td class="num sal">$0</td><td class="num pct">-</td><td class="status">Two-way</td></tr>';
+        '<td class="num sal">$0</td><td class="num pct">-</td><td class="status"><span class="full">Two-way</span><span class="abbr">2-Way</span></td></tr>';
       if (note) {
         html += '<tr class="detail-row" data-detail-for="' + p.name.replace(/"/g, '&quot;') + '" data-name="' + (p.name || '').toLowerCase() + '" data-status="twoway"' + (isOpen ? '' : ' hidden') + '><td colspan="' + ALL() + '"><p class="contract-line">' + note + '</p></td></tr>';
       }
@@ -1367,7 +1670,7 @@ document.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-apron]');
   if (btn) openApronModal(btn.getAttribute('data-apron'));
 });
-document.getElementById('shareCardBtn')?.addEventListener('click', downloadShareCard);
+wireShareModal();
 document.getElementById('copyShareBtn')?.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText('https://sixershoops.com/salary');
@@ -1375,7 +1678,7 @@ document.getElementById('copyShareBtn')?.addEventListener('click', async () => {
     if (b) { const t = b.textContent; b.textContent = 'Copied'; setTimeout(() => b.textContent = t, 1500); }
   } catch (_) {}
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeApronModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeApronModal(); closeShareModal(); } });
 
 setUpdated();
 render();

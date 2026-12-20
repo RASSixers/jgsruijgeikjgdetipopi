@@ -26,17 +26,19 @@
 <link rel="stylesheet" href="navbar-styles.css" />
 <link rel="stylesheet" href="footer-styles.css" />
 <style>
-:root{--bg:#fff;--ink:#0b1220;--muted:#5b6577;--line:#e6ebf2;--soft:#f5f7fb;--blue:#006BB6;--red:#dc2626}
+:root{--nav-h:64px;--bg:#fff;--ink:#0b1220;--muted:#0b1220;--line:#e6ebf2;--soft:#f5f7fb;--blue:#006BB6;--red:#dc2626}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Lexend,system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body{padding-top:64px}
+body{padding-top:var(--nav-h)}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:calc(var(--nav-h) + 1rem)}
 
 .hero{border-bottom:1px solid var(--line);padding:2.75rem 1.25rem 2.1rem;text-align:center}
 .hero h1.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 .hero-top,.hero-bottom{margin:0;font-size:clamp(2.4rem,6vw,4rem);font-weight:700;letter-spacing:-.04em;line-height:.9}
 .hero-top{color:var(--ink)}.hero-bottom{color:var(--blue)}
 .hero-sub{margin:.85rem auto 0;max-width:32rem;color:var(--muted);font-size:.92rem}
-.updated{margin:.65rem 0 0;font-size:.78rem;color:#94a3b8;font-weight:500}
+.updated{margin:.65rem 0 0;font-size:.78rem;color:#0b1220;font-weight:500}
 .page{max-width:980px;margin:0 auto;padding:0 1.25rem 3rem;width:100%;box-sizing:border-box}
 .panel{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:1.25rem;box-shadow:0 1px 2px rgba(15,23,42,.04)}
 .panel-pad{padding:1.15rem 1.25rem}
@@ -58,19 +60,22 @@ body{padding-top:64px}
 .meter-ticks{position:relative;height:0}
 .meter-tick{position:absolute;top:-2px;width:2px;height:16px;background:#94a3b8;transform:translateX(-50%);border-radius:1px}
 .meter-labels{display:flex;justify-content:space-between;margin-top:.85rem;gap:.35rem;flex-wrap:wrap}
-.meter-label{flex:1;min-width:4.5rem;text-align:center;font-size:.68rem;color:#64748b;line-height:1.3}
+.meter-label{flex:1;min-width:4.5rem;text-align:center;font-size:.68rem;color:#0b1220;line-height:1.3}
 .meter-label b{display:block;color:var(--ink);font-weight:600;font-size:.72rem}
 .meter-label.over b{color:var(--red)}
+.meter-label .amt{display:block;font-weight:600;font-size:.78rem;color:#0b1220}
+.meter-label .st{display:block;font-size:.66rem;color:#0b1220}
+.meter-label.over .amt,.meter-label.over .st{color:var(--red)}
 #taxEstimate{margin:.65rem 0 0;font-size:.82rem;color:var(--muted)}
 .tpe-head{padding-bottom:.65rem}
-.tpe-sub{margin:.3rem 0 0;font-size:.82rem;color:#64748b;font-weight:500}
+.tpe-sub{margin:.3rem 0 0;font-size:.82rem;color:#0b1220;font-weight:500}
 .tpe-table-wrap{overflow-x:auto}
 .tpe-table{width:100%;border-collapse:collapse;font-size:.9rem}
-.tpe-table th{text-align:left;padding:.55rem 1.25rem;font-size:.65rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#64748b;background:#f8fafc;border-top:1px solid #eef2f7;border-bottom:1px solid #e2e8f0}
+.tpe-table th{text-align:left;padding:.55rem 1.25rem;font-size:.65rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#0b1220;background:#f8fafc;border-top:1px solid #eef2f7;border-bottom:1px solid #e2e8f0}
 .tpe-table th.num,.tpe-table td.num{text-align:right;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 .tpe-table td{padding:.7rem 1.25rem;border-bottom:1px solid #f1f5f9;color:#0b1220;font-weight:500}
 .tpe-table td.num{font-weight:600}
-.tpe-table td.exp{color:#475569;font-weight:500}
+.tpe-table td.exp{color:#0b1220;font-weight:500}
 .tpe-table tr:last-child td{border-bottom:none}
 .tpe-table tbody tr:hover td{background:#fafbfc}
 .section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:.85rem}
@@ -80,21 +85,25 @@ body{padding-top:64px}
 .btn{border:1px solid #dbe3ee;background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;padding:.48rem .9rem;border-radius:8px;cursor:pointer}
 .btn:hover{background:#f8fafc}
 .btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.sticky-bar{position:sticky;top:0;z-index:40;background:#fff;padding:.6rem 0 .5rem;margin:0 0 .55rem;border-bottom:1px solid transparent}
+.sticky-bar{position:sticky;top:var(--nav-h);z-index:40;background:#fff;padding:.6rem 0 .5rem;margin:0 0 .55rem;border-bottom:1px solid transparent}
 .sticky-bar.is-stuck{border-bottom-color:var(--line);box-shadow:0 6px 16px rgba(15,23,42,.08)}
 .tabs{display:flex;flex-wrap:wrap;gap:.35rem}
 .tab{border:none;background:#f1f5f9;color:#0b1220;font:inherit;font-size:.85rem;font-weight:600;padding:.5rem 1rem;border-radius:8px;cursor:pointer}
 .tab.active{background:#0b1220;color:#fff;box-shadow:none}
 .controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.55rem}
 .controls input{flex:1;min-width:160px;max-width:250px;border:1px solid #dbe3ee;border-radius:12px;padding:.62rem .9rem;font:inherit;font-size:.86rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip .abbr{display:none}
+.mpos{display:none}
+.pname-col{min-width:0}
 .chip{border:1px solid #dbe3ee;background:#fff;color:var(--muted);font:inherit;font-size:.74rem;font-weight:600;padding:.45rem .75rem;border-radius:999px;cursor:pointer}
 .chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
-.table-note{margin:0 0 .85rem;font-size:.8rem;color:#94a3b8}
+.table-note{margin:0 0 .85rem;font-size:.8rem;color:#0b1220}
 .table-wrap{border:1px solid #e6ebf2;border-radius:12px;overflow:hidden;background:#fff;margin-bottom:1rem}
 .table-scroll{overflow-x:auto}
 #seasonHost{min-height:120px}
 table.data{width:100%;border-collapse:separate;border-spacing:0;min-width:680px}
-table.data th{text-align:left;padding:.7rem 1rem;font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#475569;background:#f8fafc;border-bottom:1px solid #e2e8f0;white-space:nowrap;cursor:pointer;user-select:none}
+table.data th{text-align:left;padding:.7rem 1rem;font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#0b1220;background:#f8fafc;border-bottom:1px solid #e2e8f0;white-space:nowrap;cursor:pointer;user-select:none}
 table.data th.num{text-align:right}
 table.data th .sort{opacity:.45;margin-left:.25rem;font-size:.7rem}
 table.data th.sorted .sort{opacity:1;color:var(--blue)}
@@ -104,7 +113,7 @@ table.data tbody tr:hover td{background:#f8fafc}
 table.data .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 table.data a{color:var(--ink);font-weight:600;text-decoration:none}
 table.data a:hover{color:var(--blue)}
-table.data .muted{color:#64748b;font-weight:500}
+table.data .muted{color:#0b1220;font-weight:500}
 table.data td.status{font-size:.84rem}
 table.data tr[data-status="summary"] td{font-weight:700;color:#0b1220}
 table.data tr[data-status="summary"] td.num{font-weight:700}
@@ -114,24 +123,25 @@ table.data td.pos,table.data td.pct,table.data td.status{color:#0b1220;font-weig
 table.data td.pct{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 table.data tr.total td{background:#f1f5f9!important;color:#0b1220!important;font-weight:700;border-top:1px solid #e2e8f0;font-size:.9rem}
 table.data tr.section td{background:#fafbfc!important;color:#0b1220;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding-top:.85rem;padding-bottom:.55rem}
-table.data tr.detail-row td{background:#f8fafc!important;padding:.65rem 1.2rem 1.05rem 3.6rem;border-bottom:1px solid #eef2f7;font-size:.84rem;color:#475569;line-height:1.55}
+table.data tr.detail-row td{background:#f8fafc!important;padding:.65rem 1.2rem 1.05rem 3.6rem;border-bottom:1px solid #eef2f7;font-size:.84rem;color:#0b1220;line-height:1.55}
 table.data tr.detail-row td .contract-line{margin:0}
 .player-cell{display:flex;align-items:center;gap:.55rem;min-width:0}
 .player-cell img.headshot{width:36px;height:36px;min-width:36px;min-height:36px;border-radius:50%;object-fit:cover;object-position:top center;background:#e2e8f0;flex-shrink:0;border:1px solid #e2e8f0;display:block}
 .player-cell .pname{display:flex;align-items:center;gap:.35rem;min-width:0;flex-wrap:wrap}
 .player-cell .pname a,.player-cell .pname span.name-plain{font-weight:600;font-size:.9rem;letter-spacing:-.015em;color:#0b1220;text-decoration:none}
 .player-cell .pname a:hover{color:var(--blue)}
-table.data button.chev{border:none;background:#f1f5f9;color:#64748b;width:22px;height:22px;min-width:22px;min-height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex-shrink:0;transition:background .15s,color .15s,transform .15s;line-height:0}
+table.data button.chev{border:none;background:#f1f5f9;color:#0b1220;width:22px;height:22px;min-width:22px;min-height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex-shrink:0;transition:background .15s,color .15s,transform .15s;line-height:0}
 table.data button.chev:hover{background:#e2e8f0;color:var(--ink)}
 table.data button.chev.open{background:#e0f2fe;color:var(--blue);transform:rotate(90deg)}
-table.data button.chev svg{width:12px;height:12px;display:block}
+table.data button.chev svg{width:12px;height:12px;display:block;flex:none}
+table.data button.chev{-webkit-appearance:none;appearance:none;box-sizing:border-box;flex:0 0 auto;margin:0}
 table.data td{font-size:.9rem}
 table.data th{font-size:.62rem;letter-spacing:.07em}
 .compare-grid{display:flex;flex-direction:column;gap:1.25rem}
 
 .adv-wrap{border:1px solid #e6ebf2;border-radius:12px;overflow:hidden;background:#fff;margin-bottom:1rem}
 .adv-table{width:100%;border-collapse:collapse;font-size:.9rem}
-.adv-table th{text-align:left;padding:.7rem 1.1rem;font-size:.62rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748b;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+.adv-table th{text-align:left;padding:.7rem 1.1rem;font-size:.62rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#0b1220;background:#f8fafc;border-bottom:1px solid #e2e8f0}
 .adv-table th.num,.adv-table td.num{text-align:right;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 .adv-table td{padding:.55rem 1.1rem;border-bottom:1px solid #f1f5f9;color:var(--ink)}
 .adv-table tr.sep td{border-bottom:none;padding-top:.35rem;padding-bottom:.15rem;background:#fff}
@@ -141,18 +151,23 @@ table.data th{font-size:.62rem;letter-spacing:.07em}
 .adv-table .pos{color:#059669}
 .adv-table .hold{background:#fefce8}
 .adv-table .hold td{background:#fefce8}
-.adv-table .muted{color:#94a3b8;font-weight:500}
+.adv-table .muted{color:#0b1220;font-weight:500}
 .compare-picks{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.85rem;padding:.65rem .9rem;background:#f8fafc;border:1px solid #e6ebf2;border-radius:10px}
 .compare-picks{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.75rem}
 .compare-picks label{font-size:.8rem;font-weight:600;color:var(--muted)}
 .compare-picks select{border:1px solid #dbe3ee;border-radius:8px;padding:.4rem .65rem;font:inherit;font-size:.84rem;background:#fff}
 .subpanel-title{margin:1.1rem 0 .55rem;font-size:.85rem;font-weight:700}
-.empty-slots{border:1px solid #eef2f7;border-radius:10px;padding:.7rem 1rem;color:#94a3b8;font-size:.84rem;margin-bottom:1rem;background:#fafbfc}
+.empty-slots{border:1px solid #eef2f7;border-radius:10px;padding:.7rem 1rem;color:#0b1220;font-size:.84rem;margin-bottom:1rem;background:#fafbfc}
 .faq{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
 .faq h2{margin:0 0 .4rem;font-size:1.2rem;font-weight:700;letter-spacing:-.02em;color:#0b1220}
 .faq-lead{margin:0 0 1rem;color:var(--muted);font-size:.9rem}
 .faq a{color:var(--blue);font-weight:600;text-decoration:none}
 .faq details{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.5rem;background:#fff}
+.faq details>summary{display:block;position:relative;padding-right:2rem;font-weight:600;cursor:pointer;font-size:.92rem;line-height:1.4;list-style:none;-webkit-appearance:none;appearance:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::marker{content:""}
+.faq summary::after{content:"";position:absolute;right:0;top:50%;width:18px;height:18px;margin-top:-9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1220' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center/18px 18px no-repeat;transition:transform .2s ease}
+.faq details[open]>summary::after{transform:rotate(180deg)}
 
 
 .faq p{margin:.5rem 0 0;color:var(--muted);font-size:.88rem;line-height:1.55}
@@ -166,111 +181,159 @@ table.data th{font-size:.62rem;letter-spacing:.07em}
 .glossary div:first-child{border-top:none}
 .glossary dt{font-weight:700;font-size:.9rem}
 .glossary dd{margin:.25rem 0 0;color:var(--muted);font-size:.86rem;line-height:1.5}
-.ad{margin:1.5rem 0;text-align:center}
-.ad-label{display:block;font-size:.65rem;color:#94a3b8;margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.06em}
-@media(max-width:800px){.compare-grid{grid-template-columns:1fr}.stats,.league{grid-template-columns:1fr 1fr}}
-.tpe-row{flex-wrap:wrap;gap:.35rem 1rem;padding:.75rem 1.1rem}.tpe-row .meta{width:100%;justify-content:space-between}.tpe-row .exp{text-align:left;min-width:0}}
-
-
-
-
-
-@media (max-width: 900px) {
-  .compare-grid{flex-direction:column;gap:1.25rem}
-}
-@media (max-width: 720px) {
-  .page{padding:0 .75rem 2.5rem;max-width:100%}
-  .section-head{flex-direction:column;align-items:stretch;gap:.65rem}
-  .tools{width:100%;display:flex;gap:.4rem}
-  .tools .btn{flex:1 1 auto;text-align:center;padding:.5rem .6rem;font-size:.78rem}
-  .controls{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem}
-  .controls input{width:100%;min-width:0;flex:1 1 100%;box-sizing:border-box}
-  .chip{font-size:.72rem;padding:.4rem .65rem}
-  .tab{font-size:.78rem;padding:.45rem .65rem}
-  .tabs{gap:.3rem;flex-wrap:wrap}
-  .sticky-bar{top:0;padding:.5rem 0}
-  .table-wrap{border-radius:10px;margin-bottom:.85rem}
-  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
-  table.data{min-width:520px;width:100%}
-  table.data th,table.data td{padding:.55rem .65rem;font-size:.82rem}
-  table.data th{font-size:.6rem}
-  .headshot,.player-cell img.headshot{width:32px;height:32px;min-width:32px;min-height:32px}
-  .player-cell{gap:.35rem}
-  .player-cell .pname a,.player-cell .pname span.name-plain{font-size:.82rem}
-  .chev{width:20px;height:20px}
-  .chev svg{width:12px;height:12px}
-  .stats{grid-template-columns:1fr 1fr;gap:.5rem}
-  .league{grid-template-columns:1fr 1fr;gap:.5rem}
-  .panel-pad{padding:1rem}
-  .tpe-table th,.tpe-table td{padding:.55rem .85rem;font-size:.82rem}
-  .tpe-table th{font-size:.6rem}
-  .hero{padding:1.75rem .9rem 1.4rem}
-  .hero-bottom{font-size:1.6rem}
-  .hero-sub{font-size:.85rem}
-  .meter-labels{grid-template-columns:1fr 1fr;gap:.4rem}
-  .subpanel-title{font-size:.95rem;margin:.5rem 0 .65rem}
-  .faq details{font-size:.9rem}
-  .empty-slots{font-size:.8rem;padding:.6rem .85rem}
-}
-@media (max-width: 480px) {
-  .page{padding:0 .6rem 2rem}
-  .stats,.league{grid-template-columns:1fr}
-  .tools{flex-direction:column}
-  .tools .btn{width:100%}
-  table.data{min-width:480px}
-  table.data th,table.data td{padding:.5rem .55rem;font-size:.78rem}
-  .headshot,.player-cell img.headshot{width:30px;height:30px;min-width:30px;min-height:30px}
-  .player-cell .pname a,.player-cell .pname span.name-plain{font-size:.78rem}
-  .tpe-table th,.tpe-table td{padding:.5rem .7rem;font-size:.78rem}
-  .meter-labels{grid-template-columns:1fr}
-}
-
-.faq summary{font-weight:600;cursor:pointer;font-size:.92rem;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.75rem;color:#0b1220}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";width:0.45rem;height:0.45rem;border-right:2px solid #64748b;border-bottom:2px solid #64748b;transform:rotate(45deg);flex-shrink:0;transition:transform .2s ease;margin-top:-0.15rem}
-.faq details[open] summary::after{transform:rotate(-135deg);margin-top:0.15rem}
-.faq details p{margin:.65rem 0 0;color:#475569;font-size:.9rem;line-height:1.55}
-
-
-@media (max-width: 720px) {
-  .player-cell{gap:.4rem;align-items:center}
-  .player-cell .pname{flex-wrap:nowrap;overflow:hidden}
-  .player-cell .pname a,.player-cell .pname span.name-plain{
-    font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw
-  }
-  .chev{width:22px;height:22px;min-width:22px;min-height:22px;transform-origin:center center}
-  .chev svg{width:11px;height:11px}
-  .chev.open{transform:rotate(90deg)}
-  table.data td,table.data th{vertical-align:middle}
-  table.data td.pos,table.data td.pct,table.data td.status{font-size:.8rem;white-space:nowrap}
-  table.data td.num.sal{font-size:.84rem;white-space:nowrap}
-  .section-head{margin-bottom:.85rem}
-  .controls{margin-bottom:.85rem}
-  .faq details{padding:.8rem .9rem}
-  .glossary{margin-top:2rem;padding-top:1.25rem}
-}
-
-
+.ad{margin:1.5rem 0;text-align:center;max-width:100%;overflow:hidden}
+.ad ins.adsbygoogle{display:block;max-width:100%;margin:0 auto}
+.ad:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none}
+.ad-label{display:block;font-size:.65rem;color:#0b1220;margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.06em}
 .whatif{display:flex;flex-wrap:wrap;gap:.65rem 1.1rem;align-items:center;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
-.whatif-label{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#64748b;margin-right:.25rem}
+.whatif-label{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#0b1220;margin-right:.25rem}
 .whatif-toggle{display:inline-flex;align-items:center;gap:.45rem;font-size:.84rem;font-weight:600;color:#0b1220;cursor:pointer;user-select:none}
 .whatif-toggle input{width:1rem;height:1rem;accent-color:var(--blue);cursor:pointer}
-.whatif-note{width:100%;margin:0;font-size:.78rem;color:#64748b}
-.stat button.info-btn,.meter-label button.info-btn{border:none;background:transparent;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
+.whatif-note{width:100%;margin:0;font-size:.78rem;color:#0b1220}
+.stat button.info-btn,.league button.info-btn,.meter-label button.info-btn{text-transform:inherit;letter-spacing:inherit;border:none;background:transparent;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
 .meter-label button.info-btn{display:block;width:100%;text-align:center;color:inherit;text-decoration:none}
 .meter-label button.info-btn b{display:block;color:var(--ink);font-weight:600;font-size:.72rem}
 .meter-label.over button.info-btn b{color:var(--red)}
 .share-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem}
 .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-backdrop[hidden]{display:none}
 .modal-backdrop.open{opacity:1;pointer-events:auto}
 .modal{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:1.25rem 1.35rem;box-shadow:0 20px 50px rgba(15,23,42,.2);max-height:min(80vh,560px);overflow:auto}
 .modal h3{margin:0 0 .65rem;font-size:1.1rem;font-weight:700;letter-spacing:-.02em;color:#0b1220}
-.modal p{margin:0 0 .75rem;font-size:.9rem;color:#475569;line-height:1.55}
-.modal ul{margin:0 0 .85rem;padding-left:1.15rem;color:#475569;font-size:.88rem;line-height:1.5}
+.modal p{margin:0 0 .75rem;font-size:.9rem;color:#0b1220;line-height:1.55}
+.modal ul{margin:0 0 .85rem;padding-left:1.15rem;color:#0b1220;font-size:.88rem;line-height:1.5}
 .modal li{margin-bottom:.35rem}
 .modal-close{border:1px solid #dbe3ee;background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;padding:.45rem .85rem;border-radius:8px;cursor:pointer}
 .modal-close:hover{background:#f8fafc}
 
+/* Page styles win over any global rules from navbar-styles.css / footer-styles.css */
+html body main.page,html body main.page *{font-family:Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+html body main.page h2,html body main.page h3{color:#0b1220!important;font-weight:700!important;text-transform:none!important;letter-spacing:-.02em!important;line-height:1.25!important;font-style:normal!important;text-shadow:none!important;background:none!important;border:0!important;padding:0!important}
+html body main.page .panel-title{font-size:1.12rem!important}
+html body main.page .section-head h2{font-size:1.2rem!important}
+html body main.page .faq h2{font-size:1.2rem!important}
+html body main.page .glossary h2{font-size:1.2rem!important}
+html body main.page .modal h3{font-size:1.1rem!important;text-align:left}
+html body main.page .subpanel-title{font-size:.85rem!important}
+html body main.page :is(p,dt,dd,summary,li,td,th){color:#0b1220}
+html body main.page :is(p,dt,dd,summary,li){text-transform:none;letter-spacing:normal}
+html body main.page .faq details>summary{display:block!important}
+.controls input::placeholder{color:#0b1220;opacity:.65}
+@media(max-width:900px){
+  .compare-grid{flex-direction:column;gap:1.25rem}
+}
+@media(max-width:800px){
+  .stats,.league{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .page{padding:0 .75rem 2.25rem}
+  .hero{padding:1.6rem .9rem 1.3rem}
+  .hero-top,.hero-bottom{font-size:clamp(1.9rem,9.5vw,2.4rem)}
+  .hero-sub{font-size:.84rem;margin-top:.7rem}
+  .updated{font-size:.72rem}
+
+  .panel{margin-bottom:.9rem}
+  .panel-pad{padding:1rem .85rem}
+  .panel-title{text-align:center;font-size:1rem;margin-bottom:.75rem}
+
+  /* cap overview: centered 2x2, no restated league numbers */
+  .stats{grid-template-columns:1fr 1fr;gap:.5rem}
+  .stat{padding:.7rem .4rem;text-align:center}
+  .stat span{font-size:.62rem;margin-bottom:.2rem}
+  .stat strong{font-size:.98rem}
+  .league{display:none}
+  .meter-wrap{margin-top:.9rem;padding-top:.9rem}
+  .meter-head{flex-direction:column;align-items:center;text-align:center;gap:.15rem}
+  .meter-labels{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.85rem}
+  .meter-label{min-width:0;background:var(--soft);border-radius:8px;padding:.45rem .25rem}
+  #taxEstimate{text-align:center;font-size:.78rem;line-height:1.5}
+
+  /* trade exceptions: fits, nothing cut off */
+  .tpe-head{text-align:center;padding-bottom:.4rem}
+  .tpe-head .panel-title{margin-bottom:0}
+  .tpe-sub{font-size:.76rem}
+  .tpe-table-wrap{overflow:hidden}
+  .tpe-table{table-layout:fixed}
+  .tpe-table th,.tpe-table td{padding:.6rem .4rem;font-size:.76rem;line-height:1.3}
+  .tpe-table th{font-size:.56rem;letter-spacing:.03em}
+  .tpe-table th:first-child,.tpe-table td:first-child{width:36%;padding-left:.85rem}
+  .tpe-table th:nth-child(2),.tpe-table td:nth-child(2){width:32%}
+  .tpe-table th:last-child,.tpe-table td:last-child{width:32%;padding-right:.85rem}
+  .tpe-table td.exp{white-space:nowrap}
+
+  /* payroll header, tabs, controls */
+  .section-head{flex-direction:column;align-items:center;text-align:center;gap:.7rem;margin-bottom:.7rem}
+  .section-head h2{font-size:1.15rem}
+  .tools{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .tools .btn{width:100%;padding:.55rem .3rem;font-size:.78rem;text-align:center}
+  .sticky-bar{padding:.5rem 0}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem}
+  .tab{padding:.5rem 0;font-size:.78rem;text-align:center}
+  .controls{flex-direction:column;align-items:stretch;gap:.5rem;margin-bottom:.75rem}
+  .controls input{max-width:none;min-width:0;width:100%;flex:none}
+  .chips{flex-wrap:nowrap;gap:.25rem;width:100%}
+  .chip{flex:1 1 auto;min-width:0;padding:.45rem .15rem;font-size:.64rem;text-align:center;white-space:nowrap}
+  .chip .full{display:none}
+  .chip .abbr{display:inline}
+  .table-note{font-size:.76rem}
+
+  /* payroll table: every column visible, no side swiping */
+  .table-wrap{border-radius:10px;margin-bottom:.85rem}
+  .table-scroll{overflow-x:visible}
+  table.data{min-width:0;width:100%;table-layout:fixed}
+  .pos-col{display:none}
+  table.data th,table.data td{padding:.55rem .3rem;font-size:.74rem}
+  table.data th:first-child,table.data td:first-child{padding-left:.55rem}
+  table.data th:last-child,table.data td:last-child{padding-right:.55rem}
+  table.data th{font-size:.54rem;letter-spacing:.02em;white-space:normal;line-height:1.25}
+  table.data th .sort{margin-left:.1rem;font-size:.55rem}
+  table.data th:nth-child(3){width:28%}
+  table.data th:nth-child(4){width:15%}
+  table.data th:nth-child(5){width:23%}
+  table.data td.num.sal{font-size:.7rem;letter-spacing:-.02em}
+  table.data td.pct{font-size:.7rem}
+  table.data td.status{font-size:.66rem;line-height:1.25;overflow-wrap:break-word}
+  .player-cell{gap:.3rem;align-items:flex-start}
+  .player-cell .headshot,span.headshot{display:none!important}
+  .player-cell .pname a,.player-cell .pname span.name-plain{font-size:.76rem;line-height:1.25;overflow-wrap:anywhere}
+  .mpos{display:block;font-size:.62rem;font-weight:600;color:#0b1220;margin-top:.1rem}
+  table.data button.chev{width:20px;height:20px;min-width:20px;min-height:20px;margin-top:1px}
+  table.data tr.detail-row td{padding:.6rem .75rem .9rem;font-size:.78rem}
+  table.data tr.section td{font-size:.64rem;padding-left:.55rem}
+  table.data tr.total td{font-size:.78rem}
+  .subpanel-title{text-align:center;font-size:.95rem;margin:.6rem 0 .65rem}
+  .empty-slots{font-size:.78rem;padding:.6rem .8rem;text-align:center}
+  .compare-grid{gap:1rem}
+
+  /* glossary + FAQ */
+  .glossary{margin-top:1.5rem}
+  .glossary h2{text-align:center}
+  .glossary div{padding:.8rem .9rem}
+  .faq{margin-top:1.8rem;padding-top:1.2rem}
+  .faq h2{text-align:center;font-size:1.1rem}
+  .faq-lead{text-align:center;font-size:.84rem}
+  .faq details{padding:.75rem .85rem}
+  .faq summary{font-size:.86rem;line-height:1.35}
+  .faq p{font-size:.84rem}
+  .faq-more-wrap .btn{width:100%}
+  .ad{margin:1.1rem 0}
+
+  /* what-if toggles, share buttons, apron buttons */
+  .whatif{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.55rem;margin-top:.9rem;padding-top:.9rem}
+  .whatif-label{width:100%;margin:0;text-align:center}
+  .whatif-toggle{justify-content:center;font-size:.82rem}
+  .whatif-note{text-align:center;font-size:.74rem;line-height:1.45}
+  .share-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.75rem}
+  .share-row .btn{width:100%;padding:.55rem .3rem;font-size:.76rem;text-align:center}
+  .stat button.info-btn,.league button.info-btn{font-size:inherit}
+  .meter-label button.info-btn b{font-size:.74rem}
+  .modal{padding:1.1rem 1.1rem 1.2rem}
+  html body main.page .panel-title{font-size:1rem!important}
+  html body main.page .section-head h2{font-size:1.15rem!important}
+  html body main.page .faq h2{font-size:1.1rem!important}
+  html body main.page .glossary h2{font-size:1.1rem!important}
+  html body main.page .subpanel-title{font-size:.95rem!important}
+}
 </style>
 </head>
 <body>
@@ -298,7 +361,7 @@ table.data th{font-size:.62rem;letter-spacing:.07em}
       <div><span><button type="button" class="info-btn" data-apron="second">Second Apron</button></span><strong>$221,686,000</strong></div>
     </div>
     <div class="meter-wrap">
-      <div class="meter-head"><span>Payroll vs tax and aprons</span><strong id="meterLabel">—</strong></div>
+      <div class="meter-head"><span>Payroll vs Tax and Aprons</span><strong id="meterLabel">—</strong></div>
       <div class="meter">
         <div class="meter-fill" id="meterFill"></div>
         <div class="meter-ticks" id="meterTicks"></div>
@@ -313,8 +376,8 @@ table.data th{font-size:.62rem;letter-spacing:.07em}
       <p class="whatif-note" id="whatIfNote">Toggles recalculate payroll, tax room, and apron space for planning. They do not change the table roster.</p>
     </div>
     <div class="share-row">
-      <button type="button" class="btn" id="shareCardBtn">Download share card</button>
-      <button type="button" class="btn" id="copyShareBtn">Copy page link</button>
+      <button type="button" class="btn" id="shareCardBtn">Download Share Card</button>
+      <button type="button" class="btn" id="copyShareBtn">Copy Page Link</button>
     </div>
   </section>
 
@@ -374,7 +437,7 @@ table.data th{font-size:.62rem;letter-spacing:.07em}
       </div>
       <div class="tools">
         <button type="button" class="btn" id="advancedBtn">Advanced</button>
-        <button type="button" class="btn" id="compareBtn">Compare seasons</button>
+        <button type="button" class="btn" id="compareBtn">Compare Seasons</button>
       </div>
     </div>
     <div class="sticky-bar" id="stickyBar">
@@ -387,11 +450,13 @@ table.data th{font-size:.62rem;letter-spacing:.07em}
     </div>
     <div class="controls">
       <input id="q" type="search" placeholder="Search players" autocomplete="off" />
-      <button class="chip active" type="button" data-filter="all">All</button>
-      <button class="chip" type="button" data-filter="guaranteed">Guaranteed</button>
-      <button class="chip" type="button" data-filter="player-option">Player option</button>
-      <button class="chip" type="button" data-filter="team-option">Team option</button>
-      <button class="chip" type="button" data-filter="non-guaranteed">Non-guaranteed</button>
+      <div class="chips">
+        <button class="chip active" type="button" data-filter="all">All</button>
+        <button class="chip" type="button" data-filter="guaranteed">Guaranteed</button>
+        <button class="chip" type="button" data-filter="player-option"><span class="full">Player Option</span><span class="abbr">PO</span></button>
+        <button class="chip" type="button" data-filter="team-option"><span class="full">Team Option</span><span class="abbr">TO</span></button>
+        <button class="chip" type="button" data-filter="non-guaranteed"><span class="full">Non-Guaranteed</span><span class="abbr">Non-Gty</span></button>
+      </div>
     </div>
 <div id="seasonHost"></div>
     <div id="advancedHost" hidden></div>
@@ -401,14 +466,14 @@ table.data th{font-size:.62rem;letter-spacing:.07em}
   <section class="glossary" id="glossary">
     <h2>Salary Cap Glossary</h2>
     <dl>
-      <div id="glossary-cap"><dt>Salary cap</dt><dd>League-wide limit on team payroll for a season. Soft cap with exceptions and acquisition rules. Teams can exceed it in specific situations.</dd></div>
-      <div id="glossary-tax"><dt>Luxury tax</dt><dd>Higher threshold. Teams finishing over this line pay a tax based on how far over they are.</dd></div>
+      <div id="glossary-cap"><dt>Salary Cap</dt><dd>League-wide limit on team payroll for a season. Soft cap with exceptions and acquisition rules. Teams can exceed it in specific situations.</dd></div>
+      <div id="glossary-tax"><dt>Luxury Tax</dt><dd>Higher threshold. Teams finishing over this line pay a tax based on how far over they are.</dd></div>
       <div id="glossary-apron"><dt>Apron</dt><dd>Harder spending lines above the tax. First and second apron status changes trade and signing flexibility.</dd></div>
-      <div id="glossary-tpe"><dt>Trade exception (TPE)</dt><dd>Lets a team absorb incoming salary from a prior trade up to the remaining amount until expiration.</dd></div>
-      <div id="glossary-bird"><dt>Bird rights</dt><dd>Tenure rules that can help a team re-sign its own free agent above the cap in ways other clubs cannot.</dd></div>
-      <div id="glossary-ng"><dt>Non-guaranteed</dt><dd>Salary that may be waived or only partly protected depending on the contract schedule.</dd></div>
-      <div id="glossary-twoway"><dt>Two-way contract</dt><dd>Splits eligibility between the NBA club and G League affiliate. Cap hit is treated as $0 for standard payroll tracking on this page.</dd></div>
-      <div id="glossary-dead"><dt>Dead Money / stretch</dt><dd>Salary still counting after a waiver or release, sometimes spread over future seasons.</dd></div>
+      <div id="glossary-tpe"><dt>Trade Exception (TPE)</dt><dd>Lets a team absorb incoming salary from a prior trade up to the remaining amount until expiration.</dd></div>
+      <div id="glossary-bird"><dt>Bird Rights</dt><dd>Tenure rules that can help a team re-sign its own free agent above the cap in ways other clubs cannot.</dd></div>
+      <div id="glossary-ng"><dt>Non-Guaranteed</dt><dd>Salary that may be waived or only partly protected depending on the contract schedule.</dd></div>
+      <div id="glossary-twoway"><dt>Two-Way Contract</dt><dd>Splits eligibility between the NBA club and G League affiliate. Cap hit is treated as $0 for standard payroll tracking on this page.</dd></div>
+      <div id="glossary-dead"><dt>Dead Money / Stretch</dt><dd>Salary still counting after a waiver or release, sometimes spread over future seasons.</dd></div>
     </dl>
   </section>
 
@@ -482,7 +547,7 @@ table.data th{font-size:.62rem;letter-spacing:.07em}
     </div>
 
     <div class="faq-more-wrap">
-      <button type="button" class="btn" id="faqMoreBtn">Show more questions</button>
+      <button type="button" class="btn" id="faqMoreBtn">Show More Questions</button>
     </div>
   </section>
 
@@ -610,6 +675,9 @@ const CONTRACT_NOTES = {
 };
 
 const fmt = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US');
+const mq = window.matchMedia('(max-width:640px)');
+const LBL = () => (mq.matches ? 1 : 2);
+const ALL = () => (mq.matches ? 4 : 5);
 const fmtM = (n) => '$' + (n / 1e6).toFixed(1) + 'M';
 
 let currentSeason = '2026-27';
@@ -771,8 +839,8 @@ function renderMeter(payroll) {
   const marks = [
     { name: 'Cap', val: 165000000 },
     { name: 'Tax', val: TAX },
-    { name: '1st apron', val: APRON1 },
-    { name: '2nd apron', val: APRON2 }
+    { name: '1st Apron', val: APRON1 },
+    { name: '2nd Apron', val: APRON2 }
   ];
 
   const ticks = document.getElementById('meterTicks');
@@ -787,12 +855,12 @@ function renderMeter(payroll) {
   if (labels) {
     labels.innerHTML = marks.map(m => {
       const over = payroll > m.val;
-      const isApron = m.name.indexOf('apron') !== -1;
+      const isApron = m.name.toLowerCase().indexOf('apron') !== -1;
       const which = m.name.indexOf('1st') !== -1 ? 'first' : (m.name.indexOf('2nd') !== -1 ? 'second' : '');
       const title = isApron
         ? '<button type="button" class="info-btn" data-apron="' + which + '"><b>' + m.name + '</b></button>'
         : '<b>' + m.name + '</b>';
-      return '<div class="meter-label' + (over ? ' over' : '') + '">' + title + fmtM(m.val) + (over ? ' · over' : '') + '</div>';
+      return '<div class="meter-label' + (over ? ' over' : '') + '">' + title + '<span class="amt">' + fmt(Math.abs(m.val - payroll)) + '</span><span class="st">' + (over ? 'over' : 'to reach') + '</span></div>';
     }).join('');
   }
 
@@ -826,7 +894,7 @@ function playerCell(r) {
   const hasNote = !!CONTRACT_NOTES[r.name];
   const isOpen = openNotes.has(r.name);
   const hs = headshotUrl(r.name);
-  const img = hs
+  const img = mq.matches ? '' : hs
     ? '<img class="headshot" src="' + hs + '" alt="" width="36" height="36" loading="lazy" onerror="this.style.opacity=\'0\'">'
     : '<span class="headshot" style="display:inline-block;width:36px;height:36px;border-radius:50%;background:#e2e8f0"></span>';
   const nameHtml = r.slug
@@ -835,7 +903,7 @@ function playerCell(r) {
   const chev = hasNote
     ? '<button type="button" class="chev' + (isOpen ? ' open' : '') + '" data-note="' + r.name.replace(/"/g, '&quot;') + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-label="Contract details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>'
     : '<span style="width:22px;flex-shrink:0"></span>';
-  return '<div class="player-cell">' + chev + img + '<div class="pname">' + nameHtml + '</div></div>';
+  return '<div class="player-cell">' + chev + img + '<div class="pname-col"><div class="pname">' + nameHtml + '</div><span class="mpos">' + (r.pos || '') + '</span></div></div>';
 }
 
 function sortedRows(rows, cap) {
@@ -859,7 +927,7 @@ function headHTML() {
     const arrow = sortKey === key ? (sortDir === 'asc' ? '▲' : '▼') : '↕';
     return '<th class="' + (cls || '') + sorted + '" data-sort="' + key + '">' + label + '<span class="sort">' + arrow + '</span></th>';
   }
-  return '<thead><tr>' + col('name', 'Player', '') + '<th>Pos</th>' + col('salary', 'Salary', 'num') + col('pct', '% Cap', 'num') + col('status', 'Status', '') + '</tr></thead>';
+  return '<thead><tr>' + col('name', 'Player', '') + '<th class="pos-col">Pos</th>' + col('salary', 'Salary', 'num') + col('pct', '% Cap', 'num') + col('status', 'Status', '') + '</tr></thead>';
 }
 
 function bodyRows(rows, cap) {
@@ -868,11 +936,11 @@ function bodyRows(rows, cap) {
     const note = CONTRACT_NOTES[r.name];
     const isOpen = openNotes.has(r.name);
     let html = '<tr data-status="' + r.status + '" data-name="' + (r.name || '').toLowerCase() + '">' +
-      '<td>' + playerCell(r) + '</td><td class="pos">' + (r.pos || '-') + '</td>' +
+      '<td>' + playerCell(r) + '</td><td class="pos pos-col">' + (r.pos || '-') + '</td>' +
       '<td class="num sal">' + fmt(r.salary) + '</td><td class="num pct">' + (pct ? pct.toFixed(1) + '%' : '-') + '</td>' +
       '<td class="status">' + (STATUS_LABEL[r.status] || r.status) + '</td></tr>';
     if (note) {
-      html += '<tr class="detail-row" data-detail-for="' + r.name.replace(/"/g, '&quot;') + '" data-name="' + (r.name || '').toLowerCase() + '" data-status="' + r.status + '"' + (isOpen ? '' : ' hidden') + '><td colspan="5"><p class="contract-line">' + note + '</p></td></tr>';
+      html += '<tr class="detail-row" data-detail-for="' + r.name.replace(/"/g, '&quot;') + '" data-name="' + (r.name || '').toLowerCase() + '" data-status="' + r.status + '"' + (isOpen ? '' : ' hidden') + '><td colspan="' + ALL() + '"><p class="contract-line">' + note + '</p></td></tr>';
     }
     return html;
   }).join('');
@@ -899,12 +967,12 @@ function buildSeason(key, showAdvanced) {
 
   let extra = '';
   if (s.deadMoney && s.deadMoney.length) {
-    extra += '<tr class="section"><td colspan="5">Dead Money / stretch (' + fmt(deadTotal) + ')</td></tr>';
-    extra += s.deadMoney.map(r => '<tr data-status="dead" data-name="' + (r.name || '').toLowerCase() + '"><td>' + r.name + '</td><td>' + (r.pos || '-') + '</td><td class="num sal">' + fmt(r.salary) + '</td><td class="num muted">-</td><td class="muted">Dead Money</td></tr>').join('');
+    extra += '<tr class="section"><td colspan="' + ALL() + '">Dead Money / Stretch (' + fmt(deadTotal) + ')</td></tr>';
+    extra += s.deadMoney.map(r => '<tr data-status="dead" data-name="' + (r.name || '').toLowerCase() + '"><td>' + r.name + '</td><td class="pos-col">' + (r.pos || '-') + '</td><td class="num sal">' + fmt(r.salary) + '</td><td class="num muted">-</td><td class="muted">Dead Money</td></tr>').join('');
   }
   if (s.adjustments && s.adjustments.length) {
-    extra += '<tr class="section"><td colspan="5">Tax adjustments (' + fmt(adjTotal) + ')</td></tr>';
-    extra += s.adjustments.map(r => '<tr data-status="adj" data-name="' + (r.name || '').toLowerCase() + '"><td>' + r.name + '</td><td>' + (r.pos || '-') + '</td><td class="num sal">' + fmt(r.salary) + '</td><td class="num muted">-</td><td class="muted">' + (r.badge || 'Adj') + '</td></tr>').join('');
+    extra += '<tr class="section"><td colspan="' + ALL() + '">Tax Adjustments (' + fmt(adjTotal) + ')</td></tr>';
+    extra += s.adjustments.map(r => '<tr data-status="adj" data-name="' + (r.name || '').toLowerCase() + '"><td>' + r.name + '</td><td class="pos-col">' + (r.pos || '-') + '</td><td class="num sal">' + fmt(r.salary) + '</td><td class="num muted">-</td><td class="muted">' + (r.badge || 'Adj') + '</td></tr>').join('');
   }
 
   const grand = total + deadTotal + adjTotal;
@@ -920,14 +988,14 @@ function buildSeason(key, showAdvanced) {
       const note = CONTRACT_NOTES[p.name];
       const isOpen = openNotes.has(p.name);
       let html = '<tr data-status="twoway" data-name="' + (p.name || '').toLowerCase() + '">' +
-        '<td>' + playerCell(row) + '</td><td class="pos">' + (p.pos || '-') + '</td>' +
+        '<td>' + playerCell(row) + '</td><td class="pos pos-col">' + (p.pos || '-') + '</td>' +
         '<td class="num sal">$0</td><td class="num pct">-</td><td class="status">Two-way</td></tr>';
       if (note) {
-        html += '<tr class="detail-row" data-detail-for="' + p.name.replace(/"/g, '&quot;') + '" data-name="' + (p.name || '').toLowerCase() + '" data-status="twoway"' + (isOpen ? '' : ' hidden') + '><td colspan="5"><p class="contract-line">' + note + '</p></td></tr>';
+        html += '<tr class="detail-row" data-detail-for="' + p.name.replace(/"/g, '&quot;') + '" data-name="' + (p.name || '').toLowerCase() + '" data-status="twoway"' + (isOpen ? '' : ' hidden') + '><td colspan="' + ALL() + '"><p class="contract-line">' + note + '</p></td></tr>';
       }
       return html;
     }).join('');
-    twowayHTML = '<h3 class="subpanel-title" id="twoway">Two-Way Contracts</h3><div class="table-wrap"><div class="table-scroll"><table class="data"><thead><tr><th>Player</th><th>Pos</th><th class="num">Salary</th><th class="num">% Cap</th><th>Status</th></tr></thead><tbody>' + trows + '</tbody></table></div></div>';
+    twowayHTML = '<h3 class="subpanel-title" id="twoway">Two-Way Contracts</h3><div class="table-wrap"><div class="table-scroll"><table class="data"><thead><tr><th>Player</th><th class="pos-col">Pos</th><th class="num">Salary</th><th class="num">% Cap</th><th>Status</th></tr></thead><tbody>' + trows + '</tbody></table></div></div>';
   }
 
   let advRows = '';
@@ -936,21 +1004,21 @@ function buildSeason(key, showAdvanced) {
     const taxBill = estimateTax(Math.max(0, grand - TAX));
     const holdsTotal = renounceHolds ? 0 : (typeof CAP_HOLDS !== 'undefined' ? CAP_HOLDS : []).reduce((a,b)=>a+(b.salary||0),0);
     const withHolds = grand + holdsTotal;
-    advRows += '<tr class="section"><td colspan="5">Cap summary</td></tr>';
-    advRows += '<tr data-status="summary"><td colspan="2">Dead Money</td><td class="num">' + fmt(deadTotal) + '</td><td></td><td></td></tr>';
-    advRows += '<tr data-status="summary"><td colspan="2">Total Salaries</td><td class="num sal">' + fmt(grand) + '</td><td></td><td></td></tr>';
-    advRows += '<tr data-status="summary"><td colspan="2">Luxury Tax Line</td><td class="num muted">' + fmt(TAX) + '</td><td></td><td></td></tr>';
-    advRows += '<tr data-status="summary"><td colspan="2">Luxury Tax Room</td><td class="num' + (taxRoom < 0 ? ' neg' : '') + '">' + fmt(taxRoom) + '</td><td></td><td></td></tr>';
-    advRows += '<tr data-status="summary"><td colspan="2">Est. Luxury Tax Payment</td><td class="num">' + fmt(taxBill) + '</td><td></td><td></td></tr>';
-    advRows += '<tr data-status="summary"><td colspan="2">First Apron Space</td><td class="num' + ((APRON1-grand) < 0 ? ' neg' : '') + '">' + fmt(APRON1 - grand) + '</td><td></td><td></td></tr>';
-    advRows += '<tr data-status="summary"><td colspan="2">Second Apron Space</td><td class="num' + ((APRON2-grand) < 0 ? ' neg' : '') + '">' + fmt(APRON2 - grand) + '</td><td></td><td></td></tr>';
+    advRows += '<tr class="section"><td colspan="' + ALL() + '">Cap Summary</td></tr>';
+    advRows += '<tr data-status="summary"><td colspan="' + LBL() + '">Dead Money</td><td class="num">' + fmt(deadTotal) + '</td><td></td><td></td></tr>';
+    advRows += '<tr data-status="summary"><td colspan="' + LBL() + '">Total Salaries</td><td class="num sal">' + fmt(grand) + '</td><td></td><td></td></tr>';
+    advRows += '<tr data-status="summary"><td colspan="' + LBL() + '">Luxury Tax Line</td><td class="num muted">' + fmt(TAX) + '</td><td></td><td></td></tr>';
+    advRows += '<tr data-status="summary"><td colspan="' + LBL() + '">Luxury Tax Room</td><td class="num' + (taxRoom < 0 ? ' neg' : '') + '">' + fmt(taxRoom) + '</td><td></td><td></td></tr>';
+    advRows += '<tr data-status="summary"><td colspan="' + LBL() + '">Est. Luxury Tax Payment</td><td class="num">' + fmt(taxBill) + '</td><td></td><td></td></tr>';
+    advRows += '<tr data-status="summary"><td colspan="' + LBL() + '">First Apron Space</td><td class="num' + ((APRON1-grand) < 0 ? ' neg' : '') + '">' + fmt(APRON1 - grand) + '</td><td></td><td></td></tr>';
+    advRows += '<tr data-status="summary"><td colspan="' + LBL() + '">Second Apron Space</td><td class="num' + ((APRON2-grand) < 0 ? ' neg' : '') + '">' + fmt(APRON2 - grand) + '</td><td></td><td></td></tr>';
     if (typeof CAP_HOLDS !== 'undefined' && CAP_HOLDS.length) {
-      advRows += '<tr class="section"><td colspan="5">Cap holds</td></tr>';
+      advRows += '<tr class="section"><td colspan="' + ALL() + '">Cap Holds</td></tr>';
       CAP_HOLDS.forEach(h => {
-        advRows += '<tr data-status="hold" data-name="' + (h.name||'').toLowerCase() + '"><td colspan="2">' + h.name + '</td><td class="num">' + fmt(h.salary) + '</td><td></td><td class="muted">Cap hold</td></tr>';
+        advRows += '<tr data-status="hold" data-name="' + (h.name||'').toLowerCase() + '"><td colspan="' + LBL() + '">' + h.name + '</td><td class="num">' + fmt(h.salary) + '</td><td></td><td class="muted">Cap hold</td></tr>';
       });
-      advRows += '<tr data-status="summary"><td colspan="2">Cap Holds Total</td><td class="num">' + fmt(holdsTotal) + '</td><td></td><td></td></tr>';
-      advRows += '<tr class="total"><td colspan="2">Salaries + Cap Holds</td><td class="num">' + fmt(withHolds) + '</td><td></td><td></td></tr>';
+      advRows += '<tr data-status="summary"><td colspan="' + LBL() + '">Cap Holds Total</td><td class="num">' + fmt(holdsTotal) + '</td><td></td><td></td></tr>';
+      advRows += '<tr class="total"><td colspan="' + LBL() + '">Salaries + Cap Holds</td><td class="num">' + fmt(withHolds) + '</td><td></td><td></td></tr>';
     }
   }
 
@@ -959,17 +1027,17 @@ function buildSeason(key, showAdvanced) {
   const apron1Room = APRON1 - grand;
   const apron2Room = APRON2 - grand;
   let baseSummary =
-    '<tr class="section"><td colspan="5">Cap distance</td></tr>' +
-    '<tr data-status="summary"><td colspan="2">Luxury Tax Line</td><td class="num">' + fmt(TAX) + '</td><td></td><td></td></tr>' +
-    '<tr data-status="summary"><td colspan="2">Luxury Tax Room</td><td class="num' + (taxRoom < 0 ? ' neg' : '') + '">' + fmt(taxRoom) + '</td><td></td><td></td></tr>' +
-    '<tr data-status="summary"><td colspan="2">First Apron Space</td><td class="num' + (apron1Room < 0 ? ' neg' : '') + '">' + fmt(apron1Room) + '</td><td></td><td></td></tr>' +
-    '<tr data-status="summary"><td colspan="2">Second Apron Space</td><td class="num' + (apron2Room < 0 ? ' neg' : '') + '">' + fmt(apron2Room) + '</td><td></td><td></td></tr>' +
+    '<tr class="section"><td colspan="' + ALL() + '">Cap Distance</td></tr>' +
+    '<tr data-status="summary"><td colspan="' + LBL() + '">Luxury Tax Line</td><td class="num">' + fmt(TAX) + '</td><td></td><td></td></tr>' +
+    '<tr data-status="summary"><td colspan="' + LBL() + '">Luxury Tax Room</td><td class="num' + (taxRoom < 0 ? ' neg' : '') + '">' + fmt(taxRoom) + '</td><td></td><td></td></tr>' +
+    '<tr data-status="summary"><td colspan="' + LBL() + '">First Apron Space</td><td class="num' + (apron1Room < 0 ? ' neg' : '') + '">' + fmt(apron1Room) + '</td><td></td><td></td></tr>' +
+    '<tr data-status="summary"><td colspan="' + LBL() + '">Second Apron Space</td><td class="num' + (apron2Room < 0 ? ' neg' : '') + '">' + fmt(apron2Room) + '</td><td></td><td></td></tr>' +
     '';
 
   return '<div class="table-wrap"><div class="table-scroll"><table class="data" id="payTable">' +
     headHTML() +
     '<tbody>' + bodyRows(s.rows, cap) + extra +
-    '<tr class="total"><td colspan="2">Total Payroll</td><td class="num">' + fmt(grand) + '</td><td></td><td></td></tr>' +
+    '<tr class="total"><td colspan="' + LBL() + '">Total Payroll</td><td class="num">' + fmt(grand) + '</td><td></td><td></td></tr>' +
     (showAdvanced ? advRows : baseSummary) +
     '</tbody></table></div></div>' + slotsHTML + twowayHTML;
 }
@@ -1133,7 +1201,7 @@ if (faqMoreBtn) {
       if (faqBatch >= faqBatches.length - 1) {
         faqMoreBtn.hidden = true;
       } else {
-        faqMoreBtn.textContent = 'Show more questions';
+        faqMoreBtn.textContent = 'Show More Questions';
       }
     } else {
       faqMoreBtn.hidden = true;
@@ -1147,6 +1215,7 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 
+if (mq.addEventListener) mq.addEventListener('change', render); else if (mq.addListener) mq.addListener(render);
 document.getElementById('waiveNG')?.addEventListener('change', (e) => {
   waiveNonGuaranteed = !!e.target.checked;
   render();

@@ -116,19 +116,14 @@
         .tm-board {
             position: relative;
             background: #ffffff;
-            border: 1px solid #e6eaf2;
-            border-radius: 14px;
-            padding: 1.25rem 1.25rem 1.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.15rem 1.25rem 1.35rem;
             margin-bottom: 1.5rem;
-            box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 28px -18px rgba(15,23,42,.18);
+            box-shadow: none;
             overflow: hidden;
         }
-        .tm-board::before {
-            content: '';
-            position: absolute; top: 0; left: 0; right: 0;
-            height: 3px;
-            background: var(--sixers-blue);
-        }
+        .tm-board::before { display: none !important; content: none !important; }
 
         /* ─── CBA INFO BAR (flat inside board) ─── */
         .cba-bar {
@@ -1925,20 +1920,17 @@
             border-bottom: 1px dashed #e6eaf2;
         }
         .cba-bar-title {
-            background: #006BB6;
-            -webkit-background-clip: text; background-clip: text;
-            color: transparent;
-            font-size: .9rem; letter-spacing: .22em;
+            background: none;
+            color: #0b1220;
+            font-size: .9rem; letter-spacing: 0;
             margin-right: 1.5rem;
         }
         .cba-stat {
             padding: .35rem 1rem .35rem 1rem;
-            border-left: 2px solid #e6eaf2;
-            transition: border-color .2s;
+            border-left: none;
         }
-        .cba-stat:hover { border-left-color: var(--sixers-blue); }
-        .cba-stat-val { font-size: 1.25rem; }
-        .cba-stat-key { font-size: .58rem; letter-spacing: .04em; color: #93a0b5; margin-top: 4px; }
+        .cba-stat-val { font-size: 1.05rem; font-weight: 700; }
+        .cba-stat-key { font-size: .62rem; letter-spacing: 0; color: #64748b; margin-top: 4px; }
         .cba-divider { display: none; }
 
         /* Team grid: a touch more breathing room */
@@ -3380,6 +3372,87 @@ html.dark-mode .updates-section {
     background: #0a0a0a !important;
 }
 
+
+        /* Cap overview — match salary.html league grid (solid, no chrome) */
+        .tm-cap-overview {
+            margin: 0 0 1.15rem;
+            padding: 0 0 1.15rem;
+            border-bottom: 1px solid #e2e8f0;
+            background: transparent;
+            box-shadow: none;
+        }
+        .tm-cap-title {
+            margin: 0 0 .75rem;
+            font-family: 'Lexend', system-ui, sans-serif;
+            font-size: .95rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0b1220;
+        }
+        .tm-league {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: .65rem;
+        }
+        .tm-league > div {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: .75rem .85rem;
+            background: #fff;
+            text-align: center;
+            box-shadow: none;
+        }
+        .tm-league span {
+            display: block;
+            font-family: 'Lexend', system-ui, sans-serif;
+            font-size: .65rem;
+            color: #64748b;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: .3rem;
+        }
+        .tm-league strong {
+            display: block;
+            font-family: 'Lexend', system-ui, sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            font-variant-numeric: tabular-nums;
+            color: #0b1220;
+        }
+        @media (max-width: 720px) {
+            .tm-league { grid-template-columns: 1fr 1fr; }
+        }
+        /* Kill old cba-bar text-clip / accent styling if residual markup exists */
+        .cba-bar-title {
+            background: none !important;
+            -webkit-background-clip: border-box !important;
+            background-clip: border-box !important;
+            color: #0b1220 !important;
+            letter-spacing: 0 !important;
+        }
+        .cba-bar, .cba-stat {
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+
+        .tm-status {
+            font-family: 'Lexend', system-ui, sans-serif;
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: 0;
+            padding: 0;
+            border: none;
+            border-radius: 0;
+            background: none !important;
+            background-image: none !important;
+        }
+        .tm-status-ok { color: #166534; }
+        .tm-status-hard1 { color: #c2410c; }
+        .tm-status-hard2 { color: #b91c1c; }
+
 /* ─── FLAT / INJURY-REPORT STYLE OVERRIDES (no AI gradients) ─── */
 .tm-pos {
     font-family: 'Lexend', system-ui, sans-serif;
@@ -3541,10 +3614,10 @@ button {
 
     <!-- HERO -->
     <header class="page-hero">
-        <div class="hero-inner">
-            <p class="hero-title-top">NBA TRADE</p>
-            <p class="hero-title-bottom">MACHINE</p>
-            <p style="font-family:Lexend,sans-serif;font-size:.72rem;font-weight:600;color:rgba(255,255,255,.55);margin:.35rem 0 0;letter-spacing:.04em;">SixersHoops · 2026-27 · Fan tool - not affiliated with the NBA</p>
+        <div class="hero-inner" style="padding:1.75rem 1.25rem 1rem;max-width:1400px;align-items:flex-start;text-align:left;">
+            <p class="hero-title-top" style="font-size:clamp(1.35rem,3vw,1.75rem);font-weight:700;letter-spacing:-0.02em;color:#0b1220;">NBA Trade Machine</p>
+            <p class="hero-title-bottom" style="display:none;">MACHINE</p>
+            <p style="font-family:Lexend,sans-serif;font-size:.8rem;font-weight:500;color:#64748b;margin:.35rem 0 0;letter-spacing:0;">SixersHoops · 2026-27 · Fan tool — not affiliated with the NBA</p>
         </div>
     </header>
 
@@ -3552,16 +3625,15 @@ button {
 
         <!-- Unified board: cap bar + team cards -->
         <div class="tm-board">
-            <!-- CBA Numbers Bar -->
-            <div class="cba-bar">
-                <span class="cba-bar-title">2026-27</span>
-                <div class="cba-stat"><span class="cba-stat-val" id="cba-cap">$165.0M</span><span class="cba-stat-key">Salary Cap</span></div>
-                <div class="cba-divider"></div>
-                <div class="cba-stat"><span class="cba-stat-val" id="cba-tax">$201.0M</span><span class="cba-stat-key">Luxury Tax</span></div>
-                <div class="cba-divider"></div>
-                <div class="cba-stat"><span class="cba-stat-val" id="cba-first">$209.0M</span><span class="cba-stat-key">First Apron</span></div>
-                <div class="cba-divider"></div>
-                <div class="cba-stat"><span class="cba-stat-val" id="cba-second">$222.0M</span><span class="cba-stat-key">Second Apron</span></div>
+            <!-- Cap thresholds (salary-page style) -->
+            <div class="tm-cap-overview">
+                <div class="tm-cap-title">2026-27 Cap Thresholds</div>
+                <div class="tm-league">
+                    <div><span>Salary Cap</span><strong id="cba-cap">$165.0M</strong></div>
+                    <div><span>Luxury Tax</span><strong id="cba-tax">$201.0M</strong></div>
+                    <div><span>First Apron</span><strong id="cba-first">$209.0M</strong></div>
+                    <div><span>Second Apron</span><strong id="cba-second">$222.0M</strong></div>
+                </div>
             </div>
 
 
@@ -3836,16 +3908,16 @@ button {
         var status = getHardCapStatus(abbr);
         if (status === 'second') {
             return '<div style="margin-top:.4rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;">' +
-                '<span style="font-family:Lexend,sans-serif;font-size:.62rem;font-weight:600;letter-spacing:0;padding:2px 7px;border-radius:4px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;">HARD-CAPPED · 2ND APRON</span>' +
+                '<span class="tm-status tm-status-hard2">Hard-capped · 2nd apron</span>' +
                 '<span style="font-family:Lexend,sans-serif;font-size:.55rem;font-weight:600;color:#0f172a;">Cannot exceed Second Apron · aggregation / cash limits apply</span></div>';
         }
         if (status === 'first') {
             return '<div style="margin-top:.4rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;">' +
-                '<span style="font-family:Lexend,sans-serif;font-size:.62rem;font-weight:600;letter-spacing:0;padding:2px 7px;border-radius:4px;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;">HARD-CAPPED · 1ST APRON</span>' +
+                '<span class="tm-status tm-status-hard1">Hard-capped · 1st apron</span>' +
                 '<span style="font-family:Lexend,sans-serif;font-size:.55rem;font-weight:600;color:#0f172a;">Cannot exceed First Apron for 2026-27</span></div>';
         }
         return '<div style="margin-top:.4rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;">' +
-            '<span style="font-family:Lexend,sans-serif;font-size:.62rem;font-weight:600;letter-spacing:0;padding:2px 7px;border-radius:4px;background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;">NOT HARD-CAPPED</span>' +
+            '<span class="tm-status tm-status-ok">Not hard-capped</span>' +
             '<span style="font-family:Lexend,sans-serif;font-size:.55rem;font-weight:600;color:#0f172a;">No active hard-cap restriction (as of Aug 12, 2026)</span></div>';
     }
 
@@ -8534,7 +8606,7 @@ picks: [
                 const dispLabel = (sch && sch.label) ? sch.label : label;
                 const thisGtd = sch ? !!sch.thisYearGtd : true;
                 const gtdChip = thisGtd
-                    ? `<span class="tm-chip tm-chip-gtd">Guaranteed</span>`
+                    ? `<span class="tm-status tm-status-ok">Guaranteed</span>`
                     : '';
                 const yearsChip = `<span class="tm-chip">${dispLabel}</span>`;
                 const contract = `<span style="display:inline-flex;align-items:center;gap:.3rem;flex-wrap:wrap;">

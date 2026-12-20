@@ -2041,7 +2041,7 @@
 
         /* Footer: cleaner, branded link */
         .team-card-footer {
-            background: linear-gradient(180deg, #ffffff 0%, #f7f9fd 100%);
+            background: #ffffff;
             border-top: 1px solid #eef1f6;
             padding: .9rem 1.25rem;
         }
@@ -2196,7 +2196,7 @@
         .tools-row {
             display: flex; gap: .5rem; flex-wrap: wrap;
             padding: .6rem 1rem .75rem;
-            background: linear-gradient(180deg, #f9fafc 0%, #f3f5fa 100%);
+            background: #f8fafc;
             border-top: 1px solid var(--border-light);
         }
         .tool-btn {
@@ -2218,11 +2218,11 @@
         .tool-btn:disabled { opacity: .45; cursor: not-allowed; }
         .tool-btn svg { color: var(--sixers-blue); }
         .tool-btn.primary {
-            background: linear-gradient(135deg, var(--sixers-blue) 0%, #0080d4 100%);
+            background: #006BB6;
             color: white; border-color: transparent;
         }
         .tool-btn.primary svg { color: white; }
-        .tool-btn.primary:hover:not(:disabled) { color: white; background: linear-gradient(135deg, #0080d4, #00a0ff); }
+        .tool-btn.primary:hover:not(:disabled) { color: white; background: #006BB6; }
 
         /* Filler modal */
         .filler-overlay {
@@ -2329,7 +2329,7 @@
         /* Apron Consequences card */
         .consequences-section { margin-top: 1.5rem; }
         .consequence-card {
-            background: linear-gradient(180deg, #fff 0%, #fbfcff 100%);
+            background: #ffffff;
             border: 1px solid var(--border-light);
             border-left: 4px solid var(--sixers-blue);
             border-radius: 12px;
@@ -2755,7 +2755,7 @@
 
         /* ── Modernized Free Agent panel ── */
         .fa-panel-modern {
-            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            background: #ffffff;
             border: 1px solid var(--border-light);
             border-radius: 14px;
             padding: 0;
@@ -2825,7 +2825,7 @@
         }
         .fa-modern-chip {
             display: inline-flex; align-items: center; gap: .4rem;
-            background: linear-gradient(135deg, rgba(0,107,182,.12), rgba(0,107,182,.06));
+            background: #f0f7ff;
             border: 1px solid rgba(0,107,182,.3);
             border-radius: 999px;
             padding: .35rem .75rem;
@@ -2896,7 +2896,7 @@
         .fa-modern-add {
             display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
             width: 100%;
-            background: linear-gradient(135deg, var(--sixers-blue) 0%, #0080d4 100%);
+            background: #006BB6;
             color: white;
             font-family: 'Lexend', sans-serif; font-weight: 800;
             font-size: .85rem; letter-spacing: .12em;
@@ -2921,7 +2921,7 @@
         .fa-modern-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.05); transform: translateX(2px); }
         .fa-modern-card.sat {
             border-left-color: var(--orange);
-            background: linear-gradient(90deg, rgba(234,88,12,.04) 0%, white 60%);
+            background: #fff7ed;
         }
         .fa-modern-card-avatar {
             width: 34px; height: 34px; border-radius: 50%;
@@ -2933,7 +2933,7 @@
             flex-shrink: 0;
         }
         .fa-modern-card.sat .fa-modern-card-avatar {
-            background: linear-gradient(135deg, #b45309, #ea580c);
+            background: #ea580c;
         }
         .fa-modern-card-info { flex: 1; min-width: 0; }
         .fa-modern-card-name {
@@ -3720,7 +3720,7 @@ html.dark-mode h1, html.dark-mode h2, html.dark-mode h3 {
         if (/player option/i.test(fo) || /player option/i.test(ct)) return { bg: '#eff6ff', border: '#bfdbfe', tag: 'PO', color: '#1d4ed8' };
         if (/team option/i.test(fo) || /team option/i.test(ct)) return { bg: '#faf5ff', border: '#e9d5ff', tag: 'TO', color: '#7e22ce' };
         if (/rookie/i.test(ct)) return { bg: '#f8fafc', border: '#e2e8f0', tag: 'RK', color: '#475569' };
-        return { bg: '#f0fdf4', border: '#bbf7d0', tag: 'GTD', color: '#15803d' };
+        return { bg: '#f0fdf4', border: '#bbf7d0', tag: 'Guaranteed', color: '#15803d' };
     }
 
     function formatHoldDate(iso) {
@@ -3912,7 +3912,7 @@ html.dark-mode h1, html.dark-mode h2, html.dark-mode h3 {
         } else if (toY > 0 && gY === 0) {
             label = toY === 1 ? '1 TO' : toY + ' TO';
         } else if (thisYearStatus === 'PARTIAL' && totalYears === 1) {
-            label = 'Partial GTD';
+            label = 'Partial Guaranteed';
         } else if (thisYearStatus === 'NG' && totalYears === 1) {
             label = 'Non-Guaranteed';
         } else if (gY === totalYears) {
@@ -7948,20 +7948,67 @@ picks: [
         return (digits === 0 || (digits == null && Number.isInteger(n))) ? String(Math.round(n)) : n.toFixed(digits == null ? 1 : digits);
     }
 
-    function tmStatsHtmlPlaceholder(name) {
+    function tmStatsHtmlPlaceholder(name, teamAbbr) {
         const safe = String(name || '').replace(/"/g, '&quot;');
-        return '<div class="player-stats-line loading" data-tm-stats="' + safe + '">Loading stats…</div>';
+        const team = String(teamAbbr || '').replace(/"/g, '&quot;');
+        return '<div class="player-stats-line loading" data-tm-stats="' + safe + '" data-tm-team="' + team + '">Loading stats…</div>';
     }
 
-    function tmStatsHtmlFromData(stats) {
+    const __tmTeamGpCache = Object.create(null);
+    async function tmFetchTeamGamesPlayed(teamAbbr) {
+        const ab = String(teamAbbr || '').toUpperCase();
+        if (!ab) return null;
+        if (ab in __tmTeamGpCache) return __tmTeamGpCache[ab];
+        try {
+            const code = (typeof ESPN_TEAM_CODE !== 'undefined' && ESPN_TEAM_CODE[ab]) ? ESPN_TEAM_CODE[ab] : ab.toLowerCase();
+            const url = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/' + encodeURIComponent(code);
+            const r = await fetch(url, { headers: { 'Accept': 'application/json' } });
+            if (!r.ok) throw new Error('team ' + r.status);
+            const j = await r.json();
+            const items = (j.team && j.team.record && j.team.record.items) || [];
+            let gp = null;
+            for (var i = 0; i < items.length; i++) {
+                if (items[i].type === 'total' && items[i].stats) {
+                    for (var s = 0; s < items[i].stats.length; s++) {
+                        if (items[i].stats[s].name === 'gamesPlayed') {
+                            gp = Number(items[i].stats[s].value);
+                            break;
+                        }
+                    }
+                }
+                if (gp != null) break;
+            }
+            // fallback: parse summary "17-10"
+            if (gp == null && items[0] && items[0].summary) {
+                var parts = String(items[0].summary).split('-');
+                if (parts.length >= 2) gp = (parseInt(parts[0], 10) || 0) + (parseInt(parts[1], 10) || 0);
+            }
+            __tmTeamGpCache[ab] = gp;
+            return gp;
+        } catch (e) {
+            __tmTeamGpCache[ab] = null;
+            return null;
+        }
+    }
+
+    function tmStatsHtmlFromData(stats, teamGp) {
         if (!stats) return '<div class="player-stats-line err">No 2025-26 stats</div>';
+        var gpLabel = '—';
+        if (stats.gp != null && stats.gp !== '') {
+            var pgp = tmFmtStat(stats.gp, 0);
+            if (teamGp != null && !isNaN(Number(teamGp)) && Number(teamGp) > 0) {
+                gpLabel = pgp + '/' + tmFmtStat(teamGp, 0);
+            } else {
+                gpLabel = pgp;
+            }
+        }
         return '<div class="player-stats-line">' +
             '<span class="ps-item"><b>' + tmFmtStat(stats.pts) + '</b> PTS</span>' +
             '<span class="ps-item"><b>' + tmFmtStat(stats.reb) + '</b> REB</span>' +
             '<span class="ps-item"><b>' + tmFmtStat(stats.ast) + '</b> AST</span>' +
             '<span class="ps-item"><b>' + tmFmtStat(stats.stl) + '</b> STL</span>' +
             '<span class="ps-item"><b>' + tmFmtStat(stats.blk) + '</b> BLK</span>' +
-            (stats.gp != null ? '<span class="ps-item"><b>' + tmFmtStat(stats.gp, 0) + '</b> GP</span>' : '') +
+            '<span class="ps-item"><b>' + gpLabel + '</b> GP</span>' +
             '</div>';
     }
 
@@ -7970,10 +8017,14 @@ picks: [
         const nodes = root.querySelectorAll('.player-stats-line[data-tm-stats]');
         nodes.forEach(function (el) {
             const name = el.getAttribute('data-tm-stats');
+            const team = el.getAttribute('data-tm-team') || '';
             if (!name) return;
-            tmFetchPlayerStats(name).then(function (stats) {
+            Promise.all([
+                tmFetchPlayerStats(name),
+                team ? tmFetchTeamGamesPlayed(team) : Promise.resolve(null)
+            ]).then(function (pair) {
                 if (!el.isConnected) return;
-                el.outerHTML = tmStatsHtmlFromData(stats);
+                el.outerHTML = tmStatsHtmlFromData(pair[0], pair[1]);
             });
         });
     }
@@ -8176,7 +8227,7 @@ picks: [
                                 <span style="font-family:'Lexend',sans-serif;font-size:.55rem;font-weight:800;letter-spacing:.04em;border-radius:3px;padding:1px 5px;background:rgba(5,150,105,.12);color:#047857;border:1px solid rgba(5,150,105,.25);">from ${fromAbbr}</span>
                             </div>
                             <div style="font-family:'Lexend',sans-serif;font-size:.6rem;color:#64748b;margin-top:2px;">${formatContractLabel(p)}</div>
-                            ${typeof tmStatsHtmlPlaceholder === 'function' ? tmStatsHtmlPlaceholder(p.name) : ''}
+                            ${typeof tmStatsHtmlPlaceholder === 'function' ? tmStatsHtmlPlaceholder(p.name, t.abbr) : ''}
                             ${destBtns}
                         </div>
                         <div class="player-salary" style="color:#059669;">${fmtM(p.salary)}</div>
@@ -8280,7 +8331,7 @@ picks: [
                 const dispLabel = (sch && sch.label) ? sch.label : label;
                 const thisGtd = sch ? !!sch.thisYearGtd : true;
                 const gtdChip = thisGtd
-                    ? `<span style="font-family:'Lexend',sans-serif;font-size:.58rem;font-weight:800;color:#15803d;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:3px;padding:1px 5px;">GTD</span>`
+                    ? `<span style="font-family:'Lexend',sans-serif;font-size:.58rem;font-weight:700;color:#15803d;background:#f8fafc;border:1px solid #e2e8f0;border-radius:3px;padding:1px 5px;">Guaranteed</span>`
                     : '';
                 const yearsChip = `<span style="font-family:'Lexend',sans-serif;font-size:.58rem;font-weight:700;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:3px;padding:1px 5px;">${dispLabel}</span>`;
                 const contract = `<span style="display:inline-flex;align-items:center;gap:.3rem;flex-wrap:wrap;">
@@ -8319,7 +8370,7 @@ picks: [
                         <div style="display:flex;align-items:center;gap:.35rem;margin-top:2px;flex-wrap:wrap;">
                             ${meta.contract}
                         </div>
-                        ${typeof tmStatsHtmlPlaceholder === 'function' ? tmStatsHtmlPlaceholder(p.name) : ''}
+                        ${typeof tmStatsHtmlPlaceholder === 'function' ? tmStatsHtmlPlaceholder(p.name, t.abbr) : ''}
                     </div>
                     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
                         <div class="player-salary">${fmtM(p.salary)}</div>
@@ -8659,7 +8710,7 @@ picks: [
             const statusSuffix = (st, yearIndex) => {
                 // Current season — show real guarantee status
                 if (yearIndex === 0) {
-                    if (st === 'GTD') return ' <span style="font-size:.48rem;font-weight:800;color:#15803d;">GTD</span>';
+                    if (st === 'GTD') return ' <span style="font-size:.48rem;font-weight:700;color:#15803d;">Guaranteed</span>';
                     if (st === 'PARTIAL') return ' <span style="font-size:.48rem;font-weight:800;color:#ea580c;">PARTIAL</span>';
                     if (st === 'NG') return ' <span style="font-size:.48rem;font-weight:800;color:#c2410c;">NG</span>';
                     if (st === 'PO') return ' <span style="font-size:.48rem;font-weight:800;color:#1d4ed8;">PO</span>';
@@ -8730,7 +8781,7 @@ picks: [
                 const rowBg = leaving ? 'background:rgba(220,38,38,.03);' : (tone ? ('background:' + tone.bg + ';') : '');
                 const schT = parseContractSchedule(p);
                 const gtdHtml = schT.thisYearGtd
-                    ? `<span style="display:inline-block;font-size:.5rem;font-weight:800;padding:1px 5px;border-radius:999px;border:1px solid #bbf7d0;color:#15803d;background:#f0fdf4;margin-right:3px;">GTD</span>`
+                    ? `<span style="display:inline-block;font-size:.5rem;font-weight:700;padding:1px 5px;border-radius:4px;border:1px solid #e2e8f0;color:#15803d;background:#f8fafc;margin-right:3px;">Guaranteed</span>`
                     : '';
                 // typeShort already includes PO/TO/NG in structure (e.g. 2+1 PO)
                 const typeHtml = `${gtdHtml}<span style="font-size:.58rem;font-weight:700;color:#334155;">${typeShort(p)}</span>`;
@@ -8743,7 +8794,7 @@ picks: [
             sheetContent = `<div style="padding:.5rem .55rem .75rem;overflow:visible;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.35rem;flex-wrap:wrap;">
                     <div class="sheet-key" style="margin:0;">
-                        <span class="k-gtd">GTD</span><span class="k-po">PO</span><span class="k-to">TO</span><span class="k-ng">NG</span><span class="k-rk">RK</span>
+                        <span class="k-gtd">Guaranteed</span><span class="k-po">PO</span><span class="k-to">TO</span><span class="k-ng">NG</span><span class="k-rk">RK</span>
                     </div>
                     <button type="button" class="sheet-expand-btn" onclick="showSalarySheet(${t.id})">Expand sheet</button>
                 </div>
@@ -10503,7 +10554,7 @@ picks: [
 
         function statusBadge(st, yearIndex) {
             if (yearIndex === 0 && (st === 'GTD' || st === 'PARTIAL'))
-                return '<span style="font-size:.55rem;font-weight:800;color:#15803d;margin-left:3px;">GTD</span>';
+                return '<span style="font-size:.55rem;font-weight:700;color:#15803d;margin-left:3px;">Guaranteed</span>';
             if (st === 'PO') return '<span style="font-size:.55rem;font-weight:800;color:#1d4ed8;margin-left:3px;">+PO</span>';
             if (st === 'TO') return '<span style="font-size:.55rem;font-weight:800;color:#7e22ce;margin-left:3px;">+TO</span>';
             if (st === 'NG') return '<span style="font-size:.55rem;font-weight:800;color:#c2410c;margin-left:3px;">+NG</span>';

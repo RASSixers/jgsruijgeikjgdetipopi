@@ -7889,7 +7889,7 @@ picks: [
             var ref = await window.db.collection('community_trades').add(doc);
             if (btn) { btn.disabled = false; btn.innerHTML = prevLabel; }
             closePostTradeModal();
-            window.location.href = '/community/p/' + encodeURIComponent(ref.id);
+            window.location.href = '/trade.html?id=' + encodeURIComponent(ref.id);
         } catch (err) {
             console.error('confirmPostTrade error', err);
             if (btn) { btn.disabled = false; btn.innerHTML = prevLabel; }

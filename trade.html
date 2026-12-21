@@ -432,7 +432,7 @@
   </div></div>
 
   <div class="overlay" id="reportModal"><div class="mbox" onclick="event.stopPropagation()">
-    <div class="mhead"><h3>REPORT</h3><button type="button" class="dots-btn" id="closeReportX">&times;</button></div>
+    <div class="mhead"><h3>Report</h3><button type="button" class="dots-btn" id="closeReportX">&times;</button></div>
     <div class="mbody">
       <p class="hint" id="reportHint">Help moderators review this content.</p>
       <label class="fl">REASON</label>
@@ -444,10 +444,10 @@
         <label class="reason-opt"><input type="radio" name="repReason" value="Off-topic" /> Off-topic</label>
         <label class="reason-opt"><input type="radio" name="repReason" value="Other" /> Other</label>
       </div>
-      <div id="otherWrap" style="display:none"><label class="fl">DESCRIBE</label><textarea class="ta" id="reportOther" maxlength="500" placeholder="Tell staff what is wrong..."></textarea></div>
+      <div id="otherWrap" style="display:none"><label class="fl">What's wrong</label><textarea class="ta" id="reportOther" maxlength="500" placeholder="Quick note on what's wrong..."></textarea></div>
       <div id="reportErr" style="display:none;color:#dc2626;font-size:.8rem;font-weight:600;margin-bottom:.5rem"></div>
     </div>
-    <div class="mfoot"><button type="button" class="btn btn-ghost" id="cancelReport">Cancel</button><button type="button" class="btn btn-primary" id="submitReport">Submit Report</button></div>
+    <div class="mfoot"><button type="button" class="btn btn-ghost" id="cancelReport">Cancel</button><button type="button" class="btn btn-primary" id="submitReport">Send report</button></div>
   </div></div>
 
   <script src="/nav.js"></script>
@@ -500,7 +500,7 @@
       console.error(e);
       var msg=(e&&e.message)?e.message:String(e);
       if(/permission|insufficient/i.test(msg)) alert('Follow blocked by Firestore rules on the follows collection. Allow signed-in users to create/delete follows.');
-      else alert('Could not update follow: '+msg);
+      else alert("Couldn't update follow: "+msg);
     }
   }
 
@@ -522,7 +522,7 @@
     conf.onclick=async function(){
       conf.disabled=true;conf.textContent='Deleting…';
       try{ if(opts.onConfirm) await opts.onConfirm(); ov.classList.remove('open'); }
-      catch(e){ alert(e.message||'Delete failed'); }
+      catch(e){ alert(e.message||"Couldn't delete."); }
       finally{ conf.disabled=false;conf.textContent='Delete'; }
     };
     ov.classList.add('open');
@@ -534,7 +534,7 @@
       ov=document.createElement('div');
       ov.id='quoteModalOverlay';
       ov.className='quote-modal-overlay';
-      ov.innerHTML='<div class="quote-modal" onclick="event.stopPropagation()"><div class="quote-modal-body"><h3>Quote repost</h3><textarea id="quoteModalText" placeholder="Add your thoughts…" maxlength="500"></textarea><div class="quote-preview"><div class="qp-author" id="quoteModalAuthor"></div><div class="qp-title" id="quoteModalTitle"></div></div></div><div class="quote-modal-actions"><button type="button" class="btn-cancel-mod" id="quoteModalCancel">Cancel</button><button type="button" class="btn-primary-mod" id="quoteModalPost">Post</button></div></div>';
+      ov.innerHTML='<div class="quote-modal" onclick="event.stopPropagation()"><div class="quote-modal-body"><h3>Quote repost</h3><textarea id="quoteModalText" placeholder="Add your take…" maxlength="500"></textarea><div class="quote-preview"><div class="qp-author" id="quoteModalAuthor"></div><div class="qp-title" id="quoteModalTitle"></div></div></div><div class="quote-modal-actions"><button type="button" class="btn-cancel-mod" id="quoteModalCancel">Cancel</button><button type="button" class="btn-primary-mod" id="quoteModalPost">Post</button></div></div>';
       document.body.appendChild(ov);
       ov.onclick=function(){ov.classList.remove('open');};
       document.getElementById('quoteModalCancel').onclick=function(){ov.classList.remove('open');};
@@ -573,7 +573,7 @@
     });
   }
 
-  function waitForDb(cb,n){n=n||0;if(window.db){cb();return;}if(n>80){renderError('Could not connect.');return;}setTimeout(function(){waitForDb(cb,n+1);},250);}
+  function waitForDb(cb,n){n=n||0;if(window.db){cb();return;}if(n>80){renderError("Couldn't connect.");return;}setTimeout(function(){waitForDb(cb,n+1);},250);}
   function showToast(msg){
     var el=document.getElementById('shToast');
     if(!el){
@@ -854,9 +854,9 @@
       });
     }
     if(!errs.length){
-      return '<div class="cba-fail-box"><div class="cba-fail-title">Why this trade failed</div><div class="cba-fail-item"><span class="cba-fail-tag">Error</span><span>This trade does not pass CBA salary matching / apron checks as structured.</span></div></div>';
+      return '<div class="cba-fail-box"><div class="cba-fail-title">Why this one fails</div><div class="cba-fail-item"><span class="cba-fail-tag">Error</span><span>Doesn't clear salary matching / apron rules as drawn up.</span></div></div>';
     }
-    return '<div class="cba-fail-box"><div class="cba-fail-title">Why this trade failed</div>' +
+    return '<div class="cba-fail-box"><div class="cba-fail-title">Why this one fails</div>' +
       errs.map(function(e){
         var tag = (e.type==='warning') ? 'Warn' : 'Error';
         var cls = (e.type==='warning') ? 'cba-fail-tag warn' : 'cba-fail-tag';
@@ -1047,10 +1047,10 @@
     const byParent=buildCommentTree(list);
     const user=window.auth&&window.auth.currentUser;
     let html='<div class="comments-section" id="comments"><div class="section-label">COMMENTS</div>';
-    if(user)html+='<div class="comment-form"><textarea id="commentInput" placeholder="What do you think?" rows="3"></textarea><div class="img-attach-row"><label class="img-attach-btn" for="commentImageInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> Photo</label><input type="file" id="commentImageInput" accept="image/*" style="display:none;"><div class="img-preview-wrap" id="commentImagePreview"></div></div><div class="comment-form-actions"><button type="button" class="btn btn-primary" id="submitCommentBtn">Post Comment</button></div></div>';
+    if(user)html+='<div class="comment-form"><textarea id="commentInput" placeholder="Your take…" rows="3"></textarea><div class="img-attach-row"><label class="img-attach-btn" for="commentImageInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> Photo</label><input type="file" id="commentImageInput" accept="image/*" style="display:none;"><div class="img-preview-wrap" id="commentImagePreview"></div></div><div class="comment-form-actions"><button type="button" class="btn btn-primary" id="submitCommentBtn">Post</button></div></div>';
     else html+='<p class="signin-hint"><button type="button" id="commentSignIn">Sign in</button> to leave a comment.</p>';
     const tree=renderCommentBranch(byParent,'root',0);
-    html+=tree||'<div class="comments-empty">No comments yet.</div>';
+    html+=tree||'<div class="comments-empty">No comments yet — start it off.</div>';
     html+='</div>';
     return html;
   }
@@ -1099,8 +1099,8 @@
         payload.commentAuthor=c?c.author:null;
       }
       await window.db.collection(REPORTS).add(payload);closeReport();alert('Report submitted to staff.');
-    }catch(e){err.style.display='block';err.textContent=e.message||'Could not submit.';}
-    btn.disabled=false;btn.textContent='Submit Report';
+    }catch(e){err.style.display='block';err.textContent=e.message||"Couldn't submit.";}
+    btn.disabled=false;btn.textContent='Send report';
   };
 
   async function handleVote(dir){
@@ -1130,7 +1130,7 @@
           });
         } catch (ne) { console.warn('like notif', ne); }
       }
-    }catch(e){alert('Could not save vote.');}
+    }catch(e){alert("Couldn't save that vote.");}
   }
   async function voteComment(cid,dir){
     const user=window.auth&&window.auth.currentUser;if(!user){triggerLogin();return;}
@@ -1139,7 +1139,7 @@
     const cur=c.voters[user.uid];
     if(cur===dir){c.votes+=dir==='up'?-1:1;delete c.voters[user.uid];}
     else{if(cur==='up')c.votes-=1;if(cur==='down')c.votes+=1;c.votes+=dir==='up'?1:-1;c.voters[user.uid]=dir;}
-    try{await window.db.collection(COLLECTION).doc(trade.id).update({comments:comments});}catch(e){alert('Could not save vote.');}
+    try{await window.db.collection(COLLECTION).doc(trade.id).update({comments:comments});}catch(e){alert("Couldn't save that vote.");}
   }
   async function deleteComment(cid){
     const user=window.auth&&window.auth.currentUser;if(!user||!trade)return;
@@ -1236,7 +1236,7 @@
       } catch (ne) { console.warn('notif write', ne); }
       replyToId=null;
       if(!parentId){const input=document.getElementById('commentInput');if(input)input.value='';}
-    }catch(e){alert('Could not post comment.');}
+    }catch(e){alert("Couldn't post that comment.");}
   }
   function showReplyForm(cid, author){
     document.querySelectorAll('.reply-slot').forEach(function(el){el.innerHTML='';});
@@ -1245,7 +1245,7 @@
     const user=window.auth&&window.auth.currentUser;
     if(!user){triggerLogin();return;}
     const label=author||'user';
-    slot.innerHTML='<div class="reply-form"><div class="reply-to-label">Replying to '+esc(label)+'</div><textarea id="reply-input-'+esc(cid)+'" placeholder="Write your reply..." rows="2"></textarea><div class="reply-form-actions"><button type="button" class="btn btn-ghost cancel-reply" data-cid="'+esc(cid)+'" style="padding:.4rem .85rem;font-size:.75rem">Cancel</button><button type="button" class="btn btn-primary submit-reply" data-cid="'+esc(cid)+'" style="padding:.4rem .85rem;font-size:.75rem">Reply</button></div></div>';
+    slot.innerHTML='<div class="reply-form"><div class="reply-to-label">Replying to '+esc(label)+'</div><textarea id="reply-input-'+esc(cid)+'" placeholder="Reply…" rows="2"></textarea><div class="reply-form-actions"><button type="button" class="btn btn-ghost cancel-reply" data-cid="'+esc(cid)+'" style="padding:.4rem .85rem;font-size:.75rem">Cancel</button><button type="button" class="btn btn-primary submit-reply" data-cid="'+esc(cid)+'" style="padding:.4rem .85rem;font-size:.75rem">Reply</button></div></div>';
     const ta=document.getElementById('reply-input-'+cid);if(ta)ta.focus();
     slot.querySelector('.cancel-reply').onclick=function(){slot.innerHTML='';};
     slot.querySelector('.submit-reply').onclick=function(){submitComment(cid);};
@@ -1269,7 +1269,7 @@
     if(poll.closed||(ends&&ends.getTime()<=Date.now())){alert('This poll has ended.');return;}
     poll.options.forEach(function(o){if(o.voters&&o.voters[user.uid]){o.votes=Math.max(0,(o.votes||0)-1);delete o.voters[user.uid];}});
     const o=poll.options[pi];if(!o)return;if(!o.voters)o.voters={};o.votes=(o.votes||0)+1;o.voters[user.uid]=true;
-    try{await window.db.collection(COLLECTION).doc(trade.id).update({poll:poll});}catch(e){alert('Could not record vote.');}
+    try{await window.db.collection(COLLECTION).doc(trade.id).update({poll:poll});}catch(e){alert("Couldn't record that vote.");}
   }
   function openEdit(){
     if(!trade)return;
@@ -1419,7 +1419,7 @@
         return;
       }
       // Reposts / quotes from community_trades
-      if(!window.db){ body.innerHTML = '<div class="eng-empty">Could not load</div>'; return; }
+      if(!window.db){ body.innerHTML = '<div class="eng-empty">Couldn\'t load</div>'; return; }
       var snap = await window.db.collection(COLLECTION).where('quotedPostId','==',String(trade.id)).limit(40).get();
       var docs = snap.docs.map(function(d){ var x=d.data()||{}; x.id=d.id; return x; });
       if(tab==='reposts'){

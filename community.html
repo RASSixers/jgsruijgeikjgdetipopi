@@ -529,11 +529,6 @@
 .cexcerpt{color:var(--mid)}
 .chip{background:none;border:0;padding:0;margin-right:.35rem;color:var(--mid)}
 .cfoot{border:0;padding-top:0;font-weight:500;letter-spacing:0;gap:1.1rem}
-#tradeOfDay.totd-as-card{display:block;background:none;border:0;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);border-radius:0;padding:0;box-shadow:none;margin-bottom:1.75rem;overflow:visible}
-.totd-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;padding-top:.7rem}
-.totd-head h2{font-family:'Barlow Condensed',Lexend,sans-serif;margin:0;font-size:2rem;font-weight:800;line-height:1}
-.totd-head p{margin:0;font-size:.8rem;color:var(--mid)}
-#tradeOfDay .ctitle{font-size:1.85rem}
 .tv-wrap{border:1px solid var(--border);border-radius:0;background:var(--card);margin:.6rem 0}
 .tv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .tv-side{border-top:4px solid var(--tc);padding:.7rem .8rem;border-right:1px solid var(--border);gap:.15rem}
@@ -551,19 +546,6 @@
 .pager button.active{background:var(--ink);border-color:var(--ink);color:var(--card)}
 
 /* === Trade of the Day feature === */
-#tradeOfDay.totd-as-card{border:2px solid #001a57;border-radius:10px;overflow:hidden;background:var(--card)}
-.totd-head{background:#001a57;color:#fff;padding:1rem 1.25rem;align-items:center}
-.totd-head h2{font-size:2.3rem;color:#fff}.totd-head p{color:#c5d3f0}
-#tradeOfDay .card{padding:1.1rem 1.25rem}
-#tradeOfDay .ctitle{font-size:2.1rem}
-#tradeOfDay .tv-wrap{border:0;background:none}
-#tradeOfDay .tv-grid{gap:.75rem}
-#tradeOfDay .tv-side{border:1px solid var(--border);border-radius:8px;padding:0 .9rem .7rem;overflow:hidden}
-#tradeOfDay .tv-side-head{background:var(--tc);margin:0 -.9rem .5rem;padding:.6rem .9rem;border:0}
-#tradeOfDay .tv-logo{width:44px;height:44px;padding:4px;border-radius:50%}
-#tradeOfDay .tv-abbr{color:#fff;font-size:1.8rem;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-#tradeOfDay .tv-gets{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-#tradeOfDay .tv-player{font-size:.95rem;padding:.3rem 0}
 /* === Create launcher === */
 .create-hub{margin:0;padding:0;border:0}
 .mk{width:min(820px,calc(100% - 1.5rem));max-height:90vh;border:0;border-radius:12px;padding:0 1.25rem 1.25rem;background:var(--card);color:var(--ink)}
@@ -594,6 +576,26 @@
 .zone{border-radius:6px;border:1px solid var(--border);border-left:5px solid var(--mid);background:var(--card)}
 .zone.start{border-left-color:#08713f}.zone.bench{border-left-color:#2a6fdb}.zone.cut{border-left-color:#b3161b}
 .tier-row,.tier-label,.tier-drop,.game-pick{border-radius:4px}
+
+/* === Trade of the Day === */
+#tradeOfDay.totd-as-card{display:block;padding:0;margin-bottom:1.75rem;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(0,26,87,.08)}
+.totd-head{display:flex;align-items:center;gap:.85rem;padding:.85rem 1.1rem;border-bottom:1px solid var(--border);background:var(--bg2)}
+.totd-head h2{margin:0;font:700 1.15rem Lexend,sans-serif;color:var(--ink)}
+.totd-head p{margin:.1rem 0 0;font-size:.78rem;color:var(--mid)}
+.totd-head .btn{margin-left:auto;white-space:nowrap}
+.totd-date{display:flex;flex-direction:column;align-items:center;min-width:48px;padding:.3rem 0;border-radius:8px;background:#001a57;color:#fff;font-size:.72rem}
+.totd-date b{font-size:1.3rem;line-height:1.1}
+#tradeOfDay .card{padding:1rem 1.1rem}
+/* === Editors === */
+.studio-bar{padding:.9rem 1.2rem;border-bottom:1px solid var(--border)}
+#studioForm .drag-item{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;margin-bottom:.35rem;border:1px solid var(--border)}
+#studioForm .drag-item .h{display:none}#studioForm .drag-item .n{flex:1;font-weight:600}
+.mv{width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+#studioForm .zone{min-height:72px;padding:.6rem .75rem;margin-bottom:.6rem}
+#studioForm .chip{display:inline-block;margin:.2rem;padding:.5rem .75rem;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--ink);font-size:.85rem;cursor:pointer}
+.moves{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin:.35rem 0;font-size:.8rem}
+.moves button{min-width:40px;padding:.45rem .7rem;border:0;border-radius:6px;background:#001a57;color:#fff;cursor:pointer}
+.studio-actions .studio-btn{flex:1;justify-content:center;padding:.7rem}
   </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -1031,21 +1033,32 @@
     return isNaN(d.getTime())?0:d.getTime();
   }
 
+  // Eligible: passes the trade rules, players going at least two ways, not a repost, some positive interest.
+  // Looks at the last 48 hours, then 7 days. Nothing qualifies = no Trade of the Day.
+  var totdWindow='';
+  function totdScore(t){
+    var who={};
+    (Array.isArray(t.comments)?t.comments:[]).forEach(function(m){
+      var id=m&&(m.authorId||m.uid||m.author); if(id && id!==t.authorId && id!==t.author) who[id]=1;
+    });
+    return (t.votes||0)*2 + Object.keys(who).length;
+  }
   function pickTradeOfDay(list){
-    var trades = (list||[]).filter(function(x){
-      var ty = typeOf(x);
-      return ty==='trade' || (x.sides&&x.sides.length) || x.machineHash;
+    var ok=(list||[]).filter(function(t){
+      var ways=(t.sides||t.teams||[]).filter(function(s){return (s.receiving||s.receives||[]).length;}).length;
+      var repost=/repost/.test(t.postType||t.type||'');
+      return t.isValid===true && !repost && ways>=2 && (t.votes||0)>=0 && totdScore(t)>0;
     });
-    if(!trades.length) return null;
-    var dayAgo = Date.now() - 48*3600*1000;
-    var recent = trades.filter(function(x){ return tradeTimestamp(x) >= dayAgo; });
-    var pool = recent.length ? recent : trades;
-    pool = pool.slice().sort(function(a,b){
-      var va=a.votes||0, vb=b.votes||0;
-      if(vb!==va) return vb-va;
-      return tradeTimestamp(b)-tradeTimestamp(a);
-    });
-    return pool[0] || null;
+    var spans=[[48,'last 48 hours'],[168,'last 7 days']];
+    for(var k=0;k<spans.length;k++){
+      var since=Date.now()-spans[k][0]*3600000;
+      var pool=ok.filter(function(t){return tradeTimestamp(t)>=since;});
+      if(pool.length){
+        totdWindow=spans[k][1];
+        return pool.sort(function(a,b){return totdScore(b)-totdScore(a)||tradeTimestamp(b)-tradeTimestamp(a);})[0];
+      }
+    }
+    return null;
   }
 
   function renderTradeOfDay(){
@@ -1063,7 +1076,9 @@
     var body = buildCardBody(top);
     el.className = 'totd-as-card';
     el.innerHTML =
-      '<div class="totd-head"><h2>Trade of the day</h2><p>Top-voted recent trade</p></div>'+
+      '<div class="totd-head"><div class="totd-date"><span>'+new Date().toLocaleDateString('en-US',{month:'short'})+'</span><b>'+new Date().getDate()+'</b></div>'+
+        '<div><h2>Trade of the day</h2><p>Top legal trade from the '+totdWindow+'</p></div>'+
+        '<a class="btn btn-ghost" href="/community/p/'+encodeURIComponent(top.id)+'">View trade</a></div>'+
       '<div class="totd-inner">'+
       '<article class="card" data-id="'+esc(top.id)+'" style="cursor:pointer" role="link" tabindex="0">'+
         '<div class="vcol">'+
@@ -1499,10 +1514,39 @@
         ? '<input class="rec" data-i="'+i+'" value="'+esc(item.record||"") +'" placeholder="52-30" onclick="event.stopPropagation()" oninput="window._lists[\''+listId+'\']['+i+'].record=this.value"/>'
         : (meta?'<span class="meta">'+esc(meta)+"</span>":"");
       return '<li class="drag-item" draggable="true" ondragstart="shListDragStart(event,\''+listId+'\','+i+')" ondragover="shAllow(event)" ondrop="shListDrop(event,\''+listId+'\','+i+')">'
-        +'<span class="h">☰</span>'+logoImg(abbr)+'<span class="n">'+(i+1)+'. '+esc(label)+"</span>"+recInput+"</li>";
+        +'<span class="h">☰</span>'+logoImg(abbr)+'<span class="n">'+(i+1)+'. '+esc(label)+"</span>"+recInput+'<button type="button" class="mv" aria-label="Move up" onclick="shMove(\''+listId+'\','+i+',-1)">↑</button><button type="button" class="mv" aria-label="Move down" onclick="shMove(\''+listId+'\','+i+',1)">↓</button></li>';
     }).join("");
   }
 
+  window.shMove=function(id,i,d){
+    var a=window._lists[id], j=i+d; if(!a||j<0||j>=a.length) return;
+    var x=a[i]; a[i]=a[j]; a[j]=x; lastPng=lastPayload=null; renderList(id);
+  };
+  // Tap a name to move it (dragging doesn't work on most phones)
+  if($("studioForm")) $("studioForm").addEventListener("click",function(e){
+    var el=e.target.closest(".chip"); if(!el) return;
+    var old=$("studioForm").querySelector(".moves"); if(old) old.remove();
+    var name=el.getAttribute("data-name"), tiers=current==="tiers";
+    var to=tiers?TIER_LABELS.map(function(l,i){return [i,l];}).concat([["pool","Unranked"]])
+      :[["start","Start"],["bench","Bench"],["cut","Cut"],["pool","Pool"]];
+    var bar=document.createElement("div"); bar.className="moves";
+    bar.appendChild(document.createTextNode("Move "+name+" to"));
+    to.forEach(function(t){
+      var b=document.createElement("button"); b.type="button"; b.textContent=t[1];
+      b.onclick=function(){
+        var k=t[0];
+        if(k==="start" && window._bins.start.length>=5 && window._bins.start.indexOf(name)<0){ alert("Start already has 5."); return; }
+        if(tiers){ rmTier(name); if(k==="pool") window._tiers.pool.push(name); else (window._tiers.tiers[k]=window._tiers.tiers[k]||[]).push(name); renderTiers(); }
+        else { rmBin(name); window._bins[k].push(name); renderBins(); }
+        lastPng=lastPayload=null; bar.remove();
+      };
+      bar.appendChild(b);
+    });
+    el.parentNode.appendChild(bar);
+  });
+  if($("studioForm")) $("studioForm").addEventListener("keydown",function(e){
+    if(e.key==="Enter" && /Import$/.test(e.target.id)){ e.preventDefault(); e.target.nextElementSibling.click(); }
+  });
   var EXTRA={
     statline:{title:"Stat line call",sub:"Predict one player's night.",fields:["Player","Opponent","Points","Rebounds","Assists"]},
     awards:{title:"Award ballot",sub:"Fill in the winners you expect.",fields:["MVP","Rookie of the Year","Defensive Player","Sixth Man","Most Improved","Coach of the Year"]},

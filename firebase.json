@@ -18,6 +18,18 @@
       {
         "source": "/trade/**",
         "destination": "/trade.html"
+      },
+      {
+        "source": "/community/p/**",
+        "destination": "/trade.html"
+      },
+      {
+        "source": "/community",
+        "destination": "/community.html"
+      },
+      {
+        "source": "/community/",
+        "destination": "/community.html"
       }
     ]
   }

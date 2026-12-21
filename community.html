@@ -678,7 +678,7 @@
       feed.innerHTML='<div class="state">Connecting…</div>';
     }
     if(n>80){
-      if(feed) feed.innerHTML='<div class="state">Couldn't load the feed. Refresh — or sign out and back in if it keeps happening.</div>';
+      if(feed) feed.innerHTML="<div class=\"state\">Couldn't load the feed. Refresh — or sign out and back in if it keeps happening.</div>";
       return;
     }
     setTimeout(function(){waitForDb(cb,n+1);},250);
@@ -716,7 +716,7 @@
       followingLoaded = true;
     }catch(e){
       console.error(e);
-      if(list) list.innerHTML = '<div style="color:var(--mid);font-size:.85rem;padding:.5rem">Couldn't load who you follow.</div>';
+      if(list) list.innerHTML = "<div style=\"color:var(--mid);font-size:.85rem;padding:.5rem\">Couldn't load who you follow.</div>";
     }
   }
   function renderFollowList(){
@@ -726,7 +726,7 @@
     const entries = Object.keys(followingMap).map(function(uid){return {uid:uid, name:followingMap[uid]};});
     const filtered = q ? entries.filter(function(e){ return String(e.name).toLowerCase().indexOf(q)>=0 || e.uid.indexOf(q)>=0; }) : entries;
     if(!entries.length){
-      list.innerHTML = '<div style="color:var(--mid);font-size:.85rem;padding:.5rem">You're not following anyone yet. Hit follow on a post or profile.</div>';
+      list.innerHTML = "<div style=\"color:var(--mid);font-size:.85rem;padding:.5rem\">You're not following anyone yet. Hit follow on a post or profile.</div>";
       return;
     }
     if(!filtered.length){
@@ -768,7 +768,7 @@
     try{
       const doc = await window.db.collection(COLLECTION).doc(id).get();
       if(!doc.exists){
-        box.innerHTML = '<div class="empty"><strong>Can't find that post.</strong><br/>It might not have saved, or the link is off.<br/><a href="/community">Back to the feed</a></div>';
+        box.innerHTML = "<div class=\"empty\"><strong>Can't find that post.</strong><br/>It might not have saved, or the link is off.<br/><a href=\"/community\">Back to the feed</a></div>";
         return;
       }
       const t = doc.data(); t.id = doc.id;
@@ -792,7 +792,7 @@
         '</div>';
     }catch(e){
       console.error(e);
-      box.innerHTML = '<div class="empty">Couldn't load this post: '+esc(e.message||e)+'<br/><a href="/community">Back to the feed</a></div>';
+      box.innerHTML = "<div class=\"empty\">Couldn't load this post: "+esc(e.message||e)+"<br/><a href=\"/community\">Back to the feed</a></div>";
     }
   }
 
@@ -1323,15 +1323,34 @@
     function failFeed(err){
       console.error(err);
       var feed=document.getElementById('feed');
-      if(feed) feed.innerHTML='<div class="state">Couldn't load the feed. <button type="button" class="btn btn-ghost" onclick="location.reload()">Try again</button></div>';
+      if(feed) feed.innerHTML="<div class=\"state\">Couldn't load the feed. <button type=\"button\" class=\"btn btn-ghost\" onclick=\"location.reload()\">Try again</button></div>";
     }
     try{
-      // Free-tier: one-shot get (40 posts) instead of permanent onSnapshot of 120
+      // Free-tier: one-shot get. Prefer newest first; fall back if index/rules block orderBy.
+      function sortClient(list){
+        try {
+          list.sort(function(a,b){
+            function ts(x){
+              if(!x||!x.createdAt) return 0;
+              if(x.createdAt.toMillis) return x.createdAt.toMillis();
+              var d=new Date(x.createdAt); return isNaN(d.getTime())?0:d.getTime();
+            }
+            return ts(b)-ts(a);
+          });
+        } catch(_){}
+        return list;
+      }
+      function applySorted(snap){
+        items = sortClient(snap.docs.map(function(d){ var x=d.data(); x.id=d.id; return x; }));
+        window.__communityItems = items;
+        try { render(); } catch(e){ console.error(e); failFeed(e); }
+        if(typeof window.initCommunityWordles==='function') try{ window.initCommunityWordles(); }catch(_){}
+      }
       window.db.collection(COLLECTION).orderBy('createdAt','desc').limit(40).get()
-        .then(applySnap)
+        .then(applySorted)
         .catch(function(err){
           console.warn('orderBy get failed, falling back', err);
-          window.db.collection(COLLECTION).limit(40).get().then(applySnap).catch(failFeed);
+          window.db.collection(COLLECTION).limit(40).get().then(applySorted).catch(failFeed);
         });
     }catch(err){
       failFeed(err);

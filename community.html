@@ -53,7 +53,7 @@
 
     /* Trade of the Day */
     .totd{
-      background:linear-gradient(135deg,#001a57 0%,#006BB6 100%);
+      background:#001a57;
       border-radius:18px;padding:1.15rem 1.25rem 1.2rem;margin-bottom:1.35rem;
       color:#fff;position:relative;overflow:hidden;
       box-shadow:0 12px 32px rgba(0,26,87,.22);
@@ -235,13 +235,13 @@
     }
     .totd-as-card{
       margin-bottom:1.15rem;padding:2px;border-radius:18px;
-      background:linear-gradient(135deg,#001a57,#006BB6);
+      background:#001a57;
     }
     .totd-as-card .totd-inner{
       background:#fff;border-radius:16px;padding:0;overflow:hidden;
     }
     .totd-as-card .totd-banner{
-      background:linear-gradient(135deg,#001a57,#006BB6);color:#fff;
+      background:#001a57;color:#fff;
       font-size:.65rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
       padding:.45rem 1rem;display:flex;align-items:center;gap:.4rem;
     }
@@ -264,7 +264,7 @@
     .pager button:disabled{opacity:.4;cursor:not-allowed}
     .pager button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
     .pager-info{font-size:.78rem;color:var(--mid);font-weight:600;padding:0 .3rem}
-    .skel{height:72px;border-radius:14px;background:linear-gradient(90deg,#eef2f7,#f8fafc,#eef2f7);background-size:200% 100%;animation:shimmer 1.2s infinite;margin-bottom:.75rem}
+    .skel{height:72px;border-radius:14px;background:#eef2f7;background-size:200% 100%;animation:shimmer 1.2s infinite;margin-bottom:.75rem}
     @keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
 
     /* Modal (unchanged structure, slightly cleaner) */
@@ -403,7 +403,7 @@
     }
     .totd-banner{
       display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;
-      padding:.85rem 1.15rem;background:linear-gradient(105deg,#001a57 0%,#003d82 45%,#006BB6 100%);
+      padding:.85rem 1.15rem;background:#001a57;
       color:#fff;
     }
     .totd-banner-left{display:flex;align-items:center;gap:.65rem}
@@ -512,7 +512,7 @@
 
 
 /* === Feed redesign: flat wire, hairlines, team colour as the only decoration === */
-.hero-kicker{display:none}.hero-title,.hero-title span{font-family:'Barlow Condensed',Lexend,sans-serif;font-size:2.6rem;color:var(--ink);letter-spacing:0}
+.hero-kicker{display:none}.hero-title,.hero-title span{font-family:Lexend,Lexend,sans-serif;font-size:2.6rem;color:var(--ink);letter-spacing:0}
 .tabs{background:none;border:0;border-radius:0;box-shadow:none;padding:0;gap:1.25rem}
 .tab{padding:.5rem 0;border-radius:0;font-size:.9rem;letter-spacing:0;border-bottom:3px solid transparent}
 .tab.active{background:none;color:var(--ink);border-bottom-color:var(--sixers-blue)}
@@ -525,7 +525,7 @@
 #feed .card:hover,#tradeOfDay .card:hover{box-shadow:none;transform:none}
 .card:hover .ctitle{text-decoration:underline;text-underline-offset:3px}
 .card:focus-visible{outline:2px solid var(--sixers-blue);outline-offset:4px}
-.ctitle{font-family:'Barlow Condensed',Lexend,sans-serif;font-size:1.45rem;font-weight:700;letter-spacing:0;line-height:1.15;color:var(--ink)}
+.ctitle{font-family:Lexend,Lexend,sans-serif;font-size:1.45rem;font-weight:700;letter-spacing:0;line-height:1.15;color:var(--ink)}
 .cexcerpt{color:var(--mid)}
 .chip{background:none;border:0;padding:0;margin-right:.35rem;color:var(--mid)}
 .cfoot{border:0;padding-top:0;font-weight:500;letter-spacing:0;gap:1.1rem}
@@ -534,7 +534,7 @@
 .tv-side{border-top:4px solid var(--tc);padding:.7rem .8rem;border-right:1px solid var(--border);gap:.15rem}
 .tv-side + .tv-side{border-left:0}
 .tv-side-head{border-bottom:1px solid var(--border);padding-bottom:.4rem}
-.tv-abbr{font-family:'Barlow Condensed',Lexend,sans-serif;font-size:1.3rem;color:var(--ink)}
+.tv-abbr{font-family:Lexend,Lexend,sans-serif;font-size:1.3rem;color:var(--ink)}
 .tv-gets{margin-left:auto;font-size:.75rem;color:var(--mid);text-transform:none;letter-spacing:0;font-weight:500}
 .tv-pname{color:var(--ink)}
 .tv-foot{margin-top:auto;padding:.45rem 0 0;background:none}.tv-foot strong{color:var(--ink)}
@@ -551,7 +551,7 @@
 .mk{width:min(820px,calc(100% - 1.5rem));max-height:90vh;border:0;border-radius:12px;padding:0 1.25rem 1.25rem;background:var(--card);color:var(--ink)}
 .mk::backdrop{background:rgba(3,10,30,.65)}
 .mk-top{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--card);padding:.9rem 0 .4rem}
-.mk-top h2{margin:0;font-size:1.9rem;font-family:'Barlow Condensed',Lexend,sans-serif}
+.mk-top h2{margin:0;font-size:1.9rem;font-family:Lexend,Lexend,sans-serif}
 .mk-top button{border:0;background:none;color:inherit;font-size:1.8rem;cursor:pointer}
 .mk h3{font-size:.95rem;margin:1rem 0 .5rem}
 .mk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.7rem}
@@ -562,10 +562,10 @@
 .mk-art:has(i){flex-direction:column;align-items:flex-start;padding:0 22%}
 .mk-art i{height:7px;background:#5d8fe0}
 .mk-art b{background:var(--c);min-width:30px;padding:.4rem .45rem;border-radius:4px;font-size:.75rem;text-align:center}
-.mk .mk-art strong{font:800 2rem 'Barlow Condensed',sans-serif}.mk-art em{font-style:normal;opacity:.7}
+.mk .mk-art strong{font:800 2rem Lexend,sans-serif}.mk-art em{font-style:normal;opacity:.7}
 /* === Studio === */
 .studio-panel{border-radius:12px}
-.studio-bar h3{font:800 1.6rem 'Barlow Condensed',Lexend,sans-serif}
+.studio-bar h3{font:800 1.6rem Lexend,Lexend,sans-serif}
 .studio-side{background:var(--bg2);border-left:1px solid var(--border)}
 .studio-side .side-label,.studio-preview .ph{color:var(--mid)}
 .studio-btn{border-radius:6px}.studio-btn.ghost{color:var(--ink);border-color:var(--border)}
@@ -600,12 +600,12 @@
 /* === Tool editors === */
 #rkList{list-style:none;padding:0}
 .rk{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding:.5rem 0;border-bottom:1px solid var(--border)}
-.rk b{width:1.8rem;font:800 1.3rem 'Barlow Condensed',sans-serif}.rk span{flex:1;font-weight:600}
+.rk b{width:1.8rem;font:800 1.3rem Lexend,sans-serif}.rk span{flex:1;font-weight:600}
 .rk em{font-style:normal;font-size:.8rem;color:var(--mid)}.rk em.up{color:#08713f}.rk em.down{color:#b3161b}
 .rk .fi{order:2;flex-basis:100%;margin:0}
 .slot{border:1px solid var(--border);border-radius:8px;margin:0 0 .75rem;min-width:0}.slot legend{font-weight:700;padding:0 .35rem}
 .slot.ou{display:grid;grid-template-columns:1fr 5rem 6rem;gap:.4rem}
-.big{display:block;text-align:center;font:800 2.4rem 'Barlow Condensed',sans-serif;margin:.5rem 0}
+.big{display:block;text-align:center;font:800 2.4rem Lexend,sans-serif;margin:.5rem 0}
 #srWins{width:100%}
 #studioForm h4{margin:1rem 0 .4rem}
 .match{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;margin-bottom:.4rem}
@@ -646,9 +646,29 @@
   #studioOverlay .studio-preview{padding:0 1rem 1rem}
   #studioOverlay .studio-actions{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--border);margin:0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px))}
 }
+
+/* === Light studio, below the navbar === */
+button,input,select,textarea,output,summary,legend{font-family:Lexend,system-ui,sans-serif}
+.compose-avatar,.compose-avatar img,.tw-quote-avatar{border-radius:50%}
+#studioOverlay{top:64px;padding:1rem;background:rgba(15,23,42,.35)}
+#studioOverlay .studio-panel{max-width:1120px;height:100%;border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:0 20px 60px rgba(15,23,42,.2)}
+#studioOverlay .studio-bar{background:var(--card);color:var(--ink);border-bottom:1px solid var(--border)}
+#studioOverlay .studio-bar h3{font-size:1.4rem;color:var(--ink);letter-spacing:-.02em}
+#studioOverlay .studio-bar p{color:var(--mid)}
+#studioOverlay .studio-close{background:var(--bg2);color:var(--ink);border:1px solid var(--border)}
+#studioOverlay .studio-side{background:var(--bg2)}
+.mk-art,.mk .mk-art{background:var(--bg2);color:var(--ink);border-bottom:1px solid var(--border)}
+.mk-art i{background:#006BB6}.mk .mk-art strong{font:800 1.6rem Lexend,sans-serif}
+.ac{position:fixed;z-index:1200;max-height:290px;overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 14px 36px rgba(15,23,42,.18)}
+.ac button{display:flex;align-items:center;gap:.7rem;width:100%;padding:.45rem .7rem;border:0;border-bottom:1px solid var(--border);background:none;color:var(--ink);text-align:left;cursor:pointer;font-weight:600}
+.ac button:hover,.ac button:focus{background:var(--bg2)}
+.ac img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#eaf1fb;border:1px solid #c7d9f2}
+.ac small{margin-left:auto;color:var(--mid)}
+#studioForm input.has-face{background-repeat:no-repeat;background-position:8px center;background-size:auto 34px;padding-left:64px}
+#studioForm .has-face:not(input){background-repeat:no-repeat;background-position:4px center;background-size:auto 30px;padding-left:50px;min-height:34px;line-height:30px}
   </style>
 
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
   <main class="wrap">
@@ -1796,7 +1816,70 @@
   ["input","change","click","drop"].forEach(function(ev){ if($("studioForm")) $("studioForm").addEventListener(ev,function(){ livePreview(); }); });
   if($("studioClose")) $("studioClose").addEventListener("click",function(){ clearTimeout(pvTimer); pvRun++; });
 
+  /* NBA player search with headshots (ESPN rosters, cached for a day) */
+  var PLAYERS={}, loadingPlayers=null;
+  function loadPlayers(){
+    if(loadingPlayers) return loadingPlayers;
+    try{ var c=JSON.parse(localStorage.getItem("sh_nba_players")||"null"); if(c&&Date.now()-c.at<864e5){ PLAYERS=c.map; return loadingPlayers=Promise.resolve(); } }catch(e){}
+    var got={}, bad=0;
+    var jobs=Array.from({length:30},function(_,i){
+      return fetch("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/"+(i+1)+"/roster").then(function(r){if(!r.ok) throw 0; return r.json();}).then(function(d){
+        var team=(d.team&&d.team.abbreviation)||"";
+        (d.athletes||[]).forEach(function(a){ (a.items||[a]).forEach(function(x){
+          if(x.displayName) got[x.displayName.toLowerCase()]={name:x.displayName,team:team,img:(x.headshot&&x.headshot.href)||""};
+        });});
+      }).catch(function(){bad++;});
+    });
+    return loadingPlayers=Promise.all(jobs).then(function(){
+      PLAYERS=got;
+      if(bad) loadingPlayers=null; else try{localStorage.setItem("sh_nba_players",JSON.stringify({at:Date.now(),map:got}));}catch(e){}
+    });
+  }
+  (function(){
+    var form=$("studioForm"); if(!form) return;
+    var menu=document.createElement("div"); menu.className="ac"; menu.hidden=true; document.body.appendChild(menu);
+    function wants(el){
+      if(el.tagName!=="INPUT"||el.type==="number"||el.type==="range"||el.getAttribute("list")||el.dataset.note!=null) return false;
+      var lab=form.querySelector('label[for="'+el.id+'"]');
+      return !/Opponent|Points|Rebounds|Assists|Coach/.test(lab?lab.textContent:"") && !/Title|Prompt|Note|Seed/.test(el.id) && el.className!=="rec";
+    }
+    function mark(el){ var h=PLAYERS[el.value.trim().toLowerCase()]; el.style.backgroundImage=h&&h.img?'url("'+h.img+'")':""; el.classList.toggle("has-face",!!(h&&h.img)); }
+    function show(el){
+      var q=el.value.split(",").pop().trim().toLowerCase(); menu.hidden=true;
+      if(!q||!wants(el)) return;
+      var hits=Object.keys(PLAYERS).filter(function(k){return (" "+k).indexOf(" "+q)>=0;}).slice(0,6);
+      if(!hits.length) return;
+      menu.innerHTML="";
+      hits.forEach(function(k){
+        var h=PLAYERS[k], b=document.createElement("button"); b.type="button";
+        b.innerHTML='<img alt="" src="'+esc(h.img)+'"/><span>'+esc(h.name)+'</span><small>'+esc(h.team)+'</small>';
+        b.onmousedown=function(e){e.preventDefault();};
+        b.onclick=function(){
+          el.value=h.name; menu.hidden=true; mark(el);
+          if(/Import$/.test(el.id)) el.nextElementSibling.click();
+          else el.dispatchEvent(new Event("input",{bubbles:true}));
+          menu.hidden=true;
+        };
+        menu.appendChild(b);
+      });
+      var r=el.getBoundingClientRect();
+      menu.style.left=r.left+"px"; menu.style.width=Math.max(r.width,260)+"px";
+      menu.style.top=Math.min(r.bottom+4,innerHeight-300)+"px"; menu.hidden=false;
+    }
+    form.addEventListener("input",function(e){ if(e.isTrusted){ show(e.target); if(wants(e.target)) mark(e.target); } });
+    form.addEventListener("focusout",function(){ menu.hidden=true; });
+    form.addEventListener("scroll",function(){ menu.hidden=true; });
+    // headshots on rows and name tags
+    new MutationObserver(function(){
+      form.querySelectorAll(".rk > span,.chip").forEach(function(el){
+        var h=PLAYERS[el.textContent.trim().toLowerCase()];
+        if(h&&h.img&&!el.classList.contains("has-face")){ el.classList.add("has-face"); el.style.backgroundImage='url("'+h.img+'")'; }
+      });
+    }).observe(form,{childList:true,subtree:true});
+  })();
+
   function openStudio(kind){
+    loadPlayers().then(function(){ livePreview(0); });
     setTimeout(function(){ teamTiles(); livePreview(0); },0);
     current=kind; lastPng=null; lastPayload=null;
     var ov=$("studioOverlay"); if(ov){ ov.classList.add("open"); document.body.style.overflow="hidden"; }
@@ -2156,156 +2239,62 @@
       sections.push({ head: "BOARD", items: [{ name: "Community board", badge: "—", sub: "" }] });
     }
 
-    var rows = 0;
-    sections.forEach(function(s){ rows += Math.max((s.items || []).length, 1); });
-    var headerH = 168;
-    var rowH = 72;
-    var teamHeadH = 40;
-    var H = headerH + sections.length * teamHeadH + rows * rowH + 90;
-
-    // Preload logos
-    var logoUrls = [];
+    /* salary-sheet style: white, ruled table, round headshots, no gradients */
+    try{ await Promise.all(["500","600","700","800"].map(function(w){return document.fonts.load(w+" 30px Lexend");})); }catch(e){}
+    function face(n){ var h=PLAYERS[String(n||"").split(" · ")[0].trim().toLowerCase()]; return h?h.img:""; }
+    var all=[];
+    sections.forEach(function(s){(s.items||[]).forEach(function(it){ it.face=face(it.name)||it.logo||""; all.push(it.face, it.logo2||""); });});
+    var imgs={}, urls=all.filter(function(u,i){return u&&all.indexOf(u)===i;});
+    (await Promise.all(urls.map(loadImg))).forEach(function(im,i){imgs[urls[i]]=im;});
+    W=1200; var M=60, RH=88, H=230;
+    sections.forEach(function(s){H+=60+58+Math.max(s.items.length,1)*RH+36;}); H+=130;
+    var cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+    var g=cv.getContext("2d");
+    function txt(s,x,y,size,weight,color,align,max,space){
+      g.font=weight+" "+size+"px Lexend, sans-serif"; g.fillStyle=color; g.textAlign=align||"left";
+      if("letterSpacing" in g) g.letterSpacing=(space||0)+"px";
+      s=String(s);
+      if(max && g.measureText(s).width>max){ while(s.length>1 && g.measureText(s+"…").width>max) s=s.slice(0,-1); s+="…"; }
+      g.fillText(s,x,y); var w=g.measureText(s).width; if("letterSpacing" in g) g.letterSpacing="0px"; return w;
+    }
+    function line(x1,y,x2,c){g.fillStyle=c||"#e4e8f0"; g.fillRect(x1,y,x2-x1,2);}
+    function box(x,y,w,h){g.beginPath(); if(g.roundRect) g.roundRect(x,y,w,h,18); else g.rect(x,y,w,h);}
+    function circle(u,cx,cy,isFace,name){
+      var r=31, im=imgs[u];
+      g.save(); g.beginPath(); g.arc(cx,cy,r,0,7); g.fillStyle="#eaf1fb"; g.fill(); g.clip();
+      if(im){ if(isFace){ var h=r*2+4, w=h*im.width/im.height; g.drawImage(im,cx-w/2,cy-r+2,w,h); } else g.drawImage(im,cx-24,cy-24,48,48); }
+      else txt(String(name||"").split(/\s+/).map(function(p){return p[0]||"";}).slice(0,2).join("").toUpperCase(),cx,cy+8,22,700,"#001a57","center");
+      g.restore(); g.beginPath(); g.arc(cx,cy,r,0,7); g.strokeStyle="#c7d9f2"; g.lineWidth=2; g.stroke();
+    }
+    g.fillStyle="#fff"; g.fillRect(0,0,W,H);
+    txt("SixersHoops",W/2,100,68,800,"#0b1220","center",null,-2);
+    txt(title.toUpperCase(),W/2,152,24,700,"#006BB6","center",W-M*2,3);
+    var y=200;
     sections.forEach(function(s){
-      (s.items || []).forEach(function(it){
-        if(it.logo) logoUrls.push(it.logo);
-        if(it.logo2) logoUrls.push(it.logo2);
+      var head=String(s.head||title).toUpperCase(), tw=txt(head,M,y+22,18,700,"#0b1220","left",700,2);
+      line(M+tw+24,y+15,W-M); y+=48;
+      var n=Math.max(s.items.length,1), th=58+n*RH;
+      g.save(); box(M,y,W-M*2,th); g.clip(); g.fillStyle="#f6f8fb"; g.fillRect(M,y,W-M*2,58);
+      txt("SELECTION",M+28,y+36,16,700,"#0b1220","left",null,2);
+      txt("DETAIL",W-M-28,y+36,16,700,"#0b1220","right",null,2);
+      s.items.forEach(function(it,i){
+        var ry=y+58+i*RH; line(M,ry,W-M);
+        var x=M+28, isFace=!!face(it.name);
+        var person=isFace||(!it.logo&&p.kind!=="wordle"&&p.kind!=="game");
+        if(person||it.logo){ circle(it.face,x+31,ry+RH/2,isFace,it.name); x+=80; }
+        if(it.logo2){ circle(it.logo2,x+31,ry+RH/2,false,""); x+=80; }
+        var right=it.sub||(it.badge!=="—"?it.badge:"");
+        txt(it.name,x,ry+RH/2+10,28,700,"#0b1220","left",W-M-x-330);
+        txt(right,W-M-28,ry+RH/2+8,22,600,"#475569","right",290);
       });
+      g.restore(); box(M,y,W-M*2,th); g.strokeStyle="#dfe5ee"; g.lineWidth=2; g.stroke();
+      y+=th+48;
     });
-    var loaded = await Promise.all(logoUrls.map(loadImg));
-    var logoMap = {};
-    logoUrls.forEach(function(u, i){ if(u) logoMap[u] = loaded[i]; });
-
-    var canvas = document.createElement("canvas");
-    canvas.width = W;
-    canvas.height = H;
-    var ctx = canvas.getContext("2d");
-
-    function rr(x, y, w, h, r, fill) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-    }
-    function text(str, x, y, font, color, align) {
-      ctx.font = font;
-      ctx.fillStyle = color;
-      ctx.textAlign = align || "left";
-      ctx.textBaseline = "alphabetic";
-      ctx.fillText(String(str == null ? "" : str), x, y);
-    }
-    function wrapText(str, maxW, font) {
-      ctx.font = font;
-      var words = String(str || "").split(/\s+/);
-      var lines = [], line = "";
-      words.forEach(function(w){
-        var test = line ? line + " " + w : w;
-        if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
-        else line = test;
-      });
-      if (line) lines.push(line);
-      return lines.slice(0, 2);
-    }
-    function drawLogo(img, cx, cy, r) {
-      if (!img) return false;
-      try {
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.closePath();
-        ctx.clip();
-        ctx.drawImage(img, cx - r, cy - r, r * 2, r * 2);
-        ctx.restore();
-        // ring
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.strokeStyle = BORDER;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        return true;
-      } catch (e) { return false; }
-    }
-
-    // === identical to injury report layout ===
-    ctx.fillStyle = CREAM;
-    ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = NAVY;
-    ctx.fillRect(0, 0, W, 132);
-    ctx.fillStyle = RED;
-    ctx.fillRect(0, 132, W, 4);
-
-    text("SIXERSHOOPS", PAD, 42, "800 15px Lexend, system-ui, sans-serif", "rgba(255,255,255,0.7)");
-    text(title, PAD, 82, "800 36px Lexend, system-ui, sans-serif", WHITE);
-    text(matchup, PAD, 116, "600 18px Lexend, system-ui, sans-serif", "rgba(255,255,255,0.88)");
-    text("Community", W - PAD, 116, "500 14px Lexend, system-ui, sans-serif", "rgba(255,255,255,0.65)", "right");
-
-    var y = headerH;
-    sections.forEach(function(sec){
-      rr(PAD, y, W - PAD * 2, teamHeadH - 8, 8, "#eef2f7");
-      text(String(sec.head || "").toUpperCase(), PAD + 16, y + 26, "800 14px Lexend, system-ui, sans-serif", NAVY);
-      y += teamHeadH;
-
-      var items = sec.items || [];
-      if (!items.length) {
-        text("Nothing listed", PAD + 16, y + 28, "500 15px Lexend, system-ui, sans-serif", MID);
-        y += rowH;
-        return;
-      }
-      items.forEach(function(item){
-        rr(PAD, y, W - PAD * 2, rowH - 10, 10, WHITE);
-        ctx.strokeStyle = BORDER;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        var textLeft = PAD + 20;
-        var cy = y + (rowH - 10) / 2;
-        if (item.logo && logoMap[item.logo]) {
-          drawLogo(logoMap[item.logo], textLeft + 18, cy, 18);
-          textLeft += 44;
-        }
-        if (item.logo2 && logoMap[item.logo2]) {
-          drawLogo(logoMap[item.logo2], textLeft + 18, cy, 18);
-          textLeft += 44;
-        }
-
-        // Name
-        text(item.name, textLeft, y + 28, "700 18px Lexend, system-ui, sans-serif", INK);
-
-        // Badge (right) — same chip style as injury status
-        var label = String(item.badge || "").toUpperCase();
-        if (label && label !== "—") {
-          var badge = BADGE[label] || BADGE[String(item.badge)] || { bg: "#f8fafc", text: "#475569", border: "#e2e8f0" };
-          // numeric ranks 4+
-          if (/^\d+$/.test(label) && !BADGE[label]) {
-            badge = { bg: "#f8fafc", text: "#475569", border: "#e2e8f0" };
-          }
-          ctx.font = "800 12px Lexend, system-ui, sans-serif";
-          var bw = Math.max(ctx.measureText(label).width + 22, 36);
-          var bx = W - PAD - 20 - bw;
-          rr(bx, y + 12, bw, 26, 13, badge.bg);
-          ctx.strokeStyle = badge.border;
-          ctx.stroke();
-          text(label, bx + bw / 2, y + 30, "800 12px Lexend, system-ui, sans-serif", badge.text, "center");
-        }
-
-        // Sub line
-        if (item.sub) {
-          var lines = wrapText(item.sub, W - PAD * 2 - 40 - (label ? 70 : 0), "500 13px Lexend, system-ui, sans-serif");
-          lines.forEach(function(ln, i){
-            text(ln, textLeft, y + 50 + i * 16, "500 13px Lexend, system-ui, sans-serif", MID);
-          });
-        }
-        y += rowH;
-      });
-    });
-
-    text("sixershoops.com", W / 2, H - 28, "600 14px Lexend, system-ui, sans-serif", MID, "center");
-    return canvas;
+    line(W/2-40,y,W/2+40,"#dfe5ee");
+    txt("sixershoops.com/community",W/2,y+55,26,700,"#0b1220","center");
+    txt("Updated "+new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}),W/2,y+92,18,500,"#0b1220","center");
+    return cv;
   }
-
 if($("studioGraphic")) $("studioGraphic").onclick=async function(){
     var p=collect(); if(!p){ alert("Finish the board first."); return; }
     lastPayload=p;

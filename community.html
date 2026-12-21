@@ -666,6 +666,18 @@ button,input,select,textarea,output,summary,legend{font-family:Lexend,system-ui,
 .ac small{margin-left:auto;color:var(--mid)}
 #studioForm input.has-face{background-repeat:no-repeat;background-position:8px center;background-size:auto 34px;padding-left:64px}
 #studioForm .has-face:not(input){background-repeat:no-repeat;background-position:4px center;background-size:auto 30px;padding-left:50px;min-height:34px;line-height:30px}
+
+/* === Spacing, labels, black text, dark mode === */
+#feed .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.15rem 1.1rem;margin:0 0 1.5rem}
+#feed{padding-top:.5rem}#feed .card.just-posted{border:2px solid var(--sixers-blue)}
+.sh-note{position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:1300;background:#001a57;color:#fff;padding:.8rem 1.2rem;border-radius:10px;font-weight:700;white-space:nowrap}
+.mk h3{font-size:1.2rem;font-weight:800;color:var(--ink);letter-spacing:0;text-transform:none}
+.mk .create-pill strong{font-size:1rem;font-weight:800}.mk small,.mk .create-pill small{color:var(--ink);font-weight:500}
+.tv-gets,.tv-psal,.tv-more,.tv-foot,.tv-pname{color:var(--ink)!important}
+html:is(.dark-mode,.navy-mode) .vcol,html:is(.dark-mode,.navy-mode) .vbtn,html:is(.dark-mode,.navy-mode) .tv-logo,html:is(.dark-mode,.navy-mode) .tv-logo-fb,html:is(.dark-mode,.navy-mode) .tv-side-head,html:is(.dark-mode,.navy-mode) .team-logo{border:0!important;outline:0!important;box-shadow:none!important}
+html:is(.dark-mode,.navy-mode) .vcol,html:is(.dark-mode,.navy-mode) .vbtn,html:is(.dark-mode,.navy-mode) .tv-logo{background:transparent!important}
+html:is(.dark-mode,.navy-mode) .vbtn{color:var(--ink)}html:is(.dark-mode,.navy-mode) .vbtn.up{color:var(--vote-up)}html:is(.dark-mode,.navy-mode) .vbtn.dn{color:var(--vote-down)}
+html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixers-blue)!important}
   </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -684,7 +696,7 @@ button,input,select,textarea,output,summary,legend{font-family:Lexend,system-ui,
     
     
     <div class="create-hub" id="createHub">
-      <dialog class="mk" id="mkDialog" aria-label="Create"><div class="mk-top"><h2>Create</h2><form method="dialog"><button aria-label="Close">&times;</button></form></div><div id="createPills"><h3>Rankings</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="standings"><span class="mk-art" aria-hidden="true"><i style="width:95%"></i><i style="width:80%"></i><i style="width:68%"></i><i style="width:55%"></i></span><strong>Standings</strong><small>Order a conference or the league</small></button><button type="button" class="create-pill" data-studio="playoffs"><span class="mk-art" aria-hidden="true"><i style="width:40%"></i><i style="width:60%"></i><i style="width:80%"></i><i style="width:95%"></i></span><strong>Playoff seeds</strong><small>Set seeds 1 to 10</small></button><button type="button" class="create-pill" data-studio="tiers"><span class="mk-art" aria-hidden="true"><b style="--c:#d43d3d">S</b><b style="--c:#e08a1e">A</b><b style="--c:#2a6fdb">B</b></span><strong>Tier list</strong><small>Sort anything from S to F</small></button></div><h3>Predictions</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="game"><span class="mk-art" aria-hidden="true"><b style="--c:#006BB6">PHI</b><em>vs</em><b style="--c:#5b6472">BOS</b></span><strong>Game pick</strong><small>Call the winner and the score</small></button><button type="button" class="create-pill" data-studio="statline"><span class="mk-art" aria-hidden="true"><strong>31 / 8 / 6</strong></span><strong>Stat line</strong><small>Predict a player’s night</small></button><button type="button" class="create-pill" data-studio="awards"><span class="mk-art" aria-hidden="true"><strong>MVP</strong></span><strong>Award ballot</strong><small>Name your season winners</small></button></div><h3>Games and debates</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="sbc"><span class="mk-art" aria-hidden="true"><b style="--c:#08713f">Start</b><b style="--c:#5b6472">Bench</b><b style="--c:#b3161b">Cut</b></span><strong>Start, bench, cut</strong><small>Make the hard roster calls</small></button><button type="button" class="create-pill" data-studio="lineup"><span class="mk-art" aria-hidden="true"><b style="--c:#006BB6">PG</b><b style="--c:#006BB6">SG</b><b style="--c:#006BB6">SF</b><b style="--c:#006BB6">PF</b><b style="--c:#006BB6">C</b></span><strong>Starting five</strong><small>Build your best lineup</small></button><button type="button" class="create-pill" data-studio="wordle"><span class="mk-art" aria-hidden="true"><b style="--c:#08713f">E</b><b style="--c:#b8860b">M</b><b style="--c:#5b6472">B</b><b style="--c:#08713f">I</b></span><strong>Sports Wordle</strong><small>Hide a name and let people guess</small></button></div><h3>More rankings</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="power"><span class="mk-art" aria-hidden="true"><strong>▲▼</strong></span><strong>Power rankings</strong><small>All 30, with movement</small></button><button type="button" class="create-pill" data-studio="top10"><span class="mk-art" aria-hidden="true"><strong>10</strong></span><strong>Top 10 players</strong><small>Your best ten</small></button><button type="button" class="create-pill" data-studio="rookies"><span class="mk-art" aria-hidden="true"><strong>R</strong></span><strong>Rookie ladder</strong><small>Rank the newcomers</small></button><button type="button" class="create-pill" data-studio="targets"><span class="mk-art" aria-hidden="true"><strong>GET</strong></span><strong>Trade target board</strong><small>Who to chase</small></button><button type="button" class="create-pill" data-studio="lottery"><span class="mk-art" aria-hidden="true"><strong>#1</strong></span><strong>Draft lottery</strong><small>Order picks 1 to 14</small></button></div><h3>More predictions</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="record"><span class="mk-art" aria-hidden="true"><strong>50–32</strong></span><strong>Season record</strong><small>Call the win total</small></button><button type="button" class="create-pill" data-studio="bracket"><span class="mk-art" aria-hidden="true"><strong>16→1</strong></span><strong>Playoff bracket</strong><small>Advance every series</small></button><button type="button" class="create-pill" data-studio="finals"><span class="mk-art" aria-hidden="true"><strong>4–2</strong></span><strong>Finals pick</strong><small>Champion and MVP</small></button><button type="button" class="create-pill" data-studio="allstar"><span class="mk-art" aria-hidden="true"><strong>ASG</strong></span><strong>All-Star roster</strong><small>Both conferences</small></button><button type="button" class="create-pill" data-studio="allnba"><span class="mk-art" aria-hidden="true"><strong>1·2·3</strong></span><strong>All-NBA teams</strong><small>Three teams of five</small></button><button type="button" class="create-pill" data-studio="overunder"><span class="mk-art" aria-hidden="true"><strong>O/U</strong></span><strong>Over/under card</strong><small>Take a side</small></button><button type="button" class="create-pill" data-studio="freeagency"><span class="mk-art" aria-hidden="true"><strong>FA</strong></span><strong>Free agency</strong><small>Where players sign</small></button></div><h3>Roster building</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="budget"><span class="mk-art" aria-hidden="true"><strong>$15</strong></span><strong>$15 lineup</strong><small>All-time Sixers on a budget</small></button></div></div></dialog>
+      <dialog class="mk" id="mkDialog" aria-label="Create"><div class="mk-top"><h2>Create</h2><form method="dialog"><button aria-label="Close">&times;</button></form></div><div id="createPills"><h3>Rankings</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="standings"><span class="mk-art" aria-hidden="true"><i style="width:95%"></i><i style="width:80%"></i><i style="width:68%"></i><i style="width:55%"></i></span><strong>Standings</strong><small>Order a conference or the league</small></button><button type="button" class="create-pill" data-studio="playoffs"><span class="mk-art" aria-hidden="true"><i style="width:40%"></i><i style="width:60%"></i><i style="width:80%"></i><i style="width:95%"></i></span><strong>Playoff seeds</strong><small>Set seeds 1 to 10</small></button><button type="button" class="create-pill" data-studio="tiers"><span class="mk-art" aria-hidden="true"><b style="--c:#d43d3d">S</b><b style="--c:#e08a1e">A</b><b style="--c:#2a6fdb">B</b></span><strong>Tier list</strong><small>Sort anything from S to F</small></button></div><h3>Predictions</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="game"><span class="mk-art" aria-hidden="true"><b style="--c:#006BB6">PHI</b><em>vs</em><b style="--c:#5b6472">BOS</b></span><strong>Game pick</strong><small>Call the winner and the score</small></button><button type="button" class="create-pill" data-studio="statline"><span class="mk-art" aria-hidden="true"><strong>31 / 8 / 6</strong></span><strong>Stat line</strong><small>Predict a player’s night</small></button><button type="button" class="create-pill" data-studio="awards"><span class="mk-art" aria-hidden="true"><strong>MVP</strong></span><strong>Award ballot</strong><small>Name your season winners</small></button></div><h3>Games and debates</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="sbc"><span class="mk-art" aria-hidden="true"><b style="--c:#08713f">Start</b><b style="--c:#5b6472">Bench</b><b style="--c:#b3161b">Cut</b></span><strong>Start, bench, cut</strong><small>Make the hard roster calls</small></button><button type="button" class="create-pill" data-studio="lineup"><span class="mk-art" aria-hidden="true"><b style="--c:#006BB6">PG</b><b style="--c:#006BB6">SG</b><b style="--c:#006BB6">SF</b><b style="--c:#006BB6">PF</b><b style="--c:#006BB6">C</b></span><strong>Starting five</strong><small>Build your best lineup</small></button><button type="button" class="create-pill" data-studio="wordle"><span class="mk-art" aria-hidden="true"><b style="--c:#08713f">E</b><b style="--c:#b8860b">M</b><b style="--c:#5b6472">B</b><b style="--c:#08713f">I</b></span><strong>Sports Wordle</strong><small>Hide a name and let people guess</small></button></div><h3>More rankings</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="power"><span class="mk-art" aria-hidden="true"><strong>▲▼</strong></span><strong>Power rankings</strong><small>All 30, with movement</small></button><button type="button" class="create-pill" data-studio="top10"><span class="mk-art" aria-hidden="true"><strong>10</strong></span><strong>Top 10 players</strong><small>Your best ten</small></button><button type="button" class="create-pill" data-studio="rookies"><span class="mk-art" aria-hidden="true"><strong>R</strong></span><strong>Rookie ladder</strong><small>Rank the newcomers</small></button><button type="button" class="create-pill" data-studio="targets"><span class="mk-art" aria-hidden="true"><strong>GET</strong></span><strong>Trade target board</strong><small>Who to chase</small></button></div><h3>More predictions</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="record"><span class="mk-art" aria-hidden="true"><strong>50–32</strong></span><strong>Season record</strong><small>Call the win total</small></button><button type="button" class="create-pill" data-studio="bracket"><span class="mk-art" aria-hidden="true"><strong>16→1</strong></span><strong>Playoff bracket</strong><small>Advance every series</small></button><button type="button" class="create-pill" data-studio="finals"><span class="mk-art" aria-hidden="true"><strong>4–2</strong></span><strong>Finals pick</strong><small>Champion and MVP</small></button><button type="button" class="create-pill" data-studio="allstar"><span class="mk-art" aria-hidden="true"><strong>ASG</strong></span><strong>All-Star roster</strong><small>Both conferences</small></button><button type="button" class="create-pill" data-studio="allnba"><span class="mk-art" aria-hidden="true"><strong>1·2·3</strong></span><strong>All-NBA teams</strong><small>Three teams of five</small></button><button type="button" class="create-pill" data-studio="overunder"><span class="mk-art" aria-hidden="true"><strong>O/U</strong></span><strong>Over/under card</strong><small>Take a side</small></button></div><h3>Roster building</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="budget"><span class="mk-art" aria-hidden="true"><strong>$15</strong></span><strong>$15 lineup</strong><small>All-time Sixers on a budget</small></button></div></div></dialog>
       <div class="studio" id="studio" aria-hidden="true"></div>
     </div>
 
@@ -1095,6 +1107,15 @@ button,input,select,textarea,output,summary,legend{font-family:Lexend,system-ui,
     return html;
   }
 
+
+  window.shShowPost=function(doc,id){
+    doc.id=id; items=[doc].concat(items.filter(function(x){return x.id!==id;})); window.__communityItems=items;
+    var tab=document.querySelector('.tab[data-sort="new"]'); if(tab) tab.click(); else render();
+    var card=document.querySelector('#feed .card[data-id="'+id+'"]');
+    if(card){ card.classList.add('just-posted'); card.scrollIntoView({block:'center'}); }
+    var n=document.createElement('a'); n.className='sh-note'; n.setAttribute('role','status'); n.href='/community/p/'+encodeURIComponent(id); n.textContent='Posted to the feed. View post';
+    document.body.appendChild(n); setTimeout(function(){n.remove();},6000);
+  };
 
   function tradeTimestamp(t){
     if(!t||!t.createdAt) return 0;
@@ -1878,7 +1899,24 @@ button,input,select,textarea,output,summary,legend{font-family:Lexend,system-ui,
     }).observe(form,{childList:true,subtree:true});
   })();
 
+  function shrink(url){
+    return loadImg(url).then(function(im){
+      var out=url, w=im?im.width:0, cv=document.createElement("canvas");
+      while(im && out.length>700000 && w>500){
+        cv.width=w; cv.height=Math.round(im.height*w/im.width); cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+        out=cv.toDataURL("image/jpeg",.85); w=Math.round(w*.85);
+      }
+      return out;
+    });
+  }
+  if($("studioPreview")){
+    var gl=document.createElement("label"); gl.className="fl"; gl.htmlFor="gTitle"; gl.textContent="Graphic title";
+    var gi=document.createElement("input"); gi.className="fi"; gi.id="gTitle"; gi.maxLength=50; gi.placeholder="Add your own title";
+    $("studioPreview").before(gl,gi);
+    gi.oninput=function(){ lastPng=lastPayload=null; livePreview(); };
+  }
   function openStudio(kind){
+    if($("gTitle")) $("gTitle").value="";
     loadPlayers().then(function(){ livePreview(0); });
     setTimeout(function(){ teamTiles(); livePreview(0); },0);
     current=kind; lastPng=null; lastPayload=null;
@@ -2240,6 +2278,8 @@ button,input,select,textarea,output,summary,legend{font-family:Lexend,system-ui,
     }
 
     /* salary-sheet style: white, ruled table, round headshots, no gradients */
+    var dark=/dark-mode|navy-mode/.test(document.documentElement.className), navy=document.documentElement.classList.contains("navy-mode");
+    var BG=dark?(navy?"#0a1633":"#111318"):"#fff", INK=dark?"#fff":"#0b1220", HEAD=dark?(navy?"#12224a":"#1b1e25"):"#f6f8fb", RULE=dark?(navy?"#27396b":"#2e323c"):"#dfe5ee";
     try{ await Promise.all(["500","600","700","800"].map(function(w){return document.fonts.load(w+" 30px Lexend");})); }catch(e){}
     function face(n){ var h=PLAYERS[String(n||"").split(" · ")[0].trim().toLowerCase()]; return h?h.img:""; }
     var all=[];
@@ -2257,7 +2297,7 @@ button,input,select,textarea,output,summary,legend{font-family:Lexend,system-ui,
       if(max && g.measureText(s).width>max){ while(s.length>1 && g.measureText(s+"…").width>max) s=s.slice(0,-1); s+="…"; }
       g.fillText(s,x,y); var w=g.measureText(s).width; if("letterSpacing" in g) g.letterSpacing="0px"; return w;
     }
-    function line(x1,y,x2,c){g.fillStyle=c||"#e4e8f0"; g.fillRect(x1,y,x2-x1,2);}
+    function line(x1,y,x2,c){g.fillStyle=c||RULE; g.fillRect(x1,y,x2-x1,2);}
     function box(x,y,w,h){g.beginPath(); if(g.roundRect) g.roundRect(x,y,w,h,18); else g.rect(x,y,w,h);}
     function circle(u,cx,cy,isFace,name){
       var r=31, im=imgs[u];
@@ -2266,17 +2306,19 @@ button,input,select,textarea,output,summary,legend{font-family:Lexend,system-ui,
       else txt(String(name||"").split(/\s+/).map(function(p){return p[0]||"";}).slice(0,2).join("").toUpperCase(),cx,cy+8,22,700,"#001a57","center");
       g.restore(); g.beginPath(); g.arc(cx,cy,r,0,7); g.strokeStyle="#c7d9f2"; g.lineWidth=2; g.stroke();
     }
-    g.fillStyle="#fff"; g.fillRect(0,0,W,H);
-    txt("SixersHoops",W/2,100,68,800,"#0b1220","center",null,-2);
-    txt(title.toUpperCase(),W/2,152,24,700,"#006BB6","center",W-M*2,3);
+    g.fillStyle=BG; g.fillRect(0,0,W,H);
+    var own=(($("gTitle")||{}).value||"").trim();
+    txt("SixersHoops",W/2,56,24,700,INK,"center");
+    txt(own||title,W/2,124,54,800,INK,"center",W-M*2,-1);
+    if(own) txt(title,W/2,164,22,600,"#006BB6","center",W-M*2);
     var y=200;
     sections.forEach(function(s){
-      var head=String(s.head||title).toUpperCase(), tw=txt(head,M,y+22,18,700,"#0b1220","left",700,2);
+      var head=String(s.head||title).toUpperCase(), tw=txt(head,M,y+22,18,700,INK,"left",700,2);
       line(M+tw+24,y+15,W-M); y+=48;
       var n=Math.max(s.items.length,1), th=58+n*RH;
-      g.save(); box(M,y,W-M*2,th); g.clip(); g.fillStyle="#f6f8fb"; g.fillRect(M,y,W-M*2,58);
-      txt("SELECTION",M+28,y+36,16,700,"#0b1220","left",null,2);
-      txt("DETAIL",W-M-28,y+36,16,700,"#0b1220","right",null,2);
+      g.save(); box(M,y,W-M*2,th); g.clip(); g.fillStyle=HEAD; g.fillRect(M,y,W-M*2,58);
+      txt("SELECTION",M+28,y+36,16,700,INK,"left",null,2);
+      txt("DETAIL",W-M-28,y+36,16,700,INK,"right",null,2);
       s.items.forEach(function(it,i){
         var ry=y+58+i*RH; line(M,ry,W-M);
         var x=M+28, isFace=!!face(it.name);
@@ -2284,15 +2326,15 @@ button,input,select,textarea,output,summary,legend{font-family:Lexend,system-ui,
         if(person||it.logo){ circle(it.face,x+31,ry+RH/2,isFace,it.name); x+=80; }
         if(it.logo2){ circle(it.logo2,x+31,ry+RH/2,false,""); x+=80; }
         var right=it.sub||(it.badge!=="—"?it.badge:"");
-        txt(it.name,x,ry+RH/2+10,28,700,"#0b1220","left",W-M-x-330);
-        txt(right,W-M-28,ry+RH/2+8,22,600,"#475569","right",290);
+        txt(it.name,x,ry+RH/2+10,28,700,INK,"left",W-M-x-330);
+        txt(right,W-M-28,ry+RH/2+8,22,600,INK,"right",290);
       });
-      g.restore(); box(M,y,W-M*2,th); g.strokeStyle="#dfe5ee"; g.lineWidth=2; g.stroke();
+      g.restore(); box(M,y,W-M*2,th); g.strokeStyle=RULE; g.lineWidth=2; g.stroke();
       y+=th+48;
     });
-    line(W/2-40,y,W/2+40,"#dfe5ee");
-    txt("sixershoops.com/community",W/2,y+55,26,700,"#0b1220","center");
-    txt("Updated "+new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}),W/2,y+92,18,500,"#0b1220","center");
+    line(W/2-40,y,W/2+40,RULE);
+    txt("sixershoops.com/community",W/2,y+55,26,700,INK,"center");
+    txt("Updated "+new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}),W/2,y+92,18,500,INK,"center");
     return cv;
   }
 if($("studioGraphic")) $("studioGraphic").onclick=async function(){
@@ -2314,6 +2356,8 @@ if($("studioGraphic")) $("studioGraphic").onclick=async function(){
     var p=lastPayload||collect(); if(!p){ alert("Finish the board first."); return; }
     if(!lastPng){ var canvas=await buildGraphic(p); if(canvas) lastPng=canvas.toDataURL("image/png"); }
     if(!window.db){ alert("Couldn't connect."); return; }
+    this.disabled=true; var btn=this; setTimeout(function(){btn.disabled=false;},4000); btn.textContent="Posting…";
+    if(lastPng) lastPng=await shrink(lastPng);
     var authorName=user.displayName||(user.email?user.email.split("@")[0]:"fan");
     var notes="";
     if(p.rows) notes=p.rows.map(function(r){return r[0]+": "+r[1];}).join("\n");
@@ -2326,7 +2370,7 @@ if($("studioGraphic")) $("studioGraphic").onclick=async function(){
     if(p.note && p.kind!=="game" && p.kind!=="wordle") notes=(notes?notes+"\n\n":"")+p.note;
     var doc={
       postType:"discussion",
-      title:String(p.title||"Community board").slice(0,120),
+      title:String($("gTitle").value.trim()||p.title||"Community board").slice(0,120),
       notes:notes.slice(0,2000),
       summary:notes.slice(0,400),
       author:"u/"+authorName,
@@ -2342,7 +2386,9 @@ if($("studioGraphic")) $("studioGraphic").onclick=async function(){
     };
     // never put raw wordle answer on the post
     try{
-      await window.db.collection("community_trades").add(doc);
+      var ref=await window.db.collection("community_trades").add(doc);
+      closeStudio();
+      if(window.shShowPost) window.shShowPost(doc,ref.id);
       $("studioPost").textContent="Posted";
       setTimeout(function(){ $("studioPost").textContent="Post it"; },1400);
       if(typeof closeStudio==="function") closeStudio();
@@ -2351,7 +2397,7 @@ if($("studioGraphic")) $("studioGraphic").onclick=async function(){
         document.body.style.overflow="";
         document.querySelectorAll("#createPills .create-pill").forEach(function(b){b.classList.remove("active");});
       }
-    }catch(err){ console.warn(err); alert("Post failed — try again."); }
+    }catch(err){ console.warn(err); $("studioPost").textContent="Post it"; $("studioPost").disabled=false; alert("Post failed — try again."); }
   };
 })();
 

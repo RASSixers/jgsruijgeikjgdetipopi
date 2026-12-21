@@ -6031,7 +6031,7 @@ picks: [
         };
     }
     function applyTradeState(state) {
-        if (!state || !Array.isArray(state.teams) || state.teams.length < 2) return false;
+        if (!state || !Array.isArray(state.teams) || state.teams.length < 1) return false;
         _restoring = true;
         teams = state.teams.map(t => ({
             id: t.id,
@@ -6752,7 +6752,8 @@ picks: [
     }
 
     function removeTeam(id) {
-        if (teams.length <= 2) return;
+        // Allow down to 1 team so single-team actions (extension, FA signing, waive/stretch) work without a second club
+        if (teams.length <= 1) return;
         teams = teams.filter(function (tm) { return tm.id !== id; });
         teams.forEach(function (tm) {
             if (!tm.playerDestinations) return;
@@ -7430,11 +7431,13 @@ picks: [
     // ─── WAIVE + STRETCH (CBA-aligned) ─────────────────────────────────────
     // Stretch length = 2 × remaining seasons + 1.
     // 2026-27: last day to waive & stretch = August 29, 2026.
-    // Jul 1–Aug 29: current season included in stretch.
-    // After Aug 29: current season full dead cap; future years only stretch (if any).
+    // Jul 1–Aug 31: current season included in stretch.
+    // After Aug 31: current season full dead cap; future years only stretch (if any).
     // Expiring deals after the stretch deadline: no stretch.
     // Non-guaranteed $ is not stretched (falls off on waive).
-    var STRETCH_DEADLINE = '2026-08-29'; // last day of full stretch window for 2026-27
+    // CBA Art. VII §7(d)(6): full stretch window = July 1 through August 31.
+    // After Aug 31: current year full dead cap; future years only stretch (2× remaining + 1).
+    var STRETCH_DEADLINE = '2026-08-31'; // last day of full stretch window for 2026-27 (CBA Aug 31)
 
     function normalizeWaivedEntry(entry) {
         if (entry == null) return null;
@@ -7453,10 +7456,18 @@ picks: [
     }
 
     function estimatedGuaranteedRemaining(p) {
+        // Prefer explicit guaranteedRemaining when present (most accurate)
+        if (p && p.guaranteedRemaining != null && isFinite(Number(p.guaranteedRemaining))) {
+            return Math.max(0, Number(p.guaranteedRemaining));
+        }
         var sal = Number(p.salary) || 0;
         var years = remainingContractSeasons(p);
         var ct = String(p.contractType || '');
-        if (/non-?guaranteed|partial/i.test(ct)) return sal;
+        if (/non-?guaranteed/i.test(ct) && !/partial/i.test(ct)) return 0; // pure NG falls off
+        if (/partial/i.test(ct)) {
+            if (p.partialAmount != null && isFinite(Number(p.partialAmount))) return Math.max(0, Number(p.partialAmount));
+            return sal; // best available estimate
+        }
         if (/player option|team option/i.test(ct) && !p.futureOption) return sal;
         var gY = years;
         if (p.guaranteedYears != null && isFinite(Number(p.guaranteedYears))) {
@@ -7469,19 +7480,14 @@ picks: [
 
     function isInFullStretchWindow(asOf) {
         asOf = asOf || new Date();
-        // Full stretch window: July 1 through STRETCH_DEADLINE (Aug 29, 2026 for 2026-27)
-        var y = asOf.getFullYear();
-        var m = asOf.getMonth(); // 0-based
-        var d = asOf.getDate();
-        // If before July 1 of the stretch year, not in window
-        // Window for 2026-27 offseason: 2026-07-01 .. 2026-08-29
-        var deadline = (typeof STRETCH_DEADLINE === 'string') ? STRETCH_DEADLINE : '2026-08-29';
+        // Full stretch window (CBA Art. VII §7(d)(6)(B)): July 1 through August 31
+        var deadline = (typeof STRETCH_DEADLINE === 'string') ? STRETCH_DEADLINE : '2026-08-31';
         var parts = deadline.split('-');
         var dY = parseInt(parts[0], 10), dM = parseInt(parts[1], 10) - 1, dD = parseInt(parts[2], 10);
         // Normalize asOf to date-only
         var t = new Date(asOf.getFullYear(), asOf.getMonth(), asOf.getDate()).getTime();
-        var start = new Date(dY, 6, 1).getTime(); // Jul 1
-        var end = new Date(dY, dM, dD).getTime(); // deadline inclusive
+        var start = new Date(dY, 6, 1).getTime(); // July 1
+        var end = new Date(dY, dM, dD).getTime(); // Aug 31 inclusive
         return t >= start && t <= end;
     }
 
@@ -7522,11 +7528,11 @@ picks: [
             info.annualStretchHit = annual;
             info.deadThisYearIfStretch = annual;
             info.deadThisYearIfNoStretch = currentSal;
-            info.note = 'Jul 1–Aug 29 window: stretch spreads remaining guaranteed $ over ' + n + ' seasons (2×' + seasons + '+1).';
+            info.note = 'Jul 1–Aug 31 window (CBA): stretch spreads remaining guaranteed $ over ' + n + ' seasons (2×' + seasons + '+1).';
             return info;
         }
         if (seasons <= 1) {
-            info.reasonBlocked = 'After the Aug 29 stretch deadline, expiring deals cannot be stretched. Full current-year dead cap applies.';
+            info.reasonBlocked = 'After the Aug 31 stretch deadline, expiring deals cannot be stretched. Full current-year dead cap applies.';
             return info;
         }
         var futureSeasons = seasons - 1;
@@ -7542,7 +7548,7 @@ picks: [
         info.annualStretchHit = annual2;
         info.deadThisYearIfStretch = currentSal;
         info.deadThisYearIfNoStretch = currentSal;
-        info.note = 'After Aug 29 stretch deadline: this season stays full dead cap. Future $ stretches over ' + n2 + ' seasons (2×' + futureSeasons + '+1).';
+        info.note = 'After Aug 31 (Sept 1–June 30): this season stays full dead cap. Future $ stretches over ' + n2 + ' seasons (2×' + futureSeasons + '+1).';
         return info;
     }
 
@@ -7958,7 +7964,7 @@ picks: [
         var info = computeStretchOptions(p);
         var asOf = typeof getAsOfDate === 'function' ? getAsOfDate() : new Date();
         var asOfLabel = asOf.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-        var windowLabel = info.fullWindow ? 'Jul 1 – Aug 29 (full stretch window · deadline Aug 29, 2026)' : 'After Aug 29 (current year not stretchable)';
+        var windowLabel = info.fullWindow ? 'Jul 1 – Aug 31 (full stretch window · deadline Aug 31, 2026)' : 'After Aug 31 (current year not stretchable)';
 
         var ov = document.getElementById('waiveModalOverlay');
         if (!ov) {
@@ -8060,6 +8066,14 @@ picks: [
         renderAll();
     }
 
+    function unwaivePlayer(teamId, playerId) {
+        var tm = teams.find(function (x) { return x.id === teamId; });
+        if (!tm) return;
+        tm.waivedPlayers = getWaivedList(tm).filter(function (w) { return w.id !== playerId; });
+        try { clearAnalysisPreview(); } catch (_) {}
+        updateStats();
+        renderAll();
+    }
 
     function getFreeAgentPool() {
         // Build searchable pool from all rostered players (simulate FA market / S&T targets)
@@ -8320,7 +8334,7 @@ picks: [
     }
 
     function tmStatsHtmlFromData(stats, teamGp) {
-        if (!stats) return '<div class="player-stats-line err">No 2025-26 stats</div>';
+        if (!stats) return '<div class="player-stats-line err">No 2026-27 stats</div>';
         var gpLabel = '—';
         if (stats.gp != null && stats.gp !== '') {
             var pgp = tmFmtStat(stats.gp, 0);
@@ -9411,8 +9425,10 @@ picks: [
             t.selectedPlayers.forEach(pid => {
                 const p = data.players.find(pp => pp.id === pid);
                 if (!p) return;
-                flows[t.id].sendingSalary += p.salary;
-                const viaMinException = p.salary <= CBA.minExceptionCap;
+                // Two-way contracts count $0 toward Team Salary / matching (Art. II / VII)
+                const sal = (typeof isTwoWay === 'function' && isTwoWay(p)) ? 0 : (Number(p.salary) || 0);
+                flows[t.id].sendingSalary += sal;
+                const viaMinException = sal > 0 && sal <= CBA.minExceptionCap;
                 if (multiTeam) {
                     let dest = (t.playerDestinations || {})[pid];
                     if (dest == null || !flows[dest]) {
@@ -9420,12 +9436,12 @@ picks: [
                         if (dest != null && t.playerDestinations) t.playerDestinations[pid] = dest;
                     }
                     if (dest != null && flows[dest]) {
-                        flows[dest].receivingSalary += p.salary;
+                        flows[dest].receivingSalary += sal;
                         flows[dest].incomingCount += 1;
-                        if (viaMinException) flows[dest].minExceptionSalary += p.salary;
-                        else flows[dest].matchableReceivingSalary += p.salary;
+                        if (viaMinException) flows[dest].minExceptionSalary += sal;
+                        else if (sal > 0) flows[dest].matchableReceivingSalary += sal;
                     } else {
-                        flows[t.id].unassignedSalary += p.salary;
+                        flows[t.id].unassignedSalary += sal;
                     }
                 }
             });
@@ -9443,10 +9459,12 @@ picks: [
                     other.selectedPlayers.forEach(pid => {
                         const p = odata.players.find(pp => pp.id === pid);
                         if (!p) return;
-                        flows[t.id].receivingSalary += p.salary;
+                        // Two-way contracts count $0 toward matching
+                        const sal = (typeof isTwoWay === 'function' && isTwoWay(p)) ? 0 : (Number(p.salary) || 0);
+                        flows[t.id].receivingSalary += sal;
                         flows[t.id].incomingCount += 1;
-                        if (p.salary <= CBA.minExceptionCap) flows[t.id].minExceptionSalary += p.salary;
-                        else flows[t.id].matchableReceivingSalary += p.salary;
+                        if (sal > 0 && sal <= CBA.minExceptionCap) flows[t.id].minExceptionSalary += sal;
+                        else if (sal > 0) flows[t.id].matchableReceivingSalary += sal;
                     });
                 });
             });
@@ -9738,11 +9756,15 @@ picks: [
             t.isAboveSecondApron = preSecond || postSecond;
 
             // Outgoing player salaries (for aggregation / Standard vs Expanded TPE)
+            // Two-ways count $0 toward matching/cap
             const outgoingPlayers = (t.selectedPlayers || [])
                 .map(pid => t.data.players.find(p => p.id === pid))
                 .filter(Boolean);
-            const outgoingTotal = outgoingPlayers.reduce((s, p) => s + (Number(p.salary) || 0), 0);
-            const maxSingleOutgoing = outgoingPlayers.reduce((m, p) => Math.max(m, Number(p.salary) || 0), 0);
+            const outgoingSal = function (p) {
+                return (typeof isTwoWay === 'function' && isTwoWay(p)) ? 0 : (Number(p.salary) || 0);
+            };
+            const outgoingTotal = outgoingPlayers.reduce((s, p) => s + outgoingSal(p), 0);
+            const maxSingleOutgoing = outgoingPlayers.reduce((m, p) => Math.max(m, outgoingSal(p)), 0);
             const outgoing = Number(t.sendingSalary) || outgoingTotal;
             const incomingMatchable = Number(t.matchableReceivingSalary) || 0;
             const cashOut = Number(t.cashOut) || 0;
@@ -11050,7 +11072,7 @@ picks: [
             '<tr style="border-top:2px solid #0f172a;background:#f8fafc;">' +
             '<td style="padding:8px;font-weight:900;font-size:.8rem;" colspan="2">TOTAL</td>' + totalRow +
             '</tr></tbody></table></div>' +
-            '<p style="margin:.75rem 0 0;font-size:.65rem;color:#0b1220;line-height:1.45;">Year amounts come from each player\'s contract schedule. Tags: <strong>This yr GTD · 2+1 (+PO)</strong> = 2026-27 guaranteed, then 2 guaranteed seasons + 1 player-option year. Stretch deadline 2026-27: <strong>Aug 29, 2026</strong>. Two-ways show $0 (do not count toward the salary cap). NG/PART years are not fully guaranteed.</p>' +
+            '<p style="margin:.75rem 0 0;font-size:.65rem;color:#0b1220;line-height:1.45;">Year amounts come from each player\'s contract schedule. Tags: <strong>This yr GTD · 2+1 (+PO)</strong> = 2026-27 guaranteed, then 2 guaranteed seasons + 1 player-option year. Stretch deadline 2026-27: <strong>Aug 31, 2026</strong> (CBA). Two-ways show $0 (do not count toward the salary cap). NG/PART years are not fully guaranteed.</p>' +
             '</div>';
 
         if (typeof openFillerModal === 'function') {

@@ -613,6 +613,39 @@
 .match button[aria-pressed=true],.tier button[aria-pressed=true]{background:#001a57;border-color:#001a57;color:#fff}
 .match button:disabled,.tier button:disabled{opacity:.4;cursor:default}
 .tier{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.55rem}.tier b{width:2rem}
+
+/* === Studio shell v2 === */
+#studioOverlay{padding:0}
+#studioOverlay .studio-panel{width:100%;max-width:none;height:100%;max-height:none;border:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden;background:var(--bg2)}
+#studioOverlay .studio-bar{display:flex;justify-content:space-between;align-items:center;background:#001a57;color:#fff;padding:.9rem 1.25rem;border:0}
+#studioOverlay .studio-bar h3{font-size:1.9rem;color:#fff}#studioOverlay .studio-bar p{color:#c5d3f0;font-size:.85rem}
+#studioOverlay .studio-close{background:rgba(255,255,255,.12);color:#fff;border:0;width:40px;height:40px;border-radius:50%}
+#studioOverlay .studio-body{flex:1;min-height:0;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+#studioOverlay .studio-form{overflow:auto;padding:1.5rem max(1.25rem,calc((100% - 620px)/2));border:0}
+#studioOverlay .studio-side{display:flex;flex-direction:column;min-height:0;background:var(--card);border-left:1px solid var(--border);padding:1rem 1.25rem}
+#studioOverlay .studio-preview{flex:1;min-height:0;overflow:auto;background:none;border:0;display:block}
+#studioOverlay .studio-preview img{display:block;max-width:420px;width:100%;margin:0 auto;border:1px solid var(--border);border-radius:8px}
+#studioGraphic{display:none}
+#studioForm .fl{margin:1rem 0 .35rem}
+#studioForm .fi,#studioForm .fs,#studioForm .ft{min-height:46px;font-size:1rem;margin-bottom:.5rem;padding:.6rem .8rem}
+#studioForm .slot,#studioForm .zone,#studioForm .tier-row{background:var(--card)}
+#studioForm .slot{padding:.5rem 1rem 1rem;border-radius:12px}
+#studioForm .rk,#studioForm .drag-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.55rem .7rem;margin-bottom:.4rem;cursor:grab}
+#studioForm .rk img,#studioForm .drag-item img{width:30px;height:30px;object-fit:contain}
+#studioForm .match button,#studioForm .tier button{min-height:46px;border-radius:10px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:.4rem;margin-bottom:.75rem}
+.tiles button{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.5rem;background:var(--card);color:var(--ink);border:2px solid var(--border);border-radius:10px;cursor:pointer;font-size:.75rem;font-weight:700}
+.tiles img{width:34px;height:34px;object-fit:contain}
+.tiles button[aria-pressed=true]{border-color:var(--sixers-blue);background:rgba(0,107,182,.1)}
+@media(max-width:860px){
+  #studioOverlay .studio-panel{overflow:auto;display:block}
+  #studioOverlay .studio-bar{position:sticky;top:0}
+  #studioOverlay .studio-body{display:block}
+  #studioOverlay .studio-form{overflow:visible;padding:1rem}
+  #studioOverlay .studio-side{border:0;display:contents}
+  #studioOverlay .studio-preview{padding:0 1rem 1rem}
+  #studioOverlay .studio-actions{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--border);margin:0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px))}
+}
   </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -1066,13 +1099,14 @@
       var repost=/repost/.test(t.postType||t.type||'');
       return t.isValid===true && !repost && ways>=2 && (t.votes||0)>=0 && totdScore(t)>0;
     });
-    var spans=[[48,'last 48 hours'],[168,'last 7 days']];
+    var legal=(list||[]).filter(function(t){return t.isValid===true && !/repost/.test(t.postType||t.type||'') && (t.votes||0)>=0;});
+    var spans=[[ok,48,'Top legal trade from the last 48 hours'],[ok,168,'Top legal trade from the last 7 days'],[ok,720,'Top legal trade from the last 30 days'],[legal,0,'Most recent legal trade']];
     for(var k=0;k<spans.length;k++){
-      var since=Date.now()-spans[k][0]*3600000;
-      var pool=ok.filter(function(t){return tradeTimestamp(t)>=since;});
+      var s=spans[k], since=s[1]?Date.now()-s[1]*3600000:0;
+      var pool=s[0].filter(function(t){return !since||tradeTimestamp(t)>=since;});
       if(pool.length){
-        totdWindow=spans[k][1];
-        return pool.sort(function(a,b){return totdScore(b)-totdScore(a)||tradeTimestamp(b)-tradeTimestamp(a);})[0];
+        totdWindow=s[2];
+        return pool.sort(function(a,b){return (s[1]?totdScore(b)-totdScore(a):0)||tradeTimestamp(b)-tradeTimestamp(a);})[0];
       }
     }
     return null;
@@ -1083,8 +1117,8 @@
     if(!el) return;
     var top = pickTradeOfDay(items);
     if(!top){
-      el.style.display = 'none';
-      el.innerHTML = '';
+      el.style.display = 'block';
+      el.innerHTML = '<div class="totd-head"><div><h2>Trade of the day</h2><p>No legal trade has been posted yet</p></div><a class="btn btn-primary" href="/nba-trade-machine.html">Build a trade</a></div>';
       return;
     }
     el.style.display = 'block';
@@ -1094,7 +1128,7 @@
     el.className = 'totd-as-card';
     el.innerHTML =
       '<div class="totd-head"><div class="totd-date"><span>'+new Date().toLocaleDateString('en-US',{month:'short'})+'</span><b>'+new Date().getDate()+'</b></div>'+
-        '<div><h2>Trade of the day</h2><p>Top legal trade from the '+totdWindow+'</p></div>'+
+        '<div><h2>Trade of the day</h2><p>'+totdWindow+'</p></div>'+
         '<a class="btn btn-ghost" href="/community/p/'+encodeURIComponent(top.id)+'">View trade</a></div>'+
       '<div class="totd-inner">'+
       '<article class="card" data-id="'+esc(top.id)+'" style="cursor:pointer" role="link" tabindex="0">'+
@@ -1582,7 +1616,8 @@
       $("rkList").innerHTML=a.map(function(x,i){
         var was=base.indexOf(x.n), d=was<0?0:was-i;
         var mv=cfg.movement&&base.length?'<em class="'+(d>0?'up':d<0?'down':'')+'">'+(d>0?'▲'+d:d<0?'▼'+(-d):'–')+'</em>':'';
-        return '<li class="rk"><b>'+(i+1)+'</b><span>'+esc(x.n)+'</span>'+mv
+        var ab=ALL.filter(function(t){return NAMES[t]===x.n;})[0];
+        return '<li class="rk" draggable="true" data-row="'+i+'"><b>'+(i+1)+'</b>'+(ab?logoImg(ab):'')+'<span>'+esc(x.n)+'</span>'+mv
           +(cfg.note?'<input class="fi" data-note="'+i+'" placeholder="'+cfg.note+'" value="'+esc(x.t||'')+'"/>':'')
           +'<button type="button" class="mv" data-up="'+i+'" aria-label="Move up">↑</button><button type="button" class="mv" data-dn="'+i+'" aria-label="Move down">↓</button>'
           +(cfg.fixed?'':'<button type="button" class="mv" data-rm="'+i+'" aria-label="Remove">×</button>')+'</li>';
@@ -1609,6 +1644,10 @@
           paint();
         };
         $("rkList").oninput=function(e){ var i=e.target.dataset.note; if(i!=null) a[i].t=e.target.value; };
+        var from=null;
+        $("rkList").ondragstart=function(e){var li=e.target.closest(".rk"); from=li?+li.dataset.row:null; e.dataTransfer.setData("text/plain","row");};
+        $("rkList").ondragover=function(e){e.preventDefault();};
+        $("rkList").ondrop=function(e){e.preventDefault(); var li=e.target.closest(".rk"); if(from==null||!li) return; a.splice(+li.dataset.row,0,a.splice(from,1)[0]); from=null; paint();};
         paint();
       },
       rows:function(){return a.map(function(x,i){
@@ -1724,7 +1763,41 @@
   });
   ["input","click"].forEach(function(ev){ if($("studioForm")) $("studioForm").addEventListener(ev,function(){lastPng=null; lastPayload=null;}); });
 
+  /* Studio: live preview, team tiles */
+  var pvTimer, pvRun=0;
+  function livePreview(wait){
+    clearTimeout(pvTimer); var run=++pvRun;
+    pvTimer=setTimeout(async function(){
+      var p=collect(), box=$("studioPreview");
+      if(!p){ box.innerHTML='<div class="ph">Your graphic appears here as you fill it in.</div>'; return; }
+      var cv=await buildGraphic(p);
+      if(run!==pvRun||!cv) return;
+      lastPayload=p; lastPng=cv.toDataURL("image/png");
+      box.innerHTML='<img alt="Live preview of your graphic" src="'+lastPng+'"/>';
+    }, wait==null?500:wait);
+  }
+  function teamTiles(){
+    ["srTeam","fnE","fnW"].forEach(function(id){
+      var sel=$(id); if(!sel) return;
+      var box=document.createElement("div"); box.className="tiles";
+      Array.prototype.forEach.call(sel.options,function(o){
+        var ab=ALL.filter(function(a){return NAMES[a]===o.value;})[0]||"";
+        var b=document.createElement("button"); b.type="button"; b.innerHTML=logoImg(ab)+"<span>"+ab+"</span>"; b.title=o.value;
+        b.setAttribute("aria-pressed",o.value===sel.value);
+        b.onclick=function(){
+          sel.value=o.value; sel.dispatchEvent(new Event("change"));
+          Array.prototype.forEach.call(box.children,function(x){x.setAttribute("aria-pressed",x===b);});
+        };
+        box.appendChild(b);
+      });
+      sel.hidden=true; sel.after(box);
+    });
+  }
+  ["input","change","click","drop"].forEach(function(ev){ if($("studioForm")) $("studioForm").addEventListener(ev,function(){ livePreview(); }); });
+  if($("studioClose")) $("studioClose").addEventListener("click",function(){ clearTimeout(pvTimer); pvRun++; });
+
   function openStudio(kind){
+    setTimeout(function(){ teamTiles(); livePreview(0); },0);
     current=kind; lastPng=null; lastPayload=null;
     var ov=$("studioOverlay"); if(ov){ ov.classList.add("open"); document.body.style.overflow="hidden"; }
     $("studioPreview").innerHTML='<div class="ph">Generate a graphic when your board is ready.</div>';

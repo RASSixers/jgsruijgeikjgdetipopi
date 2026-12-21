@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Community - Sixers Hoops</title>
-  <meta name="description" content="Trades, discussions, and fan posts from the Sixers Hoops community." />
+  <meta name="description" content="Trade ideas, takes, and polls from Sixers fans." />
   <link rel="icon" href="/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -517,8 +517,8 @@
   <main class="wrap">
         <div class="page-top">
       <div class="page-top-left">
-        <p class="hero-kicker">Sixers Hoops Community</p>
-        <h1 class="hero-title">The <span>Community</span></h1>
+        <p class="hero-kicker">Sixers fans only</p>
+        <h1 class="hero-title">The <span>feed</span></h1>
       </div>
       <div class="top-actions"><a class="btn btn-ghost" href="/nba-trade-machine.html">Trade Machine</a></div>
     </div>
@@ -527,9 +527,9 @@
     
     
     <div class="create-hub" id="createHub">
-      <div class="create-hub-label">Community studio</div>
-      <h2>Build a board. Share it.</h2>
-      <p>Drag to rank. Pull real games. Post a graphic to the feed so others can reply — including with their own rankings on your list.</p>
+      <div class="create-hub-label">Make something</div>
+      <h2>Rank it. Call a game. Post it.</h2>
+      <p>Drag stuff around, drop a graphic on the feed, and let people argue with you in the replies.</p>
       <div class="create-pills" id="createPills">
         <button type="button" class="create-pill" data-studio="standings">Standings</button>
         <button type="button" class="create-pill" data-studio="game">Game pick</button>
@@ -545,19 +545,19 @@
     <div class="studio-panel" onclick="event.stopPropagation()">
       <div class="studio-bar">
         <div>
-          <h3 id="studioTitle">Studio</h3>
-          <p id="studioSub">Drag items to reorder. Generate a graphic, then post.</p>
+          <h3 id="studioTitle">Board</h3>
+          <p id="studioSub">Drag to reorder, hit generate, then drop it on the feed.</p>
         </div>
         <button type="button" class="studio-close" id="studioClose" aria-label="Close">&times;</button>
       </div>
       <div class="studio-body">
         <div class="studio-form" id="studioForm"></div>
         <div class="studio-side">
-          <div class="side-label">Share graphic</div>
-          <div class="studio-preview" id="studioPreview"><div class="ph">Your board graphic appears here — same style family as Pick’em cards.</div></div>
+          <div class="side-label">Preview</div>
+          <div class="studio-preview" id="studioPreview"><div class="ph">Graphic shows up here once you hit generate.</div></div>
           <div class="studio-actions">
-            <button type="button" class="studio-btn primary" id="studioGraphic">Generate graphic</button>
-            <button type="button" class="studio-btn primary" id="studioPost">Post to community</button>
+            <button type="button" class="studio-btn primary" id="studioGraphic">Make graphic</button>
+            <button type="button" class="studio-btn primary" id="studioPost">Post it</button>
             <button type="button" class="studio-btn ghost" id="studioDownload">Download</button>
           </div>
         </div>
@@ -568,7 +568,7 @@
     <div class="feed-wrap" id="feedWrap">
 
 
-<div id="tradeOfDay" class="totd-as-card" style="display:none" aria-label="Trade of the Day"></div>
+<div id="tradeOfDay" class="totd-as-card" style="display:none" aria-label="Trade of the day"></div>
 <div class="toolbar">
       <div class="tabs">
         <button type="button" class="tab active" data-sort="hot">HOT</button>
@@ -578,23 +578,23 @@
       </div>
       <div style="display:flex;gap:.45rem;flex-wrap:wrap">
         
-        <a class="btn btn-primary" href="/nba-trade-machine.html">BUILD A TRADE</a>
+        <a class="btn btn-primary" href="/nba-trade-machine.html">Build a trade</a>
       </div>
     </div>
 
     <div class="feed-bar" id="feedBar">
-      <p class="feed-hint">My Feed shows posts from people you follow. Check specific people to narrow it, or leave all checked for everyone you follow.</p>
+      <p class="feed-hint">Only people you follow. Uncheck names to filter, or leave them all on.</p>
       <div class="feed-bar-row">
-        <input class="feed-search" id="feedSearch" placeholder="Search people you follow..." />
+        <input class="feed-search" id="feedSearch" placeholder="Find someone you follow..." />
         <button type="button" class="btn btn-ghost" id="feedSelectAll" style="font-size:.75rem;padding:.45rem .8rem">Select all</button>
         <button type="button" class="btn btn-ghost" id="feedClearAll" style="font-size:.75rem;padding:.45rem .8rem">Clear</button>
       </div>
-      <div class="follow-list" id="followList"><div style="color:var(--mid);font-size:.85rem;padding:.5rem">Sign in to build your feed.</div></div>
+      <div class="follow-list" id="followList"><div style="color:var(--mid);font-size:.85rem;padding:.5rem">Sign in to follow people and build a feed.</div></div>
     </div>
     <div id="postDetail" style="display:none;margin-bottom:1.5rem"></div>
     <div class="compose-bar" id="composeBar" role="button" tabindex="0">
       <div class="compose-avatar" id="composeAvatar">?</div>
-      <div class="compose-placeholder">Start a post...</div>
+      <div class="compose-placeholder">What's the take?</div>
       <button type="button" class="compose-go" id="composeGo">Post</button>
     </div>
     <div id="feed">
@@ -606,32 +606,32 @@
   <div class="overlay" id="createModal">
     <div class="mbox" onclick="event.stopPropagation()">
       <div class="mhead">
-        <h3>CREATE POST</h3>
+        <h3>New post</h3>
         <button type="button" class="btn btn-ghost" id="closeCreate" style="padding:.3rem .6rem;border:none">&times;</button>
       </div>
       <div class="mbody">
-        <label class="fl">POST TYPE</label>
+        <label class="fl">Type</label>
         <div class="type-row">
-          <div class="type-opt active" data-type="discussion"><strong>DISCUSSION</strong><span>Title + description</span></div>
-          <div class="type-opt" data-type="poll"><strong>POLL</strong><span>Options + end time</span></div>
+          <div class="type-opt active" data-type="discussion"><strong>Discussion</strong><span>Just a take</span></div>
+          <div class="type-opt" data-type="poll"><strong>Poll</strong><span>Let people vote</span></div>
         </div>
         <div class="err" id="createErr"></div>
-        <label class="fl">TITLE</label>
-        <input class="inp" id="cTitle" maxlength="120" placeholder="What's on your mind?" />
-        <label class="fl">DESCRIPTION <span style="font-weight:600;letter-spacing:0;text-transform:none;color:#94a3b8">(optional)</span></label>
-        <textarea class="ta" id="cDesc" maxlength="2000" placeholder="Add context…"></textarea>
+        <label class="fl">Title</label>
+        <input class="inp" id="cTitle" maxlength="120" placeholder="What's the take?" />
+        <label class="fl">More <span style="font-weight:600;letter-spacing:0;text-transform:none;color:#94a3b8">(optional)</span></label>
+        <textarea class="ta" id="cDesc" maxlength="2000" placeholder="Expand if you want — or leave it short."></textarea>
         <div class="img-attach-row" style="margin-top:.6rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">
           <label for="postImageInput" style="font-size:.78rem;font-weight:600;color:#006BB6;background:rgba(0,107,182,.08);border:1px solid rgba(0,107,182,.2);border-radius:6px;padding:.35rem .65rem;cursor:pointer;">Add image</label>
           <input type="file" id="postImageInput" accept="image/*" style="display:none;">
           <div id="postImagePreview" style="display:flex;gap:.4rem;flex-wrap:wrap;"></div>
         </div>
         <div id="pollFields" style="display:none">
-          <label class="fl">POLL OPTIONS</label>
+          <label class="fl">Options</label>
           <div id="pollOpts"></div>
           <button type="button" class="btn btn-ghost" id="addPollOpt" style="margin-bottom:1rem;font-size:.75rem;padding:.4rem .8rem">+ Add option</button>
-          <label class="fl">POLL ENDS</label>
+          <label class="fl">Voting closes</label>
           <input class="inp" id="pollEnd" type="datetime-local" />
-          <p class="hint">Set when voting closes. After that, results stay visible but votes lock.</p>
+          <p class="hint">After this time, people can still see results — they just can't vote.</p>
         </div>
       </div>
       <div class="mfoot">
@@ -644,7 +644,7 @@
   <div id="community-social-export" aria-hidden="true">
     <div class="sg-page">
       <p class="sg-wordmark">SixersHoops</p>
-      <p class="sg-subtitle" id="commSgSubtitle">COMMUNITY BOARD</p>
+      <p class="sg-subtitle" id="commSgSubtitle">FAN BOARD</p>
       <div class="sg-stat-row" id="commSgStats"></div>
       <ul class="sg-list" id="commSgList"></ul>
       <div class="sg-bottom">
@@ -678,7 +678,7 @@
       feed.innerHTML='<div class="state">Connecting…</div>';
     }
     if(n>80){
-      if(feed) feed.innerHTML='<div class="state">Could not connect to the community feed. Refresh the page. If this keeps happening, sign out and back in.</div>';
+      if(feed) feed.innerHTML='<div class="state">Couldn't load the feed. Refresh — or sign out and back in if it keeps happening.</div>';
       return;
     }
     setTimeout(function(){waitForDb(cb,n+1);},250);
@@ -698,7 +698,7 @@
     const user = window.auth && window.auth.currentUser;
     const list = document.getElementById('followList');
     if(!user || !window.db){
-      if(list) list.innerHTML = '<div style="color:var(--mid);font-size:.85rem;padding:.5rem">Sign in to build your feed.</div>';
+      if(list) list.innerHTML = '<div style="color:var(--mid);font-size:.85rem;padding:.5rem">Sign in to follow people and build a feed.</div>';
       followingMap = {};
       return;
     }
@@ -716,7 +716,7 @@
       followingLoaded = true;
     }catch(e){
       console.error(e);
-      if(list) list.innerHTML = '<div style="color:var(--mid);font-size:.85rem;padding:.5rem">Could not load following list.</div>';
+      if(list) list.innerHTML = '<div style="color:var(--mid);font-size:.85rem;padding:.5rem">Couldn't load who you follow.</div>';
     }
   }
   function renderFollowList(){
@@ -726,7 +726,7 @@
     const entries = Object.keys(followingMap).map(function(uid){return {uid:uid, name:followingMap[uid]};});
     const filtered = q ? entries.filter(function(e){ return String(e.name).toLowerCase().indexOf(q)>=0 || e.uid.indexOf(q)>=0; }) : entries;
     if(!entries.length){
-      list.innerHTML = '<div style="color:var(--mid);font-size:.85rem;padding:.5rem">You are not following anyone yet. Follow users from their posts or profiles.</div>';
+      list.innerHTML = '<div style="color:var(--mid);font-size:.85rem;padding:.5rem">You're not following anyone yet. Hit follow on a post or profile.</div>';
       return;
     }
     if(!filtered.length){
@@ -764,11 +764,11 @@
     const box = document.getElementById('postDetail');
     if(!box || !window.db || !id) return;
     box.style.display = 'block';
-    box.innerHTML = '<p class="empty">Loading post...</p>';
+    box.innerHTML = '<p class="empty">Loading…</p>';
     try{
       const doc = await window.db.collection(COLLECTION).doc(id).get();
       if(!doc.exists){
-        box.innerHTML = '<div class="empty"><strong>Post not found in database.</strong><br/>It may have failed to save (check Firestore rules) or the id is wrong.<br/><a href="/community">Back to Community</a></div>';
+        box.innerHTML = '<div class="empty"><strong>Can't find that post.</strong><br/>It might not have saved, or the link is off.<br/><a href="/community">Back to the feed</a></div>';
         return;
       }
       const t = doc.data(); t.id = doc.id;
@@ -792,11 +792,11 @@
         '</div>';
     }catch(e){
       console.error(e);
-      box.innerHTML = '<div class="empty">Could not load post: '+esc(e.message||e)+'<br/><a href="/community">Back to Community</a></div>';
+      box.innerHTML = '<div class="empty">Couldn't load this post: '+esc(e.message||e)+'<br/><a href="/community">Back to the feed</a></div>';
     }
   }
 
-  function triggerLogin(){const b=document.getElementById('navSignInBtn');if(b)b.click();else alert('Please sign in.');}
+  function triggerLogin(){const b=document.getElementById('navSignInBtn');if(b)b.click();else alert('Sign in first.');}
 
   function sortList(list){
     const arr=list.slice();
@@ -994,7 +994,7 @@
       '<div class="totd-banner">'+
         '<div class="totd-banner-left">'+
           '<span class="totd-badge">Featured</span>'+
-          '<div><h2>Trade of the Day</h2><p>Top community trade from the last 48 hours</p></div>'+
+          '<div><h2>Trade of the day</h2><p>Hottest deal from the last couple days</p></div>'+
         '</div>'+
       '</div>'+
       '<div class="totd-inner">'+
@@ -1065,7 +1065,7 @@
       source = items.filter(function(x){ return x.authorId && uids.has(x.authorId); });
     }
     const sorted=sortList(source);
-    if(!sorted.length){feed.innerHTML='<div class="empty">No posts yet. Create a discussion or build a trade.</div>';return;}
+    if(!sorted.length){feed.innerHTML='<div class="empty">Nothing here yet. Drop a take or cook up a trade.</div>';return;}
     const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
     if(currentPage > totalPages) currentPage = totalPages;
     if(currentPage < 1) currentPage = 1;
@@ -1076,7 +1076,7 @@
       const uv=user&&t.voters?t.voters[user.uid]:null;
       const ty=typeOf(t);
       const pill=ty==='poll'?'poll':(ty==='discussion'?'discussion':'trade');
-      const label=ty==='poll'?'POLL':(ty==='discussion'?'DISCUSSION':'TRADE');
+      const label=ty==='poll'?'Poll':(ty==='discussion'?'Discussion':'Trade');
       const isTradeCard = ty==='trade' || (t.sides&&t.sides.length) || !!t.machineHash;
       // Team chips only for non-trade posts (trade visual already shows teams)
       const chips = isTradeCard ? '' : (t.teamAbbrs||[]).map(function(a){return '<span class="chip">'+esc(a)+'</span>';}).join('');
@@ -1135,7 +1135,7 @@
     if(cur===dir){votes+=dir==='up'?-1:1;delete voters[user.uid];}
     else{if(cur==='up')votes-=1;if(cur==='down')votes+=1;votes+=dir==='up'?1:-1;voters[user.uid]=dir;}
     try{await window.db.collection(COLLECTION).doc(id).update({votes:votes,voters:voters});}
-    catch(e){alert('Could not save vote.');}
+    catch(e){alert("Couldn't save that vote.");}
   }
 
   // Create modal
@@ -1269,7 +1269,7 @@
       window.location.href='/community/p/'+encodeURIComponent(ref.id);
     }catch(e){
       console.error(e);
-      err.style.display='block';err.textContent=e.message||'Could not post.';
+      err.style.display='block';err.textContent=e.message||"Couldn't post.";
       btn.disabled=false;btn.textContent='Post';
     }
   };
@@ -1308,7 +1308,7 @@
         window._pendingPostImage = url;
         var prev=document.getElementById('postImagePreview');
         if(prev) prev.innerHTML='<img src="'+url+'" style="max-width:140px;max-height:140px;border-radius:8px;object-fit:cover;">';
-      }).catch(function(){ alert('Could not process image'); });
+      }).catch(function(){ alert("Couldn't process that image."); });
     }
   });
 
@@ -1323,7 +1323,7 @@
     function failFeed(err){
       console.error(err);
       var feed=document.getElementById('feed');
-      if(feed) feed.innerHTML='<div class="state">Could not load feed. <button type="button" class="btn btn-ghost" onclick="location.reload()">Retry</button></div>';
+      if(feed) feed.innerHTML='<div class="state">Couldn't load the feed. <button type="button" class="btn btn-ghost" onclick="location.reload()">Try again</button></div>';
     }
     try{
       // Free-tier: one-shot get (40 posts) instead of permanent onSnapshot of 120
@@ -1436,7 +1436,7 @@
       form.innerHTML='<label class="fl">Scope</label><select class="fs" id="stScope"><option value="East">East</option><option value="West">West</option><option value="Overall">Overall (30)</option></select>'
         +'<p class="hint">Drag teams up or down. Type a projected record on each row if you want.</p>'
         +'<ul class="drag-list" id="stList"></ul>'
-        +'<label class="fl">Caption</label><textarea class="ft" id="stNote" placeholder="Optional note for the post"></textarea>';
+        +'<label class="fl">Caption</label><textarea class="ft" id="stNote" placeholder="Optional caption"></textarea>';
       function fill(){
         var scope=$("stScope").value;
         var list=scope==="West"?WEST.slice():scope==="Overall"?ALL.slice():EAST.slice();
@@ -1929,7 +1929,7 @@ if($("studioGraphic")) $("studioGraphic").onclick=async function(){
     if(!user){ if(typeof triggerLogin==="function") triggerLogin(); else alert("Sign in to post."); return; }
     var p=lastPayload||collect(); if(!p){ alert("Finish the board first."); return; }
     if(!lastPng){ var canvas=await buildGraphic(p); if(canvas) lastPng=canvas.toDataURL("image/png"); }
-    if(!window.db){ alert("Could not connect."); return; }
+    if(!window.db){ alert("Couldn't connect."); return; }
     var authorName=user.displayName||(user.email?user.email.split("@")[0]:"fan");
     var notes="";
     if(p.kind==="standings") notes=(p.order||[]).map(function(x,i){return (i+1)+". "+(x.abbr||x.label)+(x.record?" ("+x.record+")":"");}).join("\n");
@@ -1959,14 +1959,14 @@ if($("studioGraphic")) $("studioGraphic").onclick=async function(){
     try{
       await window.db.collection("community_trades").add(doc);
       $("studioPost").textContent="Posted";
-      setTimeout(function(){ $("studioPost").textContent="Post to community"; },1400);
+      setTimeout(function(){ $("studioPost").textContent="Post it"; },1400);
       if(typeof closeStudio==="function") closeStudio();
       else {
         var ov=$("studioOverlay"); if(ov) ov.classList.remove("open");
         document.body.style.overflow="";
         document.querySelectorAll("#createPills .create-pill").forEach(function(b){b.classList.remove("active");});
       }
-    }catch(err){ console.warn(err); alert("Post failed."); }
+    }catch(err){ console.warn(err); alert("Post failed — try again."); }
   };
 })();
 

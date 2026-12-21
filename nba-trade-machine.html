@@ -4964,7 +4964,7 @@ html.dark-mode .team-card > div[style*="position:relative;height:7px"] { backgro
                     </button>
                     <button class="btn-analyze" id="postToCommunityBtn" onclick="postToCommunity()" style="font-size:.82rem;padding:.6rem 1.3rem;box-shadow:none;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                        Post to Community
+                        Share to feed
                     </button>
                     <button class="btn-ghost" onclick="closeModal()" style="margin-left:auto;">Close</button>
                 </div>
@@ -4978,21 +4978,21 @@ html.dark-mode .team-card > div[style*="position:relative;height:7px"] { backgro
             <div class="modal-header" style="background:#f6f8fc;border-bottom:1px solid #e4e8f0;">
                 <div class="modal-header-left">
                     <div>
-                        <div class="modal-title" style="font-size:1.05rem;">Post to community</div>
-                        <div class="modal-sub">Share this trade on the Community Trades feed</div>
+                        <div class="modal-title" style="font-size:1.05rem;">Share this trade</div>
+                        <div class="modal-sub">Drops it in the Community feed so people can vote and reply</div>
                     </div>
                 </div>
                 <button type="button" class="modal-close-btn" onclick="closePostTradeModal()" aria-label="Close">&times;</button>
             </div>
             <div class="modal-body" style="padding:1.35rem 1.5rem;">
                 <label style="display:block;font-family:Arial,Helvetica,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:0;color:#0b1220;margin-bottom:.4rem;">Title</label>
-                <input id="postTradeTitle" type="text" maxlength="120" placeholder="e.g. PHI-DEN Trade"
+                <input id="postTradeTitle" type="text" maxlength="120" placeholder="e.g. Embiid for a wing + picks?"
                     style="width:100%;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;font-size:.95rem;font-weight:600;
                            padding:.75rem 1rem;border:1.5px solid #e2e8f0;border-radius:4px;color:#0f172a;outline:none;margin-bottom:1rem;"
                     onfocus="this.style.borderColor='#0066cc';this.style.boxShadow='0 0 0 4px rgba(0,102,204,.1)'"
                     onblur="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'">
-                <label style="display:block;font-family:Arial,Helvetica,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:0;color:#0b1220;margin-bottom:.4rem;">Description <span style="font-weight:600;letter-spacing:0;text-transform:none;color:#0b1220;">(optional)</span></label>
-                <textarea id="postTradeDesc" rows="4" maxlength="2000" placeholder="Why this trade works, what each side gains, salary context…"
+                <label style="display:block;font-family:Arial,Helvetica,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:0;color:#0b1220;margin-bottom:.4rem;">Your take <span style="font-weight:600;letter-spacing:0;text-transform:none;color:#0b1220;">(optional)</span></label>
+                <textarea id="postTradeDesc" rows="4" maxlength="2000" placeholder="Thoughts? Who wins this? Cap notes if you want — whatever you'd say in the group chat."
                     style="width:100%;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;font-size:.88rem;line-height:1.55;
                            padding:.75rem 1rem;border:1.5px solid #e2e8f0;border-radius:4px;color:#0f172a;outline:none;resize:vertical;min-height:110px;"
                     onfocus="this.style.borderColor='#0066cc';this.style.boxShadow='0 0 0 4px rgba(0,102,204,.1)'"
@@ -5000,11 +5000,11 @@ html.dark-mode .team-card > div[style*="position:relative;height:7px"] { backgro
                 <div id="postTradeError" style="display:none;margin-top:.75rem;font-family:Arial,Helvetica,sans-serif;font-size:.8rem;color:#dc2626;font-weight:600;"></div>
             </div>
             <div class="modal-footer" style="justify-content:space-between;gap:.6rem;flex-wrap:wrap;">
-                <button type="button" class="btn-ghost" id="saveDraftTradeBtn" onclick="saveTradeDraft()" style="margin-right:auto;">Save Draft</button>
+                <button type="button" class="btn-ghost" id="saveDraftTradeBtn" onclick="saveTradeDraft()" style="margin-right:auto;">Save draft</button>
                 <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
                     <button type="button" class="btn-ghost" onclick="closePostTradeModal()">Cancel</button>
                     <button type="button" class="btn-analyze" id="confirmPostTradeBtn" onclick="confirmPostTrade()" style="font-size:.85rem;padding:.65rem 1.4rem;">
-                        Post Trade
+                        Post it
                     </button>
                 </div>
             </div>
@@ -7394,9 +7394,9 @@ picks: [
         var title = titleEl ? titleEl.value.trim() : '';
         var notes = descEl ? descEl.value.trim() : '';
         if (!title) {
-            // fallback title from active teams
             var active = (teams || []).filter(function (x) { return x.abbr; });
-            title = active.length ? (active.map(function (x) { return x.abbr; }).join('-') + ' Trade') : 'Untitled draft';
+            title = (typeof buildHumanTradeTitle === 'function' ? buildHumanTradeTitle(active) : '') ||
+                (active.length ? active.map(function (x) { return x.abbr; }).join(' / ') + ' deal' : 'Untitled draft');
             if (titleEl) titleEl.value = title;
         }
         var teamAbbrs = (teams || []).filter(function (x) { return x.abbr; }).map(function (x) { return x.abbr; });
@@ -7514,7 +7514,7 @@ picks: [
         if (!listEl) return;
         var list = getTradeDrafts();
         if (!list.length) {
-            listEl.innerHTML = '<div style="text-align:center;padding:2rem 1rem;color:#0b1220;font-family:Arial,Helvetica,sans-serif;font-size:.9rem;">No drafts yet.<br><span style="font-size:.8rem;">Save a draft from Post to Community on the trade machine.</span></div>';
+            listEl.innerHTML = '<div style="text-align:center;padding:2rem 1rem;color:#0b1220;font-family:Arial,Helvetica,sans-serif;font-size:.9rem;">No drafts yet.<br><span style="font-size:.8rem;">Save a draft when you share a trade from the machine.</span></div>';
             return;
         }
         listEl.innerHTML = list.map(function (d) {
@@ -7591,15 +7591,56 @@ picks: [
     window.__tmOpenTradeDrafts = openDraftsPanel;
 
 
+    /** Natural default title from assets moving (stars first). */
+    function shortLastName(fullName) {
+        var parts = String(fullName || '').trim().split(/\s+/);
+        if (parts.length <= 1) return parts[0] || '';
+        var last = parts[parts.length - 1];
+        if (/^(Jr\.?|Sr\.?|II|III|IV)$/i.test(last) && parts.length >= 2) {
+            return parts[parts.length - 2] + ' ' + last;
+        }
+        return last;
+    }
+
+    function buildHumanTradeTitle(activeTeams) {
+        var nameInput = document.getElementById('modalTradeName');
+        if (nameInput && nameInput.value.trim()) return nameInput.value.trim();
+
+        var movers = [];
+        (activeTeams || []).forEach(function (t) {
+            if (!t.abbr || !TEAM_DATA[t.abbr]) return;
+            var data = TEAM_DATA[t.abbr];
+            (t.selectedPlayers || []).forEach(function (pid) {
+                var p = (data.players || []).find(function (pp) { return pp.id === pid; });
+                if (p && p.name) movers.push({ name: p.name, salary: Number(p.salary) || 0, from: t.abbr });
+            });
+        });
+        movers.sort(function (a, b) { return b.salary - a.salary; });
+
+        var abbrs = (activeTeams || []).map(function (t) { return t.abbr; }).filter(Boolean);
+
+        if (movers.length >= 2) {
+            var a = shortLastName(movers[0].name);
+            var b = shortLastName(movers[1].name);
+            if (movers.length === 2) return a + ' ↔ ' + b;
+            return a + ' ↔ ' + b + ' + more';
+        }
+        if (movers.length === 1) {
+            var dest = abbrs.filter(function (x) { return x !== movers[0].from; })[0];
+            if (dest) return shortLastName(movers[0].name) + ' to ' + dest + '?';
+            return shortLastName(movers[0].name) + ' on the move?';
+        }
+        if (abbrs.length >= 2) return abbrs.slice(0, 3).join(' / ') + ' deal';
+        return '';
+    }
+
     function openPostTradeModal(defaultTitle) {
         var m = document.getElementById('postTradeModal');
         if (!m) return;
         var titleEl = document.getElementById('postTradeTitle');
         var descEl = document.getElementById('postTradeDesc');
         var errEl = document.getElementById('postTradeError');
-        // Temporary autofill: TEAM1-TEAM2 Trade (e.g. PHI-DEN Trade)
         var titleVal = defaultTitle || '';
-        // Description is always optional and never autofilled
         if (titleEl) titleEl.value = titleVal;
         if (descEl) descEl.value = '';
         if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; errEl.style.color = '#dc2626'; }
@@ -7616,7 +7657,7 @@ picks: [
         if (!user) {
             var signIn = document.getElementById('navSignInBtn');
             if (signIn) signIn.click();
-            else alert('Please sign in to post a trade.');
+            else alert('Sign in to post a trade.');
             return;
         }
         var active = teams.filter(function (t) {
@@ -7629,12 +7670,10 @@ picks: [
             );
         });
         if (active.length < 2) {
-            alert('Select at least two teams with assets before posting.');
+            alert('Need at least two teams with something in the deal.');
             return;
         }
-        var nameInput = document.getElementById('modalTradeName');
-        var defaultTitle = (nameInput && nameInput.value.trim()) || (active.map(function (t) { return t.abbr; }).join('-') + ' Trade');
-        openPostTradeModal(defaultTitle);
+        openPostTradeModal(buildHumanTradeTitle(active));
     }
 
     async function confirmPostTrade() {

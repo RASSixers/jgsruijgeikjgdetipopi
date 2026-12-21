@@ -415,7 +415,22 @@
     }
     .sh-toast.show{transform:translateX(-50%) translateY(0);opacity:1}
     .sh-toast svg{flex-shrink:0}
+
+/* === Trade page redesign === */
+.sh-status-wrap{display:block;margin:.75rem 0}.sh-status-icon{display:none}
+.sh-status{font-family:'Barlow Condensed',Lexend,sans-serif;font-size:1.5rem;letter-spacing:0;text-transform:none;padding:.4rem .9rem;color:#fff;background:#08713f;text-align:left}
+.sh-status.ok{color:#fff}.sh-status.bad{color:#fff;background:#b3161b}
+.why{margin:0 0 1.5rem;border-top:4px solid #b3161b}
+.why h3{font-family:'Barlow Condensed',Lexend,sans-serif;font-size:1.6rem;margin:.55rem 0 .25rem;color:var(--ink)}
+.why ul{list-style:none;margin:0;padding:0}
+.why li{display:grid;grid-template-columns:5rem 1fr;gap:.75rem;padding:.7rem 0;border-bottom:1px solid var(--border);font-size:.92rem;line-height:1.5;color:var(--ink)}
+.why li b{color:#d92d32;font-weight:700}.why li.warn b{color:#b45309}
+.tb-label,.tb-sub{font-family:'Barlow Condensed',Lexend,sans-serif;text-transform:none;letter-spacing:0;font-size:1.2rem;color:var(--ink)}
+.tb-card{border-radius:0;box-shadow:none;border:0;border-top:3px solid var(--ink);background:transparent;padding-left:0;padding-right:0}
+.tb-card-head{font-family:'Barlow Condensed',Lexend,sans-serif;font-size:1.3rem;background:none;padding-left:0;padding-right:0}
+.poll-opt{border-radius:4px;background:var(--card,#fff);color:var(--ink)}
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
   <main><div class="wrap" id="root"><p class="state">Loading...</p></div></main>
@@ -853,15 +868,13 @@
         errs.push({ type:'error', msg:line });
       });
     }
-    if(!errs.length){
-      return "<div class=\"cba-fail-box\"><div class=\"cba-fail-title\">Why this one fails</div><div class=\"cba-fail-item\"><span class=\"cba-fail-tag\">Error</span><span>Doesn't clear salary matching / apron rules as drawn up.</span></div></div>";
-    }
-    return '<div class="cba-fail-box"><div class="cba-fail-title">Why this one fails</div>' +
+    if(!errs.length) errs=[{type:'error', msg:"Doesn't clear salary matching / apron rules as drawn up."}];
+    errs.sort(function(a,b){ return (a.type==='warning') - (b.type==='warning'); });
+    return '<section class="why"><h3>Why this trade fails</h3><ul>' +
       errs.map(function(e){
-        var tag = (e.type==='warning') ? 'Warn' : 'Error';
-        var cls = (e.type==='warning') ? 'cba-fail-tag warn' : 'cba-fail-tag';
-        return '<div class="cba-fail-item"><span class="'+cls+'">'+tag+'</span><span>'+esc(e.msg||'')+'</span></div>';
-      }).join('') + '</div>';
+        var w = e.type==='warning';
+        return '<li class="'+(w?'warn':'error')+'"><b>'+(w?'Warning':'Problem')+'</b><span>'+esc(e.msg||'')+'</span></li>';
+      }).join('') + '</ul></section>';
   }
 
   function renderTradeGraphic(t){

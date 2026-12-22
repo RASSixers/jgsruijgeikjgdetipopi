@@ -129,24 +129,18 @@
     .status-pill.invalid{background:rgba(220,38,38,.08);color:#dc2626}
     .status-pill.unknown{background:rgba(100,116,139,.08);color:#64748b}
     .feed-status-block{
-      display:flex;flex-direction:column;align-items:center;gap:.35rem;
-      margin:.55rem 0 .65rem;text-align:center;
+      display:flex;align-items:center;justify-content:center;text-align:center;width:100%;
+      gap:.45rem;margin:.7rem 0 .35rem;padding:.35rem 0;
     }
     .feed-status-block .feed-status-icon{
-      width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
     }
-    .feed-status-block.ok .feed-status-icon{
-      color:#059669;background:rgba(5,150,105,.1);box-shadow:0 0 0 3px rgba(5,150,105,.15);
-    }
-    .feed-status-block.bad .feed-status-icon{
-      color:#dc2626;background:rgba(220,38,38,.1);box-shadow:0 0 0 3px rgba(220,38,38,.15);
-    }
-    .feed-status-block .feed-status-icon svg{width:28px;height:28px;display:block}
+    .feed-status-block.ok{color:#15803d}
+    .feed-status-block.bad{color:#b91c1c}
+    .feed-status-block .feed-status-icon svg{width:22px;height:22px;display:block}
     .feed-status-block .feed-status-label{
-      font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+      font-size:.86rem;font-weight:650;letter-spacing:.01em;
     }
-    .feed-status-block.ok .feed-status-label{color:#059669}
-    .feed-status-block.bad .feed-status-label{color:#dc2626}
 
     .cmeta{font-size:.78rem;color:var(--mid);margin-bottom:.35rem;font-weight:500}
     .cmeta a{font-weight:700;color:var(--ink)}

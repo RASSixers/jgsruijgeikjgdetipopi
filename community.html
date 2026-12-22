@@ -753,8 +753,22 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       .feed-status-block .feed-status-icon svg{width:48px;height:48px}
       .feed-status-label{font-size:1.05rem}
     }
+    .embed-wrap{margin:.7rem 0;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+    .embed-wrap iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+    .embed-wrap .twitter-tweet,.embed-wrap .instagram-media{margin:0 auto!important}
+    .c .c-dots{float:right}
+    .c .c-dots summary{cursor:pointer;list-style:none;padding:.1rem .4rem;font-weight:700}
+    .c .c-dots summary::-webkit-details-marker{display:none}
+    .c .c-dots div{position:absolute;right:0;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.35rem;z-index:30;display:flex;flex-direction:column;min-width:9rem}
+    .c .c-dots button{background:none;border:0;text-align:left;padding:.5rem .6rem;font:inherit;font-size:.85rem;color:var(--ink);cursor:pointer;border-radius:6px}
+    .c .c-dots button:hover{background:var(--hover)}
+    .c{position:relative}
     /* v5: actions live in a left rail, nothing under the post */
-    article.card{position:relative;padding-left:4.9rem}
+    #feed article.card,#tradeOfDay article.card{position:relative;box-sizing:border-box;padding-left:5.6rem;overflow:hidden}
+    #feed article.card .cbody,#tradeOfDay article.card .cbody{min-width:0;max-width:100%}
+    #feed article.card img{max-width:100%}
+    .tv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+    .tv-side{min-width:0}
     article.card .xbar{
       position:absolute;left:0;top:0;bottom:0;width:3.9rem;margin:0;padding:.9rem 0;
       flex-direction:column;align-items:center;justify-content:flex-start;gap:.55rem;
@@ -764,7 +778,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     article.card .xbar .votes{flex-direction:column;padding:.25rem 0;gap:0}
     article.card .xbar>button{flex-direction:column;gap:.1rem;min-width:3rem;padding:.45rem .2rem;font-size:.8rem}
     @media (max-width:640px){
-      article.card{padding-left:4.1rem}
+      #feed article.card,#tradeOfDay article.card{padding-left:4.6rem}
       article.card .xbar{width:3.3rem}
       article.card .xbar>button{min-width:2.7rem;min-height:44px}
     }
@@ -1169,9 +1183,11 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
         if(note){
           note = note.replace(/Trade status:.*$/im,'').trim();
           if(note) html += '<p class="cexcerpt">'+esc(note.slice(0,220))+(note.length>220?'…':'')+'</p>';
+          html += embedHtml(note);
         }
       } else {
         if(t.notes||t.summary) html += '<p class="cexcerpt">'+esc(t.notes||t.summary)+'</p>';
+        html += embedHtml(t.notes||t.summary||'');
       }
       if(t.image && t.toolKind !== 'wordle') html += '<div style="margin-top:.5rem;"><img src="'+esc(t.image)+'" alt="" style="max-width:100%;max-height:220px;border-radius:12px;object-fit:cover;"></div>';
       if(t.toolKind === 'wordle' && t.toolPayload){
@@ -1332,7 +1348,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       const uids = feedFilterIds || new Set(Object.keys(followingMap));
       source = items.filter(function(x){ return x.authorId && uids.has(x.authorId); });
     }
-    const sorted=sortList(source);
+    const sorted=sortList(source.filter(function(x){return !isMuted(x);}));
     if(!sorted.length){feed.innerHTML='<div class="empty">Nothing here yet. Drop a take or cook up a trade.</div>';return;}
     const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
     if(currentPage > totalPages) currentPage = totalPages;
@@ -1411,12 +1427,55 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     return list.filter(function(x){return parent ? x.parentId===parent : (!x.parentId||!ids.has(x.parentId));}).map(function(x){
       if(seen.has(x))return ''; seen.add(x);
       const kids=x.id?thread(list,x.id,seen):'', shut=folded.has(x.id);
-      return '<div class="c"><button type="button" class="t" data-fold="'+esc(x.id)+'" aria-expanded="'+!shut+'">'+(shut?'[+]':'[–]')+'</button><strong>'+esc(x.author||'u/fan')+'</strong>'+
+      const u2=me(), mine=u2&&(x.authorId===u2.uid), canDel=mine||myRole==='admin'||myRole==='mod';
+      return '<div class="c"><details class="c-dots"><summary aria-label="Comment options">⋯</summary><div><button type="button" data-creport="'+esc(x.id)+'">Report comment</button>'+(canDel?'<button type="button" data-cdel="'+esc(x.id)+'">'+(mine?'Delete comment':'Remove comment')+'</button>':'')+'</div></details><button type="button" class="t" data-fold="'+esc(x.id)+'" aria-expanded="'+!shut+'">'+(shut?'[+]':'[–]')+'</button><strong>'+esc(x.author||'u/fan')+'</strong>'+
         (shut?'':'<p>'+esc(x.text||x.body||'')+'</p>'+(kids?'<div class="kids">'+kids+'</div>':''))+'</div>';
     }).join('');
   }
   function icon(d){return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="'+d+'"/></svg>';}
+  const MUTE_KEY='sixershoops_muted_users';
+  function mutedUsers(){try{return JSON.parse(localStorage.getItem(MUTE_KEY)||'[]');}catch(_){return[];}}
+  function isMuted(t){const m=mutedUsers();return m.some(function(x){return (t.authorId&&x.id===t.authorId)||x.name===String(t.author||'').replace(/^u\//,'');});}
+  let myRole=null;
+  async function loadMyRole(){const u=me();if(!u||myRole!==null)return myRole;try{const d=await window.db.collection('users').doc(u.uid).get();const x=d.exists?d.data():{};myRole=(x.isAdmin||x.role==='admin')?'admin':((x.role==='moderator'||x.role==='mod')?'mod':'user');}catch(_){myRole='user';}return myRole;}
+  async function reportContent(kind,postId,commentId,authorName){
+    const u=me();if(!u){triggerLogin();return;}
+    const reason=prompt('Why are you reporting this '+kind+'?');if(reason===null)return;
+    try{
+      await window.db.collection('reports').add({kind:kind,postId:postId,commentId:commentId||null,reportedAuthor:authorName||'',reporterId:u.uid,reporterName:u.displayName||'',reason:String(reason).slice(0,500),status:'open',createdAt:new Date().toISOString()});
+      try{const admins=await window.db.collection('users').where('isAdmin','==',true).get();
+        await Promise.all(admins.docs.map(function(d){return window.db.collection('notifications').add({type:'report',recipientId:d.id,fromUserId:u.uid,fromName:u.displayName||'fan',text:'reported a '+kind+': '+String(reason).slice(0,120),message:'reported a '+kind,read:false,createdAt:new Date().toISOString(),link:'/community/p/'+encodeURIComponent(postId)});}));
+      }catch(_){}
+      alert('Thanks — report sent to the mods.');
+    }catch(e){console.error(e);alert("Couldn't send that report. If this keeps happening, the reports collection may need a Firestore rule.");}
+  }
+  async function notifyMentions(text,postId){
+    const u=me();if(!u||!text)return;
+    const names=[...new Set([...String(text).matchAll(/@([A-Za-z0-9_]{2,30})/g)].map(function(m){return m[1].toLowerCase();}))].slice(0,5);
+    for(const name of names){
+      try{
+        const q=await window.db.collection('users').where('usernameLower','==',name).limit(1).get();
+        if(q.empty)continue;const d=q.docs[0];if(d.id===u.uid)continue;
+        const prefs=(d.data()||{}).notifPrefs||{};if(prefs.mentions===false)continue;
+        await window.db.collection('notifications').add({type:'mention',recipientId:d.id,fromUserId:u.uid,fromName:u.displayName||'fan',text:'mentioned you',message:'mentioned you',read:false,createdAt:new Date().toISOString(),link:'/community/p/'+encodeURIComponent(postId)});
+      }catch(_){}
+    }
+  }
+  function embedHtml(text){
+    if(!text)return'';let out='';
+    const yt=String(text).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    if(yt)out+='<div class="embed-wrap"><iframe src="https://www.youtube-nocookie.com/embed/'+yt[1]+'" title="YouTube video" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+    const tw=String(text).match(/https?:\/\/(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/(\d+)/);
+    if(tw){out+='<div class="embed-wrap"><blockquote class="twitter-tweet"><a href="https://twitter.com/i/status/'+tw[1]+'"></a></blockquote></div>';
+      if(!document.querySelector('script[src*="platform.twitter.com"]')){const sc=document.createElement('script');sc.src='https://platform.twitter.com/widgets.js';sc.async=true;document.head.appendChild(sc);}
+      else if(window.twttr&&window.twttr.widgets)setTimeout(function(){window.twttr.widgets.load();},50);}
+    const ig=String(text).match(/https?:\/\/(?:www\.)?instagram\.com\/(?:p|reel)\/([A-Za-z0-9_-]+)/);
+    if(ig){out+='<div class="embed-wrap"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/'+ig[1]+'/"></blockquote></div>';
+      if(!document.querySelector('script[src*="instagram.com/embed"]')){const sc=document.createElement('script');sc.src='https://www.instagram.com/embed.js';sc.async=true;document.head.appendChild(sc);}}
+    return out;
+  }
   function paintSocial(feed,list){
+    if(myRole===null&&me())loadMyRole().then(function(){paintSocial(feed,list);});
     list.forEach(function(t){
       const card=[].find.call(feed.querySelectorAll('article.card'),function(a){return a.getAttribute('data-id')===t.id;});
       if(!card)return;
@@ -1441,18 +1500,30 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       // Top-of-card ⋯ menu
       var slot=card.querySelector('.cmeta-dots');
       if(slot){
-        slot.innerHTML='<details class="dots top-dots"><summary aria-label="Post options">⋯</summary><div><button type="button" data-a="link">Copy link</button>'+(u&&t.authorId===u.uid?'<button type="button" data-a="pin">Pin to my profile</button>':'')+'</div></details>';
+        slot.innerHTML='<details class="dots top-dots"><summary aria-label="Post options">⋯</summary><div><button type="button" data-a="link">Copy link</button>'+(u&&t.authorId===u.uid?'<button type="button" data-a="pin">Pin to my profile</button>':'<button type="button" data-a="report">Report post</button><button type="button" data-a="mute">Mute '+esc(String(t.author||'user'))+'</button>')+'</div></details>';
         slot.onclick=function(e){
           var b=e.target.closest('button'); if(!b)return;
           e.stopPropagation();
           var a=b.getAttribute('data-a');
           if(a==='link'){navigator.clipboard.writeText(location.origin+'/community/p/'+encodeURIComponent(t.id)).then(function(){b.textContent='Link copied';});return;}
           if(a==='pin'){window.db.collection('users').doc(me().uid).set({pinnedPostId:t.id},{merge:true}).then(function(){b.textContent='Pinned';}).catch(function(){alert("Couldn't pin that post.");});return;}
+          if(a==='report'){reportContent('post',t.id,null,t.author);return;}
+          if(a==='mute'){const m=mutedUsers();m.push({id:t.authorId||'',name:String(t.author||'').replace(/^u\//,'')});try{localStorage.setItem(MUTE_KEY,JSON.stringify(m));}catch(_){}render();return;}
         };
       }
       box.onclick=function(e){
         const b=e.target.closest('button'); if(!b)return;
         e.stopPropagation();
+        if(b.getAttribute('data-creport')){const c=(t.comments||[]).find(function(x){return x.id===b.getAttribute('data-creport');});reportContent('comment',t.id,b.getAttribute('data-creport'),c&&c.author);return;}
+        if(b.getAttribute('data-cdel')){
+          if(!confirm('Delete this comment?'))return;
+          const cid=b.getAttribute('data-cdel');
+          window.db.collection(COLLECTION).doc(t.id).get().then(function(snap){
+            const data=snap.data()||{};const comments=(data.comments||[]).filter(function(x){return x.id!==cid;});
+            return window.db.collection(COLLECTION).doc(t.id).update({comments:comments}).then(function(){t.comments=comments;paintSocial(feed,[t]);});
+          }).catch(function(){alert("Couldn't delete that comment.");});
+          return;
+        }
         const a=b.getAttribute('data-a'), fold=b.getAttribute('data-fold'), opt=b.getAttribute('data-opt');
         if(b.getAttribute('data-v')){vote(t.id,b.getAttribute('data-v'));return;}
         if(a==='link'){navigator.clipboard.writeText(location.origin+'/community/p/'+encodeURIComponent(t.id)).then(function(){b.textContent='Link copied';});return;}
@@ -1632,6 +1703,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     btn.disabled=true;btn.textContent='Posting…';
     try{
       const ref=await window.db.collection(COLLECTION).add(doc);
+      notifyMentions(title+' '+notes,ref.id);
       closeCreate();
       window.location.href='/community/p/'+encodeURIComponent(ref.id);
     }catch(e){

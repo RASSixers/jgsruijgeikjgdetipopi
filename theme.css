@@ -17,10 +17,10 @@
   --surface-soft: #f6f7f8;
   --hover: #f3f4f6;
   --ink: #111418;
-  --mid: #5f6873;
-  --muted: #68707c;
-  --border: #e6e8eb;
-  --border-strong: #d4d8dd;
+  --mid: #111418; /* no gray text: secondary = ink, hierarchy by size/weight */
+  --muted: #111418;
+  --border: #dde1e6;
+  --border-strong: #b9c0c9;
   --blue: #006bb6;
   --blue-hover: #005a99;
   --navy: #001a57;
@@ -56,17 +56,17 @@ html { background: var(--bg); }
 
 html.dark-mode,
 html.navy-mode {
-  --bg: #101214;
-  --card: #171a1e;
-  --surface: #171a1e;
-  --surface-2: #1d2126;
-  --surface-soft: #1d2126;
-  --hover: rgba(255, 255, 255, 0.06);
-  --ink: #f2f3f5;
-  --mid: #a7aeb8;
-  --muted: #9aa1ab;
-  --border: #262a2f;
-  --border-strong: #343a41;
+  --bg: #0c0e11;
+  --card: #16191f;
+  --surface: #1a1e25;
+  --surface-2: #21262f;
+  --surface-soft: #1a1e25;
+  --hover: #20252e;
+  --ink: #ffffff;
+  --mid: #ffffff; /* no gray text in dark mode either */
+  --muted: #ffffff;
+  --border: #2b313a;
+  --border-strong: #454e5a;
   --blue: #5aa9e6;
   --blue-hover: #7dbcec;
   --red: #e0245e;
@@ -75,6 +75,15 @@ html.navy-mode {
   --cream: var(--bg);
   --sh-shadow: none;
 }
+
+/* Selection + scrollbars follow the theme */
+::selection { background: var(--blue); color: #fff; }
+html.dark-mode { scrollbar-color: #3a424d #0c0e11; }
+html.dark-mode body { background: var(--bg); color: var(--ink); }
+html.dark-mode input, html.dark-mode textarea, html.dark-mode select {
+  background: var(--surface); color: var(--ink); border-color: var(--border-strong);
+}
+html.dark-mode input::placeholder, html.dark-mode textarea::placeholder { color: var(--ink); opacity: 0.55; }
 
 /* ============================================================
    Compatibility layer (dark mode only)

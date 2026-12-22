@@ -53,8 +53,6 @@
         if (saved === 'navy' || saved === 'blue' || saved === 'blue-mode') saved = 'dark';
         if (saved === 'dark' || saved === 'light') {
             theme = saved;
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            theme = 'dark';
         }
     } catch (e) {}
     try {
@@ -2165,14 +2163,9 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Sync icons with whatever the early init already applied; do not persist.
-    applyTheme(savedTheme() || (systemDark && systemDark.matches ? 'dark' : 'light'), false);
+    applyTheme(savedTheme() || 'light', false);
 
     // Follow live system changes until the user makes their own choice.
-    if (systemDark && systemDark.addEventListener) {
-        systemDark.addEventListener('change', function(e) {
-            if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light', false);
-        });
-    }
 
     if (themeToggle) themeToggle.addEventListener('click', function() {
         applyTheme(getTheme() === 'light' ? 'dark' : 'light', true);

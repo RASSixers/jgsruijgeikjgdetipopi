@@ -56,18 +56,18 @@ html { background: var(--bg); }
 
 html.dark-mode,
 html.navy-mode {
-  --bg: #0c0e11;
-  --card: #16191f;
-  --surface: #1a1e25;
-  --surface-2: #21262f;
+  --bg: #0a0c0f;
+  --card: #14171c;
+  --surface: #191d23;
+  --surface-2: #20252d;
   --surface-soft: #1a1e25;
-  --hover: #20252e;
+  --hover: #1e232b;
   --ink: #ffffff;
   --mid: #ffffff; /* no gray text in dark mode either */
   --muted: #ffffff;
-  --border: #2b313a;
+  --border: #272d36;
   --border-strong: #454e5a;
-  --blue: #5aa9e6;
+  --blue: #6db3ec;
   --blue-hover: #7dbcec;
   --red: #e0245e;
   color-scheme: dark;

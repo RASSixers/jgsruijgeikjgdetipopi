@@ -176,7 +176,7 @@
         .feed-vote svg { width: 14px; height: 14px; }
         .feed-vote { opacity: 0.6; }
         .feed-vote:hover { opacity: 1; }
-        .feed-vote.active-up { color: #ea580c; opacity: 1; }
+        .feed-vote.active-up { color: #dc2626; opacity: 1; }
         .feed-vote.active-up svg, .feed-vote.active-down svg { stroke-width: 3.2; }
         .feed-vote.active-down { color: var(--blue); }
         .c-vote-count { font-size: 0.82rem; font-weight: 600; color: var(--mid); min-width: 1.1em; text-align: center; }
@@ -371,10 +371,12 @@
         }
         .settings-form { gap: 1.4rem; max-width: 560px; }
         .settings-section {
-            background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-            padding: 1.25rem 1.3rem; display: flex; flex-direction: column; gap: 1.1rem;
+            display: flex; flex-direction: column; gap: 1rem;
+            padding: 0 0 1.6rem; border-bottom: 1px solid var(--border);
         }
-        .settings-section-title { font-size: 1rem; font-weight: 650; }
+        .settings-section-title { font-size: 1.2rem; font-weight: 800; letter-spacing: 0; }
+        .settings-form .auth-label { font-size: 1.2rem; font-weight: 800; letter-spacing: 0; margin-bottom: 0.5rem; }
+        .settings-form .auth-field { border-radius: 12px; padding: 0.85rem 1rem; font-size: 0.98rem; }
         .settings-section-note { font-size: 0.87rem; line-height: 1.5; }
         .pref-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; font-size: 0.92rem; }
         .pref-row input { width: 20px; height: 20px; accent-color: var(--blue); cursor: pointer; flex-shrink: 0; }
@@ -397,8 +399,8 @@
         .profile-rail button:hover { background: var(--hover); }
         .profile-rail .rail-count { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
         .profile-rail .vote-post-up, .profile-rail .vote-post-down { width: 42px; height: 42px; border-radius: 50%; font-size: 1.05rem; color: var(--ink); }
-        .profile-rail .vote-post-up.active-up { background: transparent; color: #ea580c; }
-        .profile-rail .vote-post-up.active-up svg path { fill: #ea580c; stroke: #ea580c; }
+        .profile-rail .vote-post-up.active-up { background: transparent; color: #dc2626; }
+        .profile-rail .vote-post-up.active-up svg path { fill: #dc2626; stroke: #dc2626; }
         .profile-rail .vote-post-down.active-down { background: transparent; color: #2563eb; }
         .profile-rail .vote-post-down.active-down svg path { fill: #2563eb; stroke: #2563eb; }
         .profile-rail button svg { display: block; }
@@ -708,7 +710,7 @@
             const bg = photoURL ? '#0b0f1a' : (color || colorFor(name));
             const inner = photoURL
                 ? `<img src="${esc(photoURL)}" alt="" style="width:100%;height:100%;object-fit:cover;">`
-                : (name || 'U').charAt(0).toUpperCase();
+                : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:70%;height:70%"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg>';
             return `<div class="feed-card-avatar" style="width:${size}px;height:${size}px;background:${bg};">${inner}</div>`;
         }
 
@@ -797,7 +799,7 @@
             tabsEl.innerHTML = `
                 <a class="profile-tab ${activeFeed==='posts'?'active':''}" href="${tabHref(null)}" data-tab="posts">Posts</a>
                 <a class="profile-tab ${activeFeed==='comments'?'active':''}" href="${tabHref(null)}" data-tab="comments">Comments</a>
-                <a class="profile-tab ${activeFeed==='likes'?'active':''}" href="${tabHref(null)}" data-tab="likes">Likes</a>
+                <a class="profile-tab ${activeFeed==='likes'?'active':''}" href="${tabHref(null)}" data-tab="likes">Votes</a>
                 ${isOwn ? `
                 <a class="profile-tab ${currentSubPage==='bookmarks'?'active':''}" href="${tabHref('bookmarks')}">Bookmarks</a>
                 <a class="profile-tab ${currentSubPage==='inbox'?'active':''}" href="${tabHref('inbox')}">
@@ -1284,6 +1286,8 @@
                 alert(err.message || 'Could not post reply');
             }
         }
+        new MutationObserver(() => { if (document.querySelector('[data-pic-user]:not([data-pic-done])')) { document.querySelectorAll('[data-pic-user]').forEach(e=>e.setAttribute('data-pic-done','1')); hydratePics(document); } })
+            .observe(document.body, { childList: true, subtree: true });
         document.addEventListener('focusin', e => {
             if (e.target && e.target.tagName === 'TEXTAREA') attachMentionSearch(e.target);
         });
@@ -1441,6 +1445,21 @@
     el.addEventListener('blur',function(){setTimeout(function(){box.style.display='none';},200);});
   }
 
+        const picCache = {};
+        async function hydratePics(scope) {
+            const db = getDB(); if (!db) return;
+            const els = [...(scope || document).querySelectorAll('[data-pic-user]')];
+            const ids = [...new Set(els.map(e => e.getAttribute('data-pic-user')).filter(Boolean))]
+                .filter(id => !(id in picCache));
+            await Promise.all(ids.map(async id => {
+                try { const d = await db.collection('users').doc(id).get(); picCache[id] = d.exists ? (d.data().photoURL || '') : ''; }
+                catch (_) { picCache[id] = ''; }
+            }));
+            els.forEach(el => {
+                const pic = picCache[el.getAttribute('data-pic-user')];
+                if (pic) el.innerHTML = `<img src="${esc(pic)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+            });
+        }
         function renderFeed() {
             const container = document.getElementById('feedContent');
             if (!container) return;
@@ -1467,7 +1486,7 @@
                 items = [...gComments];
             } else if (currentTab === 'likes') {
                 if (gLikes === null) {
-                    container.innerHTML = sortBar + `<div class="loading-state">Loading liked posts…</div>`;
+                    container.innerHTML = sortBar + `<div class="loading-state">Loading votes…</div>`;
                     attachSort();
                     if (!gLikesLoading && gUserData && gUserData._uid) {
                         gLikesLoading = true;
@@ -1506,7 +1525,7 @@
                 const emptyCopy = {
                     posts: ['No posts yet', 'Posts from this profile will show up here.', '/community', 'Browse community'],
                     comments: ['No comments yet', 'Comments from this profile will show up here.', '/community', 'Browse community'],
-                    likes: ['No liked posts yet', 'Posts that get an upvote will be collected here.', '/community', 'Find something to like']
+                    likes: ['No votes yet', 'Posts you upvote will be collected here.', '/community', 'Find something to vote on']
                 }[currentTab] || ['Nothing here yet', '', null, null];
                 container.innerHTML = sortBar + emptyState(emptyCopy[0], emptyCopy[1], emptyCopy[2], emptyCopy[3]);
                 attachSort(); return;
@@ -1563,7 +1582,7 @@
                     ${isPinned(item) ? '<div class="pinned-label">Pinned</div>' : ''}
                     ${(item.postType === 'repost' || item.postType === 'quote_repost') ? `<div class="repost-label">${esc(name)} reposted${item.quotedAuthor ? ' · ' + esc(String(item.quotedAuthor).replace(/^u\//,'')) : ''}</div>` : ''}
                     <div class="feed-card-header">
-                        ${mkAvatar(cardPhoto, cardName, cardColor, 30)}
+                        <span data-pic-user="${cardPhoto ? '' : esc(item.authorId||'')}" style="display:inline-flex;border-radius:50%;overflow:hidden;">${mkAvatar(cardPhoto, cardName, cardColor, 30)}</span>
                         <span class="feed-card-username">${esc(cardName)}</span>
                         <span class="feed-card-time">${timeAgo(item.createdAt)}</span>
                         ${isOwn && currentTab === 'posts' ? `<details class="dots top-dots"><summary aria-label="Post options">⋯</summary><div><button type="button" class="pin-btn" data-pin="${esc(item.postId||item.id||'')}">${isPinned(item) ? 'Unpin from profile' : 'Pin to top'}</button></div></details>` : ''}
@@ -1614,6 +1633,7 @@
                 });
                 document.querySelectorAll('.rail-comments').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); location.href = b.dataset.href; });
 
+                hydratePics(document);
                 document.querySelectorAll('[data-likes-filter]').forEach(b => b.onclick = () => { likesFilter = b.dataset.likesFilter; renderFeed(); });
             document.querySelectorAll('.sort-btn').forEach(btn => {
                 btn.addEventListener('click', () => { currentSort = btn.dataset.sort; renderFeed(); });
@@ -1845,7 +1865,7 @@
                     return `
                     <div class="inbox-item ${u?'unread':''}" data-id="${esc(msg.id)}" data-href="${esc(href)}" style="flex-wrap:wrap;">
                         ${u ? '<div class="unread-dot"></div>' : ''}
-                        <div class="inbox-item-avatar" style="background:${colorFor(from)}">${initial}</div>
+                        <div class="inbox-item-avatar" data-pic-user="${esc(msg.fromUserId||msg.senderId||'')}" style="background:var(--surface-2);color:var(--ink);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:70%;height:70%"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg></div>
                         <div class="inbox-item-body" style="min-width:0;flex:1;">
                             <div class="inbox-item-from">${esc(from)} <span style="font-weight:500;color:var(--mid);">${esc(action)}</span></div>
                             <div class="inbox-item-preview ${u?'unread-preview':''}" style="white-space:normal;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">${esc(showBody || (isReply ? 'Replied to your comment' : 'Commented on your post'))}</div>
@@ -1949,7 +1969,7 @@
                     const href = n.link || (n.tradeId ? ('/community/p/' + encodeURIComponent(n.tradeId)) : '');
                     return `
                     <div class="notif-item ${n.read?'':'unread'}" data-id="${esc(n.id)}" data-href="${esc(href)}" style="cursor:${href?'pointer':'default'}">
-                        <div class="n-av">${esc(who.charAt(0).toUpperCase())}</div>
+                        <div class="n-av" data-pic-user="${esc(n.fromUserId||n.senderId||'')}" style="display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:70%;height:70%"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg></div>
                         <div class="notif-text"><strong>${esc(who)}</strong> ${esc(action)}</div>
                         <div class="notif-time">${timeAgo(n.createdAt)}</div>
                     </div>`;
@@ -2049,7 +2069,7 @@
                         <button type="button" id="settingsCancel" style="padding:0.78rem 1rem;background:transparent;border:1px solid var(--border-strong);border-radius:8px;font-family:'Lexend', system-ui, sans-serif;font-weight:600;font-size:0.9rem;color:var(--ink);cursor:pointer;">Cancel</button>
                     </div>
 
-                    <div class="settings-section" style="border-color:#dc2626;">
+                    <div class="settings-section" style="border-bottom:0;">
                         <div class="settings-section-title" style="color:#dc2626;">Delete account</div>
                         <p class="settings-section-note">Permanently delete your account and all associated data. This can't be undone.</p>
                         <button type="button" id="settingsDelete" style="padding:0.55rem 0.9rem;background:transparent;border:1px solid var(--border-strong);border-radius:8px;color:#dc2626;font-family:'Lexend', system-ui, sans-serif;font-weight:600;font-size:0.82rem;cursor:pointer;">Delete account</button>

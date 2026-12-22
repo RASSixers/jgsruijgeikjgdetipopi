@@ -712,6 +712,12 @@ html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixer
 .thr p{margin:.2rem 0 .3rem;overflow-wrap:anywhere}
 .thr .c{margin-top:.6rem}
 .thr .t{border:0;padding:0;color:var(--sixers-blue);margin-right:.5rem}
+
+.cmeta{display:flex!important;align-items:center;justify-content:space-between;gap:.5rem}
+.cmeta-left{min-width:0}
+.cmeta-dots{flex-shrink:0;margin-left:auto}
+.dots.top-dots>div{bottom:auto!important;top:36px}
+.cmeta,.cmeta a,.cmeta-left{color:var(--ink)!important}
 .dots{position:relative;margin-left:auto}.dots summary{list-style:none;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-size:1.2rem}
 .dots summary::-webkit-details-marker{display:none}.dots summary:hover{background:rgba(128,128,128,.15)}
 .dots>div{position:absolute;right:0;bottom:36px;z-index:20;min-width:180px;padding:.3rem;border:1px solid rgba(128,128,128,.3);border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.16)}
@@ -1098,7 +1104,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     if(isPlain || isQuote){
       html += '<div class="tw-repost-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> '+esc(authorClean)+' '+(isQuote?'quote reposted':'reposted')+'</div>';
     }
-    html += '<div class="cmeta"><a class="author-link" href="/user/'+encodeURIComponent(slug)+'">'+esc(author)+'</a> · '+esc(timeAgo(t.createdAt))+(t.editedAt?' · edited '+esc(timeAgo(t.editedAt)):'')+'</div>';
+    html += '<div class="cmeta"><span class="cmeta-left"><a class="author-link" href="/user/'+encodeURIComponent(slug)+'">'+esc(author)+'</a> · '+esc(timeAgo(t.createdAt))+(t.editedAt?' · edited '+esc(timeAgo(t.editedAt)):'')+'</span><span class="cmeta-dots" data-dots-for="'+esc(t.id)+'"></span></div>';
     if(isPlain){
       html += '<a class="tw-quote-card" href="'+esc(qUrl||('/community/p/'+encodeURIComponent(t.id)))+'" onclick="event.stopPropagation()">';
       html += '<div class="tw-quote-head"><div class="tw-quote-avatar">'+esc(qInitial)+'</div><span class="tw-quote-name">'+esc(qAuthor)+'</span></div>';
@@ -1389,9 +1395,21 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
         '<button type="button" data-a="com" aria-expanded="'+open+'">'+icon('M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z')+(com.length||t.commentCount||0)+'</button>'+
         '<button type="button" data-a="rep" aria-label="Repost" aria-pressed="'+!!(r&&r.mine)+'">'+icon('M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3')+(r?r.n:0)+'</button>'+
         '<button type="button" data-a="bk" aria-label="Bookmark" aria-pressed="'+saved+'">'+icon('M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z')+'</button>'+
-        '<details class="dots"><summary aria-label="Post options">⋯</summary><div><button type="button" data-a="link">Copy link</button>'+(u&&t.authorId===u.uid?'<button type="button" data-a="pin">Pin to my profile</button>':'')+'</div></details></div>';
+        '</div>';
       if(open)html+='<div class="thr">'+(thread(com,null,new Set())||'<p>No comments yet.</p>')+'<a href="/community/p/'+encodeURIComponent(t.id)+'">Reply on the post</a></div>';
       box.innerHTML=html;
+      // Top-of-card ⋯ menu
+      var slot=card.querySelector('.cmeta-dots');
+      if(slot){
+        slot.innerHTML='<details class="dots top-dots"><summary aria-label="Post options">⋯</summary><div><button type="button" data-a="link">Copy link</button>'+(u&&t.authorId===u.uid?'<button type="button" data-a="pin">Pin to my profile</button>':'')+'</div></details>';
+        slot.onclick=function(e){
+          var b=e.target.closest('button'); if(!b)return;
+          e.stopPropagation();
+          var a=b.getAttribute('data-a');
+          if(a==='link'){navigator.clipboard.writeText(location.origin+'/community/p/'+encodeURIComponent(t.id)).then(function(){b.textContent='Link copied';});return;}
+          if(a==='pin'){window.db.collection('users').doc(me().uid).set({pinnedPostId:t.id},{merge:true}).then(function(){b.textContent='Pinned';}).catch(function(){alert("Couldn't pin that post.");});return;}
+        };
+      }
       box.onclick=function(e){
         const b=e.target.closest('button'); if(!b)return;
         e.stopPropagation();

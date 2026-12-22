@@ -174,7 +174,10 @@
         }
         .feed-vote:hover { color: var(--ink); }
         .feed-vote svg { width: 14px; height: 14px; }
-        .feed-vote.active-up { color: #c2410c; }
+        .feed-vote { opacity: 0.6; }
+        .feed-vote:hover { opacity: 1; }
+        .feed-vote.active-up { color: #ea580c; opacity: 1; }
+        .feed-vote.active-up svg, .feed-vote.active-down svg { stroke-width: 3.2; }
         .feed-vote.active-down { color: var(--blue); }
         .c-vote-count { font-size: 0.82rem; font-weight: 600; color: var(--mid); min-width: 1.1em; text-align: center; }
         .feed-card-action {
@@ -1489,9 +1492,9 @@
                     ${item.body || item.content || item.notes || item.summary ? `<div class="feed-card-body">${esc(item.body || item.content || item.notes || item.summary)}</div>` : ''}
                     ${embedHtml(item.notes || item.body || item.content || '')}
                     <div class="feed-card-footer" style="display:flex;align-items:center;gap:0.35rem;flex-wrap:wrap;">
-                        <button type="button" class="feed-vote vote-post-up ${currentTab === 'likes' ? 'active-up' : ''}" data-trade="${esc(item.postId||item.id||'')}" title="Like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+                        <button type="button" class="feed-vote vote-post-up ${(item.voters && gMyUid && item.voters[gMyUid] === 'up') || currentTab === 'likes' ? 'active-up' : ''}" data-trade="${esc(item.postId||item.id||'')}" title="Like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
                         <span class="c-vote-count" style="font-size:0.78rem;font-weight:800;">${item.votes || item.upvotes || item.voteCount || 0}</span>
-                        <button type="button" class="feed-vote vote-post-down" data-trade="${esc(item.postId||item.id||'')}" title="Dislike"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button>
+                        <button type="button" class="feed-vote vote-post-down ${item.voters && gMyUid && item.voters[gMyUid] === 'down' ? 'active-down' : ''}" data-trade="${esc(item.postId||item.id||'')}" title="Dislike"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button>
                         <button class="feed-card-action" style="pointer-events:none;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                             ${(item.comments && item.comments.length) || item.commentCount || 0}

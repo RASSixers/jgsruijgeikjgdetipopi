@@ -42,33 +42,55 @@
 
 
 
-// === DARK MODE ANTI-FLASH ===
-// Run immediately (outside DOMContentLoaded) so theme applies before first paint.
+// === THEME INIT (anti-flash) ===
+// Runs immediately so the theme applies before first paint.
+// Saved choice wins; otherwise follow the system preference. Nothing is
+// written to localStorage until the user actually toggles.
 (function() {
+    var theme = 'light';
     try {
-        var __shTheme = localStorage.getItem('theme');
-        // Migrate removed navy/blue mode → dark
-        if (__shTheme === 'navy' || __shTheme === 'blue' || __shTheme === 'blue-mode') {
-            __shTheme = 'dark';
-            try { localStorage.setItem('theme', 'dark'); } catch (e) {}
+        var saved = localStorage.getItem('theme');
+        if (saved === 'navy' || saved === 'blue' || saved === 'blue-mode') saved = 'dark';
+        if (saved === 'dark' || saved === 'light') {
+            theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
         }
-        if (__shTheme === 'dark') {
-            document.documentElement.classList.add('dark-mode');
-            document.documentElement.classList.remove('navy-mode');
-            document.documentElement.style.colorScheme = 'dark';
-        } else {
-            document.documentElement.classList.remove('dark-mode', 'navy-mode');
-            document.documentElement.style.colorScheme = 'light';
-        }
-    } catch(e) {}
+    } catch (e) {}
     try {
+        var root = document.documentElement;
+        root.classList.toggle('dark-mode', theme === 'dark');
+        root.classList.remove('navy-mode');
+        root.setAttribute('data-theme', theme);
+        root.style.colorScheme = theme;
+        // Critical background so there's no white/black flash before CSS loads.
+        root.style.background = theme === 'dark' ? '#101214' : '#ffffff';
+    } catch (e) {}
+    // Load theme + navbar styles now, not on DOMContentLoaded, so they are
+    // in place before the page paints.
+    try {
+        var head = document.head || document.documentElement;
+        if (!document.getElementById('site-theme-css')) {
+            var tlink = document.createElement('link');
+            tlink.id = 'site-theme-css';
+            tlink.rel = 'stylesheet';
+            tlink.href = '/theme.css';
+            head.appendChild(tlink);
+        }
+        if (!document.getElementById('navbar-styles')) {
+            var nlink = document.createElement('link');
+            nlink.id = 'navbar-styles';
+            nlink.rel = 'stylesheet';
+            nlink.href = '/navbar-styles.css';
+            head.appendChild(nlink);
+        }
         if (!document.getElementById('nav-anti-flash-style')) {
             var s = document.createElement('style');
             s.id = 'nav-anti-flash-style';
             s.textContent = 'body{padding-top:64px!important;}@media(max-width:480px){body{padding-top:60px!important;}}.navbar{min-height:64px;}';
-            (document.head || document.documentElement).appendChild(s);
+            head.appendChild(s);
         }
-    } catch (e2) {}
+    } catch (e) {}
 })();
 
 // Early stub so the Google button never silently does nothing
@@ -2103,23 +2125,32 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const themeToggle = document.getElementById('themeToggle');
     const htmlElement = document.documentElement;
+    const systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-    function getTheme() {
-        if (htmlElement.classList.contains('dark-mode')) return 'dark';
-        return 'light';
+    function savedTheme() {
+        try {
+            var saved = localStorage.getItem('theme');
+            if (saved === 'navy' || saved === 'blue' || saved === 'blue-mode') return 'dark';
+            if (saved === 'dark' || saved === 'light') return saved;
+        } catch (e) {}
+        return null;
     }
-
-    function applyTheme(theme) {
+    function getTheme() {
+        return htmlElement.classList.contains('dark-mode') ? 'dark' : 'light';
+    }
+    // persist=true only when the user toggles; page load must not save a
+    // choice the user never made, or system-preference following breaks.
+    function applyTheme(theme, persist) {
         if (theme === 'navy' || theme === 'blue' || theme === 'blue-mode') theme = 'dark';
-        htmlElement.classList.remove('dark-mode', 'navy-mode');
-        if (theme === 'dark') {
-            htmlElement.classList.add('dark-mode');
-            htmlElement.style.colorScheme = 'dark';
-        } else {
-            theme = 'light';
-            htmlElement.style.colorScheme = 'light';
+        if (theme !== 'dark') theme = 'light';
+        htmlElement.classList.toggle('dark-mode', theme === 'dark');
+        htmlElement.classList.remove('navy-mode');
+        htmlElement.setAttribute('data-theme', theme);
+        htmlElement.style.colorScheme = theme;
+        htmlElement.style.background = theme === 'dark' ? '#101214' : '#ffffff';
+        if (persist) {
+            try { localStorage.setItem('theme', theme); } catch (e) {}
         }
-        try { localStorage.setItem('theme', theme); } catch (e) {}
         var sunIcon = document.querySelector('.sun-icon');
         var moonIcon = document.querySelector('.moon-icon');
         if (sunIcon) sunIcon.style.display = theme === 'dark' ? 'none' : 'block';
@@ -2127,18 +2158,24 @@ document.addEventListener('DOMContentLoaded', function() {
         if (themeToggle) {
             themeToggle.setAttribute('title', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
             themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+            themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
         }
         // Notify pages that may re-paint charts/canvases
         try { window.dispatchEvent(new CustomEvent('sh-theme-change', { detail: { theme: theme } })); } catch (e) {}
     }
 
-    var savedTheme = localStorage.getItem('theme') || 'light';
-    if (savedTheme === 'navy' || savedTheme === 'blue' || savedTheme === 'blue-mode') savedTheme = 'dark';
-    applyTheme(savedTheme);
+    // Sync icons with whatever the early init already applied; do not persist.
+    applyTheme(savedTheme() || (systemDark && systemDark.matches ? 'dark' : 'light'), false);
+
+    // Follow live system changes until the user makes their own choice.
+    if (systemDark && systemDark.addEventListener) {
+        systemDark.addEventListener('change', function(e) {
+            if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light', false);
+        });
+    }
 
     if (themeToggle) themeToggle.addEventListener('click', function() {
-        var cur = getTheme();
-        applyTheme(cur === 'light' ? 'dark' : 'light');
+        applyTheme(getTheme() === 'light' ? 'dark' : 'light', true);
     });
 });
 

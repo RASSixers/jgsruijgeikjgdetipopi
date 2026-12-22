@@ -925,6 +925,9 @@
 .tv-gets,.tv-psal,.tv-more,.tv-foot,.tv-pname{color:var(--ink)!important}
 html:is(.dark-mode,.navy-mode) .vcol,html:is(.dark-mode,.navy-mode) .vbtn,html:is(.dark-mode,.navy-mode) .tv-logo,html:is(.dark-mode,.navy-mode) .tv-logo-fb,html:is(.dark-mode,.navy-mode) .tv-side-head,html:is(.dark-mode,.navy-mode) .team-logo{border:0!important;outline:0!important;box-shadow:none!important}
 html:is(.dark-mode,.navy-mode) .vcol,html:is(.dark-mode,.navy-mode) .vbtn,html:is(.dark-mode,.navy-mode) .tv-logo{background:transparent!important}
+    
+        .feed-card[data-href]:not([data-href="#"]){cursor:pointer}
+        .feed-card[data-href]:not([data-href="#"]):hover .feed-card-title{text-decoration:underline;text-underline-offset:3px}
     </style>
   <link rel="stylesheet" href="/theme.css" id="site-theme-css" />
 </head>
@@ -1765,7 +1768,7 @@ html:is(.dark-mode,.navy-mode) .vcol,html:is(.dark-mode,.navy-mode) .vbtn,html:i
                 if (currentTab === 'comments') {
                     const postUrl = item.postUrl || (item.postId ? (`/community/p/` + encodeURIComponent(item.postId)) : '#');
                     return `
-                    <div class="feed-card is-comment">
+                    <div class="feed-card is-comment" data-href="${esc(postUrl)}">
                         <div class="post-context">Commented on ${item.postTitle ? `<a href="${esc(postUrl)}">${esc(item.postTitle)}</a>` : 'a post'}</div>
                         <div class="feed-card-header">
                             ${mkAvatar(photo, name, color, 30)}
@@ -1778,14 +1781,14 @@ html:is(.dark-mode,.navy-mode) .vcol,html:is(.dark-mode,.navy-mode) .vbtn,html:i
                             <span class="c-vote-count" style="font-size:0.78rem;font-weight:800;min-width:1.2em;text-align:center;">${item.votes || item.likes || item.upvotes || 0}</span>
                             <button type="button" class="feed-vote vote-down" data-trade="${esc(item.postId||'')}" data-cid="${esc(item.commentId||item.id||'')}" title="Dislike"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button>
                             <button type="button" class="feed-vote reply-btn" data-trade="${esc(item.postId||'')}" data-cid="${esc(item.commentId||item.id||'')}" data-author="${esc(item.author||name)}">Reply</button>
-                            ${postUrl !== '#' ? `<a class="feed-card-action view-post" href="${esc(postUrl)}">View Post</a>` : ''}
+                            
                         </div>
                         <div class="inbox-reply-box" id="reply-box-${esc(item.commentId||item.id||'x')}"></div>
                     </div>`;
                 }
                 const postUrl = item.url || item.link || (item.postId || item.id ? `/community/p/${encodeURIComponent(item.postId || item.id)}` : '#');
                 return `
-                <div class="feed-card">
+                <div class="feed-card" data-href="${esc(postUrl)}">
                     <div class="feed-card-header">
                         ${mkAvatar(photo, name, color, 30)}
                         <span class="feed-card-username">${esc(name)}</span>
@@ -1803,7 +1806,7 @@ html:is(.dark-mode,.navy-mode) .vcol,html:is(.dark-mode,.navy-mode) .vbtn,html:i
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                             ${(item.comments && item.comments.length) || item.commentCount || 0}
                         </button>
-                        ${postUrl !== '#' ? `<a class="feed-card-action view-post" href="${esc(postUrl)}">View Post</a>` : ''}
+                        
                     </div>
                 </div>`;
             }).join('');
@@ -2028,7 +2031,7 @@ html:is(.dark-mode,.navy-mode) .vcol,html:is(.dark-mode,.navy-mode) .vbtn,html:i
                               <button type="button" class="feed-vote vote-down" data-trade="${esc(tradeId)}" data-cid="${esc(cid)}" title="Dislike"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button>
                               <button type="button" class="feed-vote reply-btn" data-trade="${esc(tradeId)}" data-cid="${esc(cid)}">Reply</button>
                               ` : ''}
-                              ${href ? `<a class="inbox-view-btn" href="${esc(href)}">View comment</a>` : ''}
+                              
                             </div>
                             <div class="inbox-reply-box" id="reply-box-${esc(cid||msg.id)}"></div>
                         </div>
@@ -2659,6 +2662,18 @@ html:is(.dark-mode,.navy-mode) .vcol,html:is(.dark-mode,.navy-mode) .vbtn,html:i
             }
         });
     })();
-    </script>
+    
+    // Whole card opens the post
+    document.addEventListener('click', e => {
+        const card = e.target.closest('.feed-card[data-href]');
+        if (!card || card.dataset.href === '#' || e.target.closest('a,button,input,textarea,select,.feed-vote')) return;
+        if (window.getSelection && String(window.getSelection())) return;
+        if (e.metaKey || e.ctrlKey) window.open(card.dataset.href, '_blank'); else location.href = card.dataset.href;
+    });
+    document.addEventListener('keydown', e => {
+        const card = e.target.matches && e.target.matches('.feed-card[data-href]') ? e.target : null;
+        if (card && e.key === 'Enter' && card.dataset.href !== '#') location.href = card.dataset.href;
+    });
+</script>
 </body>
 </html>

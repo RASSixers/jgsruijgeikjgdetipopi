@@ -680,23 +680,22 @@ html:is(.dark-mode,.navy-mode) .vbtn{color:var(--ink)}html:is(.dark-mode,.navy-m
 html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixers-blue)!important}
 #studioCopy{min-width:8rem}
 .tab{-webkit-tap-highlight-color:transparent;outline:0}.tab:focus:not(:focus-visible){outline:0;background:none!important;box-shadow:none}.tab:hover,.tab:active{background:none!important}
+.page-top{display:block;margin:0 0 1.25rem;padding:.5rem 0 1.15rem}
+.hero-title{font:800 clamp(2rem,5vw,2.8rem) Lexend,sans-serif!important;letter-spacing:-.03em!important;line-height:1.05;margin:0}
+.hero-sub{margin:.55rem 0 0;font-size:1.02rem;font-weight:500;color:var(--ink)}
   </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
   <main class="wrap">
-        <div class="page-top">
+        <header class="page-top">
       <div class="page-top-left">
-        <p class="hero-kicker">Sixers fans only</p>
-        <h1 class="hero-title">The <span>feed</span></h1>
+        <h1 class="hero-title">Community</h1>
+        <p class="hero-sub">Trades, rankings and predictions from Sixers fans.</p>
       </div>
-      <div class="top-actions"><a class="btn btn-ghost" href="/nba-trade-machine.html">Trade Machine</a></div>
-    </div>
+    </header>
 
-    
-    
-    
     <div class="create-hub" id="createHub">
       <dialog class="mk" id="mkDialog" aria-label="Create"><div class="mk-top"><h2>Create</h2><form method="dialog"><button aria-label="Close">&times;</button></form></div><div id="createPills"><h3>Rankings</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="standings"><span class="mk-art" aria-hidden="true"><i style="width:95%"></i><i style="width:80%"></i><i style="width:68%"></i><i style="width:55%"></i></span><strong>Standings</strong><small>Order a conference or the league</small></button><button type="button" class="create-pill" data-studio="playoffs"><span class="mk-art" aria-hidden="true"><i style="width:40%"></i><i style="width:60%"></i><i style="width:80%"></i><i style="width:95%"></i></span><strong>Playoff seeds</strong><small>Set seeds 1 to 10</small></button><button type="button" class="create-pill" data-studio="tiers"><span class="mk-art" aria-hidden="true"><b style="--c:#d43d3d">S</b><b style="--c:#e08a1e">A</b><b style="--c:#2a6fdb">B</b></span><strong>Tier list</strong><small>Sort anything from S to F</small></button></div><h3>Predictions</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="game"><span class="mk-art" aria-hidden="true"><b style="--c:#006BB6">PHI</b><em>vs</em><b style="--c:#5b6472">BOS</b></span><strong>Game pick</strong><small>Call the winner and the score</small></button><button type="button" class="create-pill" data-studio="statline"><span class="mk-art" aria-hidden="true"><strong>31 / 8 / 6</strong></span><strong>Stat line</strong><small>Predict a player’s night</small></button><button type="button" class="create-pill" data-studio="awards"><span class="mk-art" aria-hidden="true"><strong>MVP</strong></span><strong>Award ballot</strong><small>Name your season winners</small></button></div><h3>Games and debates</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="sbc"><span class="mk-art" aria-hidden="true"><b style="--c:#08713f">Start</b><b style="--c:#5b6472">Bench</b><b style="--c:#b3161b">Cut</b></span><strong>Start, bench, cut</strong><small>Make the hard roster calls</small></button><button type="button" class="create-pill" data-studio="lineup"><span class="mk-art" aria-hidden="true"><b style="--c:#006BB6">PG</b><b style="--c:#006BB6">SG</b><b style="--c:#006BB6">SF</b><b style="--c:#006BB6">PF</b><b style="--c:#006BB6">C</b></span><strong>Starting five</strong><small>Build your best lineup</small></button><button type="button" class="create-pill" data-studio="wordle"><span class="mk-art" aria-hidden="true"><b style="--c:#08713f">E</b><b style="--c:#b8860b">M</b><b style="--c:#5b6472">B</b><b style="--c:#08713f">I</b></span><strong>Sports Wordle</strong><small>Hide a name and let people guess</small></button></div><h3>More rankings</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="power"><span class="mk-art" aria-hidden="true"><strong>▲▼</strong></span><strong>Power rankings</strong><small>All 30, with movement</small></button><button type="button" class="create-pill" data-studio="top10"><span class="mk-art" aria-hidden="true"><strong>10</strong></span><strong>Top 10 players</strong><small>Your best ten</small></button><button type="button" class="create-pill" data-studio="rookies"><span class="mk-art" aria-hidden="true"><strong>R</strong></span><strong>Rookie ladder</strong><small>Rank the newcomers</small></button><button type="button" class="create-pill" data-studio="targets"><span class="mk-art" aria-hidden="true"><strong>GET</strong></span><strong>Trade target board</strong><small>Who to chase</small></button></div><h3>Predictions</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="allstar"><span class="mk-art" aria-hidden="true"><strong>ASG</strong></span><strong>All-Star picks</strong><small>Who should make it</small></button></div><h3>Roster building</h3><div class="mk-grid"><button type="button" class="create-pill" data-studio="budget"><span class="mk-art" aria-hidden="true"><strong>$15</strong></span><strong>$15 lineup</strong><small>All-time Sixers on a budget</small></button></div></div></dialog>
       <div class="studio" id="studio" aria-hidden="true"></div>

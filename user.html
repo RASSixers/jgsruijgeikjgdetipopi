@@ -397,8 +397,8 @@
         .profile-rail button:hover { background: var(--hover); }
         .profile-rail .rail-count { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
         .profile-rail .vote-post-up, .profile-rail .vote-post-down { width: 42px; height: 42px; border-radius: 50%; font-size: 1.05rem; color: var(--ink); }
-        .profile-rail .vote-post-up.active-up { background: #ea580c; color: #fff; }
-        .profile-rail .vote-post-down.active-down { background: #2563eb; color: #fff; }
+        .profile-rail .vote-post-up.active-up { background: transparent; color: #ea580c; }
+        .profile-rail .vote-post-down.active-down { background: transparent; color: #2563eb; }
         .profile-rail button[aria-pressed="true"] { color: var(--blue); }
         .mention-box { position: absolute; left: 0; right: 0; top: 100%; z-index: 60; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.22); }
         .mention-box button { background: none; border: 0; text-align: left; padding: 0.7rem 0.9rem; font: inherit; font-size: 0.92rem; color: var(--ink); cursor: pointer; }
@@ -406,7 +406,8 @@
 
     .mention-box button{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem}
     .mention-pic{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0}
-    .mention-initial{display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.95rem}
+    .mention-initial{display:inline-flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--ink);padding:6px;box-sizing:border-box}
+    .mention-initial svg{width:100%;height:100%;display:block}
     .mention-names{display:flex;flex-direction:column;line-height:1.25;text-align:left}
     .mention-names b{font-size:.94rem}
     .mention-names span{font-size:.82rem}
@@ -1423,7 +1424,7 @@
         box.innerHTML=users.map(function(u){
           const name=String(u.username).replace(/^u\//,'');
           const pic=u.photoURL?'<img class="mention-pic" src="'+String(u.photoURL).replace(/"/g,'')+'" alt="">'
-            :'<span class="mention-pic mention-initial" style="background:'+(u.avatarColor||'#001a57')+'">'+name.charAt(0).toUpperCase()+'</span>';
+            :'<span class="mention-pic mention-initial">'+'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg>'+'</span>';
           return '<button type="button" data-mention="'+name.replace(/"/g,'')+'">'+pic+'<span class="mention-names"><b>'+name+'</b><span>u/'+name+'</span></span></button>';
         }).join('');
         box.style.display='flex';

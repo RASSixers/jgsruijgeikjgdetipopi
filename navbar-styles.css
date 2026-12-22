@@ -5,9 +5,9 @@
   left: 0;
   right: 0;
   height: 64px;
-  background: #ffffff;
+  background: var(--bg, #ffffff);
   box-shadow: none;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border, #e6e8eb);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -206,7 +206,7 @@ body {
 
 .auth-nav-btn {
   padding: 0.55rem 1.3rem;
-  background: #1a1d24;
+  background: var(--card, #171a1e);
   color: #ffffff;
   border: none;
   border-radius: 999px;
@@ -400,7 +400,7 @@ body {
   margin: 0 1rem;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #94a3b8;
+  color: var(--muted, #9aa1ab);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -475,7 +475,7 @@ body {
 :root.dark-mode .google-auth-btn {
   background: #2d2d2d;
   border-color: #404040;
-  color: #e5e7eb;
+  color: var(--ink, #f2f3f5);
 }
 
 :root.dark-mode .google-auth-btn:hover {
@@ -704,7 +704,7 @@ body {
 .auth-submit-btn {
   width: 100%;
   padding: 0.8rem;
-  background: #1a1d24;
+  background: var(--card, #171a1e);
   color: #ffffff;
   border: none;
   border-radius: 999px;
@@ -828,7 +828,7 @@ body {
 }
 
 :root.dark-mode .auth-modal-tab {
-  color: #94a3b8;
+  color: var(--muted, #9aa1ab);
 }
 
 :root.dark-mode .auth-modal-tab.active {
@@ -879,7 +879,7 @@ body {
 }
 
 :root.dark-mode .user-name {
-  color: #e5e7eb;
+  color: var(--ink, #f2f3f5);
 }
 
 :root.dark-mode .auth-input {
@@ -1001,7 +1001,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #94a3b8;
+  color: var(--muted, #9aa1ab);
 }
 
 .mobile-menu-label:first-child {
@@ -1155,19 +1155,19 @@ body {
 }
 
 :root.dark-mode {
-  --bg-primary: #1a1a1a;
-  --bg-secondary: #2d2d2d;
-  --text-primary: #ffffff;
-  --text-secondary: #e0e0e0;
-  --border-color: #404040;
-  --hover-bg: #3a3a3a;
+  --bg-primary: var(--bg, #101214);
+  --bg-secondary: var(--card, #171a1e);
+  --text-primary: var(--ink, #f2f3f5);
+  --text-secondary: var(--mid, #a7aeb8);
+  --border-color: var(--border, #262a2f);
+  --hover-bg: var(--hover, rgba(255, 255, 255, 0.06));
 }
 
 :root.dark-mode .navbar,
 html.dark-mode .navbar {
-  background: var(--sh-bg, #0b0f1a) !important;
-  border-bottom-color: var(--sh-border, rgba(255, 255, 255, 0.1)) !important;
-  color: var(--sh-ink, #e8eaf0) !important;
+  background: var(--bg, #101214) !important;
+  border-bottom-color: var(--border, #262a2f) !important;
+  color: var(--ink, #f2f3f5) !important;
   box-shadow: none !important;
 }
 
@@ -1199,14 +1199,14 @@ html.dark-mode .mobile-menu-btn:focus {
 }
 :root.dark-mode .mobile-menu-btn span,
 html.dark-mode .mobile-menu-btn span {
-  background: #e8eaf0 !important;
+  background: var(--ink, #f2f3f5) !important;
   border: none !important;
   box-shadow: none !important;
 }
 
 :root.dark-mode .nav-link,
 html.dark-mode .nav-link {
-  color: #e0e0e0 !important;
+  color: var(--ink, #f2f3f5) !important;
   background: transparent !important;
   box-shadow: none !important;
   border: none !important;
@@ -1214,7 +1214,7 @@ html.dark-mode .nav-link {
 
 :root.dark-mode .nav-link:hover,
 html.dark-mode .nav-link:hover {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: var(--hover, rgba(255, 255, 255, 0.06)) !important;
   color: #ffffff !important;
 }
 
@@ -1227,7 +1227,7 @@ html.dark-mode .nav-link.active {
 
 :root.dark-mode .dropdown-toggle,
 html.dark-mode .dropdown-toggle {
-  color: #e0e0e0 !important;
+  color: var(--ink, #f2f3f5) !important;
   background: transparent !important;
   box-shadow: none !important;
   border: none !important;
@@ -1235,32 +1235,32 @@ html.dark-mode .dropdown-toggle {
 
 :root.dark-mode .dropdown-toggle:hover,
 html.dark-mode .dropdown-toggle:hover {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: var(--hover, rgba(255, 255, 255, 0.06)) !important;
   color: #ffffff !important;
 }
 
 :root.dark-mode .dropdown-menu,
 html.dark-mode .dropdown-menu {
-  background: #1a1d24 !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: var(--card, #171a1e) !important;
+  border-color: var(--border, #262a2f) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
 }
 
 :root.dark-mode .dropdown-item,
 html.dark-mode .dropdown-item {
-  color: #e0e0e0 !important;
+  color: var(--ink, #f2f3f5) !important;
   background: transparent !important;
 }
 
 :root.dark-mode .dropdown-item:hover,
 html.dark-mode .dropdown-item:hover {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: var(--hover, rgba(255, 255, 255, 0.06)) !important;
   color: #ffffff !important;
 }
 
 :root.dark-mode .icon-btn,
 html.dark-mode .icon-btn {
-  color: #e0e0e0 !important;
+  color: var(--ink, #f2f3f5) !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -1268,7 +1268,7 @@ html.dark-mode .icon-btn {
 
 :root.dark-mode .icon-btn:hover,
 html.dark-mode .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: var(--hover, rgba(255, 255, 255, 0.06)) !important;
   color: #ffffff !important;
 }
 
@@ -1283,36 +1283,36 @@ html.dark-mode .theme-toggle {
 :root.dark-mode .user-profile-btn,
 html.dark-mode .user-profile-btn {
   background: transparent !important;
-  border-color: rgba(255, 255, 255, 0.15) !important;
-  color: #e0e0e0 !important;
+  border-color: var(--border-strong, #343a41) !important;
+  color: var(--ink, #f2f3f5) !important;
   box-shadow: none !important;
 }
 
 :root.dark-mode .user-profile-btn:hover,
 html.dark-mode .user-profile-btn:hover {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: var(--hover, rgba(255, 255, 255, 0.06)) !important;
 }
 
 :root.dark-mode .mobile-menu-btn span,
 html.dark-mode .mobile-menu-btn span {
-  background: #e0e0e0 !important;
+  background: var(--ink, #f2f3f5) !important;
 }
 
 :root.dark-mode .mobile-menu-panel,
 html.dark-mode .mobile-menu-panel {
-  background: #14161c !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: var(--card, #171a1e) !important;
+  border-color: var(--border, #262a2f) !important;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45) !important;
 }
 
 :root.dark-mode .mobile-menu-label,
 html.dark-mode .mobile-menu-label {
-  color: #94a3b8 !important;
+  color: var(--muted, #9aa1ab) !important;
 }
 
 :root.dark-mode .mobile-nav-link,
 html.dark-mode .mobile-nav-link {
-  color: #e5e7eb !important;
+  color: var(--ink, #f2f3f5) !important;
   background: transparent !important;
 }
 
@@ -1320,21 +1320,21 @@ html.dark-mode .mobile-nav-link {
 :root.dark-mode .mobile-nav-link.active,
 html.dark-mode .mobile-nav-link:hover,
 html.dark-mode .mobile-nav-link.active {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: var(--hover, rgba(255, 255, 255, 0.06)) !important;
   color: #ffffff !important;
 }
 
 :root.dark-mode,
 :root.dark-mode body,
 :root.dark-mode html {
-  background-color: #000000;
-  color: #e0e0e0;
+  background-color: var(--bg, #101214);
+  color: var(--ink, #f2f3f5);
   color-scheme: dark;
 }
 
 :root.dark-mode .blog-card {
   background: #2d2d2d;
-  color: #e0e0e0;
+  color: var(--ink, #f2f3f5);
 }
 
 :root.dark-mode .blog-card:hover {
@@ -1342,7 +1342,7 @@ html.dark-mode .mobile-nav-link.active {
 }
 
 :root.dark-mode .blog-title {
-  color: #e0e0e0;
+  color: var(--ink, #f2f3f5);
 }
 
 :root.dark-mode .blog-card:hover .blog-title {
@@ -1359,13 +1359,13 @@ html.dark-mode .mobile-nav-link.active {
 
 :root.dark-mode .category-badge {
   background: #000000;
-  color: #e0e0e0;
+  color: var(--ink, #f2f3f5);
   border: 1px solid #404040;
 }
 
 :root.dark-mode .pagination button {
   background: #2d2d2d;
-  color: #e0e0e0;
+  color: var(--ink, #f2f3f5);
   border-color: #404040;
 }
 
@@ -1394,7 +1394,7 @@ html.dark-mode .mobile-nav-link.active {
 }
 
 :root.dark-mode p {
-  color: #e0e0e0;
+  color: var(--ink, #f2f3f5);
 }
 
 :root.dark-mode a {
@@ -1409,7 +1409,7 @@ html.dark-mode .mobile-nav-link.active {
 :root.dark-mode textarea,
 :root.dark-mode select {
   background-color: #2d2d2d;
-  color: #e0e0e0;
+  color: var(--ink, #f2f3f5);
   border-color: #404040;
 }
 
@@ -1658,7 +1658,7 @@ html.dark-mode .mobile-nav-link.active {
   margin: 0.85rem 0 0;
   font-size: 0.88rem;
   line-height: 1.55;
-  color: #94a3b8;
+  color: var(--muted, #9aa1ab);
   max-width: 22rem;
 }
 .footer-cols {
@@ -1671,7 +1671,7 @@ html.dark-mode .mobile-nav-link.active {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #94a3b8;
+  color: var(--muted, #9aa1ab);
   margin: 0 0 0.85rem;
 }
 .footer-links {

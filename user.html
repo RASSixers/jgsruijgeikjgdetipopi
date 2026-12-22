@@ -823,6 +823,35 @@
         html:is(.dark-mode,.navy-mode) .feed-card,html:is(.dark-mode,.navy-mode) .sidebar-card,html:is(.dark-mode,.navy-mode) .achieve-badge,html:is(.dark-mode,.navy-mode) .followers-modal,html:is(.dark-mode,.navy-mode) .inbox-item,html:is(.dark-mode,.navy-mode) .notif-item,html:is(.dark-mode,.navy-mode) .panel-wrap{background:#141a2b;border-color:rgba(255,255,255,.14)}
         html:is(.dark-mode,.navy-mode) .feed-vote,html:is(.dark-mode,.navy-mode) .feed-vote button,html:is(.dark-mode,.navy-mode) .feed-card-action,html:is(.dark-mode,.navy-mode) .btn-icon,html:is(.dark-mode,.navy-mode) .stat-link{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:#fff}
         html:is(.dark-mode,.navy-mode) :focus-visible{outline:2px solid var(--sixers-blue)!important}
+    
+        /* === Buttons: solid ink and outline, no blue glow === */
+        .btn-follow,.btn-create-post,.auth-submit-btn{background:var(--ink)!important;color:#fff!important;border:1px solid var(--ink)!important;border-radius:10px!important;box-shadow:none!important;transform:none!important;font-weight:700;padding:.65rem 1.2rem}
+        .btn-follow:hover,.btn-create-post:hover,.auth-submit-btn:hover{background:#26304a!important;transform:none!important;box-shadow:none!important}
+        #bannerEditBtn,.btn-follow.following,.btn-ghost{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)!important}
+        #bannerEditBtn:hover,.btn-follow.following:hover,.btn-ghost:hover{background:rgba(13,15,26,.06)!important}
+        .btn-ghost{font:700 .85rem Lexend,system-ui,sans-serif;padding:.65rem 1.2rem;border-radius:10px;cursor:pointer}
+        .btn-icon{border:1px solid var(--border-light);border-radius:10px;background:transparent;color:var(--ink)}
+        .btn-icon:hover{background:rgba(13,15,26,.06);border-color:var(--ink);color:var(--ink)}
+        #settingsCancel,label[for=settingsPicInput]{border:1px solid var(--ink)!important;border-radius:10px!important;color:var(--ink)!important;font-weight:700!important;padding:.7rem 1.1rem!important}
+        .side-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+        .side-actions>*{flex:1;text-align:center;text-decoration:none;white-space:nowrap}
+        .achieve-badge{display:flex;align-items:center;gap:.6rem;border-left-width:1px;border-radius:10px}
+        .achieve-badge svg{flex-shrink:0}
+        .achieve-empty{color:var(--ink);font-weight:500}
+        .muted-count{float:right;font-size:.8rem;font-weight:600;color:var(--ink)}
+        .streak-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+        .streak-grid div{padding:.75rem;border:1px solid var(--border-light);border-radius:10px}
+        .streak-grid b{display:block;font-size:1.6rem;font-weight:800;line-height:1.1}
+        .streak-grid span{font-size:.78rem;font-weight:600}
+        .badge-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+        .badge{display:flex;align-items:center;gap:.5rem;padding:.55rem .65rem;border:1px dashed var(--border-light);border-radius:10px;font-size:.8rem;font-weight:600;color:var(--ink)}
+        .badge.on{border:1px solid var(--ink);font-weight:800}
+        .badge .ring{width:16px;height:16px;border:2px solid var(--border-light);border-radius:50%;flex-shrink:0}
+        html:is(.dark-mode,.navy-mode) .btn-follow,html:is(.dark-mode,.navy-mode) .btn-create-post,html:is(.dark-mode,.navy-mode) .auth-submit-btn{background:#fff!important;color:#0d0f1a!important;border-color:#fff!important}
+        html:is(.dark-mode,.navy-mode) .btn-follow:hover,html:is(.dark-mode,.navy-mode) .btn-create-post:hover,html:is(.dark-mode,.navy-mode) .auth-submit-btn:hover{background:#dbe3f2!important}
+        html:is(.dark-mode,.navy-mode) #bannerEditBtn,html:is(.dark-mode,.navy-mode) .btn-follow.following,html:is(.dark-mode,.navy-mode) .btn-ghost{background:transparent!important;color:#fff!important;border-color:#fff!important}
+        html:is(.dark-mode,.navy-mode) #bannerEditBtn:hover,html:is(.dark-mode,.navy-mode) .btn-ghost:hover{background:rgba(255,255,255,.1)!important}
+        html:is(.dark-mode,.navy-mode) .btn-icon{color:#fff}html:is(.dark-mode,.navy-mode) .streak-grid div,html:is(.dark-mode,.navy-mode) .badge{border-color:rgba(255,255,255,.14)}html:is(.dark-mode,.navy-mode) .badge.on{border-color:#fff}
     </style>
   <link rel="stylesheet" href="/theme.css" id="site-theme-css" />
 </head>
@@ -831,6 +860,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
     <script src="/nav.js"></script>
+    <script src="/engagement.js"></script>
 
     <div id="pageBanner">
         <div class="profile-banner">
@@ -1229,10 +1259,27 @@
             const el = document.getElementById('sidebarContent');
             if (!el) return;
             const ach = Array.isArray(ud.pickemAchievements) ? ud.pickemAchievements : [];
+            const num = v => Number(v) || 0;
+            const bestStreak = Math.max(num(ud.bestPickStreak), num(ud.bestVisitStreak));
+            const posts = num(postCount), fol = num(ud.followerCount);
+            const BADGES = [
+                ['First post', posts >= 1], ['10 posts', posts >= 10], ['50 posts', posts >= 50],
+                ['10 followers', fol >= 10], ['100 followers', fol >= 100],
+                ['3-day streak', bestStreak >= 3], ['7-day streak', bestStreak >= 7], ['30-day streak', bestStreak >= 30],
+                ['Pick\'em champion', ach.length > 0]
+            ];
+            const earned = BADGES.filter(b => b[1]).map(b => b[0]);
+            const check = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>';
+            const badgeHtml = '<div class="badge-grid">' + BADGES.map(b => `<div class="badge ${b[1] ? 'on' : ''}">${b[1] ? check : '<span class="ring"></span>'}<span>${esc(b[0])}</span></div>`).join('') + '</div>';
+            const streakHtml = `<div class="streak-grid">
+                <div><b id="stPick">${num(ud.pickStreak)}</b><span>Pick streak</span></div>
+                <div><b>${num(ud.bestPickStreak)}</b><span>Best pick streak</span></div>
+                <div><b id="stVisit">${num(ud.visitStreak)}</b><span>Visit streak</span></div>
+                <div><b>${num(ud.bestVisitStreak)}</b><span>Best visit streak</span></div></div>`;
             const achHtml = ach.length
                 ? `<div class="achieve-grid">${ach.slice(0, 12).map(a => {
                     const label = (a && a.label) ? a.label : (a && a.type === 'pickem_week_win' ? ('Week ' + (a.week || '') + ' Champion') : 'Achievement');
-                    return `<div class="achieve-badge" title="${esc(label)}">${esc(label)}</div>`;
+                    return `<div class="achieve-badge" title="${esc(label)}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg><span>${esc(label)}</span></div>`;
                   }).join('')}</div>`
                 : `<div class="achieve-empty">No Pick'em trophies yet</div>`;
             el.innerHTML = `
@@ -1253,12 +1300,38 @@
                         <div class="sidebar-stat-label">Posts</div>
                     </div>
                 </div>
-                ${isOwn ? `<a href="/" class="btn-create-post">+ Create Post</a>` : ''}
+                <div class="side-actions">
+                    ${isOwn ? `<a href="/community" class="btn-create-post">Create post</a>` : ''}
+                    <button type="button" class="btn-ghost" id="shareProfileBtn">Share profile</button>
+                </div>
             </div>
             <div class="sidebar-card">
-                <div class="sidebar-card-title">Pick'em achievements</div>
+                <div class="sidebar-card-title">Streaks</div>
+                ${streakHtml}
+            </div>
+            <div class="sidebar-card">
+                <div class="sidebar-card-title">Badges <span class="muted-count">${earned.length} of ${BADGES.length}</span></div>
+                ${badgeHtml}
+            </div>
+            <div class="sidebar-card">
+                <div class="sidebar-card-title">Pick'em trophies</div>
                 ${achHtml}
             </div>`;
+            const sb = document.getElementById('shareProfileBtn');
+            if (sb) sb.onclick = () => {
+                if (!window.SixersEngagement) return;
+                window.SixersEngagement.shareProfileCard({
+                    username: ud.username || ud.usernameLower || 'Fan', joined: joinDate,
+                    rows: [['Pick streak', num(ud.pickStreak)], ['Best pick streak', num(ud.bestPickStreak)], ['Visit streak', num(ud.visitStreak)],
+                           ['Followers', fol], ['Posts', posts], ['Pick\'em trophies', ach.length]],
+                    badges: earned
+                });
+            };
+            if (isOwn && window.SixersEngagement && window.firebase && firebase.apps.length) {
+                SixersEngagement.updateVisitStreak(firebase.firestore(), myUid).then(r => {
+                    const v = document.getElementById('stVisit'); if (r && v) v.textContent = r.visitStreak;
+                }).catch(() => {});
+            }
         }
 
         // ── Feed ──────────────────────────────────────────────────

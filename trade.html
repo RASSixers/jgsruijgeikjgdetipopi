@@ -462,6 +462,22 @@
     .mention-names{display:flex;flex-direction:column;line-height:1.25;text-align:left}
     .mention-names b{font-size:.94rem}
     .mention-names span{font-size:.82rem}
+
+    /* v10: engage line black, triangle highlight, no gray */
+    .engage{color:var(--ink)}
+    .e-pill{background:transparent!important;border:0!important;color:var(--ink)!important;font-size:.9rem}
+    .e-pill:hover{background:var(--hover,#f1f5f9)!important}
+    .e-split{background:transparent!important;border:0!important;color:var(--ink)}
+    .e-split button{background:transparent!important;color:var(--ink)!important;font-size:1.05rem}
+    .e-split button.active-up{color:#ea580c!important}
+    .e-split button.active-down{color:#2563eb!important}
+    .e-count{color:var(--ink)!important;font-weight:700}
+    .c-vote-btn.active-up{background:transparent;color:#ea580c}
+    .c-vote-btn.active-up svg{stroke:#ea580c}
+    .c-vote-btn.active-down{background:transparent;color:#2563eb}
+    .c-vote-btn.active-down svg{stroke:#2563eb}
+    .mention-initial{background:var(--surface-2,#e2e8f0)!important;color:var(--ink);padding:6px;box-sizing:border-box}
+    .mention-initial svg{width:100%;height:100%;display:block}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
@@ -978,7 +994,7 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
     const closed=!!poll.closed||(ends&&ends.getTime()<=Date.now());
     const total=poll.options.reduce(function(s,o){return s+(o.votes||0);},0)||0;
     let my=null;if(user){poll.options.forEach(function(o,i){if(o.voters&&o.voters[user.uid])my=i;});}
-    let html='<div class="section-label">POLL</div><div class="poll-box">';
+    let html='<div class="tb-label" style="margin-bottom:1rem">Poll</div><div class="poll-box">';
     poll.options.forEach(function(o,i){
       const pct=total?Math.round((o.votes||0)*100/total):0;
       const showBar=closed||my!=null;
@@ -1105,7 +1121,7 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
     const list=normalizeComments(raw);
     const byParent=buildCommentTree(list);
     const user=window.auth&&window.auth.currentUser;
-    let html='<div class="comments-section" id="comments"><div class="section-label">COMMENTS</div>';
+    let html='<div class="comments-section" id="comments"><div class="tb-label" style="margin-bottom:1rem">Comments</div>';
     if(user)html+='<div class="comment-form"><textarea id="commentInput" placeholder="Your take…" rows="3"></textarea><div class="img-attach-row"><label class="img-attach-btn" for="commentImageInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> Photo</label><input type="file" id="commentImageInput" accept="image/*" style="display:none;"><div class="img-preview-wrap" id="commentImagePreview"></div></div><div class="comment-form-actions"><button type="button" class="btn btn-primary" id="submitCommentBtn">Post</button></div></div>';
     else html+='<p class="signin-hint"><button type="button" id="commentSignIn">Sign in</button> to leave a comment.</p>';
     const tree=renderCommentBranch(byParent,'root',0);
@@ -1896,7 +1912,7 @@ setTimeout(function(){try{hydrateCommentPhotos(); if(trade&&trade.authorId) hydr
         box.innerHTML=users.map(function(u){
           const name=String(u.username).replace(/^u\//,'');
           const pic=u.photoURL?'<img class="mention-pic" src="'+String(u.photoURL).replace(/"/g,'')+'" alt="">'
-            :'<span class="mention-pic mention-initial" style="background:'+(u.avatarColor||'#001a57')+'">'+name.charAt(0).toUpperCase()+'</span>';
+            :'<span class="mention-pic mention-initial">'+'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg>'+'</span>';
           return '<button type="button" data-mention="'+name.replace(/"/g,'')+'">'+pic+'<span class="mention-names"><b>'+name+'</b><span>u/'+name+'</span></span></button>';
         }).join('');
         box.style.display='flex';

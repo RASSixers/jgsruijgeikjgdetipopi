@@ -693,7 +693,26 @@ html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixer
 .btn-ghost{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)!important}
 .btn-ghost:hover{background:var(--bg2)!important}
 .toolbar{margin-bottom:1rem}
-  </style>
+  
+.page-top{display:block;text-align:center;background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:2.75rem 1.25rem 2.1rem}
+.page-top .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.sh-top,.sh-bottom{margin:0;font:700 clamp(2.4rem,6vw,4rem)/.9 Lexend,sans-serif;letter-spacing:-.04em;color:var(--ink)}
+.sh-bottom{color:var(--sixers-blue)}
+.page-top .hero-sub{margin:.85rem auto 0;max-width:32rem;font-size:.92rem}
+.page-top .page-actions{justify-content:center;margin-top:1rem;display:flex;gap:.5rem}
+.card .cfoot{display:none}
+.xbar{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem;cursor:default}
+.xbar button,.opt,.thr button{font:600 .78rem Lexend,sans-serif;color:var(--ink);background:none;border:1px solid var(--border);border-radius:8px;padding:.4rem .65rem;cursor:pointer}
+.xbar button[aria-pressed=true],.xbar button[aria-expanded=true],.opt[aria-pressed=true]{border-color:var(--sixers-blue);color:var(--sixers-blue)}
+.xbar .tally{font-size:.78rem;align-self:center;margin-right:auto}
+.opt{display:flex;justify-content:space-between;width:100%;margin-top:.4rem;text-align:left}
+.opt:disabled{cursor:default}
+.thr{cursor:default;font-size:.84rem;margin-top:.5rem}
+.thr .kids{margin-left:.5rem;padding-left:.7rem;border-left:2px solid var(--border)}
+.thr p{margin:.2rem 0 .3rem;overflow-wrap:anywhere}
+.thr .c{margin-top:.6rem}
+.thr .t{border:0;padding:0;color:var(--sixers-blue);margin-right:.5rem}
+</style>
 
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
@@ -701,7 +720,9 @@ html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixer
   <main class="wrap">
         <header class="page-top">
       <div class="page-top-left">
-        <h1 class="hero-title">Community</h1>
+        <h1 class="vh">Community</h1>
+        <p class="sh-top" aria-hidden="true">SIXERS</p>
+        <p class="sh-bottom" aria-hidden="true">COMMUNITY</p>
         <p class="hero-sub">Trades, rankings and predictions from Sixers fans.</p>
       </div>
       <div class="page-actions">
@@ -1274,6 +1295,7 @@ html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixer
         '</div>'+
         '<div class="cbody">'+
           buildCardBody(t)+
+          '<div class="social"></div>'+
           (chips?'<div class="chips">'+chips+'</div>':'')+
         '</div></article>';
     }).join('') + renderPager(totalPages);
@@ -1286,13 +1308,15 @@ html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixer
       if(!id) return;
       var go = function(){ window.location.href = '/community/p/' + encodeURIComponent(id); };
       card.onclick = function(e){
-        if(e.target.closest('button, a, .vcol, .pager')) return;
+        if(e.target.closest('button, a, .vcol, .pager, .social')) return;
         go();
       };
       card.onkeydown = function(e){
+        if(e.target !== card) return;
         if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); }
       };
     });
+    paintSocial(feed, pageItems);
     var pager = document.getElementById('feedPager');
     if(pager){
       pager.querySelectorAll('button[data-page]').forEach(function(btn){
@@ -1320,8 +1344,93 @@ html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixer
     const cur=voters[user.uid];
     if(cur===dir){votes+=dir==='up'?-1:1;delete voters[user.uid];}
     else{if(cur==='up')votes-=1;if(cur==='down')votes+=1;votes+=dir==='up'?1:-1;voters[user.uid]=dir;}
-    try{await window.db.collection(COLLECTION).doc(id).update({votes:votes,voters:voters});}
+    try{await window.db.collection(COLLECTION).doc(id).update({votes:votes,voters:voters});t.votes=votes;t.voters=voters;render();}
     catch(e){alert("Couldn't save that vote.");}
+  }
+
+  // Card actions, polls and comment threads
+  const BK='sixershoops_bookmarked_trades', openThreads=new Set(), folded=new Set(), reposts={};
+  function marks(){try{return JSON.parse(localStorage.getItem(BK)||'[]')||[];}catch(_){return [];}}
+  function me(){return window.auth&&window.auth.currentUser;}
+  function thread(list,parent,seen){
+    const ids=new Set(list.map(function(x){return x.id;}));
+    return list.filter(function(x){return parent ? x.parentId===parent : (!x.parentId||!ids.has(x.parentId));}).map(function(x){
+      if(seen.has(x))return ''; seen.add(x);
+      const kids=x.id?thread(list,x.id,seen):'', shut=folded.has(x.id);
+      return '<div class="c"><button type="button" class="t" data-fold="'+esc(x.id)+'" aria-expanded="'+!shut+'">'+(shut?'[+]':'[–]')+'</button><strong>'+esc(x.author||'u/fan')+'</strong>'+
+        (shut?'':'<p>'+esc(x.text||x.body||'')+'</p>'+(kids?'<div class="kids">'+kids+'</div>':''))+'</div>';
+    }).join('');
+  }
+  function paintSocial(feed,list){
+    list.forEach(function(t){
+      const card=[].find.call(feed.querySelectorAll('article.card'),function(a){return a.getAttribute('data-id')===t.id;});
+      if(!card)return;
+      const box=card.querySelector('.social'), u=me(), com=Array.isArray(t.comments)?t.comments:[];
+      const dirs=Object.values(t.voters||{}), up=dirs.filter(function(d){return d==='up';}).length, down=dirs.filter(function(d){return d==='down';}).length;
+      const saved=marks().includes(t.id), open=openThreads.has(t.id), r=reposts[t.id];
+      let html='';
+      if(t.poll&&t.poll.options){
+        const total=t.poll.options.reduce(function(s,o){return s+(o.votes||0);},0), closed=Date.parse(t.poll.endsAt)<=Date.now();
+        html+=t.poll.options.map(function(o,n){
+          const mine=u&&o.voters&&o.voters[u.uid];
+          return '<button type="button" class="opt" data-opt="'+n+'" aria-pressed="'+!!mine+'"'+(closed?' disabled':'')+'><span>'+esc(o.text)+'</span><span>'+(total?Math.round((o.votes||0)*100/total):0)+'%</span></button>';
+        }).join('')+'<small>'+total+' vote'+(total===1?'':'s')+(closed?' · Poll closed':'')+'</small>';
+      }
+      html+='<div class="xbar"><span class="tally">'+up+' up · '+down+' down</span>'+
+        '<button type="button" data-a="com" aria-expanded="'+open+'">Comments '+(com.length||t.commentCount||0)+'</button>'+
+        '<button type="button" data-a="rep" aria-pressed="'+!!(r&&r.mine)+'">'+(r&&r.mine?'Reposted':'Repost')+(r?' '+r.n:'')+'</button>'+
+        '<button type="button" data-a="bk" aria-pressed="'+saved+'">'+(saved?'Bookmarked':'Bookmark')+'</button></div>';
+      if(open)html+='<div class="thr">'+(thread(com,null,new Set())||'<p>No comments yet.</p>')+'<a href="/community/p/'+encodeURIComponent(t.id)+'">Reply on the post</a></div>';
+      box.innerHTML=html;
+      box.onclick=function(e){
+        const b=e.target.closest('button'); if(!b)return;
+        e.preventDefault(); e.stopPropagation();
+        const a=b.getAttribute('data-a'), fold=b.getAttribute('data-fold'), opt=b.getAttribute('data-opt');
+        if(a==='com'){openThreads.has(t.id)?openThreads.delete(t.id):openThreads.add(t.id);}
+        else if(fold!==null){folded.has(fold)?folded.delete(fold):folded.add(fold);}
+        else if(a==='bk'){
+          if(!me()){triggerLogin();return;}
+          const m=marks();
+          try{localStorage.setItem(BK,JSON.stringify(m.includes(t.id)?m.filter(function(x){return x!==t.id;}):[t.id].concat(m)));}catch(_){}
+        }
+        else if(a==='rep'){repost(t,b);return;}
+        else if(opt!==null){pollVote(t,+opt);return;}
+        paintSocial(feed,[t]);
+      };
+      if(!r)loadReposts(t.id).then(function(){paintSocial(feed,[t]);}).catch(function(){});
+    });
+  }
+  async function loadReposts(id){
+    const snap=await window.db.collection(COLLECTION).where('quotedPostId','==',id).get(), u=me();
+    const mine=snap.docs.find(function(d){const x=d.data();return u&&x.authorId===u.uid&&x.postType==='repost';});
+    reposts[id]={n:snap.size,mine:mine?mine.id:null};
+  }
+  async function repost(t,btn){
+    const u=me(); if(!u){triggerLogin();return;}
+    btn.disabled=true;
+    try{
+      await loadReposts(t.id);
+      const r=reposts[t.id], col=window.db.collection(COLLECTION);
+      if(r.mine) await col.doc(r.mine).delete();
+      else await col.add({postType:'repost',quotedPostId:t.id,quotedAuthor:t.author||'',quotedTitle:t.title||'',quotedSummary:String(t.notes||'').slice(0,180),
+        title:t.title||'',notes:'',author:'u/'+(u.displayName||(u.email||'fan').split('@')[0]),authorId:u.uid,votes:0,voters:{},comments:[],createdAt:new Date().toISOString()});
+      await loadReposts(t.id); render();
+    }catch(e){console.error(e);btn.disabled=false;alert("Couldn't update that repost.");}
+  }
+  async function pollVote(t,n){
+    const u=me(); if(!u){triggerLogin();return;}
+    const ref=window.db.collection(COLLECTION).doc(t.id);
+    try{
+      await window.db.runTransaction(async function(tx){
+        const poll=(await tx.get(ref)).data().poll;
+        if(Date.parse(poll.endsAt)<=Date.now())return;
+        const had=!!(poll.options[n].voters||{})[u.uid];
+        poll.options.forEach(function(o){o.voters=o.voters||{};if(o.voters[u.uid]){delete o.voters[u.uid];o.votes=Math.max(0,(o.votes||0)-1);}});
+        if(!had){poll.options[n].voters[u.uid]=true;poll.options[n].votes=(poll.options[n].votes||0)+1;}
+        tx.update(ref,{poll:poll}); t.poll=poll;
+      });
+      render();
+    }catch(e){console.error(e);alert("Couldn't save that vote.");}
   }
 
   // Create modal
@@ -1390,6 +1499,7 @@ html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixer
       postType=el.getAttribute('data-type');
       document.querySelectorAll('.type-opt').forEach(function(x){x.classList.toggle('active',x===el);});
       document.getElementById('pollFields').style.display=postType==='poll'?'block':'none';
+      document.getElementById('cTitle').placeholder=postType==='poll'?'Should they trade X?':"What's the take?";
     };
   });
   document.querySelectorAll('.tab').forEach(function(tab){

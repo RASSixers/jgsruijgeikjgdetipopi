@@ -852,6 +852,38 @@
         html:is(.dark-mode,.navy-mode) #bannerEditBtn,html:is(.dark-mode,.navy-mode) .btn-follow.following,html:is(.dark-mode,.navy-mode) .btn-ghost{background:transparent!important;color:#fff!important;border-color:#fff!important}
         html:is(.dark-mode,.navy-mode) #bannerEditBtn:hover,html:is(.dark-mode,.navy-mode) .btn-ghost:hover{background:rgba(255,255,255,.1)!important}
         html:is(.dark-mode,.navy-mode) .btn-icon{color:#fff}html:is(.dark-mode,.navy-mode) .streak-grid div,html:is(.dark-mode,.navy-mode) .badge{border-color:rgba(255,255,255,.14)}html:is(.dark-mode,.navy-mode) .badge.on{border-color:#fff}
+    .feed-status-block{
+      display:flex;flex-direction:column;align-items:center;gap:.35rem;
+      margin:.55rem 0 .65rem;text-align:center;
+    }.feed-status-block .feed-status-icon{
+      width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    }.feed-status-block.ok .feed-status-icon{
+      color:#059669;background:rgba(5,150,105,.1);box-shadow:0 0 0 3px rgba(5,150,105,.15);
+    }.feed-status-block.bad .feed-status-icon{
+      color:#dc2626;background:rgba(220,38,38,.1);box-shadow:0 0 0 3px rgba(220,38,38,.15);
+    }.feed-status-block .feed-status-icon svg{width:28px;height:28px;display:block}.feed-status-block .feed-status-label{
+      font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    }.feed-status-block.ok .feed-status-label{color:#059669}.feed-status-block.bad .feed-status-label{color:#dc2626}
+        /* === Tabs and sort buttons: no stuck highlight === */
+        .sort-btn,.profile-tab,.tab{-webkit-tap-highlight-color:transparent;outline:0}
+        .sort-btn:focus:not(:focus-visible),.profile-tab:focus:not(:focus-visible){outline:0;box-shadow:none;background:none!important}
+        .sort-btn:hover,.sort-btn:active,.sort-btn.active{background:none!important;box-shadow:none!important;color:var(--ink)!important}
+        .sort-btn.active{border-bottom-color:var(--sixers-blue)!important;font-weight:800}
+        /* === Dark mode: charcoal, single outlines === */
+        html.dark-mode body{background:#111318;color:#fff}
+        html.dark-mode .profile-banner{background:#111318;border-bottom-color:#2e323c}
+        html.dark-mode :is(.feed-card,.sidebar-card,.panel-wrap,.followers-modal,.inbox-item,.notif-item,.badge,.streak-grid div,.achieve-badge){background:#181b22!important;border-color:#2e323c!important}
+        html:is(.dark-mode,.navy-mode) .feed-card *,html:is(.dark-mode,.navy-mode) .sidebar-card *,html:is(.dark-mode,.navy-mode) .panel-wrap *,html:is(.dark-mode,.navy-mode) .followers-modal *,html:is(.dark-mode,.navy-mode) .inbox-item *{box-shadow:none!important}
+        html:is(.dark-mode,.navy-mode) .feed-card *:focus:not(:focus-visible),html:is(.dark-mode,.navy-mode) .panel-wrap *:focus:not(:focus-visible),html:is(.dark-mode,.navy-mode) .followers-modal *:focus:not(:focus-visible){outline:0!important}
+        html:is(.dark-mode,.navy-mode) .inbox-reply-box{border:0!important;background:transparent!important;padding:0!important}
+        html:is(.dark-mode,.navy-mode) :is(textarea,input[type=text]){background:#111318!important;color:#fff!important;border:1px solid #2e323c!important;border-radius:10px;box-shadow:none!important;outline:0}
+        html:is(.dark-mode,.navy-mode) :is(textarea,input[type=text]):focus{border-color:#fff!important}
+        html:is(.dark-mode,.navy-mode) .followers-row{background:transparent!important;border:0!important;border-bottom:1px solid #2e323c!important;border-radius:0}
+        html:is(.dark-mode,.navy-mode) .followers-modal-head{border-bottom:1px solid #2e323c;background:transparent}
+        html:is(.dark-mode,.navy-mode) .feed-vote,html:is(.dark-mode,.navy-mode) .feed-vote *{background:transparent!important;border:0!important}
+        html:is(.dark-mode,.navy-mode) .feed-card-avatar,html:is(.dark-mode,.navy-mode) .followers-row img,html:is(.dark-mode,.navy-mode) .inbox-item-avatar{border:0!important}
+        html:is(.dark-mode,.navy-mode) .feed-status-block.ok .feed-status-icon{background:rgba(5,150,105,.18)}html:is(.dark-mode,.navy-mode) .feed-status-block.bad .feed-status-icon{background:rgba(220,38,38,.18)}
+        html.navy-mode body{background:#0a1633}
     </style>
   <link rel="stylesheet" href="/theme.css" id="site-theme-css" />
 </head>
@@ -1252,6 +1284,26 @@
             } catch (_) {}
         }
 
+        function statusBadge(t){
+            var ty = String(t.postType||t.type||'');
+            if(ty !== 'trade' && !(t.sides && t.sides.length) && !t.machineHash) return '';
+            if(t.isValid === true){
+              return '<div class="feed-status-block ok">'+
+                '<div class="feed-status-icon" aria-hidden="true">'+
+                '<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="2.5"/>'+
+                '<path d="M10.5 18.5l5 5 10-11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+                '</div><div class="feed-status-label">Trade Successful</div></div>';
+            }
+            if(t.isValid === false){
+              return '<div class="feed-status-block bad">'+
+                '<div class="feed-status-icon" aria-hidden="true">'+
+                '<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="2.5"/>'+
+                '<path d="M12 12l12 12M24 12L12 24" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'+
+                '</div><div class="feed-status-label">Trade Failed</div></div>';
+            }
+            return '';
+          }
+
         // ── Sidebar ───────────────────────────────────────────────
         function renderSidebar(ud, postCount, myUid) {
             const isOwn = myUid && myUid === ud._uid;
@@ -1644,6 +1696,7 @@
                         <span class="feed-card-time">${timeAgo(item.createdAt)}</span>
                     </div>
                     ${item.title || item.headline ? `<div class="feed-card-title">${esc(item.title || item.headline)}</div>` : ''}
+                ${statusBadge(item)}
                     ${item.body || item.content ? `<div class="feed-card-body">${esc(item.body || item.content)}</div>` : ''}
                     <div class="feed-card-footer" style="display:flex;align-items:center;gap:0.35rem;flex-wrap:wrap;">
                         <button type="button" class="feed-vote vote-post-up" data-trade="${esc(item.postId||item.id||'')}" title="Like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -1792,6 +1845,7 @@
                   return `<a class="feed-card" href="${esc(href)}" style="display:block;text-decoration:none;color:inherit;padding:1rem;border-bottom:1px solid var(--border-light,#e4e8f0);">
                     ${isRepost ? `<div style="font-size:.75rem;font-weight:700;color:#657786;margin-bottom:.3rem;">Repost</div>` : ''}
                     <div style="font-weight:800;font-size:.95rem;margin-bottom:.25rem;">${esc(title)}</div>
+                    ${statusBadge(p)}
                     <div style="font-size:.8rem;color:var(--mid);">${esc(author)} · ${timeAgo(p.createdAt)}</div>
                     ${(p.notes||p.summary) ? `<div style="font-size:.84rem;margin-top:.35rem;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(p.notes||p.summary)}</div>` : ''}
                   </a>`;

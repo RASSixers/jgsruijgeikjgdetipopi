@@ -1,83 +1,87 @@
-/* SixersHoops themes: light (default) + dark-mode only */
+/* Sixers Hoops theme
+   One token set for light, one for dark. Pages should use these variables
+   (var(--bg), var(--ink), ...) instead of hardcoding colors or writing
+   their own dark-mode rules. The long section at the bottom is a
+   compatibility layer for older pages that still hardcode light colors;
+   it only restyles them in dark mode and can shrink as pages adopt tokens. */
+
+/* Light tokens sit in a layer: pages that define their own variables in
+   unlayered CSS keep theirs, no matter what order stylesheets load in.
+   Dark tokens below are unlayered so they reliably win in dark mode. */
+@layer theme {
 :root {
-  --sh-navy: #001a57;
-  --sh-blue: #006BB6;
-  --sh-red: #ED174C;
-  --sh-bg: #f4f6f9;
-  --sh-bg2: #ffffff;
-  --sh-card: #ffffff;
-  --sh-ink: #0d0f1a;
-  --sh-mid: #64748b;
-  --sh-border: #e2e8f0;
-  --sh-muted: #94a3b8;
-  --sh-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
-  --sh-input-bg: #ffffff;
-  --sh-hover: #f1f5f9;
+  --bg: #ffffff;
+  --card: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f6f7f8;
+  --surface-soft: #f6f7f8;
+  --hover: #f3f4f6;
+  --ink: #111418;
+  --mid: #5f6873;
+  --muted: #68707c;
+  --border: #e6e8eb;
+  --border-strong: #d4d8dd;
+  --blue: #006bb6;
+  --blue-hover: #005a99;
+  --navy: #001a57;
+  --red: #c8103f;
+  --brand-red: #ed174c;
   color-scheme: light;
+
+  /* Compatibility aliases: older pages reference these names. */
+  --sh-navy: var(--navy);
+  --sh-blue: var(--blue);
+  --sh-red: var(--brand-red);
+  --sh-bg: var(--bg);
+  --sh-bg2: var(--surface-2);
+  --sh-card: var(--card);
+  --sh-ink: var(--ink);
+  --sh-mid: var(--mid);
+  --sh-border: var(--border);
+  --sh-muted: var(--muted);
+  --sh-shadow: 0 1px 2px rgba(16, 18, 20, 0.06);
+  --sh-input-bg: var(--card);
+  --sh-hover: var(--hover);
+  --cream: #f6f7f8;
+  --border-light: var(--border);
+  --card-bg: var(--card);
+  --sixers-blue: var(--blue);
+  --sixers-red: var(--brand-red);
+  --text: var(--ink);
+  --bg2: var(--surface-2);
+  --input-bg: var(--card);
+}
+html { background: var(--bg); }
 }
 
-html.dark-mode {
-  /* True black dark mode (not navy) */
-  --sh-bg: #000000;
-  --sh-bg2: #0a0a0a;
-  --sh-card: #111111;
-  --sh-ink: #f5f5f5;
-  --sh-mid: #c4c4c4;
-  --sh-border: rgba(255, 255, 255, 0.14);
-  --sh-muted: #a3a3a3;
-  --sh-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-  --sh-input-bg: #141414;
-  --sh-hover: rgba(255, 255, 255, 0.08);
-  color-scheme: dark;
-
-  /* Remap common page variables so dark works site-wide */
-  --cream: #000000;
-  --ink: #f5f5f5;
-  --mid: #c4c4c4;
-  --border-light: rgba(255, 255, 255, 0.14);
-  --card-bg: #111111;
-  --navy: #000000;
-  --navy-deep: #000000;
-  --sixers-blue: #4aa3ef;
-  --bg: #000000;
-  --bg2: #0a0a0a;
-  --text: #f5f5f5;
-  --muted: #c4c4c4;
-  --border: rgba(255, 255, 255, 0.14);
-  --surface: #111111;
-  --surface-2: #1a1a1a;
-  --surface-soft: #141414;
-}
-
-/* Legacy navy-mode → treat as dark (for cached HTML) */
+html.dark-mode,
 html.navy-mode {
-  /* Legacy class maps to black dark mode */
-  --sh-bg: #000000;
-  --sh-bg2: #0a0a0a;
-  --sh-card: #111111;
-  --sh-ink: #f5f5f5;
-  --sh-mid: #c4c4c4;
-  --sh-border: rgba(255, 255, 255, 0.14);
-  --sh-muted: #a3a3a3;
-  --sh-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-  --sh-input-bg: #141414;
-  --sh-hover: rgba(255, 255, 255, 0.08);
-  --cream: #000000;
-  --ink: #f5f5f5;
-  --mid: #c4c4c4;
-  --border-light: rgba(255, 255, 255, 0.14);
-  --card-bg: #111111;
-  --navy: #000000;
-  --bg: #000000;
-  --text: #f5f5f5;
+  --bg: #101214;
+  --card: #171a1e;
+  --surface: #171a1e;
+  --surface-2: #1d2126;
+  --surface-soft: #1d2126;
+  --hover: rgba(255, 255, 255, 0.06);
+  --ink: #f2f3f5;
+  --mid: #a7aeb8;
+  --muted: #9aa1ab;
+  --border: #262a2f;
+  --border-strong: #343a41;
+  --blue: #5aa9e6;
+  --blue-hover: #7dbcec;
+  --red: #e0245e;
   color-scheme: dark;
+
+  --cream: var(--bg);
+  --sh-shadow: none;
 }
 
-html.dark-mode body,
-html.navy-mode body {
-  background: var(--sh-bg) !important;
-  color: var(--sh-ink) !important;
-}
+/* ============================================================
+   Compatibility layer (dark mode only)
+   Older pages hardcode light backgrounds/text. These rules flip
+   the common components to the tokens above. Prefer fixing a
+   page to use tokens over adding new rules here.
+   ============================================================ */
 
 /* Surfaces & cards used across pages */
 html.dark-mode .card,
@@ -92,7 +96,6 @@ html.dark-mode .news-row,
 html.dark-mode .article-item,
 html.dark-mode .auth-card,
 html.dark-mode .list-filters,
-html.dark-mode .empty-state,
 html.dark-mode .grade-card,
 html.dark-mode .bottom-line,
 html.dark-mode .more-item,
@@ -177,7 +180,7 @@ html.dark-mode .admin-tab {
 html.dark-mode .admin-tab.active {
   background: var(--sh-blue) !important;
   border-color: var(--sh-blue) !important;
-  color: #fff !important;
+  color: var(--ink) !important;
 }
 
 html.dark-mode .article-body p,
@@ -239,7 +242,7 @@ html.dark-mode [style*="background:white"] {
 /* —— Readable text in dark mode (hardcoded light-theme colors) —— */
 html.dark-mode,
 html.dark-mode body {
-  color: #e8eaf0 !important;
+  color: var(--ink) !important;
 }
 
 html.dark-mode h1,
@@ -267,7 +270,7 @@ html.dark-mode [style*="color:#2"],
 html.dark-mode [style*="color: #2"],
 html.dark-mode [style*="color:black"],
 html.dark-mode [style*="color: black"] {
-  color: #e8eaf0 !important;
+  color: var(--ink) !important;
 }
 
 /* Common slate / gray text used in page CSS */
@@ -289,7 +292,7 @@ html.dark-mode .auth-card h2,
 html.dark-mode .empty-state h3,
 html.dark-mode .grade-entry-name,
 html.dark-mode .form-label {
-  color: #f1f5f9 !important;
+  color: var(--ink) !important;
 }
 
 html.dark-mode .article-meta,
@@ -311,25 +314,25 @@ html.dark-mode .empty-state p,
 html.dark-mode .tweet-embed-hint,
 html.dark-mode .writer-guide,
 html.dark-mode .article-photo-credit {
-  color: #94a3b8 !important;
+  color: var(--muted) !important;
 }
 
 html.dark-mode .writer-guide strong,
 html.dark-mode .writer-guide code {
-  color: #e2e8f0 !important;
+  color: var(--ink) !important;
 }
 
-html.dark-mode a:not(.btn-primary):not(.admin-tab.active):not(.nav-link) {
-  color: #7dd3fc;
+html.dark-mode a:not(.btn-primary):not(.admin-tab.active):not(.nav-link):not(.profile-tab):not(.dropdown-item):not(.mobile-nav-link):not(.nav-brand):not(.followers-row):not(.btn-create-post):not(.bm) {
+  color: var(--blue);
 }
 html.dark-mode a:not(.btn-primary):not(.admin-tab.active):hover {
-  color: #bae6fd;
+  color: var(--blue);
 }
 
 /* Placeholders */
 html.dark-mode input::placeholder,
 html.dark-mode textarea::placeholder {
-  color: #64748b !important;
+  color: var(--muted) !important;
   opacity: 1;
 }
 
@@ -338,13 +341,13 @@ html.dark-mode .news-eyebrow,
 html.dark-mode .bottom-line-label,
 html.dark-mode .article-back,
 html.dark-mode .preview-read-more {
-  color: #5eb0f0 !important;
+  color: var(--blue) !important;
 }
 
 /* Buttons that stay high-contrast */
 html.dark-mode .btn-primary,
 html.dark-mode .admin-tab.active {
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 html.dark-mode .btn-draft {
@@ -377,7 +380,7 @@ html.dark-mode .news-stack-label,
 html.dark-mode .editor-card h3,
 html.dark-mode .grades-heading,
 html.dark-mode .more-title {
-  color: #e2e8f0 !important;
+  color: var(--ink) !important;
 }
 
 /* Pickem / trade machine text safety nets */
@@ -388,60 +391,57 @@ html.dark-mode .team-name,
 html.dark-mode .salary,
 html.dark-mode .standings,
 html.dark-mode .leaderboard {
-  color: #e8eaf0;
+  color: var(--ink);
 }
-
 
 /* Navbar: white in light mode, page bg in dark mode */
 .navbar {
-  background: #ffffff !important;
-  border-bottom-color: #e5e7eb;
+  background: var(--bg);
+  border-bottom-color: var(--border);
 }
 html.dark-mode .navbar,
 html.navy-mode .navbar {
-  background: var(--sh-bg, #0b0f1a) !important;
+  background: var(--bg) !important;
   border-bottom-color: var(--sh-border) !important;
   box-shadow: none !important;
 }
 
-
 /* Homepage CTAs readable in dark mode */
 html.dark-mode .hero-cta-primary {
-  background: #006BB6 !important;
-  border-color: #006BB6 !important;
-  color: #ffffff !important;
+  background: #006bb6 !important;
+  border-color: var(--blue) !important;
+  color: var(--ink) !important;
 }
 html.dark-mode .hero-cta-secondary {
   background: var(--sh-card) !important;
   border-color: var(--sh-border) !important;
-  color: #e8eaf0 !important;
+  color: var(--ink) !important;
 }
 html.dark-mode .hero-cta-secondary:hover {
   border-color: #5eb0f0 !important;
-  color: #7dd3fc !important;
+  color: var(--blue) !important;
 }
 html.dark-mode .feature-card {
   background: var(--sh-card) !important;
   border-color: var(--sh-border) !important;
 }
-html.dark-mode .feature-card-title { color: #f1f5f9 !important; }
-html.dark-mode .feature-card-desc { color: #94a3b8 !important; }
-html.dark-mode .feature-card-arrow { color: #5eb0f0 !important; }
-
+html.dark-mode .feature-card-title { color: var(--ink) !important; }
+html.dark-mode .feature-card-desc { color: var(--muted) !important; }
+html.dark-mode .feature-card-arrow { color: var(--blue) !important; }
 
 /* ========== Modern black dark mode (professional) ========== */
 html.dark-mode,
 :root.dark-mode,
 html.navy-mode {
-  background-color: #000000 !important;
-  color: #f4f4f5 !important;
+  background-color: var(--bg) !important;
+  color: var(--ink) !important;
 }
 
 html.dark-mode body,
 :root.dark-mode body,
 html.navy-mode body {
-  background: #000000 !important;
-  color: #f4f4f5 !important;
+  background: var(--bg) !important;
+  color: var(--ink) !important;
 }
 
 /* Elevated surfaces */
@@ -461,7 +461,6 @@ html.dark-mode .news-row,
 html.dark-mode .article-item,
 html.dark-mode .editor-card,
 html.dark-mode .grade-card,
-html.dark-mode .empty-state,
 html.dark-mode .compose-bar,
 html.dark-mode .tabs,
 html.dark-mode .list-filters,
@@ -479,22 +478,22 @@ html.dark-mode .s-table-wrap,
 :root.dark-mode .card,
 :root.dark-mode .table-card,
 :root.dark-mode .auth-card {
-  background: #0f0f0f !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45) !important;
-  color: #f4f4f5 !important;
+  color: var(--ink) !important;
 }
 
 html.dark-mode h1, html.dark-mode h2, html.dark-mode h3,
 html.dark-mode h4, html.dark-mode h5, html.dark-mode h6,
 :root.dark-mode h1, :root.dark-mode h2, :root.dark-mode h3,
 :root.dark-mode h4, :root.dark-mode h5, :root.dark-mode h6 {
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 html.dark-mode p,
 :root.dark-mode p {
-  color: #e8e8ea !important;
+  color: var(--ink) !important;
 }
 
 html.dark-mode .mid,
@@ -513,35 +512,24 @@ html.dark-mode .updates-page-label,
 :root.dark-mode .sub,
 :root.dark-mode .meta,
 :root.dark-mode .eyebrow {
-  color: #b4b4b8 !important;
+  color: var(--mid) !important;
 }
 
 /* Buttons: always contrast */
-html.dark-mode button,
 html.dark-mode .btn,
 html.dark-mode .button,
 html.dark-mode [class*="page-btn"],
 html.dark-mode .updates-page-btn,
-html.dark-mode .pagination button,
-html.dark-mode input[type="button"],
-html.dark-mode input[type="submit"],
-:root.dark-mode button,
-:root.dark-mode .btn,
-:root.dark-mode .updates-page-btn,
-:root.dark-mode .pagination button {
-  background: #1a1a1a !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+html.dark-mode .pagination button {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
 }
 
-html.dark-mode button:hover:not(:disabled),
 html.dark-mode .btn:hover:not(:disabled),
-html.dark-mode .updates-page-btn:hover:not(:disabled),
-:root.dark-mode button:hover:not(:disabled),
-:root.dark-mode .updates-page-btn:hover:not(:disabled) {
-  background: #262626 !important;
-  border-color: rgba(255, 255, 255, 0.35) !important;
-  color: #ffffff !important;
+html.dark-mode .updates-page-btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--ink);
 }
 
 html.dark-mode button:disabled,
@@ -557,32 +545,32 @@ html.dark-mode button.primary,
 html.dark-mode .btn-blue,
 html.dark-mode [class*="btn-primary"],
 :root.dark-mode .btn-primary {
-  background: #006BB6 !important;
-  border-color: #006BB6 !important;
-  color: #ffffff !important;
+  background: #006bb6 !important;
+  border-color: var(--blue) !important;
+  color: var(--ink) !important;
 }
 
 html.dark-mode .btn-primary:hover:not(:disabled),
 :root.dark-mode .btn-primary:hover:not(:disabled) {
   background: #0a7bcf !important;
-  color: #ffffff !important;
+  color: var(--ink) !important;
 }
 
 html.dark-mode .btn-ghost,
 :root.dark-mode .btn-ghost {
   background: transparent !important;
-  color: #f4f4f5 !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--border) !important;
 }
 
 /* Links */
-html.dark-mode a:not(.btn):not(.button):not([class*="btn-"]),
-:root.dark-mode a:not(.btn):not(.button):not([class*="btn-"]) {
-  color: #7cbcff;
+html.dark-mode a:not(.btn):not(.button):not([class*="btn-"]):not(.profile-tab):not(.nav-link):not(.dropdown-item):not(.mobile-nav-link):not(.nav-brand):not(.followers-row):not(.btn-create-post):not(.bm),
+:root.dark-mode a:not(.btn):not(.button):not([class*="btn-"]):not(.profile-tab):not(.nav-link):not(.dropdown-item):not(.mobile-nav-link):not(.nav-brand):not(.followers-row):not(.btn-create-post):not(.bm) {
+  color: var(--blue);
 }
 html.dark-mode a:not(.btn):not(.button):hover,
 :root.dark-mode a:not(.btn):not(.button):hover {
-  color: #a8d4ff;
+  color: var(--blue);
 }
 
 /* Forms */
@@ -592,25 +580,20 @@ html.dark-mode select,
 :root.dark-mode input,
 :root.dark-mode textarea,
 :root.dark-mode select {
-  background: #141414 !important;
-  color: #f4f4f5 !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--border) !important;
 }
 html.dark-mode input::placeholder,
-html.dark-mode textarea::placeholder {
-  color: #8b8b90 !important;
-  opacity: 1;
-}
-
 /* Tables */
 html.dark-mode table,
 html.dark-mode .s-table,
 :root.dark-mode table {
-  color: #ececef !important;
+  color: var(--ink) !important;
   background: transparent !important;
 }
-html.dark-mode th { color: #ffffff !important; }
-html.dark-mode td { color: #e4e4e7 !important; }
+html.dark-mode th { color: var(--ink) !important; }
+html.dark-mode td { color: var(--ink) !important; }
 html.dark-mode tr:hover td { background: rgba(255, 255, 255, 0.04) !important; }
 
 /* Navbar + footer */
@@ -620,29 +603,29 @@ html.dark-mode header.site-header,
 html.dark-mode .site-nav,
 :root.dark-mode nav,
 :root.dark-mode .navbar {
-  background: #000000 !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
-  color: #f4f4f5 !important;
+  background: var(--bg) !important;
+  border-color: var(--border) !important;
+  color: var(--ink) !important;
   backdrop-filter: blur(12px);
 }
 html.dark-mode .nav-link,
 html.dark-mode .navbar a,
 :root.dark-mode .nav-link {
-  color: #e8e8ea !important;
+  color: var(--ink) !important;
 }
 html.dark-mode .footer,
 :root.dark-mode .footer {
-  background: #000000 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-  color: #b4b4b8 !important;
+  background: var(--bg) !important;
+  border-top: 1px solid var(--border) !important;
+  color: var(--mid) !important;
 }
 html.dark-mode .footer-brand-name,
-html.dark-mode .footer-title { color: #ffffff !important; }
-html.dark-mode .footer-links a { color: #b4b4b8 !important; }
-html.dark-mode .footer-links a:hover { color: #ffffff !important; }
+html.dark-mode .footer-title { color: var(--ink) !important; }
+html.dark-mode .footer-links a { color: var(--mid) !important; }
+html.dark-mode .footer-links a:hover { color: var(--ink) !important; }
 html.dark-mode .footer-bottom {
-  color: #8b8b90 !important;
-  border-top-color: rgba(255, 255, 255, 0.08) !important;
+  color: var(--muted) !important;
+  border-top-color: var(--border) !important;
 }
 
 /* Tweet / X embeds — kill white flash / squares in dark mode */
@@ -652,7 +635,7 @@ html.dark-mode .tweet-card,
 html.dark-mode blockquote.twitter-tweet,
 html.dark-mode .update-card .update-embed,
 :root.dark-mode .update-embed {
-  background: #111111 !important;
+  background: var(--card) !important;
   border-radius: 12px;
   overflow: hidden !important;
   border: none !important;
@@ -664,14 +647,9 @@ html.dark-mode blockquote.twitter-tweet iframe,
 html.dark-mode .update-card iframe,
 html.dark-mode twitter-widget {
   filter: none !important;
-  background: #111111 !important;
+  background: var(--card) !important;
   border: none !important;
   border-radius: 12px !important;
-}
-/* Hide any residual white chrome around X embeds */
-html.dark-mode .update-card {
-  background: #111111 !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
 }
 html.dark-mode .update-card > * {
   background-color: transparent;
@@ -690,16 +668,16 @@ html.dark-mode .exception-card,
 html.dark-mode [class*="trade-"],
 html.dark-mode [class*="roster-"],
 html.dark-mode [class*="team-col"] {
-  background: #0f0f0f !important;
-  color: #f4f4f5 !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border-color: var(--border) !important;
 }
 
 html.dark-mode .player-row,
 html.dark-mode .tm-player,
 html.dark-mode .salary-line {
-  color: #ececef !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: var(--ink) !important;
+  border-color: var(--border) !important;
 }
 
 /* Pagination / prev next explicitly */
@@ -707,9 +685,9 @@ html.dark-mode .updates-page-btn,
 html.dark-mode .pagination button,
 html.dark-mode [class*="prev"],
 html.dark-mode [class*="next"] {
-  background: #1a1a1a !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--border) !important;
 }
 
 /* Hardcoded light leftovers */
@@ -718,51 +696,51 @@ html.dark-mode [style*="background:#fff"],
 html.dark-mode [style*="background: white"],
 html.dark-mode [style*="background:#ffffff"],
 html.dark-mode [style*="background: #ffffff"] {
-  background: #0f0f0f !important;
+  background: var(--card) !important;
 }
 html.dark-mode [style*="color: #001a57"],
 html.dark-mode [style*="color:#001a57"] {
-  color: #f4f4f5 !important;
+  color: var(--ink) !important;
 }
 
 /* —— Homepage news — modern professional dark mode —— */
 html.dark-mode .news-section {
-  background: #0a0a0a !important;
+  background: var(--bg) !important;
   border-top-color: var(--sh-border) !important;
 }
 html.dark-mode .news-title {
-  color: #f4f4f5 !important;
+  color: var(--ink) !important;
 }
 html.dark-mode .news-heading-link {
-  color: #7dd3fc !important;
+  color: var(--blue) !important;
 }
 html.dark-mode .news-feature,
 html.dark-mode .news-cards {
-  background: #111 !important;
+  background: var(--card) !important;
   border-color: var(--sh-border) !important;
   box-shadow: none !important;
 }
 html.dark-mode .news-feature:hover {
-  border-color: rgba(255,255,255,0.2) !important;
+  border-color: var(--border) !important;
   box-shadow: 0 4px 16px rgba(0,0,0,0.35) !important;
 }
 html.dark-mode .news-feature-title,
 html.dark-mode .news-card-title {
-  color: #f1f5f9 !important;
+  color: var(--ink) !important;
 }
 html.dark-mode .news-feature:hover .news-feature-title,
 html.dark-mode .news-card:hover .news-card-title {
-  color: #7dd3fc !important;
+  color: var(--blue) !important;
 }
 html.dark-mode .news-feature-excerpt {
-  color: #a1a1aa !important;
+  color: var(--mid) !important;
 }
 html.dark-mode .news-feature-cat {
   color: #f87171 !important;
 }
 html.dark-mode .news-feature-meta,
 html.dark-mode .news-card-meta {
-  color: #94a3b8 !important;
+  color: var(--muted) !important;
   border-top-color: var(--sh-border) !important;
 }
 html.dark-mode .news-card {
@@ -773,40 +751,40 @@ html.dark-mode .news-card:hover {
 }
 html.dark-mode .news-empty,
 html.dark-mode .news-loading {
-  background: #111 !important;
+  background: var(--card) !important;
   border-color: var(--sh-border) !important;
   color: var(--sh-mid) !important;
 }
 html.dark-mode .ad-slot-home-mid {
-  background: #000 !important;
+  background: var(--bg) !important;
   border-color: var(--sh-border) !important;
 }
 html.dark-mode .ad-slot-label {
-  color: #64748b !important;
+  color: var(--muted) !important;
 }
 html.dark-mode .updates-section {
-  background: #0a0a0a !important;
+  background: var(--bg) !important;
   border-top-color: var(--sh-border) !important;
 }
 html.dark-mode .update-card {
-  background: #111 !important;
+  background: var(--card) !important;
   border-color: var(--sh-border) !important;
 }
 html.dark-mode .updates-page-btn {
-  background: #111 !important;
+  background: var(--card) !important;
   border-color: var(--sh-border) !important;
-  color: #f4f4f5 !important;
+  color: var(--ink) !important;
 }
 
 /* —— Stronger From-the-desk + ad dark mode (Nov 2026) —— */
 html.dark-mode .updates-section,
 html.navy-mode .updates-section {
-  background: #0a0a0a !important;
+  background: var(--bg) !important;
   border-top-color: var(--sh-border) !important;
 }
 html.dark-mode .update-card,
 html.navy-mode .update-card {
-  background: #111111 !important;
+  background: var(--card) !important;
   border-color: var(--sh-border) !important;
   box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45) !important;
   color: var(--sh-ink) !important;
@@ -818,55 +796,47 @@ html.navy-mode .update-card:hover {
 }
 html.dark-mode .update-card .update-text,
 html.dark-mode .update-card p {
-  color: #e8eaf0 !important;
+  color: var(--ink) !important;
 }
 html.dark-mode .updates-page-btn,
 html.navy-mode .updates-page-btn {
-  background: #111111 !important;
+  background: var(--card) !important;
   border-color: var(--sh-border) !important;
-  color: #f4f4f5 !important;
+  color: var(--ink) !important;
 }
 html.dark-mode .updates-page-btn:hover:not(:disabled) {
-  border-color: #4aa3ef !important;
-  color: #7dd3fc !important;
+  border-color: var(--blue) !important;
+  color: var(--blue) !important;
   background: rgba(74, 163, 239, 0.1) !important;
 }
 html.dark-mode .updates-page-label {
-  color: #a3a3a3 !important;
+  color: var(--mid) !important;
 }
 html.dark-mode .poll-inner {
-  background: #111111 !important;
+  background: var(--card) !important;
   border-color: var(--sh-border) !important;
 }
 html.dark-mode .ad-slot-home-mid,
 html.dark-mode .ad-slot-home-poll,
 html.dark-mode .ad-slot-home-bottom,
 html.dark-mode .ad-slot-home-top {
-  background: #000000 !important;
+  background: var(--bg) !important;
   border-top-color: var(--sh-border) !important;
   border-bottom-color: var(--sh-border) !important;
 }
-html.dark-mode .ad-slot-label {
-  color: #64748b !important;
-}
-
 /* Force Twitter embed containers to sit on dark cards cleanly */
 html.dark-mode .update-embed {
   background: transparent !important;
 }
 
 /* —— Fan poll dark mode —— */
-html.dark-mode .poll-inner {
-  background: #111111 !important;
-  border-color: var(--sh-border) !important;
-}
 html.dark-mode .poll-question {
-  color: #f4f4f5 !important;
+  color: var(--ink) !important;
 }
 html.dark-mode .poll-option {
-  background: #0a0a0a !important;
+  background: var(--bg) !important;
   border-color: var(--sh-border) !important;
-  color: #e8eaf0 !important;
+  color: var(--ink) !important;
 }
 html.dark-mode .poll-option:hover:not(:disabled) {
   border-color: rgba(74, 163, 239, 0.4) !important;
@@ -876,46 +846,21 @@ html.dark-mode .poll-option-fill {
   background: rgba(74, 163, 239, 0.18) !important;
 }
 html.dark-mode .poll-option-pct {
-  color: #7dd3fc !important;
+  color: var(--blue) !important;
 }
 html.dark-mode .poll-card .news-eyebrow {
-  color: #5eb0f0 !important;
+  color: var(--blue) !important;
 }
 
 /* News section dark refinements */
-html.dark-mode .news-section {
-  background: #0a0a0a !important;
-  border-top-color: var(--sh-border) !important;
-}
 html.dark-mode .news-feature,
-html.dark-mode .news-cards {
-  background: #111111 !important;
-  border-color: var(--sh-border) !important;
-  box-shadow: none !important;
-}
 html.dark-mode .news-feature:hover {
   border-color: rgba(74, 163, 239, 0.35) !important;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
 }
 html.dark-mode .news-feature-title,
-html.dark-mode .news-card-title {
-  color: #f1f5f9 !important;
-}
 html.dark-mode .news-feature:hover .news-feature-title,
-html.dark-mode .news-card:hover .news-card-title {
-  color: #7dd3fc !important;
-}
-html.dark-mode .news-feature-excerpt {
-  color: #a1a1aa !important;
-}
 html.dark-mode .news-feature-meta,
-html.dark-mode .news-card-meta {
-  color: #94a3b8 !important;
-  border-top-color: var(--sh-border) !important;
-}
-html.dark-mode .news-card {
-  border-bottom-color: var(--sh-border) !important;
-}
 html.dark-mode .news-card:hover {
   background: rgba(255, 255, 255, 0.04) !important;
 }
@@ -925,7 +870,7 @@ html.dark-mode .news-heading-link:hover {
 }
 html.dark-mode .news-empty,
 html.dark-mode .news-loading {
-  background: #111111 !important;
+  background: var(--card) !important;
   border-color: var(--sh-border) !important;
 }
 
@@ -936,23 +881,23 @@ html.dark-mode .update-embed[data-tweet-theme="dark"] {
 
 /* —— Standings mini + gradient surfaces in dark mode —— */
 html.dark-mode .standings-mini-card {
-  background: #111111 !important;
+  background: var(--card) !important;
   border-color: var(--sh-border) !important;
 }
 html.dark-mode .standings-mini-table thead th {
-  color: #a3a3a3 !important;
+  color: var(--mid) !important;
   border-bottom-color: var(--sh-border) !important;
   background: rgba(255,255,255,0.03) !important;
 }
 html.dark-mode .standings-mini-table tbody td {
-  color: #e8eaf0 !important;
+  color: var(--ink) !important;
   border-bottom-color: var(--sh-border) !important;
 }
 html.dark-mode .standings-mini-table tbody tr.is-phi {
   background: rgba(74, 163, 239, 0.12) !important;
 }
 html.dark-mode .standings-mini-rank {
-  color: #a3a3a3 !important;
+  color: var(--mid) !important;
 }
 html.dark-mode .hero {
   background:
@@ -961,7 +906,7 @@ html.dark-mode .hero {
     #000000 !important;
 }
 html.dark-mode .feature-cards-section {
-  background: #000000 !important;
+  background: var(--bg) !important;
 }
 html.dark-mode .news-section {
   background:
@@ -975,7 +920,7 @@ html.dark-mode .updates-section {
 }
 html.dark-mode .news-feature-visual {
   background: transparent !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: var(--border) !important;
 }
 html.dark-mode .news-feature-visual img {
   background: transparent !important;
@@ -989,63 +934,63 @@ html.dark-mode .news-feature::before,
 
 /* All Articles modal — dark mode */
 html.dark-mode .articles-modal-panel {
-  background: #111111 !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: var(--card) !important;
+  border-color: var(--border) !important;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65) !important;
 }
 html.dark-mode .articles-modal-head {
-  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+  border-bottom-color: var(--border) !important;
 }
 html.dark-mode .articles-modal-head h2 {
-  color: #f5f5f5 !important;
+  color: var(--ink) !important;
 }
 html.dark-mode .articles-modal-close {
-  background: rgba(255, 255, 255, 0.08) !important;
-  color: #e8eaf0 !important;
+  background: var(--border) !important;
+  color: var(--ink) !important;
 }
 html.dark-mode .articles-modal-item {
-  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+  border-bottom-color: var(--border) !important;
 }
 html.dark-mode .articles-modal-item:hover {
   background: rgba(74, 163, 239, 0.08) !important;
 }
 html.dark-mode .articles-modal-title {
-  color: #f5f5f5 !important;
+  color: var(--ink) !important;
 }
 html.dark-mode .articles-modal-item:hover .articles-modal-title {
-  color: #7dd3fc !important;
+  color: var(--blue) !important;
 }
 html.dark-mode .articles-modal-meta {
-  color: #94a3b8 !important;
+  color: var(--muted) !important;
 }
 html.dark-mode .articles-modal-loading,
 html.dark-mode .articles-modal-empty {
-  color: #94a3b8 !important;
+  color: var(--muted) !important;
 }
 
 html.dark-mode .articles-modal-search-wrap {
-  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+  border-bottom-color: var(--border) !important;
 }
 html.dark-mode .articles-modal-search {
-  background-color: #1a1a1a !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
-  color: #f5f5f5 !important;
+  background-color: var(--card) !important;
+  border-color: var(--border) !important;
+  color: var(--ink) !important;
 }
 html.dark-mode .articles-modal-search:focus {
-  border-color: #4aa3ef !important;
-  background-color: #111111 !important;
+  border-color: var(--blue) !important;
+  background-color: var(--card) !important;
   box-shadow: 0 0 0 3px rgba(74, 163, 239, 0.2) !important;
 }
 html.dark-mode .home-inj-name.is-upgraded {
   color: #4ade80 !important;
 }
 html.dark-mode .home-inj-team {
-  background: #111111 !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: var(--card) !important;
+  border-color: var(--border) !important;
 }
 html.dark-mode .home-inj-row {
-  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+  border-bottom-color: var(--border) !important;
 }
 html.dark-mode .home-inj-comment {
-  color: #c4c4c4 !important;
+  color: var(--mid) !important;
 }

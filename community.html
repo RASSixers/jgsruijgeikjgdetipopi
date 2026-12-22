@@ -887,6 +887,22 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .mention-names{display:flex;flex-direction:column;line-height:1.25;text-align:left}
     .mention-names b{font-size:.94rem}
     .mention-names span{font-size:.82rem}
+    /* v10: highlighted triangle only, no circle */
+    .xbar .votes button{background:transparent!important;border-radius:0;width:auto;height:auto;padding:.35rem .5rem;font-size:1.15rem;line-height:1}
+    .xbar .votes button[data-v="up"][aria-pressed="true"]{background:transparent!important;color:#ea580c}
+    .xbar .votes button[data-v="down"][aria-pressed="true"]{background:transparent!important;color:#2563eb}
+    /* v10: sort tabs, plain and clean */
+    .toolbar{border-bottom:1px solid var(--border);margin-bottom:1.1rem}
+    .toolbar .tabs{background:transparent;border:0;box-shadow:none;padding:0;gap:1.6rem;border-radius:0}
+    .toolbar .tab{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:.65rem .1rem;font-size:.98rem;font-weight:600;color:var(--ink);cursor:pointer}
+    .toolbar .tab:hover{color:var(--sixers-blue)}
+    .toolbar .tab.active{color:var(--sixers-blue);border-bottom-color:var(--sixers-blue);background:transparent}
+    html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:transparent}
+    /* default person avatar */
+    .cmeta-avatar-initial{background:var(--surface-2);color:var(--ink);padding:5px;box-sizing:border-box}
+    .cmeta-avatar-initial svg{width:100%;height:100%;display:block}
+    .mention-initial{background:var(--surface-2)!important;color:var(--ink);padding:6px;box-sizing:border-box}
+    .mention-initial svg{width:100%;height:100%;display:block}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1273,7 +1289,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     if(isPlain || isQuote){
       html += '<div class="tw-repost-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> '+esc(authorClean)+' '+(isQuote?'quote reposted':'reposted')+'</div>';
     }
-    var avHtml = t.authorPhoto ? '<img class="cmeta-avatar" src="'+esc(t.authorPhoto)+'" alt="">' : '<span class="cmeta-avatar cmeta-avatar-initial">'+esc(authorClean.charAt(0).toUpperCase()||'F')+'</span>';
+    var avHtml = t.authorPhoto ? '<img class="cmeta-avatar" src="'+esc(t.authorPhoto)+'" alt="">' : '<span class="cmeta-avatar cmeta-avatar-initial" data-author-pic="'+esc(t.authorId||'')+'">'+'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg>'+'</span>';
     html += '<div class="cmeta">'+avHtml+'<span class="cmeta-left"><a class="author-link" href="/user/'+encodeURIComponent(slug)+'">'+esc(author)+'</a> · '+esc(timeAgo(t.createdAt))+(t.editedAt?' · edited '+esc(timeAgo(t.editedAt)):'')+'</span><span class="cmeta-dots" data-dots-for="'+esc(t.id)+'"></span></div>';
     if(isPlain){
       html += '<a class="tw-quote-card" href="'+esc(qUrl||('/community/p/'+encodeURIComponent(t.id)))+'" onclick="event.stopPropagation()">';
@@ -1487,7 +1503,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       if(!id) return;
       var go = function(){ window.location.href = '/community/p/' + encodeURIComponent(id); };
       card.onclick = function(e){
-        if(e.target.closest('button, a, .pager, .social')) return;
+        if(e.target.closest('button, a, .pager, .social, details, summary, .cmeta-dots')) return;
         go();
       };
       card.onkeydown = function(e){
@@ -1496,6 +1512,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       };
     });
     paintSocial(feed, pageItems);
+    hydrateAuthorPics(pageItems);
     var pager = document.getElementById('feedPager');
     if(pager){
       pager.querySelectorAll('button[data-page]').forEach(function(btn){
@@ -1605,7 +1622,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
         box.innerHTML=users.map(function(u){
           const name=String(u.username).replace(/^u\//,'');
           const pic=u.photoURL?'<img class="mention-pic" src="'+String(u.photoURL).replace(/"/g,'')+'" alt="">'
-            :'<span class="mention-pic mention-initial" style="background:'+(u.avatarColor||'#001a57')+'">'+name.charAt(0).toUpperCase()+'</span>';
+            :'<span class="mention-pic mention-initial">'+'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg>'+'</span>';
           return '<button type="button" data-mention="'+name.replace(/"/g,'')+'">'+pic+'<span class="mention-names"><b>'+name+'</b><span>u/'+name+'</span></span></button>';
         }).join('');
         box.style.display='flex';
@@ -1617,6 +1634,19 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       },180);
     });
     el.addEventListener('blur',function(){setTimeout(function(){box.style.display='none';},200);});
+  }
+  const authorPicCache={};
+  async function hydrateAuthorPics(list){
+    const missing=[...new Set(list.filter(function(t){return !t.authorPhoto&&t.authorId;}).map(function(t){return t.authorId;}))]
+      .filter(function(id){return !(id in authorPicCache);});
+    await Promise.all(missing.map(async function(id){
+      try{const d=await window.db.collection('users').doc(id).get();authorPicCache[id]=d.exists?(d.data().photoURL||''):'';}
+      catch(_){authorPicCache[id]='';}
+    }));
+    document.querySelectorAll('[data-author-pic]').forEach(function(el){
+      const pic=authorPicCache[el.getAttribute('data-author-pic')];
+      if(pic){const img=document.createElement('img');img.className='cmeta-avatar';img.src=pic;img.alt='';el.replaceWith(img);}
+    });
   }
   function paintSocial(feed,list){
     if(myRole===null&&me())loadMyRole().then(function(){paintSocial(feed,list);});
@@ -1646,6 +1676,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       if(slot){
         slot.innerHTML='<details class="dots top-dots"><summary aria-label="Post options">⋯</summary><div><button type="button" data-a="link">Copy link</button>'+(u&&t.authorId===u.uid?'<button type="button" data-a="pin">Pin to my profile</button>':'<button type="button" data-a="report">Report post</button><button type="button" data-a="mute">Mute '+esc(String(t.author||'user'))+'</button>')+'</div></details>';
         slot.onclick=function(e){
+          e.stopPropagation();
           var b=e.target.closest('button'); if(!b)return;
           e.stopPropagation();
           var a=b.getAttribute('data-a');

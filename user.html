@@ -49,7 +49,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background-image: radial-gradient(circle, rgba(0,107,182,0.1) 1px, transparent 1px);
+            background-image: rgba(0,107,182,0.1);
             background-size: 28px 28px;
             pointer-events: none;
             z-index: 0;
@@ -60,12 +60,12 @@
             position: absolute;
             right: -80px; top: -60px;
             width: 500px; height: 400px;
-            background: radial-gradient(ellipse at center, rgba(0,107,182,0.07) 0%, transparent 70%);
+            background: rgba(0,107,182,0.07);
             pointer-events: none; z-index: 0;
         }
 
         :root.dark-mode .profile-banner {
-            background: linear-gradient(135deg, #0a1628 0%, #0d1f3c 40%, #0a1628 100%);
+            background: #0a1628;
             border-bottom-color: rgba(255,255,255,0.07);
         }
 
@@ -418,7 +418,7 @@
         .achieve-badge {
             display: inline-flex; align-items: center; gap: 0.4rem;
             padding: 0.4rem 0.65rem; border-radius: 999px;
-            background: linear-gradient(135deg, rgba(0,107,182,0.12), rgba(237,23,76,0.1));
+            background: rgba(0,107,182,0.12);
             border: 1px solid rgba(0,107,182,0.22);
             font-size: 0.78rem; font-weight: 700; color: var(--ink);
         }
@@ -608,12 +608,12 @@
         :root.dark-mode .empty-state { color: rgba(255,255,255,0.25); }
 
         .skeleton {
-            background: linear-gradient(90deg, #e8edf5 25%, #f0f4fb 50%, #e8edf5 75%);
+            background: #e8edf5;
             background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 6px;
         }
 
         :root.dark-mode .skeleton {
-            background: linear-gradient(90deg, #1a2035 25%, #21284a 50%, #1a2035 75%);
+            background: #1a2035;
             background-size: 200% 100%;
         }
 
@@ -792,6 +792,37 @@
             .feed-card-header { gap: 0.45rem; }
             .feed-card-time { font-size: 0.68rem; }
         }
+    
+        /* === Redesign: flat, black text, spaced cards === */
+        :root{--mid:#1e293b}
+        .profile-banner::before,.profile-banner-glow{display:none}
+        .profile-banner,:root.dark-mode .profile-banner{background:var(--card-bg)}
+        .profile-displayname{font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+        .profile-handle,.profile-stats-row,.stat-link,.feed-card-time,.feed-card-snippet,.sidebar-meta-item,.sidebar-stat-label,.notif-time,.inbox-item-meta,.panel-title-count{color:var(--ink)!important}
+        .profile-tabs{gap:1.5rem;border-bottom:1px solid var(--border-light)}
+        .profile-tab{padding:.85rem 0;border-radius:0;background:none!important;border-bottom:3px solid transparent;font-weight:600;color:var(--ink)}
+        .profile-tab.active{border-bottom-color:var(--sixers-blue);font-weight:800}
+        .feed-card{background:var(--card-bg);border:1px solid var(--border-light);border-radius:14px;padding:1.15rem 1.1rem;margin:0 0 1.5rem;box-shadow:none;transform:none}
+        .feed-card:hover{box-shadow:none;transform:none;border-color:var(--ink)}
+        .feed-card-title{font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+        .feed-card-avatar,.inbox-item-avatar,.profile-avatar-large{border-radius:50%}
+        .sidebar-card{background:var(--card-bg);border:1px solid var(--border-light);border-radius:14px;box-shadow:none;margin-bottom:1.25rem}
+        .sidebar-card-title,.panel-title{font-size:1.2rem;font-weight:800;letter-spacing:0;text-transform:none;color:var(--ink)}
+        .sidebar-stat-num{font-weight:800;color:var(--ink)}
+        .achieve-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
+        .achieve-badge{display:block;padding:.65rem .8rem;border:1px solid var(--border-light);border-left:4px solid var(--sixers-blue);border-radius:8px;background:var(--card-bg);color:var(--ink);font-weight:700;font-size:.85rem;gap:0}
+        .btn-follow,.btn-create-post,.panel-action-btn,.sort-btn{border-radius:8px;font-weight:700}
+        .sort-btn{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:.5rem 0;margin-right:1rem;color:var(--ink)}
+        .sort-btn.active{border-bottom-color:var(--sixers-blue)}
+        .skeleton,:root.dark-mode .skeleton{background:#e4e8f0;animation:shpulse 1.4s ease-in-out infinite}
+        :root.dark-mode .skeleton{background:#262d44}
+        @keyframes shpulse{50%{opacity:.5}}
+        .followers-modal,.inbox-item,.notif-item{border-radius:12px}
+        html:is(.dark-mode,.navy-mode) body{background:#0b0f1a;color:#fff}
+        D{--ink:#fff;--mid:#fff;--card-bg:#141a2b;--border-light:rgba(255,255,255,.14)}
+        html:is(.dark-mode,.navy-mode) .feed-card,html:is(.dark-mode,.navy-mode) .sidebar-card,html:is(.dark-mode,.navy-mode) .achieve-badge,html:is(.dark-mode,.navy-mode) .followers-modal,html:is(.dark-mode,.navy-mode) .inbox-item,html:is(.dark-mode,.navy-mode) .notif-item,html:is(.dark-mode,.navy-mode) .panel-wrap{background:#141a2b;border-color:rgba(255,255,255,.14)}
+        html:is(.dark-mode,.navy-mode) .feed-vote,html:is(.dark-mode,.navy-mode) .feed-vote button,html:is(.dark-mode,.navy-mode) .feed-card-action,html:is(.dark-mode,.navy-mode) .btn-icon,html:is(.dark-mode,.navy-mode) .stat-link{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:#fff}
+        html:is(.dark-mode,.navy-mode) :focus-visible{outline:2px solid var(--sixers-blue)!important}
     </style>
   <link rel="stylesheet" href="/theme.css" id="site-theme-css" />
 </head>
@@ -1201,7 +1232,7 @@
             const achHtml = ach.length
                 ? `<div class="achieve-grid">${ach.slice(0, 12).map(a => {
                     const label = (a && a.label) ? a.label : (a && a.type === 'pickem_week_win' ? ('Week ' + (a.week || '') + ' Champion') : 'Achievement');
-                    return `<div class="achieve-badge" title="${esc(label)}"><span>🏆</span>${esc(label)}</div>`;
+                    return `<div class="achieve-badge" title="${esc(label)}">${esc(label)}</div>`;
                   }).join('')}</div>`
                 : `<div class="achieve-empty">No Pick'em trophies yet</div>`;
             el.innerHTML = `

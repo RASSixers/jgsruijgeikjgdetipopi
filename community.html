@@ -712,6 +712,19 @@ html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixer
 .thr p{margin:.2rem 0 .3rem;overflow-wrap:anywhere}
 .thr .c{margin-top:.6rem}
 .thr .t{border:0;padding:0;color:var(--sixers-blue);margin-right:.5rem}
+.dots{position:relative;margin-left:auto}.dots summary{list-style:none;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-size:1.2rem}
+.dots summary::-webkit-details-marker{display:none}.dots summary:hover{background:rgba(128,128,128,.15)}
+.dots>div{position:absolute;right:0;bottom:36px;z-index:20;min-width:180px;padding:.3rem;border:1px solid rgba(128,128,128,.3);border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.dots>div button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:.6rem .7rem;font:600 .82rem Lexend,sans-serif;color:inherit;cursor:pointer}
+.dots>div button:hover{background:rgba(128,128,128,.14)}
+html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
+.xbar{align-items:center;border-top:1px solid var(--border);padding-top:.6rem}
+.xbar>button,.votes{display:inline-flex;align-items:center;gap:.4rem;height:34px;border-radius:99px!important}
+.votes{border:1px solid var(--border)}
+#feed article.card{display:block;overflow:visible}
+#feed article.card>.cbody{min-width:0}
+.xbar .votes button{border:0;background:none}
+.xbar button[aria-pressed=true] svg{fill:currentColor;fill-opacity:.2}
 </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1206,11 +1219,6 @@ html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixer
         '<a class="btn btn-ghost" href="/community/p/'+encodeURIComponent(top.id)+'">View trade</a></div>'+
       '<div class="totd-inner">'+
       '<article class="card" data-id="'+esc(top.id)+'" style="cursor:pointer" role="link" tabindex="0">'+
-        '<div class="vcol">'+
-          '<button type="button" class="vbtn vote-up'+(uv==='up'?' up':'')+'" data-id="'+esc(top.id)+'" aria-label="Upvote"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>'+
-          '<span class="vcnt">'+(top.votes||0)+'</span>'+
-          '<button type="button" class="vbtn vote-dn'+(uv==='down'?' dn':'')+'" data-id="'+esc(top.id)+'" aria-label="Downvote"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button>'+
-        '</div>'+
         '<div class="cbody">'+body+'</div>'+
       '</article></div>';
     el.querySelectorAll('.vote-up').forEach(function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();vote(b.getAttribute('data-id'),'up');};});
@@ -1361,12 +1369,12 @@ html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixer
         (shut?'':'<p>'+esc(x.text||x.body||'')+'</p>'+(kids?'<div class="kids">'+kids+'</div>':''))+'</div>';
     }).join('');
   }
+  function icon(d){return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="'+d+'"/></svg>';}
   function paintSocial(feed,list){
     list.forEach(function(t){
       const card=[].find.call(feed.querySelectorAll('article.card'),function(a){return a.getAttribute('data-id')===t.id;});
       if(!card)return;
       const box=card.querySelector('.social'), u=me(), com=Array.isArray(t.comments)?t.comments:[];
-      const dirs=Object.values(t.voters||{}), up=dirs.filter(function(d){return d==='up';}).length, down=dirs.filter(function(d){return d==='down';}).length;
       const saved=marks().includes(t.id), open=openThreads.has(t.id), r=reposts[t.id];
       let html='';
       if(t.poll&&t.poll.options){
@@ -1376,16 +1384,21 @@ html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixer
           return '<button type="button" class="opt" data-opt="'+n+'" aria-pressed="'+!!mine+'"'+(closed?' disabled':'')+'><span>'+esc(o.text)+'</span><span>'+(total?Math.round((o.votes||0)*100/total):0)+'%</span></button>';
         }).join('')+'<small>'+total+' vote'+(total===1?'':'s')+(closed?' · Poll closed':'')+'</small>';
       }
-      html+='<div class="xbar"><span class="tally">'+up+' up · '+down+' down</span>'+
-        '<button type="button" data-a="com" aria-expanded="'+open+'">Comments '+(com.length||t.commentCount||0)+'</button>'+
-        '<button type="button" data-a="rep" aria-pressed="'+!!(r&&r.mine)+'">'+(r&&r.mine?'Reposted':'Repost')+(r?' '+r.n:'')+'</button>'+
-        '<button type="button" data-a="bk" aria-pressed="'+saved+'">'+(saved?'Bookmarked':'Bookmark')+'</button></div>';
+      const uv=u&&t.voters?t.voters[u.uid]:null;
+      html+='<div class="xbar"><span class="votes"><button type="button" data-v="up" aria-label="Upvote" aria-pressed="'+(uv==='up')+'">▲</button><b>'+(t.votes||0)+'</b><button type="button" data-v="down" aria-label="Downvote" aria-pressed="'+(uv==='down')+'">▼</button></span>'+
+        '<button type="button" data-a="com" aria-expanded="'+open+'">'+icon('M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z')+(com.length||t.commentCount||0)+'</button>'+
+        '<button type="button" data-a="rep" aria-label="Repost" aria-pressed="'+!!(r&&r.mine)+'">'+icon('M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3')+(r?r.n:0)+'</button>'+
+        '<button type="button" data-a="bk" aria-label="Bookmark" aria-pressed="'+saved+'">'+icon('M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z')+'</button>'+
+        '<details class="dots"><summary aria-label="Post options">⋯</summary><div><button type="button" data-a="link">Copy link</button>'+(u&&t.authorId===u.uid?'<button type="button" data-a="pin">Pin to my profile</button>':'')+'</div></details></div>';
       if(open)html+='<div class="thr">'+(thread(com,null,new Set())||'<p>No comments yet.</p>')+'<a href="/community/p/'+encodeURIComponent(t.id)+'">Reply on the post</a></div>';
       box.innerHTML=html;
       box.onclick=function(e){
         const b=e.target.closest('button'); if(!b)return;
-        e.preventDefault(); e.stopPropagation();
+        e.stopPropagation();
         const a=b.getAttribute('data-a'), fold=b.getAttribute('data-fold'), opt=b.getAttribute('data-opt');
+        if(b.getAttribute('data-v')){vote(t.id,b.getAttribute('data-v'));return;}
+        if(a==='link'){navigator.clipboard.writeText(location.origin+'/community/p/'+encodeURIComponent(t.id)).then(function(){b.textContent='Link copied';});return;}
+        if(a==='pin'){window.db.collection('users').doc(me().uid).set({pinnedPostId:t.id},{merge:true}).then(function(){b.textContent='Pinned';}).catch(function(){alert("Couldn't pin that post.");});return;}
         if(a==='com'){openThreads.has(t.id)?openThreads.delete(t.id):openThreads.add(t.id);}
         else if(fold!==null){folded.has(fold)?folded.delete(fold):folded.add(fold);}
         else if(a==='bk'){

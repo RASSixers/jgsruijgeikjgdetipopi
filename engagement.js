@@ -98,11 +98,11 @@
 
   function streakBadgeLabel(n) {
     n = Number(n) || 0;
-    if (n >= 30) return '🔥 ' + n + '-day legend';
-    if (n >= 14) return '🔥 ' + n + '-day heater';
-    if (n >= 7) return '🔥 ' + n + '-day streak';
-    if (n >= 3) return '🔥 ' + n + '-day streak';
-    if (n >= 1) return '🔥 Day ' + n;
+    if (n >= 30) return n + '-day legend';
+    if (n >= 14) return n + '-day heater';
+    if (n >= 7) return n + '-day streak';
+    if (n >= 3) return n + '-day streak';
+    if (n >= 1) return 'Day ' + n;
     return '';
   }
 
@@ -113,82 +113,73 @@
   function buildWeeklyShareCard(opts) {
     const rows = (opts && opts.rows) || [];
     const weekLabel = (opts && opts.weekLabel) || 'Weekly Leaderboard';
-    const site = (opts && opts.site) || 'Sixers Hoops Pick\'em';
-    const W = 720;
-    const rowH = 44;
-    const headerH = 120;
-    const footerH = 56;
+    const title = (opts && opts.title) || 'Pick\'em Leaderboard';
+    const site = (opts && opts.site) || 'SixersHoops';
+    const cls = (document.documentElement.className || '');
+    const dark = /dark-mode|navy-mode/.test(cls);
+    const BG = dark ? '#111318' : '#ffffff';
+    const INK = dark ? '#ffffff' : '#0b1220';
+    const RULE = dark ? '#2e323c' : '#dfe5ee';
+    const W = 1200, M = 60, RH = 80;
     const topN = Math.min(rows.length, 10);
-    const H = headerH + topN * rowH + footerH + 24;
+    const H = 300 + 58 + Math.max(topN, 1) * RH + 190;
 
     const canvas = document.createElement('canvas');
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-
-    // Background
-    const grad = ctx.createLinearGradient(0, 0, W, H);
-    grad.addColorStop(0, '#0b0f1a');
-    grad.addColorStop(1, '#001a57');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-
-    // Accent bar
-    ctx.fillStyle = '#006BB6';
-    ctx.fillRect(0, 0, W, 6);
-    ctx.fillStyle = '#ED174C';
-    ctx.fillRect(0, 6, W, 3);
-
-    // Title
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 28px system-ui, -apple-system, sans-serif';
-    ctx.fillText(site, 32, 48);
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '600 16px system-ui, -apple-system, sans-serif';
-    ctx.fillText(weekLabel, 32, 78);
-    ctx.fillStyle = '#4da8ff';
-    ctx.font = '600 13px system-ui, -apple-system, sans-serif';
-    ctx.fillText('Top ' + topN + ' · sixershoops.com/pickem', 32, 102);
-
-    // Rows
-    for (let i = 0; i < topN; i++) {
-      const r = rows[i];
-      const y = headerH + i * rowH;
-      if (i % 2 === 0) {
-        ctx.fillStyle = 'rgba(255,255,255,0.04)';
-        ctx.fillRect(24, y, W - 48, rowH);
+    canvas.width = W; canvas.height = H;
+    const g = canvas.getContext('2d');
+    function txt(s, x, y, size, weight, color, align, max, space) {
+      g.font = weight + ' ' + size + 'px Lexend, system-ui, sans-serif';
+      g.fillStyle = color; g.textAlign = align || 'left';
+      if ('letterSpacing' in g) g.letterSpacing = (space || 0) + 'px';
+      s = String(s);
+      if (max && g.measureText(s).width > max) {
+        while (s.length > 1 && g.measureText(s + '…').width > max) s = s.slice(0, -1);
+        s += '…';
       }
-      // Rank
-      ctx.fillStyle = i === 0 ? '#c9a84c' : i === 1 ? '#94a3b8' : i === 2 ? '#b45309' : '#e2e8f0';
-      ctx.font = 'bold 18px system-ui, sans-serif';
-      ctx.fillText('#' + (r.rank || i + 1), 40, y + 28);
-      // Name
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = '600 16px system-ui, sans-serif';
-      const name = String(r.username || 'Player').substring(0, 18);
-      ctx.fillText(name, 100, y + 28);
-      // Score
-      ctx.fillStyle = '#4ade80';
-      ctx.font = 'bold 16px system-ui, sans-serif';
-      const scoreTxt = (r.correct != null ? r.correct : '-') + '/' + (r.total != null ? r.total : '-');
-      ctx.fillText(scoreTxt, W - 200, y + 28);
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '600 14px system-ui, sans-serif';
-      const acc = r.accuracy != null ? r.accuracy + '%' : '';
-      ctx.fillText(acc, W - 100, y + 28);
+      g.fillText(s, x, y);
+      if ('letterSpacing' in g) g.letterSpacing = '0px';
     }
+    function rule(x1, y, x2) { g.fillStyle = RULE; g.fillRect(x1, y, x2 - x1, 2); }
+    function box(x, y, w, h) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, 18); else g.rect(x, y, w, h); }
 
-    // Footer
-    ctx.fillStyle = 'rgba(255,255,255,0.08)';
-    ctx.fillRect(0, H - footerH, W, footerH);
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '500 13px system-ui, sans-serif';
-    ctx.fillText('Make your picks · Compete with Sixers fans', 32, H - 22);
+    g.fillStyle = BG; g.fillRect(0, 0, W, H);
+    txt(site, W / 2, 56, 24, 700, INK, 'center');
+    txt(title, W / 2, 124, 54, 800, INK, 'center', W - M * 2, -1);
+    txt(weekLabel, W / 2, 166, 22, 600, '#006BB6', 'center', W - M * 2);
 
+    let y = 220;
+    txt('TOP ' + topN, M, y + 22, 18, 700, INK, 'left', null, 2);
+    rule(M + 110, y + 15, W - M);
+    y += 48;
+    const th = 58 + Math.max(topN, 1) * RH;
+    g.save(); box(M, y, W - M * 2, th); g.clip();
+    rule(M, y + 58, W - M);
+    g.fillStyle = INK; g.fillRect(M, y + 57, W - M * 2, 2);
+    txt('RANK', M + 28, y + 36, 16, 700, INK, 'left', null, 2);
+    txt('PLAYER', M + 150, y + 36, 16, 700, INK, 'left', null, 2);
+    txt('CORRECT', W - M - 200, y + 36, 16, 700, INK, 'right', null, 2);
+    txt('ACCURACY', W - M - 28, y + 36, 16, 700, INK, 'right', null, 2);
+    for (let i = 0; i < topN; i++) {
+      const r = rows[i], ry = y + 58 + i * RH, cy = ry + RH / 2;
+      if (i) rule(M, ry, W - M);
+      g.beginPath(); g.arc(M + 62, cy, 24, 0, 7);
+      g.fillStyle = i < 3 ? '#006BB6' : (dark ? '#1b2a45' : '#eaf1fb'); g.fill();
+      txt(r.rank || i + 1, M + 62, cy + 8, 22, 800, i < 3 ? '#ffffff' : INK, 'center');
+      txt(String(r.username || 'Player'), M + 150, cy + 10, 28, 700, INK, 'left', 520);
+      txt((r.correct != null ? r.correct : '-') + ' / ' + (r.total != null ? r.total : '-'), W - M - 200, cy + 9, 24, 700, INK, 'right');
+      txt(r.accuracy != null ? r.accuracy + '%' : '', W - M - 28, cy + 9, 24, 700, INK, 'right');
+    }
+    g.restore();
+    box(M, y, W - M * 2, th); g.strokeStyle = RULE; g.lineWidth = 2; g.stroke();
+    y += th + 48;
+    rule(W / 2 - 40, y, W / 2 + 40);
+    txt('sixershoops.com/pickem', W / 2, y + 55, 26, 700, INK, 'center');
+    txt('Make your picks and compete with Sixers fans', W / 2, y + 92, 18, 500, INK, 'center');
     return canvas;
   }
 
   async function shareWeeklyCard(opts) {
+    try { await Promise.all(['500','600','700','800'].map(function (w) { return document.fonts.load(w + ' 30px Lexend'); })); } catch (e) {}
     const canvas = buildWeeklyShareCard(opts);
     const fileName = 'sixershoops-week-' + String((opts && opts.weekLabel) || 'lb').replace(/\s+/g, '-').toLowerCase() + '.png';
 

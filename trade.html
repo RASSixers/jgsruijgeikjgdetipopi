@@ -431,6 +431,37 @@
     .mention-box{position:absolute;left:0;right:0;top:100%;z-index:60;display:flex;flex-direction:column;background:var(--card,#fff);border:1px solid var(--border-strong,#cbd5e1);border-radius:12px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.22)}
     .mention-box button{background:none;border:0;text-align:left;padding:.7rem .9rem;font:inherit;font-size:.92rem;color:var(--ink);cursor:pointer}
     .mention-box button:hover{background:var(--hover,#f1f5f9)}
+
+    /* v9 comments: plain rows, black text, no gray boxes */
+    .comment-form{background:transparent;border:0;padding:0;margin-bottom:1.4rem}
+    .comment-form textarea{background:var(--surface,#fff);color:var(--ink);border:1px solid var(--border-strong,#cbd5e1);border-radius:12px;font-size:.95rem;padding:.85rem 1rem}
+    .comment-card{display:flex;gap:.7rem;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:1rem 0;margin-bottom:0;background:transparent}
+    .comment-card.reply{margin-left:2.2rem;background:transparent}
+    .c-meta{font-size:.88rem;color:var(--ink);margin-bottom:.3rem}
+    .c-author{font-weight:650;color:var(--ink)}
+    .c-text{font-size:.95rem;line-height:1.6;color:var(--ink)}
+    .c-action{font-size:.85rem;font-weight:600;color:var(--ink)}
+    .c-action:hover{color:var(--sixers-blue)}
+    .c-vote{width:34px;gap:1px}
+    .c-vote-btn{width:34px;height:34px;border-radius:50%;color:var(--ink)}
+    .c-vote-btn:hover{background:var(--hover,#f1f5f9)}
+    .c-vote-btn.active-up{background:#ea580c;color:#fff}
+    .c-vote-btn.active-up svg{stroke:#fff}
+    .c-vote-btn.active-down{background:#2563eb;color:#fff}
+    .c-vote-btn.active-down svg{stroke:#fff}
+    .c-vote-count{font-size:.85rem;font-weight:700;color:var(--ink)}
+    .reply-form{margin-top:.7rem;padding:0;background:transparent;border:0}
+    .reply-form textarea{background:var(--surface,#fff);color:var(--ink);border:1px solid var(--border-strong,#cbd5e1);border-radius:12px;font-size:.92rem;padding:.75rem .9rem}
+    .comments-empty{color:var(--ink)}
+    .signin-hint{color:var(--ink)}
+    .view-replies-btn{font-size:.85rem;color:var(--ink)}
+
+    .mention-box button{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem}
+    .mention-pic{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0}
+    .mention-initial{display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.95rem}
+    .mention-names{display:flex;flex-direction:column;line-height:1.25;text-align:left}
+    .mention-names b{font-size:.94rem}
+    .mention-names span{font-size:.82rem}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
@@ -1864,7 +1895,9 @@ setTimeout(function(){try{hydrateCommentPhotos(); if(trade&&trade.authorId) hydr
         if(!users.length){box.style.display='none';return;}
         box.innerHTML=users.map(function(u){
           const name=String(u.username).replace(/^u\//,'');
-          return '<button type="button" data-mention="'+name.replace(/"/g,'')+'"><b>u/'+name+'</b></button>';
+          const pic=u.photoURL?'<img class="mention-pic" src="'+String(u.photoURL).replace(/"/g,'')+'" alt="">'
+            :'<span class="mention-pic mention-initial" style="background:'+(u.avatarColor||'#001a57')+'">'+name.charAt(0).toUpperCase()+'</span>';
+          return '<button type="button" data-mention="'+name.replace(/"/g,'')+'">'+pic+'<span class="mention-names"><b>'+name+'</b><span>u/'+name+'</span></span></button>';
         }).join('');
         box.style.display='flex';
         box.querySelectorAll('[data-mention]').forEach(function(b){b.onclick=function(){

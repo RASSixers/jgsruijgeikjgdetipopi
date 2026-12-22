@@ -381,6 +381,28 @@
         .embed-wrap { margin: 0.7rem 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
         .embed-wrap iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; }
         .repost-label { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.45rem; }
+        /* profile rail, same as community */
+        .feed-card.has-rail { position: relative; padding-left: 4.7rem; overflow: hidden; }
+        .profile-rail {
+            position: absolute; left: 0; top: 0; bottom: 0; width: 3.7rem;
+            display: flex; flex-direction: column; align-items: center; gap: 0.55rem;
+            padding: 1rem 0; color: var(--ink);
+        }
+        .profile-rail button {
+            background: none; border: 0; color: var(--ink); cursor: pointer; font: inherit;
+            display: flex; flex-direction: column; align-items: center; gap: 0.1rem;
+            min-width: 2.9rem; min-height: 40px; padding: 0.4rem 0.2rem; border-radius: 10px;
+            font-size: 0.82rem; font-weight: 600;
+        }
+        .profile-rail button:hover { background: var(--hover); }
+        .profile-rail .rail-count { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
+        .profile-rail .vote-post-up.active-up { color: #ea580c; }
+        .profile-rail .vote-post-down.active-down { color: #2563eb; }
+        .profile-rail button[aria-pressed="true"] { color: var(--blue); }
+        .mention-box { position: absolute; left: 0; right: 0; top: 100%; z-index: 60; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.22); }
+        .mention-box button { background: none; border: 0; text-align: left; padding: 0.7rem 0.9rem; font: inherit; font-size: 0.92rem; color: var(--ink); cursor: pointer; }
+        .mention-box button:hover { background: var(--hover); }
+        @media (max-width: 640px) { .feed-card.has-rail { padding-left: 4.2rem; } .profile-rail { width: 3.3rem; } }
         .settings-savebar {
             position: sticky; bottom: 0; display: flex; gap: 0.6rem; padding: 0.9rem 0;
             background: color-mix(in srgb, var(--bg) 90%, transparent);
@@ -1249,6 +1271,9 @@
                 alert(err.message || 'Could not post reply');
             }
         }
+        document.addEventListener('focusin', e => {
+            if (e.target && e.target.tagName === 'TEXTAREA') attachMentionSearch(e.target);
+        });
         function wireVoteReplyButtons(root) {
             const scope = root || document;
             scope.querySelectorAll('.vote-up').forEach(btn => {
@@ -1367,6 +1392,40 @@
             }
             return out;
         }
+        function attachMentionSearch(el){
+    if(!el||el._mentionWired)return; el._mentionWired=true;
+    const wrap=document.createElement('div'); wrap.style.position='relative';
+    el.parentNode.insertBefore(wrap,el); wrap.appendChild(el);
+    const box=document.createElement('div'); box.className='mention-box'; box.style.display='none'; wrap.appendChild(box);
+    let timer=null;
+    el.addEventListener('input',function(){
+      const upto=el.value.slice(0,el.selectionStart), m=upto.match(/@([A-Za-z0-9_]*)$/);
+      if(!m){box.style.display='none';return;}
+      clearTimeout(timer);
+      timer=setTimeout(async function(){
+        const q=m[1].toLowerCase(); let users=[];
+        try{
+          const db=getDB(); if(!db)return;
+          const snap=q?await db.collection('users').where('usernameLower','>=',q).where('usernameLower','<',q+'\uf8ff').limit(8).get()
+                      :await db.collection('users').orderBy('usernameLower').limit(8).get();
+          users=snap.docs.map(function(d){return d.data();}).filter(function(u){return u.username;});
+        }catch(_){}
+        if(!users.length){box.style.display='none';return;}
+        box.innerHTML=users.map(function(u){
+          const name=String(u.username).replace(/^u\//,'');
+          return '<button type="button" data-mention="'+name.replace(/"/g,'')+'"><b>u/'+name+'</b></button>';
+        }).join('');
+        box.style.display='flex';
+        box.querySelectorAll('[data-mention]').forEach(function(b){b.onclick=function(){
+          const pos=el.selectionStart, before=el.value.slice(0,pos).replace(/@[A-Za-z0-9_]*$/,'@'+b.getAttribute('data-mention')+' ');
+          el.value=before+el.value.slice(pos); box.style.display='none'; el.focus();
+          el.setSelectionRange(before.length,before.length);
+        };});
+      },180);
+    });
+    el.addEventListener('blur',function(){setTimeout(function(){box.style.display='none';},200);});
+  }
+
         function renderFeed() {
             const container = document.getElementById('feedContent');
             if (!container) return;
@@ -1477,7 +1536,15 @@
                 const cardPhoto = currentTab === 'likes' ? (item.authorPhoto || '') : photo;
                 const cardColor = currentTab === 'likes' ? colorFor(cardName) : color;
                 return `
-                <div class="feed-card" data-href="${esc(postUrl)}">
+                <div class="feed-card has-rail" data-href="${esc(postUrl)}">
+                    <div class="profile-rail">
+                        <button type="button" class="vote-post-up ${(item.voters && gMyUid && item.voters[gMyUid] === 'up') || currentTab === 'likes' ? 'active-up' : ''}" data-trade="${esc(item.postId||item.id||'')}" aria-label="Upvote">▲</button>
+                        <span class="rail-count c-vote-count">${item.votes || item.upvotes || item.voteCount || 0}</span>
+                        <button type="button" class="vote-post-down ${item.voters && gMyUid && item.voters[gMyUid] === 'down' ? 'active-down' : ''}" data-trade="${esc(item.postId||item.id||'')}" aria-label="Downvote">▼</button>
+                        <button type="button" class="rail-comments" data-href="${esc(postUrl)}" aria-label="Comments"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>${(item.comments && item.comments.length) || item.commentCount || 0}</button>
+                        <button type="button" class="rail-repost" data-trade="${esc(item.postId||item.id||'')}" data-title="${esc(item.title||'')}" data-author="${esc(item.author||'')}" aria-label="Repost"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+                        <button type="button" class="rail-bookmark" data-trade="${esc(item.postId||item.id||'')}" aria-label="Bookmark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+                    </div>
                     ${isPinned(item) ? '<div class="pinned-label">Pinned</div>' : ''}
                     ${(item.postType === 'repost' || item.postType === 'quote_repost') ? `<div class="repost-label">${esc(name)} reposted${item.quotedAuthor ? ' · ' + esc(String(item.quotedAuthor).replace(/^u\//,'')) : ''}</div>` : ''}
                     <div class="feed-card-header">
@@ -1490,16 +1557,7 @@
                 ${statusBadge(item)}
                 ${renderFeedTradePreview(item)}
                     ${item.body || item.content || item.notes || item.summary ? `<div class="feed-card-body">${esc(item.body || item.content || item.notes || item.summary)}</div>` : ''}
-                    ${embedHtml(item.notes || item.body || item.content || '')}
-                    <div class="feed-card-footer" style="display:flex;align-items:center;gap:0.35rem;flex-wrap:wrap;">
-                        <button type="button" class="feed-vote vote-post-up ${(item.voters && gMyUid && item.voters[gMyUid] === 'up') || currentTab === 'likes' ? 'active-up' : ''}" data-trade="${esc(item.postId||item.id||'')}" title="Like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-                        <span class="c-vote-count" style="font-size:0.78rem;font-weight:800;">${item.votes || item.upvotes || item.voteCount || 0}</span>
-                        <button type="button" class="feed-vote vote-post-down ${item.voters && gMyUid && item.voters[gMyUid] === 'down' ? 'active-down' : ''}" data-trade="${esc(item.postId||item.id||'')}" title="Dislike"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button>
-                        <button class="feed-card-action" style="pointer-events:none;">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                            ${(item.comments && item.comments.length) || item.commentCount || 0}
-                        </button>
-                    </div>
+                    ${embedHtml(item.embedUrl || item.notes || item.body || item.content || '')}
                 </div>`;
             }).join('');
 
@@ -1514,6 +1572,33 @@
         }
 
         function attachSort() {
+                document.querySelectorAll('.rail-bookmark').forEach(b => {
+                    const id = b.dataset.trade;
+                    const marks = () => { try { return JSON.parse(localStorage.getItem('sixershoops_bookmarked_trades') || '[]'); } catch(_) { return []; } };
+                    b.setAttribute('aria-pressed', marks().includes(id));
+                    b.onclick = e => { e.preventDefault(); e.stopPropagation();
+                        const m = marks(); const next = m.includes(id) ? m.filter(x => x !== id) : [id].concat(m);
+                        try { localStorage.setItem('sixershoops_bookmarked_trades', JSON.stringify(next)); } catch(_) {}
+                        b.setAttribute('aria-pressed', next.includes(id)); };
+                });
+                document.querySelectorAll('.rail-repost').forEach(b => b.onclick = async e => {
+                    e.preventDefault(); e.stopPropagation();
+                    const user = ensureAuthUser(); if (!user) { document.getElementById('navSignInBtn')?.click(); return; }
+                    const db = getDB(); if (!db) return;
+                    b.disabled = true;
+                    try {
+                        const snap = await db.collection('community_trades').where('quotedPostId','==',b.dataset.trade).get();
+                        const mine = snap.docs.find(d => { const x = d.data(); return x.authorId === user.uid && x.postType === 'repost'; });
+                        if (mine) { await db.collection('community_trades').doc(mine.id).delete(); b.removeAttribute('aria-pressed'); }
+                        else {
+                            await db.collection('community_trades').add({ postType:'repost', quotedPostId:b.dataset.trade, quotedAuthor:b.dataset.author||'', quotedTitle:b.dataset.title||'', quotedSummary:'', title:b.dataset.title||'', notes:'', author:'u/'+(user.displayName||(user.email||'fan').split('@')[0]), authorId:user.uid, votes:0, voters:{}, comments:[], createdAt:new Date().toISOString() });
+                            b.setAttribute('aria-pressed','true');
+                        }
+                    } catch(err) { alert("Couldn't update that repost."); }
+                    b.disabled = false;
+                });
+                document.querySelectorAll('.rail-comments').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); location.href = b.dataset.href; });
+
                 document.querySelectorAll('[data-likes-filter]').forEach(b => b.onclick = () => { likesFilter = b.dataset.likesFilter; renderFeed(); });
             document.querySelectorAll('.sort-btn').forEach(btn => {
                 btn.addEventListener('click', () => { currentSort = btn.dataset.sort; renderFeed(); });

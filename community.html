@@ -683,6 +683,16 @@ html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixer
 .page-top{display:block;margin:0 0 1.25rem;padding:.5rem 0 1.15rem}
 .hero-title{font:800 clamp(2rem,5vw,2.8rem) Lexend,sans-serif!important;letter-spacing:-.03em!important;line-height:1.05;margin:0}
 .hero-sub{margin:.55rem 0 0;font-size:1.02rem;font-weight:500;color:var(--ink)}
+.page-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.5rem 1.6rem;margin:0 0 1.25rem;background:var(--card);border:1px solid var(--border);border-radius:16px}
+.hero-title{font-size:clamp(1.7rem,4vw,2.2rem)!important}
+.hero-sub{margin:.35rem 0 0}
+.page-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn{border-radius:10px;font-weight:700;box-shadow:none}
+.btn-primary{background:var(--ink)!important;color:var(--card)!important;border:1px solid var(--ink)!important}
+.btn-primary:hover{opacity:.88}
+.btn-ghost{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)!important}
+.btn-ghost:hover{background:var(--bg2)!important}
+.toolbar{margin-bottom:1rem}
   </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -693,6 +703,10 @@ html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixer
       <div class="page-top-left">
         <h1 class="hero-title">Community</h1>
         <p class="hero-sub">Trades, rankings and predictions from Sixers fans.</p>
+      </div>
+      <div class="page-actions">
+        <button type="button" class="btn btn-primary" onclick="document.getElementById('mkDialog').showModal()">Create</button>
+        <a class="btn btn-ghost" href="/nba-trade-machine.html">Build a trade</a>
       </div>
     </header>
 
@@ -737,11 +751,7 @@ html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixer
         <button type="button" class="tab" data-sort="top">Top</button>
         <button type="button" class="tab" data-sort="feed">My feed</button>
       </div>
-      <div style="display:flex;gap:.45rem;flex-wrap:wrap">
-        
-        <button type="button" class="btn btn-primary" onclick="document.getElementById('mkDialog').showModal()">Create</button>
-        <a class="btn btn-ghost" href="/nba-trade-machine.html">Build a trade</a>
-      </div>
+      
     </div>
 
     <div class="feed-bar" id="feedBar">

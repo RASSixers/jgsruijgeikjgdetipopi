@@ -478,6 +478,25 @@
     .c-vote-btn.active-down svg{stroke:#2563eb}
     .mention-initial{background:var(--surface-2,#e2e8f0)!important;color:var(--ink);padding:6px;box-sizing:border-box}
     .mention-initial svg{width:100%;height:100%;display:block}
+
+    /* v11 triangles + comment menu + report modal */
+    .e-split button svg{display:block}
+    .e-split button.active-up svg path{fill:#ea580c;stroke:#ea580c}
+    .e-split button.active-down svg path{fill:#2563eb;stroke:#2563eb}
+    .c-vote-btn svg path{fill:none}
+    .c-vote-btn.active-up svg path{fill:#ea580c;stroke:#ea580c}
+    .c-vote-btn.active-down svg path{fill:#2563eb;stroke:#2563eb}
+    .c-menu-wrap{align-self:flex-start}
+    .c-menu{top:calc(100% + 4px)}
+    .mbox{background:var(--card,#fff);color:var(--ink)}
+    .mhead{background:transparent;border-bottom:0;padding-bottom:0}
+    .mhead h3{font-size:1.2rem;font-weight:800;letter-spacing:0;text-transform:none;color:var(--ink)}
+    .mfoot{background:transparent;border-top:0}
+    .hint{color:var(--ink);font-size:.92rem}
+    label.fl{font-size:.95rem;font-weight:650;letter-spacing:0;text-transform:none;color:var(--ink);margin:1rem 0 .5rem}
+    .reason-opt{color:var(--ink);border:1px solid var(--border-strong,#cbd5e1);font-weight:550}
+    #otherWrap{display:block!important}
+    #reportOther{min-height:140px;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--border-strong,#cbd5e1);border-radius:12px;padding:.85rem 1rem;font-size:.95rem;line-height:1.55}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
@@ -512,7 +531,7 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
     <div class="mhead"><h3>Report</h3><button type="button" class="dots-btn" id="closeReportX">&times;</button></div>
     <div class="mbody">
       <p class="hint" id="reportHint">Help moderators review this content.</p>
-      <label class="fl">REASON</label>
+      <label class="fl">Reason</label>
       <div class="reason-list" id="reasonList">
         <label class="reason-opt"><input type="radio" name="repReason" value="Spam or advertising" /> Spam or advertising</label>
         <label class="reason-opt"><input type="radio" name="repReason" value="Harassment or hate" /> Harassment or hate</label>
@@ -521,7 +540,7 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
         <label class="reason-opt"><input type="radio" name="repReason" value="Off-topic" /> Off-topic</label>
         <label class="reason-opt"><input type="radio" name="repReason" value="Other" /> Other</label>
       </div>
-      <div id="otherWrap" style="display:none"><label class="fl">What's wrong</label><textarea class="ta" id="reportOther" maxlength="500" placeholder="Quick note on what's wrong..."></textarea></div>
+      <div id="otherWrap"><label class="fl">Explain the situation</label><textarea class="ta" id="reportOther" maxlength="2000" placeholder="Tell the moderators what happened. This is required so they can review it properly."></textarea></div>
       <div id="reportErr" style="display:none;color:#dc2626;font-size:.8rem;font-weight:600;margin-bottom:.5rem"></div>
     </div>
     <div class="mfoot"><button type="button" class="btn btn-ghost" id="cancelReport">Cancel</button><button type="button" class="btn btn-primary" id="submitReport">Send report</button></div>
@@ -1149,7 +1168,7 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
   document.getElementById('reasonList').addEventListener('change',function(e){
     if(e.target.name==='repReason'){
       document.querySelectorAll('.reason-opt').forEach(function(l){l.classList.toggle('active',l.contains(e.target));});
-      document.getElementById('otherWrap').style.display=e.target.value==='Other'?'block':'none';
+
     }
   });
   document.getElementById('closeReportX').onclick=closeReport;
@@ -1161,10 +1180,10 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
     const err=document.getElementById('reportErr');
     if(!reasonEl){err.style.display='block';err.textContent='Select a reason.';return;}
     let reason=reasonEl.value;const other=document.getElementById('reportOther').value.trim();
-    if(reason==='Other'){if(!other){err.style.display='block';err.textContent='Please describe the issue.';return;}reason='Other: '+other;}
+    if(!other){err.style.display='block';err.textContent='Please explain the situation for the moderators.';document.getElementById('reportOther').focus();return;}
     const btn=document.getElementById('submitReport');btn.disabled=true;btn.textContent='Sending...';
     try{
-      const payload={type:reportCtx.kind,tradeId:trade.id,tradeTitle:trade.title||'',reason:reason.slice(0,500),reporterId:user.uid,reporterName:user.displayName||(user.email?user.email.split('@')[0]:'user'),status:'open',createdAt:new Date().toISOString()};
+      const payload={type:reportCtx.kind,tradeId:trade.id,tradeTitle:trade.title||'',reason:reason.slice(0,500),explanation:other.slice(0,2000),reporterId:user.uid,reporterName:user.displayName||(user.email?user.email.split('@')[0]:'user'),status:'open',createdAt:new Date().toISOString()};
       if(reportCtx.kind==='comment'){
         const list=normalizeComments(trade.comments);
         const c=list.find(function(x){return x.id===reportCtx.cid;});
@@ -1647,9 +1666,9 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
 
     html+='<div class="engage">';
     html+='<div class="e-split">'+
-      '<button type="button" id="btnUp" class="'+(userVote==='up'?'active-up':'')+'" aria-label="Upvote"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>'+
+      '<button type="button" id="btnUp" class="'+(userVote==='up'?'active-up':'')+'" aria-label="Upvote"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 14H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>'+
       '<span class="e-count" id="btnVotesList" title="See who voted">'+(t.votes||0)+'</span>'+
-      '<button type="button" id="btnDown" class="'+(userVote==='down'?'active-down':'')+'" aria-label="Downvote"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button></div>';
+      '<button type="button" id="btnDown" class="'+(userVote==='down'?'active-down':'')+'" aria-label="Downvote"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19L4 5h16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>';
     html+='<button type="button" class="e-pill" id="btnComment"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> '+commentCount+'</button>';
     html+='<button type="button" class="e-pill'+(booked?' booked':'')+'" id="btnBookmark"><svg width="16" height="16" viewBox="0 0 24 24" fill="'+(booked?'currentColor':'none')+'" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>';
     html+='<div class="repost-menu-wrap"><button type="button" class="e-pill" id="btnRepost"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> <span id="repostBtnLabel">Repost</span></button>';

@@ -222,7 +222,7 @@
         .feed-status-block.ok { color: #16a34a; }
         .feed-status-block.bad { color: #dc2626; }
         .feed-status-label { font-size: 1.05rem; font-weight: 700; letter-spacing: 0.01em; }
-        .tv-wrap { margin: 0.7rem 0 0.3rem; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+        .tv-wrap { margin: 0.7rem 0 0.3rem; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: transparent; }
         .tv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
         .tv-side { padding: 0.8rem 0.9rem; display: flex; flex-direction: column; gap: 0.15rem; border-top: 3px solid var(--tc, var(--border)); }
         .tv-side + .tv-side { border-left: 1px solid var(--border); }
@@ -398,7 +398,10 @@
         .profile-rail .rail-count { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
         .profile-rail .vote-post-up, .profile-rail .vote-post-down { width: 42px; height: 42px; border-radius: 50%; font-size: 1.05rem; color: var(--ink); }
         .profile-rail .vote-post-up.active-up { background: transparent; color: #ea580c; }
+        .profile-rail .vote-post-up.active-up svg path { fill: #ea580c; stroke: #ea580c; }
         .profile-rail .vote-post-down.active-down { background: transparent; color: #2563eb; }
+        .profile-rail .vote-post-down.active-down svg path { fill: #2563eb; stroke: #2563eb; }
+        .profile-rail button svg { display: block; }
         .profile-rail button[aria-pressed="true"] { color: var(--blue); }
         .mention-box { position: absolute; left: 0; right: 0; top: 100%; z-index: 60; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.22); }
         .mention-box button { background: none; border: 0; text-align: left; padding: 0.7rem 0.9rem; font: inherit; font-size: 0.92rem; color: var(--ink); cursor: pointer; }
@@ -1550,9 +1553,9 @@
                 return `
                 <div class="feed-card has-rail" data-href="${esc(postUrl)}">
                     <div class="profile-rail">
-                        <button type="button" class="vote-post-up ${(item.voters && gMyUid && item.voters[gMyUid] === 'up') || currentTab === 'likes' ? 'active-up' : ''}" data-trade="${esc(item.postId||item.id||'')}" aria-label="Upvote">▲</button>
+                        <button type="button" class="vote-post-up ${(item.voters && gMyUid && item.voters[gMyUid] === 'up') || currentTab === 'likes' ? 'active-up' : ''}" data-trade="${esc(item.postId||item.id||'')}" aria-label="Upvote"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 14H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
                         <span class="rail-count c-vote-count">${item.votes || item.upvotes || item.voteCount || 0}</span>
-                        <button type="button" class="vote-post-down ${item.voters && gMyUid && item.voters[gMyUid] === 'down' ? 'active-down' : ''}" data-trade="${esc(item.postId||item.id||'')}" aria-label="Downvote">▼</button>
+                        <button type="button" class="vote-post-down ${item.voters && gMyUid && item.voters[gMyUid] === 'down' ? 'active-down' : ''}" data-trade="${esc(item.postId||item.id||'')}" aria-label="Downvote"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19L4 5h16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
                         <button type="button" class="rail-comments" data-href="${esc(postUrl)}" aria-label="Comments"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>${(item.comments && item.comments.length) || item.commentCount || 0}</button>
                         <button type="button" class="rail-repost" data-trade="${esc(item.postId||item.id||'')}" data-title="${esc(item.title||'')}" data-author="${esc(item.author||'')}" aria-label="Repost"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
                         <button type="button" class="rail-bookmark" data-trade="${esc(item.postId||item.id||'')}" aria-label="Bookmark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>

@@ -218,6 +218,69 @@
     });
   }
 
+  function buildProfileCard(opts) {
+    const rows = (opts && opts.rows) || [];
+    const badges = (opts && opts.badges) || [];
+    const dark = /dark-mode|navy-mode/.test(document.documentElement.className || '');
+    const BG = dark ? '#111318' : '#ffffff', INK = dark ? '#ffffff' : '#0b1220', RULE = dark ? '#2e323c' : '#dfe5ee';
+    const W = 1200, M = 60, RH = 80;
+    const H = 300 + 58 + rows.length * RH + (badges.length ? 130 : 0) + 190;
+    const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+    const g = canvas.getContext('2d');
+    function txt(s, x, y, size, weight, color, align, max, space) {
+      g.font = weight + ' ' + size + 'px Lexend, system-ui, sans-serif'; g.fillStyle = color; g.textAlign = align || 'left';
+      if ('letterSpacing' in g) g.letterSpacing = (space || 0) + 'px';
+      s = String(s);
+      if (max && g.measureText(s).width > max) { while (s.length > 1 && g.measureText(s + '…').width > max) s = s.slice(0, -1); s += '…'; }
+      g.fillText(s, x, y); if ('letterSpacing' in g) g.letterSpacing = '0px';
+    }
+    function rule(x1, y, x2, c) { g.fillStyle = c || RULE; g.fillRect(x1, y, x2 - x1, 2); }
+    function box(x, y, w, h) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, 18); else g.rect(x, y, w, h); }
+    g.fillStyle = BG; g.fillRect(0, 0, W, H);
+    txt('SixersHoops', W / 2, 56, 24, 700, INK, 'center');
+    txt(opts.username || 'Fan', W / 2, 124, 54, 800, INK, 'center', W - M * 2, -1);
+    txt(opts.joined ? 'Joined ' + opts.joined : 'Sixers fan', W / 2, 166, 22, 600, '#006BB6', 'center');
+    let y = 220;
+    txt('PROFILE', M, y + 22, 18, 700, INK, 'left', null, 2); rule(M + 120, y + 15, W - M); y += 48;
+    const th = 58 + rows.length * RH;
+    g.save(); box(M, y, W - M * 2, th); g.clip();
+    rule(M, y + 57, W - M, INK);
+    txt('STAT', M + 28, y + 36, 16, 700, INK, 'left', null, 2); txt('TOTAL', W - M - 28, y + 36, 16, 700, INK, 'right', null, 2);
+    rows.forEach(function (r, i) {
+      const ry = y + 58 + i * RH; if (i) rule(M, ry, W - M);
+      txt(r[0], M + 28, ry + RH / 2 + 9, 26, 700, INK, 'left');
+      txt(r[1], W - M - 28, ry + RH / 2 + 9, 28, 800, INK, 'right');
+    });
+    g.restore(); box(M, y, W - M * 2, th); g.strokeStyle = RULE; g.lineWidth = 2; g.stroke();
+    y += th + 48;
+    if (badges.length) {
+      txt('BADGES', M, y + 22, 18, 700, INK, 'left', null, 2); rule(M + 110, y + 15, W - M);
+      txt(badges.join('   ·   '), M, y + 78, 24, 700, INK, 'left', W - M * 2); y += 130;
+    }
+    rule(W / 2 - 40, y, W / 2 + 40);
+    txt('sixershoops.com', W / 2, y + 55, 26, 700, INK, 'center');
+    return canvas;
+  }
+
+  async function shareProfileCard(opts) {
+    try { await Promise.all(['500', '600', '700', '800'].map(function (w) { return document.fonts.load(w + ' 30px Lexend'); })); } catch (err) {}
+    const canvas = buildProfileCard(opts || {});
+    const fileName = 'sixershoops-' + String((opts && opts.username) || 'profile').toLowerCase().replace(/\W+/g, '-') + '.png';
+    return new Promise(function (resolve) {
+      canvas.toBlob(async function (blob) {
+        if (!blob) { resolve({ ok: false }); return; }
+        try {
+          const file = new File([blob], fileName, { type: 'image/png' });
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'SixersHoops profile' }); resolve({ ok: true }); return;
+          }
+        } catch (err) {}
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
+        document.body.appendChild(a); a.click(); a.remove(); resolve({ ok: true, downloaded: true });
+      }, 'image/png');
+    });
+  }
+
   /**
    * Curated Sixers "On this day" moments keyed by MM-DD.
    * Keep entries short for feed cards.
@@ -289,6 +352,8 @@
     streakBadgeLabel: streakBadgeLabel,
     shareWeeklyCard: shareWeeklyCard,
     buildWeeklyShareCard: buildWeeklyShareCard,
+    shareProfileCard: shareProfileCard,
+    buildProfileCard: buildProfileCard,
     getOnThisDay: getOnThisDay,
     renderOnThisDayCard: renderOnThisDayCard,
     ON_THIS_DAY: ON_THIS_DAY

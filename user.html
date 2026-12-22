@@ -939,6 +939,22 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
 .profile-banner.tinted .profile-tab.active{border-bottom-color:var(--fg)!important}
 .profile-banner.tinted :is(.btn-follow,.btn-icon){background:#fff!important;color:#0b1220!important;border-color:#fff!important}
 .profile-banner.tinted .profile-banner-glow{display:none}
+
+/* Modern settings / bookmarks – no muted gray text */
+.settings-form .auth-label,
+.panel-wrap .auth-label{color:var(--ink)!important;font-weight:700;font-size:.82rem;letter-spacing:.01em;margin-bottom:.4rem;display:block}
+.settings-form .auth-field,
+.panel-wrap .auth-field{color:var(--ink)!important;background:var(--card-bg,#fff);border:1px solid var(--border-light);border-radius:10px;padding:.7rem .9rem;font-size:.92rem}
+.settings-form .auth-field:focus{outline:none;border-color:var(--sixers-blue);box-shadow:0 0 0 3px rgba(0,107,182,.15)}
+#settingsPicMsg,.settings-form p,.panel-wrap .empty-state p{color:var(--ink)!important}
+.bm-meta,.bm-text,.bm-title{color:var(--ink)!important}
+.bm-meta span,.bm-meta button{color:var(--ink)!important}
+.panel-header .panel-title{color:var(--ink)!important}
+.feed-card-time,.feed-card-snippet,.feed-card-body{color:var(--ink)!important}
+.bm-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.45rem;font-size:.8rem;font-weight:600}
+.bm-meta button{background:transparent;border:1px solid var(--border-light);border-radius:8px;padding:.25rem .55rem;font:600 .75rem Lexend,sans-serif;cursor:pointer}
+.bm-title{font-weight:800;font-size:1rem;margin-bottom:.35rem}
+.bm-text{font-size:.88rem;line-height:1.5;opacity:.9}
 #settingsForm{gap:0!important}
 #settingsForm>div:not(#settingsMsg){padding:1.25rem 0;border-bottom:1px solid var(--border-light)}
 .swatches{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
@@ -1140,14 +1156,12 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
             } catch (e) { console.error(e); alert("Couldn't save that. Try again."); }
         }
 
-        const BANNERS = [['#006BB6','Royal'],['#ED174C','Red'],['#002B5C','Navy'],['#C4CED4','Silver'],['#000000','Black']];
         function paintBanner(ud) {
             const el = document.querySelector('#pageBanner .profile-banner');
             if (!el) return;
-            const c = BANNERS.some(b => b[0] === ud.bannerColor) ? ud.bannerColor : '#006BB6';
-            el.classList.add('tinted');
-            el.style.setProperty('background', c, 'important');
-            el.style.setProperty('--fg', c === '#C4CED4' ? '#0b1220' : '#ffffff');
+            el.classList.remove('tinted');
+            el.style.removeProperty('background');
+            el.style.removeProperty('--fg');
         }
 
         function renderBanner(ud, postCount, myUid) {
@@ -1846,6 +1860,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
                         ${mkAvatar(photo, name, color, 30)}
                         <span class="feed-card-username">${esc(name)}</span>
                         <span class="feed-card-time">${timeAgo(item.createdAt)}</span>
+                        ${isOwn ? `<details class="dots top-dots"><summary aria-label="Post options">⋯</summary><div><button type="button" class="pin-btn" data-pin="${esc(item.postId||item.id||'')}">${isPinned(item) ? 'Unpin from profile' : 'Pin to top'}</button></div></details>` : ''}
                     </div>
                     ${item.title || item.headline ? `<div class="feed-card-title">${esc(item.title || item.headline)}</div>` : ''}
                 ${statusBadge(item)}
@@ -1859,8 +1874,6 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                             ${(item.comments && item.comments.length) || item.commentCount || 0}
                         </button>
-                        ${isOwn ? `<details class="dots"><summary aria-label="Post options">⋯</summary><div><button type="button" class="pin-btn" data-pin="${esc(item.postId||item.id||'')}">${isPinned(item) ? 'Unpin from profile' : 'Pin to top'}</button></div></details>` : ''}
-                        
                     </div>
                 </div>`;
             }).join('');
@@ -2255,15 +2268,11 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
                             <label for="settingsPicInput" style="cursor:pointer;display:inline-block;padding:0.5rem 0.9rem;border:1px solid rgba(13,15,26,0.15);border-radius:4px;font-family:'Lexend', system-ui, sans-serif;font-weight:600;font-size:0.82rem;color:var(--ink);background:#fff;">Upload Photo</label>
                             <input type="file" id="settingsPicInput" accept="image/*" style="display:none;">
                             <button type="button" id="settingsPicRemove" style="background:none;border:none;padding:0;color:#dc2626;font-family:'Lexend', system-ui, sans-serif;font-size:0.78rem;font-weight:500;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;">Remove photo</button>
-                            <span id="settingsPicMsg" style="font-size:0.75rem;color:var(--mid);min-height:1em;"></span>
+                            <span id="settingsPicMsg" style="font-size:0.75rem;color:var(--ink);opacity:0.8;min-height:1em;"></span>
                         </div>
                         <input type="hidden" id="settingsPhotoURL" value="${esc(photo)}">
                     </div>
 
-                    <div>
-                        <label class="auth-label">Banner color</label>
-                        <div id="bannerPick" class="swatches">${BANNERS.map(([v,n]) => `<button type="button" data-color="${v}" aria-pressed="${(ud.bannerColor||'#006BB6')===v}"><i style="background:${v}"></i>${n}</button>`).join('')}</div>
-                    </div>
 
                     <div>
                         <label class="auth-label">Username</label>
@@ -2284,17 +2293,11 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
 
                     <div style="margin-top:0.5rem;padding-top:1.25rem;border-top:1px solid var(--border-light);">
                         <div style="font-family:'Lexend', system-ui, sans-serif;font-weight:700;font-size:0.85rem;color:var(--ink);margin-bottom:0.25rem;">Danger zone</div>
-                        <p style="font-size:0.8rem;color:var(--mid);margin-bottom:0.65rem;">Permanently delete your account and all associated data.</p>
+                        <p style="font-size:0.8rem;color:var(--ink);opacity:0.85;margin-bottom:0.65rem;">Permanently delete your account and all associated data.</p>
                         <button type="button" id="settingsDelete" style="padding:0.55rem 0.9rem;background:transparent;border:1px solid #fecaca;border-radius:4px;color:#dc2626;font-family:'Lexend', system-ui, sans-serif;font-weight:600;font-size:0.82rem;cursor:pointer;">Delete account</button>
                     </div>
                 </form>
             </div>`;
-
-            const picks = fc.querySelectorAll('#bannerPick button');
-            picks.forEach(b => b.onclick = () => saveProfileField(ud, 'bannerColor', b.dataset.color, () => {
-                picks.forEach(x => x.setAttribute('aria-pressed', x === b));
-                paintBanner(ud);
-            }));
 
             const avEl = document.getElementById('settingsAvatar');
             const photoHidden = document.getElementById('settingsPhotoURL');

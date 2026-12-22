@@ -162,7 +162,7 @@
         .post-context a:hover { text-decoration: underline; text-underline-offset: 3px; }
         .feed-card-title { font-size: 1.02rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.35; margin: 0.55rem 0 0.3rem; overflow-wrap: anywhere; }
         .feed-card-body, .feed-card-snippet {
-            font-size: 0.9rem; color: var(--mid); line-height: 1.55; overflow-wrap: anywhere;
+            font-size: 0.9rem; color: var(--ink); line-height: 1.55; overflow-wrap: anywhere;
             display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
         }
         .feed-card-snippet { -webkit-line-clamp: 4; margin-top: 0.45rem; }
@@ -396,12 +396,21 @@
         }
         .profile-rail button:hover { background: var(--hover); }
         .profile-rail .rail-count { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
-        .profile-rail .vote-post-up.active-up { color: #ea580c; }
-        .profile-rail .vote-post-down.active-down { color: #2563eb; }
+        .profile-rail .vote-post-up, .profile-rail .vote-post-down { width: 42px; height: 42px; border-radius: 50%; font-size: 1.05rem; color: var(--ink); }
+        .profile-rail .vote-post-up.active-up { background: #ea580c; color: #fff; }
+        .profile-rail .vote-post-down.active-down { background: #2563eb; color: #fff; }
         .profile-rail button[aria-pressed="true"] { color: var(--blue); }
         .mention-box { position: absolute; left: 0; right: 0; top: 100%; z-index: 60; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.22); }
         .mention-box button { background: none; border: 0; text-align: left; padding: 0.7rem 0.9rem; font: inherit; font-size: 0.92rem; color: var(--ink); cursor: pointer; }
         .mention-box button:hover { background: var(--hover); }
+
+    .mention-box button{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem}
+    .mention-pic{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0}
+    .mention-initial{display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.95rem}
+    .mention-names{display:flex;flex-direction:column;line-height:1.25;text-align:left}
+    .mention-names b{font-size:.94rem}
+    .mention-names span{font-size:.82rem}
+
         @media (max-width: 640px) { .feed-card.has-rail { padding-left: 4.2rem; } .profile-rail { width: 3.3rem; } }
         .settings-savebar {
             position: sticky; bottom: 0; display: flex; gap: 0.6rem; padding: 0.9rem 0;
@@ -1413,7 +1422,9 @@
         if(!users.length){box.style.display='none';return;}
         box.innerHTML=users.map(function(u){
           const name=String(u.username).replace(/^u\//,'');
-          return '<button type="button" data-mention="'+name.replace(/"/g,'')+'"><b>u/'+name+'</b></button>';
+          const pic=u.photoURL?'<img class="mention-pic" src="'+String(u.photoURL).replace(/"/g,'')+'" alt="">'
+            :'<span class="mention-pic mention-initial" style="background:'+(u.avatarColor||'#001a57')+'">'+name.charAt(0).toUpperCase()+'</span>';
+          return '<button type="button" data-mention="'+name.replace(/"/g,'')+'">'+pic+'<span class="mention-names"><b>'+name+'</b><span>u/'+name+'</span></span></button>';
         }).join('');
         box.style.display='flex';
         box.querySelectorAll('[data-mention]').forEach(function(b){b.onclick=function(){

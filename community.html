@@ -860,6 +860,33 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .link-row{display:flex;gap:.5rem;align-items:center}
     .link-row .inp{flex:1}
     #embedPreview{margin-top:.6rem}
+    /* v9: community cards mimic profile posts */
+    #feed article.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.15rem 1.1rem 5.6rem;margin-bottom:.85rem}
+    #feed article.card:hover{border-color:var(--border-strong)}
+    .cmeta{display:flex;align-items:center;gap:.55rem;font-size:.9rem;color:var(--ink);margin-bottom:.45rem}
+    .cmeta-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;flex-shrink:0}
+    .cmeta-avatar-initial{display:inline-flex;align-items:center;justify-content:center;background:#001a57;color:#fff;font-weight:700;font-size:.85rem}
+    .cmeta a{font-weight:650;color:var(--ink)}
+    .ctitle{font-size:1.04rem;font-weight:650}
+    .cexcerpt{color:var(--ink)}
+    /* v9: vote state you can actually read */
+    .xbar .votes button{width:42px;height:42px;border-radius:50%;font-size:1.05rem;color:var(--ink)}
+    .xbar .votes button[data-v="up"][aria-pressed="true"]{background:#ea580c;color:#fff}
+    .xbar .votes button[data-v="down"][aria-pressed="true"]{background:#2563eb;color:#fff}
+    .xbar .votes b{font-size:.95rem;color:var(--ink)}
+    .xbar .votes:has(button[data-v="up"][aria-pressed="true"]) b{color:#ea580c}
+    .xbar .votes:has(button[data-v="down"][aria-pressed="true"]) b{color:#2563eb}
+    .thr{background:transparent;border:0;border-top:1px solid var(--border);border-radius:0;padding:.8rem 0 0;color:var(--ink)}
+    .thr .c{color:var(--ink);padding:.55rem 0;border-bottom:1px solid var(--border)}
+    .thr .c p{color:var(--ink);font-size:.93rem;line-height:1.55;margin:.25rem 0 0}
+    .thr a{color:var(--ink);font-weight:600}
+
+    .mention-box button{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem}
+    .mention-pic{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0}
+    .mention-initial{display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.95rem}
+    .mention-names{display:flex;flex-direction:column;line-height:1.25;text-align:left}
+    .mention-names b{font-size:.94rem}
+    .mention-names span{font-size:.82rem}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1246,7 +1273,8 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     if(isPlain || isQuote){
       html += '<div class="tw-repost-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> '+esc(authorClean)+' '+(isQuote?'quote reposted':'reposted')+'</div>';
     }
-    html += '<div class="cmeta"><span class="cmeta-left"><a class="author-link" href="/user/'+encodeURIComponent(slug)+'">'+esc(author)+'</a> · '+esc(timeAgo(t.createdAt))+(t.editedAt?' · edited '+esc(timeAgo(t.editedAt)):'')+'</span><span class="cmeta-dots" data-dots-for="'+esc(t.id)+'"></span></div>';
+    var avHtml = t.authorPhoto ? '<img class="cmeta-avatar" src="'+esc(t.authorPhoto)+'" alt="">' : '<span class="cmeta-avatar cmeta-avatar-initial">'+esc(authorClean.charAt(0).toUpperCase()||'F')+'</span>';
+    html += '<div class="cmeta">'+avHtml+'<span class="cmeta-left"><a class="author-link" href="/user/'+encodeURIComponent(slug)+'">'+esc(author)+'</a> · '+esc(timeAgo(t.createdAt))+(t.editedAt?' · edited '+esc(timeAgo(t.editedAt)):'')+'</span><span class="cmeta-dots" data-dots-for="'+esc(t.id)+'"></span></div>';
     if(isPlain){
       html += '<a class="tw-quote-card" href="'+esc(qUrl||('/community/p/'+encodeURIComponent(t.id)))+'" onclick="event.stopPropagation()">';
       html += '<div class="tw-quote-head"><div class="tw-quote-avatar">'+esc(qInitial)+'</div><span class="tw-quote-name">'+esc(qAuthor)+'</span></div>';
@@ -1576,7 +1604,9 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
         if(!users.length){box.style.display='none';return;}
         box.innerHTML=users.map(function(u){
           const name=String(u.username).replace(/^u\//,'');
-          return '<button type="button" data-mention="'+name.replace(/"/g,'')+'"><b>u/'+name+'</b></button>';
+          const pic=u.photoURL?'<img class="mention-pic" src="'+String(u.photoURL).replace(/"/g,'')+'" alt="">'
+            :'<span class="mention-pic mention-initial" style="background:'+(u.avatarColor||'#001a57')+'">'+name.charAt(0).toUpperCase()+'</span>';
+          return '<button type="button" data-mention="'+name.replace(/"/g,'')+'">'+pic+'<span class="mention-names"><b>'+name+'</b><span>u/'+name+'</span></span></button>';
         }).join('');
         box.style.display='flex';
         box.querySelectorAll('[data-mention]').forEach(function(b){b.onclick=function(){

@@ -548,7 +548,11 @@
             .skeleton { animation: none; }
             .sh-toast { transition: none; }
         }
-    </style>
+    
+    /* v15 dark: white text, no light blue */
+    html:is(.dark-mode,.navy-mode) a,html:is(.dark-mode,.navy-mode) .author-link,html:is(.dark-mode,.navy-mode) .mention-link{color:#ffffff!important}
+    html:is(.dark-mode,.navy-mode) .ctitle,html:is(.dark-mode,.navy-mode) .tw-quote-title{color:#ffffff!important}
+</style>
 </head>
 <body>
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>

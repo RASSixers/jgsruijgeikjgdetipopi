@@ -537,7 +537,7 @@
     .quote-box .tw-quote-card{border:0;padding:0;background:transparent}
     .quote-box .sh-hero{margin:.8rem 0 0}
 
-    .quote-post-text{font-size:1.02rem;line-height:1.55;color:var(--ink);margin:.6rem 0 0;white-space:pre-wrap}
+    .quote-post-text{font-size:1.08rem;font-weight:550;line-height:1.55;letter-spacing:-.01em;color:var(--ink);margin:.65rem 0 0;white-space:pre-wrap}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
@@ -1596,7 +1596,7 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
   }
 
   function render(t){
-    if(t && (t.postType==='repost'||t.type==='repost') && t.quotedPostId && !(t.notes||'').trim()){
+    if(t && (t.postType==='repost'||t.type==='repost') && t.quotedPostId){
       location.replace(postUrl(t.quotedPostId)); return;
     }
     trade=t;document.title=(t.title||'Post')+' - Sixers Hoops';
@@ -1751,7 +1751,9 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
           +'<div class="tw-quote-head"><span class="tw-quote-name">'+esc(oa)+'</span></div>'
           +'<div class="tw-quote-title">'+esc(o.title||'Original post')+'</div>'
           +((o.notes||o.summary)?'<p class="tw-quote-body">'+esc(String(o.notes||o.summary).slice(0,280))+'</p>':'')
-          +renderTradeGraphic(o)+'</a>';
+          +renderTradeGraphic(o)
+          +'<div class="cfoot" style="display:flex;gap:1rem;font-size:.88rem;font-weight:600;color:var(--ink);margin-top:.6rem"><span>'+(Array.isArray(o.comments)?o.comments.length:(o.commentCount||0))+' comments</span><span>'+(o.votes||0)+' votes</span></div>'
+          +'</a>';
       }).catch(function(){});
     } if(t&&t.authorId){ setTimeout(function(){ hydratePostAuthorPhoto(t.authorId); }, 0); }
 

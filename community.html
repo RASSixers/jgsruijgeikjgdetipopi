@@ -957,6 +957,9 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .totd-nav{display:inline-flex;gap:.4rem;margin-left:auto}
     .totd-arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--border-strong,#cbd5e1);background:transparent;color:var(--ink);font-size:1rem;cursor:pointer}
     .totd-arrow:disabled{opacity:.3;cursor:default}
+    .tw-repost-label{color:#111418!important;font-size:.85rem}
+    html:is(.dark-mode,.navy-mode) .tw-repost-label{color:#ffffff!important}
+    .ctitle{letter-spacing:-.01em}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1334,7 +1337,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     var author = String(t.author||'u/fan');
     var authorClean = author.replace(/^u\//,'');
     var slug = authorClean.toLowerCase().replace(/[^a-z0-9_-]+/g,'-');
-    var isPlain = (t.postType==='repost'||t.type==='repost') && t.quotedPostId && !(t.notes||'').trim();
+    var isPlain = (t.postType==='repost'||t.type==='repost') && t.quotedPostId;
     var isQuote = (t.postType==='quote_repost'||t.type==='quote_repost') && t.quotedPostId;
     var qAuthor = String(t.quotedAuthor||'Original').replace(/^u\//,'');
     var qTitle = t.quotedTitle || 'Original post';
@@ -1557,7 +1560,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       const isTradeCard = ty==='trade' || (t.sides&&t.sides.length) || !!t.machineHash;
       // Team chips only for non-trade posts (trade visual already shows teams)
       const chips = isTradeCard ? '' : (t.teamAbbrs||[]).map(function(a){return '<span class="chip">'+esc(a)+'</span>';}).join('');
-      var plainRep=(t.postType==='repost'||t.type==='repost')&&t.quotedPostId&&!(t.notes||'').trim();
+      var plainRep=(t.postType==='repost'||t.type==='repost')&&t.quotedPostId;
       return '<article class="card" data-id="'+esc(t.id)+'"'+(plainRep?' data-open-id="'+esc(t.quotedPostId)+'"':'')+' style="cursor:pointer" role="link" tabindex="0">'+
         '<div class="cbody">'+
           buildCardBody(t)+

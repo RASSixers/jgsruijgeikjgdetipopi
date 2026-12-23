@@ -1753,3 +1753,11 @@ html.dark-mode .footer {
   .brand-name { font-size:1.25rem; font-weight:800; }
   .nav-logo { width:36px; height:36px; }
 }
+
+/* v37 white navbar, visible sign in */
+.navbar{background:#ffffff!important}
+html:is(.dark-mode,.navy-mode) .navbar,:root.dark-mode .navbar{background:#000000!important}
+.auth-nav-btn{color:#000000!important;background:#ffffff!important;border:1px solid #000000!important;font-weight:700!important;opacity:1!important}
+.auth-nav-btn:hover{background:#000000!important;color:#ffffff!important}
+html:is(.dark-mode,.navy-mode) .auth-nav-btn,:root.dark-mode .auth-nav-btn{color:#ffffff!important;background:#000000!important;border-color:#ffffff!important}
+@media(min-width:901px){.navbar{border-bottom:1px solid #e5e5e5}.nav-menu{gap:2.4rem}}

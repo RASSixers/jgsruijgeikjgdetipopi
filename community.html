@@ -988,6 +988,21 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     
     
     
+    /* v30 TOTD full redo */
+    #tradeOfDay .td-head{display:flex;align-items:center;gap:.9rem;margin-bottom:1rem}
+    #tradeOfDay .td-cal{width:54px;height:54px;border:1px solid var(--border-strong,#cbd5e1);border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;background:var(--card,#fff);color:var(--ink);flex-shrink:0}
+    #tradeOfDay .td-cal span{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em}
+    #tradeOfDay .td-cal b{font-size:1.4rem;font-weight:800}
+    #tradeOfDay h2.td-label{font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
+    #tradeOfDay .td-date{font-size:.92rem;color:var(--ink);margin-top:.15rem}
+    #tradeOfDay .td-count{margin-left:auto;font-size:.88rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+    #tradeOfDay .td-row{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:.75rem;align-items:center}
+    #tradeOfDay .td-arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--border-strong,#cbd5e1);background:var(--card,#fff);color:var(--ink);display:grid;place-items:center;cursor:pointer;pointer-events:auto}
+    #tradeOfDay .td-arrow:hover{border-color:var(--ink)}
+    #tradeOfDay .td-panel{border-radius:20px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 16px 40px rgba(15,23,42,.07)}
+    #tradeOfDay .td-side{border:0;border-top:3px solid var(--tc);border-radius:0;padding:.9rem .2rem 0}
+    html:is(.dark-mode,.navy-mode) #tradeOfDay .td-cal,html:is(.dark-mode,.navy-mode) #tradeOfDay .td-arrow{background:#0a0a0a;border-color:#2a2a2a;color:#fff}
+    @media(max-width:640px){#tradeOfDay .td-row{grid-template-columns:38px minmax(0,1fr) 38px;gap:.45rem}#tradeOfDay .td-arrow{width:38px;height:38px}}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1571,10 +1586,14 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     var avatar=top.authorPhoto?'<img class="cmeta-avatar" src="'+esc(top.authorPhoto)+'" alt="">':'<span class="cmeta-avatar cmeta-avatar-initial" data-author-pic="'+esc(top.authorId||'')+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg></span>';
     var note=String(top.notes||'').replace(/Trade status:.*$/im,'').trim();
     var chevron=function(d){return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="'+d+'"/></svg>';};
-    var nav=hist.length>1?'<div class="td-nav"><button type="button" id="totdPrev" aria-label="Older trade">'+chevron('M15 6l-6 6 6 6')+'</button><span>'+(totdIndex+1)+' of '+hist.length+'</span><button type="button" id="totdNext" aria-label="Newer trade">'+chevron('M9 6l6 6-6 6')+'</button></div>':'';
+    var nav='<span class="td-count">'+(totdIndex+1)+' of '+Math.max(1,hist.length)+'</span>';
     var focused=el.contains(document.activeElement)?document.activeElement.id:'';
-    el.innerHTML='<div class="td-panel">'
-      +'<div class="td-top"><div><h2 class="td-label">Trade of the day</h2><p class="td-date">'+esc(day)+'</p></div>'+nav+'</div>'
+    el.innerHTML='<div class="td-head">'
+      +'<div class="td-cal"><span>'+date.toLocaleDateString('en-US',{month:'short'})+'</span><b>'+date.getDate()+'</b></div>'
+      +'<div class="td-head-titles"><h2 class="td-label">Trade of the day</h2><p class="td-date">'+esc(day)+'</p></div>'+nav+'</div>'
+      +'<div class="td-row">'
+      +'<button type="button" class="td-arrow" id="totdPrev" aria-label="Older trade">'+chevron('M15 6l-6 6 6 6')+'</button>'
+      +'<div class="td-panel">'
       +'<article class="card" data-id="'+esc(top.id)+'" tabindex="0">'
       +'<h3 class="td-title">'+esc(top.title||'Untitled')+'</h3>'
       +'<div class="td-by">'+avatar+'<a class="author-link" href="/user/'+encodeURIComponent(slug)+'">'+esc(author)+'</a><span>'+esc(timeAgo(top.createdAt))+'</span>'
@@ -1585,7 +1604,9 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       +embedHtml(note)
       +(top.image?'<img src="'+esc(top.image)+'" alt="" style="max-width:100%;max-height:220px;border-radius:12px;margin-top:.75rem">':'')
       +'<div class="td-foot"><div class="social"></div><a class="td-view" href="'+url+'">View trade</a></div>'
-      +'</article></div>';
+      +'</article></div>'
+      +'<button type="button" class="td-arrow" id="totdNext" aria-label="Newer trade">'+chevron('M9 6l6 6-6 6')+'</button>'
+      +'</div>';
     if(focused && document.getElementById(focused)) document.getElementById(focused).focus();
     paintSocial(el,[top]); hydrateAuthorPics([top]);
     el.querySelector('a.author-link').onclick=function(e){e.stopPropagation();};

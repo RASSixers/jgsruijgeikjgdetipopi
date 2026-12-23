@@ -954,6 +954,9 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .quote-box{border:1px solid var(--border-strong,#cbd5e1);border-radius:16px;padding:.85rem .95rem;margin-top:.7rem;background:transparent}
     .quote-box .cmeta{margin-bottom:.35rem}
     .quote-box .ctitle{font-size:1rem}
+    .totd-nav{display:inline-flex;gap:.4rem;margin-left:auto}
+    .totd-arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--border-strong,#cbd5e1);background:transparent;color:var(--ink);font-size:1rem;cursor:pointer}
+    .totd-arrow:disabled{opacity:.3;cursor:default}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1441,10 +1444,21 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     return null;
   }
 
+  var totdIndex=0;
+  function totdHistory(){
+    var ok=(items||[]).filter(function(t){return t.isValid===true && !/repost/.test(t.postType||t.type||'') && (t.sides||t.teams||[]).length>=2;});
+    var byDay={};
+    ok.forEach(function(t){var d=new Date(tradeTimestamp(t));if(isNaN(d))return;var k=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
+      if(!byDay[k]||totdScore(t)>totdScore(byDay[k].t))byDay[k]={t:t,date:d};});
+    return Object.keys(byDay).map(function(k){return byDay[k];}).sort(function(a,b){return b.date-a.date;}).slice(0,14);
+  }
   function renderTradeOfDay(){
     var el = document.getElementById('tradeOfDay');
     if(!el) return;
-    var top = pickTradeOfDay(items);
+    var hist = totdHistory();
+    if(totdIndex>=hist.length)totdIndex=Math.max(0,hist.length-1);
+    var top = hist.length?hist[totdIndex].t:pickTradeOfDay(items);
+    var topDate = hist.length?hist[totdIndex].date:new Date();
     if(!top){
       el.style.display = 'block';
       el.innerHTML = '<div class="totd-head"><div><h2>Trade of the day</h2><p>No legal trade has been posted yet</p></div><a class="btn btn-primary" href="/nba-trade-machine.html">Build a trade</a></div>';
@@ -1456,13 +1470,19 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     var body = buildCardBody(top);
     el.className = 'totd-as-card';
     el.innerHTML =
-      '<div class="totd-head"><div class="totd-date"><span>'+new Date().toLocaleDateString('en-US',{month:'short'})+'</span><b>'+new Date().getDate()+'</b></div>'+
-        '<div><h2>Trade of the day</h2><p>'+totdWindow+'</p></div>'+
+      '<div class="totd-head"><div class="totd-date"><span>'+topDate.toLocaleDateString('en-US',{month:'short'})+'</span><b>'+topDate.getDate()+'</b></div>'+
+        '<div><h2>Trade of the day</h2><p>'+(totdIndex===0?'Today':topDate.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</p></div>'+
+        '<div class="totd-nav"><button type="button" class="totd-arrow" id="totdPrev" aria-label="Previous trade of the day"'+(totdIndex>=hist.length-1?' disabled':'')+'>&larr;</button>'+
+        '<button type="button" class="totd-arrow" id="totdNext" aria-label="Next trade of the day"'+(totdIndex<=0?' disabled':'')+'>&rarr;</button></div>'+
         '<a class="btn btn-ghost" href="/community/p/'+encodeURIComponent(top.id)+'">View trade</a></div>'+
       '<div class="totd-inner">'+
       '<article class="card" data-id="'+esc(top.id)+'" style="cursor:pointer" role="link" tabindex="0">'+
-        '<div class="cbody">'+body+'</div>'+
+        '<div class="cbody">'+body+'<div class="social"></div></div>'+
       '</article></div>';
+    var pv=document.getElementById('totdPrev'),nx=document.getElementById('totdNext');
+    if(pv)pv.onclick=function(e){e.stopPropagation();if(totdIndex<hist.length-1){totdIndex++;renderTradeOfDay();}};
+    if(nx)nx.onclick=function(e){e.stopPropagation();if(totdIndex>0){totdIndex--;renderTradeOfDay();}};
+    paintSocial(el,[top]); hydrateAuthorPics([top]); hydrateReposts();
     el.querySelectorAll('.vote-up').forEach(function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();vote(b.getAttribute('data-id'),'up');};});
     el.querySelectorAll('.vote-dn').forEach(function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();vote(b.getAttribute('data-id'),'down');};});
     el.querySelectorAll('a.author-link').forEach(function(a){a.onclick=function(e){e.stopPropagation();};});
@@ -1552,6 +1572,10 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       if(!id) return;
       var go = function(){ window.location.href = '/community/p/' + encodeURIComponent(id); };
       card.onclick = function(e){
+        if(card.getAttribute('data-open-id')){
+          if(e.target.closest('button, .author-link, details, summary, .cmeta-dots')) return;
+          go(); return;
+        }
         if(e.target.closest('button, a, .pager, .social, details, summary, .cmeta-dots')) return;
         go();
       };

@@ -286,15 +286,10 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <ul class="nav-menu">
-            <li class="nav-item">
-                <a href="/" class="nav-link">Home</a>
-            </li>
-            <li class="nav-item">
-                <a href="/pickem" class="nav-link">Pick'em</a>
-            </li>
-            <li class="nav-item">
-                <a href="/nba-trade-machine" class="nav-link">Trade Machine</a>
-            </li>
+            <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="/community" class="nav-link">Community</a></li>
+            <li class="nav-item"><a href="/nba-trade-machine" class="nav-link">Trade Machine</a></li>
+            <li class="nav-item"><a href="/pickem" class="nav-link">Pick'em</a></li>
             <li class="nav-item dropdown">
                 <button class="dropdown-toggle">Team Hub</button>
                 <div class="dropdown-menu">
@@ -305,12 +300,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="https://sixershoops.com/future-draft-picks" class="dropdown-item">Draft Picks</a>
                 </div>
             </li>
-            <li class="nav-item">
-                <a href="https://sixershoops.com/schedule" class="nav-link">Schedule</a>
-            </li>
-            <li class="nav-item">
-                <a href="/community" class="nav-link">Community</a>
-            </li>
+            <li class="nav-item"><a href="https://sixershoops.com/schedule" class="nav-link">Schedule</a></li>
         </ul>
 
         <div class="nav-icons">

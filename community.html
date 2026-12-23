@@ -943,6 +943,14 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .quote-original{border:1px solid var(--border);border-radius:12px;padding:.85rem .95rem;margin-top:.65rem;background:#ffffff}
     html:is(.dark-mode,.navy-mode) .quote-original{background:transparent}
     .quote-text{font-size:.98rem;line-height:1.55;color:var(--ink);margin:.35rem 0 0}
+    /* v15 repost like X: small label above, original post untouched */
+    .repost-label{font-size:.82rem;font-weight:600;color:var(--ink);margin:0 0 .35rem 2.6rem}
+    .repost-label svg{width:13px;height:13px;flex-shrink:0}
+    @media(max-width:640px){.repost-label{margin-left:2.2rem}}
+
+    /* v15 dark: white text, no light blue */
+    html:is(.dark-mode,.navy-mode) a,html:is(.dark-mode,.navy-mode) .author-link,html:is(.dark-mode,.navy-mode) .mention-link{color:#ffffff!important}
+    html:is(.dark-mode,.navy-mode) .ctitle,html:is(.dark-mode,.navy-mode) .tw-quote-title{color:#ffffff!important}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}

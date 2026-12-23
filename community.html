@@ -986,6 +986,18 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     html:is(.dark-mode,.navy-mode) .feed-search{background:#0a0a0a;color:#fff;border-color:#333}
     html:is(.dark-mode,.navy-mode) .totd-arrow{background:#161616;color:#fff;border-color:#333}
     html:is(.dark-mode,.navy-mode) .thr,html:is(.dark-mode,.navy-mode) .thr p,html:is(.dark-mode,.navy-mode) .thr strong{color:#fff}
+    /* v26 TOTD arrows outside, chain lines */
+    #tradeOfDay{overflow:visible!important}
+    .totd-stage{margin:0 52px}
+    .totd-arrow-l{left:-52px}.totd-arrow-r{right:-52px}
+    @media(max-width:640px){.totd-stage{margin:0 44px}.totd-arrow-l{left:-44px}.totd-arrow-r{right:-44px}}
+    .totd-head{display:flex;align-items:center;gap:.8rem;padding:.2rem 0 1rem}
+    .totd-date{display:flex;flex-direction:column;align-items:center;border:1px solid var(--border);border-radius:12px;padding:.35rem .6rem;line-height:1.1}
+    .totd-date span{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+    .totd-date b{font-size:1.25rem;font-weight:800}
+    .thr .kids{margin-left:.9rem;padding-left:.9rem;border-left:2px solid var(--border)}
+    .thr .c{padding:.45rem 0}
+    .thr .c p{margin:.2rem 0;line-height:1.5}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1665,7 +1677,10 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
         const n=countKids(x.id);
         if(depth===0){
           h+='<button type="button" class="replies-toggle" data-replies="'+esc(x.id)+'" aria-expanded="false">Show '+n+' repl'+(n===1?'y':'ies')+'</button>';
-          h+='<div class="kids" id="kids-'+esc(x.id)+'" hidden>'+kids.map(function(k){return renderOne(k,depth+1);}).join('')+'</div>';
+          h+='<div class="kids" id="kids-'+esc(x.id)+'" hidden>'
+            +kids.slice(0,5).map(function(k){return renderOne(k,depth+1);}).join('')
+            +(kids.length>5?'<div class="kids-more" hidden>'+kids.slice(5).map(function(k){return renderOne(k,depth+1);}).join('')+'</div><button type="button" class="replies-toggle" data-more="'+esc(x.id)+'">Show more replies</button>':'')
+            +'</div>';
         } else {
           h+='<div class="kids">'+kids.map(function(k){return renderOne(k,depth+1);}).join('')+'</div>';
         }
@@ -1812,6 +1827,13 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       else if(orig){slot.innerHTML=buildCardBody(orig);hydrateAuthorPics([orig]);}
     }));
   }
+  document.addEventListener('click',function(e){
+    const card=e.target.closest&&e.target.closest('article.card[data-open-id]');
+    if(!card)return;
+    if(e.target.closest('button, .author-link, details, summary, .cmeta-dots'))return;
+    e.preventDefault();e.stopPropagation();
+    location.href='/community/p/'+encodeURIComponent(card.getAttribute('data-open-id'));
+  },true);
   function paintSocial(feed,list){
     if(myRole===null&&me())loadMyRole().then(function(){paintSocial(feed,list);});
     list.forEach(function(t){
@@ -1869,6 +1891,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
         if(a==='link'){navigator.clipboard.writeText(location.origin+'/community/p/'+encodeURIComponent(t.id)).then(function(){b.textContent='Link copied';});return;}
         if(a==='pin'){window.db.collection('users').doc(me().uid).set({pinnedPostId:t.id},{merge:true}).then(function(){b.textContent='Pinned';}).catch(function(){alert("Couldn't pin that post.");});return;}
         if(a==='com'){openThreads.has(t.id)?openThreads.delete(t.id):openThreads.add(t.id);}
+        else if(e.target.closest('[data-more]')){const b=e.target.closest('[data-more]'),box=b.parentElement.querySelector('.kids-more');if(box){box.hidden=false;b.remove();}}
         else if(e.target.closest('[data-replies]')){const b=e.target.closest('[data-replies]'),box=document.getElementById('kids-'+b.getAttribute('data-replies'));if(box){const open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide replies':b.textContent.replace('Hide replies','Show replies');if(!open)b.textContent='Show replies';}}
         else if(fold!==null){folded.has(fold)?folded.delete(fold):folded.add(fold);}
         else if(a==='bk'){

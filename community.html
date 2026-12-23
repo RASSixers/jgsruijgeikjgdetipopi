@@ -998,6 +998,15 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .thr .kids{margin-left:.9rem;padding-left:.9rem;border-left:2px solid var(--border)}
     .thr .c{padding:.45rem 0}
     .thr .c p{margin:.2rem 0;line-height:1.5}
+    /* v27 TOTD flex arrows outside + modern */
+    .totd-stage{display:flex;align-items:center;gap:.7rem;margin:0}
+    .totd-stage .totd-inner{flex:1;min-width:0}
+    .totd-arrow{position:static;transform:none;flex-shrink:0;width:42px;height:42px}
+    .totd-as-card{border:1px solid var(--border);border-radius:16px;background:transparent;overflow:visible!important}
+    .totd-head{background:transparent!important;border-bottom:1px solid var(--border);padding:1rem 1.15rem}
+    .totd-head h2{font-size:1.2rem;font-weight:800}
+    .totd-head p{font-size:.9rem;color:var(--ink)}
+    .totd-inner .card{border:0;box-shadow:none;background:transparent}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1491,7 +1500,14 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     var byDay={};
     ok.forEach(function(t){var d=new Date(tradeTimestamp(t));if(isNaN(d))return;var k=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
       if(!byDay[k]||totdScore(t)>totdScore(byDay[k].t))byDay[k]={t:t,date:d};});
-    return Object.keys(byDay).map(function(k){return byDay[k];}).sort(function(a,b){return b.date-a.date;}).slice(0,14);
+    var days=Object.keys(byDay).map(function(k){return byDay[k];}).sort(function(a,b){return b.date-a.date;}).slice(0,14);
+    if(days.length<2){
+      var seen={}; days.forEach(function(d){seen[d.t.id]=1;});
+      ok.slice().sort(function(a,b){return totdScore(b)-totdScore(a);}).forEach(function(t){
+        if(days.length<7 && !seen[t.id]){days.push({t:t,date:new Date(tradeTimestamp(t))});seen[t.id]=1;}
+      });
+    }
+    return days;
   }
   function renderTradeOfDay(){
     var el = document.getElementById('tradeOfDay');
@@ -1515,16 +1531,16 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
         '<div><h2>Trade of the day</h2><p>'+(totdIndex===0?'Today':topDate.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</p></div>'+
         '<a class="btn btn-ghost" href="/community/p/'+encodeURIComponent(top.id)+'">View trade</a></div>'+
       '<div class="totd-stage">'+
-      '<button type="button" class="totd-arrow totd-arrow-l" id="totdPrev" aria-label="Previous trade of the day"'+(totdIndex>=hist.length-1?' disabled':'')+'>&larr;</button>'+
+      '<button type="button" class="totd-arrow totd-arrow-l" id="totdPrev" aria-label="Previous trade of the day">&larr;</button>'+
       '<div class="totd-inner">'+
       '<article class="card" data-id="'+esc(top.id)+'" style="cursor:pointer" role="link" tabindex="0">'+
         '<div class="cbody">'+body+'<div class="social"></div></div>'+
       '</article></div>'+
-      '<button type="button" class="totd-arrow totd-arrow-r" id="totdNext" aria-label="Next trade of the day"'+(totdIndex<=0?' disabled':'')+'>&rarr;</button>'+
+      '<button type="button" class="totd-arrow totd-arrow-r" id="totdNext" aria-label="Next trade of the day">&rarr;</button>'+
       '</div>';
     var pv=document.getElementById('totdPrev'),nx=document.getElementById('totdNext');
-    if(pv)pv.onclick=function(e){e.stopPropagation();if(totdIndex<hist.length-1){totdIndex++;renderTradeOfDay();}};
-    if(nx)nx.onclick=function(e){e.stopPropagation();if(totdIndex>0){totdIndex--;renderTradeOfDay();}};
+    if(pv)pv.onclick=function(e){e.stopPropagation();totdIndex=(totdIndex+1)%Math.max(1,hist.length);renderTradeOfDay();};
+    if(nx)nx.onclick=function(e){e.stopPropagation();totdIndex=(totdIndex-1+Math.max(1,hist.length))%Math.max(1,hist.length);renderTradeOfDay();};
     paintSocial(el,[top]); hydrateAuthorPics([top]); hydrateReposts();
     el.querySelectorAll('.vote-up').forEach(function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();vote(b.getAttribute('data-id'),'up');};});
     el.querySelectorAll('.vote-dn').forEach(function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();vote(b.getAttribute('data-id'),'down');};});

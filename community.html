@@ -960,6 +960,13 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .tw-repost-label{color:#111418!important;font-size:.85rem}
     html:is(.dark-mode,.navy-mode) .tw-repost-label{color:#ffffff!important}
     .ctitle{letter-spacing:-.01em}
+    .totd-stage{position:relative}
+    .totd-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--border-strong,#cbd5e1);background:var(--card,#fff);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+    .totd-arrow-l{left:-14px}.totd-arrow-r{right:-14px}
+    .totd-arrow:disabled{opacity:.25;cursor:default;box-shadow:none}
+    @media(max-width:640px){.totd-arrow-l{left:2px}.totd-arrow-r{right:2px}}
+    .totd-head h2{font-size:1.2rem;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+    .totd-head p{color:var(--ink);font-size:.9rem}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1475,13 +1482,15 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     el.innerHTML =
       '<div class="totd-head"><div class="totd-date"><span>'+topDate.toLocaleDateString('en-US',{month:'short'})+'</span><b>'+topDate.getDate()+'</b></div>'+
         '<div><h2>Trade of the day</h2><p>'+(totdIndex===0?'Today':topDate.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</p></div>'+
-        '<div class="totd-nav"><button type="button" class="totd-arrow" id="totdPrev" aria-label="Previous trade of the day"'+(totdIndex>=hist.length-1?' disabled':'')+'>&larr;</button>'+
-        '<button type="button" class="totd-arrow" id="totdNext" aria-label="Next trade of the day"'+(totdIndex<=0?' disabled':'')+'>&rarr;</button></div>'+
         '<a class="btn btn-ghost" href="/community/p/'+encodeURIComponent(top.id)+'">View trade</a></div>'+
+      '<div class="totd-stage">'+
+      '<button type="button" class="totd-arrow totd-arrow-l" id="totdPrev" aria-label="Previous trade of the day"'+(totdIndex>=hist.length-1?' disabled':'')+'>&larr;</button>'+
       '<div class="totd-inner">'+
       '<article class="card" data-id="'+esc(top.id)+'" style="cursor:pointer" role="link" tabindex="0">'+
         '<div class="cbody">'+body+'<div class="social"></div></div>'+
-      '</article></div>';
+      '</article></div>'+
+      '<button type="button" class="totd-arrow totd-arrow-r" id="totdNext" aria-label="Next trade of the day"'+(totdIndex<=0?' disabled':'')+'>&rarr;</button>'+
+      '</div>';
     var pv=document.getElementById('totdPrev'),nx=document.getElementById('totdNext');
     if(pv)pv.onclick=function(e){e.stopPropagation();if(totdIndex<hist.length-1){totdIndex++;renderTradeOfDay();}};
     if(nx)nx.onclick=function(e){e.stopPropagation();if(totdIndex>0){totdIndex--;renderTradeOfDay();}};
@@ -1798,14 +1807,15 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       // Top-of-card ⋯ menu
       var slot=card.querySelector('.cmeta-dots');
       if(slot){
-        slot.innerHTML='<details class="dots top-dots"><summary aria-label="Post options">⋯</summary><div><button type="button" data-a="link">Copy link</button>'+(u&&t.authorId===u.uid?'<button type="button" data-a="pin">Pin to my profile</button>':'<button type="button" data-a="report">Report post</button><button type="button" data-a="mute">Mute '+esc(String(t.author||'user'))+'</button>')+'</div></details>';
+        slot.innerHTML='<details class="dots top-dots"><summary aria-label="Post options">⋯</summary><div><button type="button" data-a="link">Copy link</button>'+(u&&t.authorId===u.uid?'<button type="button" data-a="pin">Pin to my profile</button><button type="button" data-a="delpost" style="color:#dc2626">Delete post</button>':'<button type="button" data-a="report">Report post</button><button type="button" data-a="mute">Mute '+esc(String(t.author||'user'))+'</button>')+'</div></details>';
         slot.onclick=function(e){
           e.stopPropagation();
           var b=e.target.closest('button'); if(!b)return;
           e.stopPropagation();
           var a=b.getAttribute('data-a');
           if(a==='link'){navigator.clipboard.writeText(location.origin+'/community/p/'+encodeURIComponent(t.id)).then(function(){b.textContent='Link copied';});return;}
-          if(a==='pin'){window.db.collection('users').doc(me().uid).set({pinnedPostId:t.id},{merge:true}).then(function(){b.textContent='Pinned';}).catch(function(){alert("Couldn't pin that post.");});return;}
+          if(a==='delpost'){if(!confirm('Delete this post?'))return;window.db.collection(COLLECTION).doc(t.id).delete().then(function(){items=items.filter(function(x){return x.id!==t.id;});render();}).catch(function(){alert("Couldn't delete that post.");});return;}
+        if(a==='pin'){window.db.collection('users').doc(me().uid).set({pinnedPostId:t.id},{merge:true}).then(function(){b.textContent='Pinned';}).catch(function(){alert("Couldn't pin that post.");});return;}
           if(a==='report'){reportContent('post',t.id,null,t.author);return;}
           if(a==='mute'){const m=mutedUsers();m.push({id:t.authorId||'',name:String(t.author||'').replace(/^u\//,'')});try{localStorage.setItem(MUTE_KEY,JSON.stringify(m));}catch(_){}render();return;}
         };

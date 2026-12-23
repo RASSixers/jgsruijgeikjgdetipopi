@@ -950,6 +950,10 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .follow-pic img{width:100%;height:100%;object-fit:cover}
     .follow-name{flex:1;min-width:0}
     .follow-row input[type=checkbox]{width:18px;height:18px;accent-color:#006bb6;flex-shrink:0}
+    /* v20 quote repost like X */
+    .quote-box{border:1px solid var(--border-strong,#cbd5e1);border-radius:16px;padding:.85rem .95rem;margin-top:.7rem;background:transparent}
+    .quote-box .cmeta{margin-bottom:.35rem}
+    .quote-box .ctitle{font-size:1rem}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1375,7 +1379,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
           + '</div>';
       }
       if(isQuote){
-        html += '<div class="repost-full" data-quoted="'+esc(t.quotedPostId)+'"></div>';
+        html += '<div class="quote-box"><div class="repost-full" data-quoted="'+esc(t.quotedPostId)+'"></div></div>';
       }
       // footer stats
       var comments = 0;
@@ -1533,7 +1537,8 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       const isTradeCard = ty==='trade' || (t.sides&&t.sides.length) || !!t.machineHash;
       // Team chips only for non-trade posts (trade visual already shows teams)
       const chips = isTradeCard ? '' : (t.teamAbbrs||[]).map(function(a){return '<span class="chip">'+esc(a)+'</span>';}).join('');
-      return '<article class="card" data-id="'+esc(t.id)+'" style="cursor:pointer" role="link" tabindex="0">'+
+      var plainRep=(t.postType==='repost'||t.type==='repost')&&t.quotedPostId&&!(t.notes||'').trim();
+      return '<article class="card" data-id="'+esc(t.id)+'"'+(plainRep?' data-open-id="'+esc(t.quotedPostId)+'"':'')+' style="cursor:pointer" role="link" tabindex="0">'+
         '<div class="cbody">'+
           buildCardBody(t)+
           '<div class="social"></div>'+

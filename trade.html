@@ -532,10 +532,6 @@
     html:is(.dark-mode,.navy-mode) .tw-repost-label{color:#ffffff}
     .tw-embedded-original{border:1px solid var(--border);border-radius:12px;background:#ffffff}
     html:is(.dark-mode,.navy-mode) .tw-embedded-original{background:transparent}
-
-    /* v15 dark: white text, no light blue */
-    html:is(.dark-mode,.navy-mode) a,html:is(.dark-mode,.navy-mode) .author-link,html:is(.dark-mode,.navy-mode) .mention-link{color:#ffffff!important}
-    html:is(.dark-mode,.navy-mode) .ctitle,html:is(.dark-mode,.navy-mode) .tw-quote-title{color:#ffffff!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
@@ -1303,8 +1299,8 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
       text=input?input.value.trim():'';
     }
     if(!text && !(window._pendingCommentImage||''))return;
-    const _btn=document.getElementById(parentId?('reply-btn-'+parentId):'submitCommentBtn')||document.querySelector('.submit-reply');
-    if(_btn){_btn.disabled=true;_btn.dataset.orig=_btn.textContent;_btn.textContent='Posting…';}
+    const _btn=document.getElementById('submitCommentBtn');
+    if(_btn && !parentId){_btn.disabled=true;_btn.textContent='Posting…';}
     const comments=normalizeComments(trade.comments);
     const parent = parentId ? comments.find(function(x){return x.id===parentId;}) : null;
     const replyToAuthor = parent ? (parent.author || 'u/fan') : null;

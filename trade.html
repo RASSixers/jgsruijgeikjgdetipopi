@@ -536,6 +536,8 @@
     .quote-box{border:1px solid var(--border-strong,#cbd5e1);border-radius:16px;padding:.9rem 1rem;margin:.8rem 0;background:transparent}
     .quote-box .tw-quote-card{border:0;padding:0;background:transparent}
     .quote-box .sh-hero{margin:.8rem 0 0}
+
+    .quote-post-text{font-size:1.02rem;line-height:1.55;color:var(--ink);margin:.6rem 0 0;white-space:pre-wrap}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
@@ -1303,6 +1305,12 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
       text=input?input.value.trim():'';
     }
     if(!text && !(window._pendingCommentImage||''))return;
+    try{
+      var _now=Date.now(),_hits=JSON.parse(localStorage.getItem('sh_comment_times')||'[]').filter(function(x){return _now-x<60000;});
+      if(_hits.length && _now-_hits[_hits.length-1]<3000){showToast('Slow down — wait a few seconds between comments.');return;}
+      if(_hits.length>=5){showToast('Too many comments too fast. Try again in a minute.');return;}
+      _hits.push(_now);localStorage.setItem('sh_comment_times',JSON.stringify(_hits));
+    }catch(_){}
     const _btn=document.getElementById('submitCommentBtn');
     if(_btn && !parentId){_btn.disabled=true;_btn.textContent='Posting…';}
     const comments=normalizeComments(trade.comments);
@@ -1373,6 +1381,7 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
         }
         await Promise.all(batch);
       } catch (ne) { console.warn('notif write', ne); }
+      showToast(parentId?'Reply posted':'Comment posted');
       replyToId=null;
       if(!parentId){const input=document.getElementById('commentInput');if(input)input.value='';}
     }catch(e){trade.comments=_prevComments;try{render(trade);}catch(_){}alert("Couldn't post that comment.");}
@@ -1658,7 +1667,10 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
     html+='</div>'; // post-head-main
     html+='__MENU_RIGHT__';
     html+='</div>'; // post-head-row
-    if(!isPlainRepost){
+    if(isQuoteRepost){
+      var qtext=String(t.notes||'').trim()||String(t.title||'').trim();
+      if(qtext) html+='<p class="quote-post-text">'+esc(qtext)+'</p>';
+    } else if(!isPlainRepost){
       html+='<div class="post-title-wrap"><h1 class="title">'+esc(t.title||'Untitled')+'</h1></div>';
     }
     const meEarly=window.auth&&window.auth.currentUser;
@@ -1709,7 +1721,7 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
     if(ty==='trade'){html+=renderTradeGraphic(t);html+=renderCbaErrors(t);html+=renderTeamBreakdown(t);}
     var userNotes=(t.notes||'').trim();
     // Do not show auto-generated summary/status as the post description
-    if(userNotes && !/^Trade status:/i.test(userNotes))html+='<p class="excerpt">'+esc(userNotes)+'</p>';
+    if(userNotes && !isQuoteRepost && !/^Trade status:/i.test(userNotes))html+='<p class="excerpt">'+esc(userNotes)+'</p>';
 
     html+='<div class="engage">';
     html+='<div class="e-split">'+

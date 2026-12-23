@@ -1539,7 +1539,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
 
   var totdIndex=0;
   function totdHistory(){
-    var ok=(items||[]).filter(function(t){return t.isValid===true && !/repost/.test(t.postType||t.type||'') && (t.sides||t.teams||[]).length>=2;});
+    var ok=(items||[]).filter(function(t){return !/repost/.test(t.postType||t.type||'') && ((t.sides||t.teams||[]).length>=2 || t.machineHash);});
     var byDay={};
     ok.forEach(function(t){var d=new Date(tradeTimestamp(t));if(isNaN(d))return;var k=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
       if(!byDay[k]||totdScore(t)>totdScore(byDay[k].t))byDay[k]={t:t,date:d};});
@@ -1597,7 +1597,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       +'<article class="card" data-id="'+esc(top.id)+'" tabindex="0">'
       +'<h3 class="td-title">'+esc(top.title||'Untitled')+'</h3>'
       +'<div class="td-by">'+avatar+'<a class="author-link" href="/user/'+encodeURIComponent(slug)+'">'+esc(author)+'</a><span>'+esc(timeAgo(top.createdAt))+'</span>'
-      +(top.isValid===true?'<span class="td-ok">&#10003; Passes trade rules</span>':'')
+
       +'<span class="cmeta-dots"></span></div>'
       +statusBadge(top)+renderFeedTradePreview(top)
       +(note?'<p class="td-note">'+esc(note.slice(0,220))+(note.length>220?'…':'')+'</p>':'')

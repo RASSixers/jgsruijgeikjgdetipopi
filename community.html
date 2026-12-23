@@ -257,7 +257,7 @@
     .pager button:disabled{opacity:.4;cursor:not-allowed}
     .pager button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
     .pager-info{font-size:.78rem;color:var(--mid);font-weight:600;padding:0 .3rem}
-    .skel{height:72px;border-radius:14px;background:#eef2f7;background-size:200% 100%;animation:shimmer 1.2s infinite;margin-bottom:.75rem}
+    .skel{height:72px;border-radius:14px;background:var(--card);border:1px solid var(--border);background-size:200% 100%;animation:shimmer 1.2s infinite;margin-bottom:.75rem}
     @keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
 
     /* Modal (unchanged structure, slightly cleaner) */
@@ -433,7 +433,7 @@
     }
     #community-social-export .sg-stat {
       flex: 1 1 120px; max-width: 160px; text-align: center;
-      background: #f6f8fc; border: 1px solid #e4e8f0; border-radius: 12px; padding: 10px 8px;
+      background: #ffffff; border: 1px solid #e4e8f0; border-radius: 12px; padding: 10px 8px;
     }
     #community-social-export .sg-stat b {
       display: block; font-size: 22px; font-weight: 800; letter-spacing: -.03em; color: #006BB6; line-height: 1.1;
@@ -445,7 +445,7 @@
       list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;
     }
     #community-social-export .sg-q-card {
-      border: 1px solid #e4e8f0; border-radius: 10px; padding: 10px 12px; background: #f8fafc; text-align: left;
+      border: 1px solid #e4e8f0; border-radius: 10px; padding: 10px 12px; background: #ffffff; text-align: left;
     }
     #community-social-export .sg-q-num {
       font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #006BB6; margin: 0 0 4px;
@@ -484,7 +484,7 @@
       font-weight: 800; font-size: .95rem; text-transform: uppercase; color: var(--ink);
       background: #fff;
     }
-    .wd-tile.empty { background: #f8fafc; }
+    .wd-tile.empty { background: #ffffff; }
     .wd-tile.correct { background: #16a34a; border-color: #16a34a; color: #fff; }
     .wd-tile.present { background: #ca8a04; border-color: #ca8a04; color: #fff; }
     .wd-tile.absent { background: #64748b; border-color: var(--ink); color: #fff; }
@@ -936,6 +936,13 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .repost-label{font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:.5rem}
     .xbar>button[data-a="rep"][aria-pressed="true"]{color:#16a34a!important}
     .tw-quote-card{background:transparent}
+    /* v14 reposts: same post, black label; quote only slightly different */
+    .repost-label,.tw-repost-label{font-size:.9rem;font-weight:600;color:#111418;margin-bottom:.55rem;display:flex;align-items:center;gap:.4rem}
+    html:is(.dark-mode,.navy-mode) .repost-label,html:is(.dark-mode,.navy-mode) .tw-repost-label{color:#ffffff}
+    .repost-full{margin:0}
+    .quote-original{border:1px solid var(--border);border-radius:12px;padding:.85rem .95rem;margin-top:.65rem;background:#ffffff}
+    html:is(.dark-mode,.navy-mode) .quote-original{background:transparent}
+    .quote-text{font-size:.98rem;line-height:1.55;color:var(--ink);margin:.35rem 0 0}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1319,19 +1326,22 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     var qUrl = t.quotedPostId ? ('/community/p/'+encodeURIComponent(t.quotedPostId)) : '';
     var qInitial = (qAuthor||'U').charAt(0).toUpperCase();
     var html = '';
-    if(isPlain || isQuote){
-      html += '<div class="tw-repost-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> '+esc(authorClean)+' '+(isQuote?'quote reposted':'reposted')+'</div>';
-    }
     var avHtml = t.authorPhoto ? '<img class="cmeta-avatar" src="'+esc(t.authorPhoto)+'" alt="">' : '<span class="cmeta-avatar cmeta-avatar-initial" data-author-pic="'+esc(t.authorId||'')+'">'+'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg>'+'</span>';
-    html += '<div class="cmeta">'+avHtml+'<span class="cmeta-left"><a class="author-link" href="/user/'+encodeURIComponent(slug)+'">'+esc(author)+'</a> · '+esc(timeAgo(t.createdAt))+(t.editedAt?' · edited '+esc(timeAgo(t.editedAt)):'')+'</span><span class="cmeta-dots" data-dots-for="'+esc(t.id)+'"></span></div>';
     if(isPlain){
-      html += '<div class="repost-label">'+esc(authorClean)+' reposted</div>';
-      html += '<div class="repost-full" data-quoted="'+esc(t.quotedPostId)+'"><a class="tw-quote-card" href="'+esc(qUrl||('/community/p/'+encodeURIComponent(t.id)))+'" onclick="event.stopPropagation()">';
-      html += '<div class="tw-quote-head"><div class="tw-quote-avatar">'+esc(qInitial)+'</div><span class="tw-quote-name">'+esc(qAuthor)+'</span></div>';
-      html += '<div class="tw-quote-title">'+esc(qTitle)+'</div>';
-      if(t.quotedSummary||t.quotedNotes) html += '<p class="tw-quote-body">'+esc(String(t.quotedSummary||t.quotedNotes||'').slice(0,200))+'</p>';
-      html += '</a></div>';
-    } else {
+      html += '<div class="repost-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>'+esc(authorClean)+' reposted</span></div>';
+      html += '<div class="repost-full" data-quoted="'+esc(t.quotedPostId)+'"><a class="tw-quote-card" href="'+esc(qUrl)+'" onclick="event.stopPropagation()"><div class="tw-quote-head"><span class="tw-quote-name">'+esc(qAuthor)+'</span></div><div class="tw-quote-title">'+esc(qTitle)+'</div></a></div>';
+      return html;
+    }
+    html += '<div class="cmeta">'+avHtml+'<span class="cmeta-left"><a class="author-link" href="/user/'+encodeURIComponent(slug)+'">'+esc(author)+'</a> \u00b7 '+esc(timeAgo(t.createdAt))+(t.editedAt?' \u00b7 edited '+esc(timeAgo(t.editedAt)):'')+'</span><span class="cmeta-dots" data-dots-for="'+esc(t.id)+'"></span></div>';
+    if(isQuote){
+      var qt = String(t.notes||'').trim() || String(t.title||'').trim();
+      if(qt) html += '<p class="quote-text">'+esc(qt)+'</p>';
+      html += '<div class="quote-original"><div class="repost-full" data-quoted="'+esc(t.quotedPostId)+'"><a class="tw-quote-card" href="'+esc(qUrl)+'" onclick="event.stopPropagation()"><div class="tw-quote-head"><span class="tw-quote-name">'+esc(qAuthor)+'</span></div><div class="tw-quote-title">'+esc(qTitle)+'</div></a></div></div>';
+      var qc = Array.isArray(t.comments) ? t.comments.length : (t.commentCount||0);
+      html += '<div class="cfoot"><span>'+qc+' comment'+(qc===1?'':'s')+'</span><span>'+(t.votes||0)+' vote'+(Math.abs(t.votes||0)===1?'':'s')+'</span></div>';
+      return html;
+    }
+    if(false){
       html += '<h2 class="ctitle">'+esc(t.title||'Untitled')+'</h2>';
       var isTrade = (typeOf(t)==='trade') || (t.sides&&t.sides.length) || !!t.machineHash;
       if(isTrade){
@@ -1359,13 +1369,6 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
           + '</div>'
           + '<p class="wd-status" data-wd-status></p>'
           + '</div>';
-      }
-      if(isQuote || t.quotedPostId){
-        html += '<a class="tw-quote-card" href="'+esc(qUrl)+'" onclick="event.stopPropagation()">';
-        html += '<div class="tw-quote-head"><div class="tw-quote-avatar">'+esc(qInitial)+'</div><span class="tw-quote-name">'+esc(qAuthor)+'</span></div>';
-        html += '<div class="tw-quote-title">'+esc(qTitle)+'</div>';
-        if(t.quotedSummary||t.quotedNotes) html += '<p class="tw-quote-body">'+esc(String(t.quotedSummary||t.quotedNotes||'').slice(0,180))+'</p>';
-        html += '</a>';
       }
       // footer stats
       var comments = 0;

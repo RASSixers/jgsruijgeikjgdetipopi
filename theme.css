@@ -13,9 +13,9 @@
   --bg: #ffffff;
   --card: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f6f7f8;
-  --surface-soft: #f6f7f8;
-  --hover: #f3f4f6;
+  --surface-2: #ffffff;
+  --surface-soft: #ffffff;
+  --hover: #f8fafc;
   --ink: #111418;
   --mid: #111418; /* no gray text: secondary = ink, hierarchy by size/weight */
   --muted: #111418;
@@ -42,7 +42,7 @@
   --sh-shadow: 0 1px 2px rgba(16, 18, 20, 0.06);
   --sh-input-bg: var(--card);
   --sh-hover: var(--hover);
-  --cream: #f6f7f8;
+  --cream: #ffffff;
   --border-light: var(--border);
   --card-bg: var(--card);
   --sixers-blue: var(--blue);

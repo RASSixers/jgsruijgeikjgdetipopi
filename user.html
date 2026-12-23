@@ -1783,7 +1783,7 @@
                 listEl.innerHTML = items.map(p => {
                   const title = p.title || 'Untitled';
                   const author = String(p.author || 'u/fan');
-                  const href = '/community/p/' + encodeURIComponent(p.id);
+                  const href = '/community/p/' + encodeURIComponent((p.postType==='repost'&&p.quotedPostId)?p.quotedPostId:p.id);
                   const isRepost = p.postType === 'repost' || p.postType === 'quote_repost';
                   return `<a class="feed-card bm" href="${esc(href)}">
                     <div class="bm-meta"><span>${esc(author)} · ${timeAgo(p.createdAt)}${isRepost ? ' · Repost' : ''}</span><button type="button" data-unsave="${esc(p.id)}">Remove</button></div>

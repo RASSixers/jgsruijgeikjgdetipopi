@@ -962,11 +962,30 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .ctitle{letter-spacing:-.01em}
     .totd-stage{position:relative}
     .totd-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--border-strong,#cbd5e1);background:var(--card,#fff);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-    .totd-arrow-l{left:-14px}.totd-arrow-r{right:-14px}
-    .totd-arrow:disabled{opacity:.25;cursor:default;box-shadow:none}
+    .totd-arrow-l{left:8px}.totd-arrow-r{right:8px}
+    .totd-arrow:disabled{opacity:.45;cursor:default}
     @media(max-width:640px){.totd-arrow-l{left:2px}.totd-arrow-r{right:2px}}
     .totd-head h2{font-size:1.2rem;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
     .totd-head p{color:var(--ink);font-size:.9rem}
+    .del-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:200;padding:1rem}
+    .del-overlay.open{display:flex}
+    .del-box{background:var(--card,#fff);color:var(--ink);border:1px solid var(--border);border-radius:16px;max-width:400px;width:100%;padding:1.4rem}
+    .del-box h3{font-size:1.2rem;font-weight:800;margin:0 0 .5rem}
+    .del-box p{font-size:.95rem;line-height:1.55;margin:0 0 1.2rem}
+    .del-actions{display:flex;gap:.6rem;justify-content:flex-end}
+    .del-cancel,.del-confirm{border-radius:10px;padding:.6rem 1.1rem;font-weight:700;font-size:.92rem;cursor:pointer;font-family:inherit}
+    .del-cancel{background:transparent;border:1px solid var(--border-strong,#cbd5e1);color:var(--ink)}
+    .del-confirm{background:#dc2626;border:1px solid #dc2626;color:#fff}
+    .replies-toggle{background:none;border:0;color:var(--ink);font-weight:700;font-size:.85rem;cursor:pointer;padding:.25rem 0;font-family:inherit}
+    /* v25 dark mode community */
+    html:is(.dark-mode,.navy-mode) body{background:#000;color:#fff}
+    html:is(.dark-mode,.navy-mode) .card,html:is(.dark-mode,.navy-mode) .compose-bar,html:is(.dark-mode,.navy-mode) .totd-as-card,html:is(.dark-mode,.navy-mode) .mbox,html:is(.dark-mode,.navy-mode) .del-box{background:#0a0a0a!important;border-color:#262626!important;color:#fff!important}
+    html:is(.dark-mode,.navy-mode) .ctitle,html:is(.dark-mode,.navy-mode) .cexcerpt,html:is(.dark-mode,.navy-mode) .cmeta,html:is(.dark-mode,.navy-mode) .cfoot,html:is(.dark-mode,.navy-mode) .tab,html:is(.dark-mode,.navy-mode) .feed-title,html:is(.dark-mode,.navy-mode) .feed-hint,html:is(.dark-mode,.navy-mode) .follow-row,html:is(.dark-mode,.navy-mode) .totd-head h2,html:is(.dark-mode,.navy-mode) .totd-head p{color:#fff!important}
+    html:is(.dark-mode,.navy-mode) .tab.active{border-bottom-color:#fff}
+    html:is(.dark-mode,.navy-mode) .quote-box{border-color:#333}
+    html:is(.dark-mode,.navy-mode) .feed-search{background:#0a0a0a;color:#fff;border-color:#333}
+    html:is(.dark-mode,.navy-mode) .totd-arrow{background:#161616;color:#fff;border-color:#333}
+    html:is(.dark-mode,.navy-mode) .thr,html:is(.dark-mode,.navy-mode) .thr p,html:is(.dark-mode,.navy-mode) .thr strong{color:#fff}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1352,7 +1371,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     var qInitial = (qAuthor||'U').charAt(0).toUpperCase();
     var html = '';
     if(isPlain || isQuote){
-      html += '<div class="tw-repost-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> '+esc(authorClean)+' '+(isQuote?'quote reposted':'reposted')+'</div>';
+      html += '<div class="tw-repost-label" style="display:flex;align-items:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> '+esc(authorClean)+' '+(isQuote?'quote reposted':'reposted')+(isPlain?'<span class="cmeta-dots" data-dots-for="'+esc(t.id)+'" style="margin-left:auto"></span>':'')+'</div>';
     }
     var avHtml = t.authorPhoto ? '<img class="cmeta-avatar" src="'+esc(t.authorPhoto)+'" alt="">' : '<span class="cmeta-avatar cmeta-avatar-initial" data-author-pic="'+esc(t.authorId||'')+'">'+'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg>'+'</span>';
     if(!isPlain) html += '<div class="cmeta">'+avHtml+'<span class="cmeta-left"><a class="author-link" href="/user/'+encodeURIComponent(slug)+'">'+esc(author)+'</a>'+((isPlain||isQuote)?'':' · '+esc(timeAgo(t.createdAt))+(t.editedAt?' · edited '+esc(timeAgo(t.editedAt)):''))+'</span><span class="cmeta-dots" data-dots-for="'+esc(t.id)+'"></span></div>';
@@ -1636,13 +1655,25 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
   function me(){return window.auth&&window.auth.currentUser;}
   function thread(list,parent,seen){
     const ids=new Set(list.map(function(x){return x.id;}));
-    return list.filter(function(x){return parent ? x.parentId===parent : (!x.parentId||!ids.has(x.parentId));}).map(function(x){
+    function countKids(id){return list.filter(function(x){return x.parentId===id;}).reduce(function(n,x){return n+1+countKids(x.id);},0);}
+    function renderOne(x,depth){
       if(seen.has(x))return ''; seen.add(x);
-      const kids=x.id?thread(list,x.id,seen):'', shut=folded.has(x.id);
       const u2=me(), mine=u2&&(x.authorId===u2.uid), canDel=mine||myRole==='admin'||myRole==='mod';
-      return '<div class="c"><details class="c-dots"><summary aria-label="Comment options">⋯</summary><div><button type="button" data-creport="'+esc(x.id)+'">Report comment</button>'+(canDel?'<button type="button" data-cdel="'+esc(x.id)+'">'+(mine?'Delete comment':'Remove comment')+'</button>':'')+'</div></details><button type="button" class="t" data-fold="'+esc(x.id)+'" aria-expanded="'+!shut+'">'+(shut?'[+]':'[–]')+'</button><strong>'+esc(x.author||'u/fan')+'</strong>'+
-        (shut?'':'<p>'+esc(x.text||x.body||'')+'</p>'+(kids?'<div class="kids">'+kids+'</div>':''))+'</div>';
-    }).join('');
+      const kids=list.filter(function(y){return y.parentId===x.id;});
+      let h='<div class="c"><details class="c-dots"><summary aria-label="Comment options">\u22ef</summary><div><button type="button" data-creport="'+esc(x.id)+'">Report comment</button>'+(canDel?'<button type="button" data-cdel="'+esc(x.id)+'">'+(mine?'Delete comment':'Remove comment')+'</button>':'')+'</div></details><strong>'+esc(x.author||'u/fan')+'</strong><p>'+esc(x.text||x.body||'')+'</p>';
+      if(kids.length){
+        const n=countKids(x.id);
+        if(depth===0){
+          h+='<button type="button" class="replies-toggle" data-replies="'+esc(x.id)+'" aria-expanded="false">Show '+n+' repl'+(n===1?'y':'ies')+'</button>';
+          h+='<div class="kids" id="kids-'+esc(x.id)+'" hidden>'+kids.map(function(k){return renderOne(k,depth+1);}).join('')+'</div>';
+        } else {
+          h+='<div class="kids">'+kids.map(function(k){return renderOne(k,depth+1);}).join('')+'</div>';
+        }
+      }
+      return h+'</div>';
+    }
+    return list.filter(function(x){return parent ? x.parentId===parent : (!x.parentId||!ids.has(x.parentId));})
+      .map(function(x){return renderOne(x,0);}).join('');
   }
   function icon(d){return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="'+d+'"/></svg>';}
   const MUTE_KEY='sixershoops_muted_users';
@@ -1814,7 +1845,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
           e.stopPropagation();
           var a=b.getAttribute('data-a');
           if(a==='link'){navigator.clipboard.writeText(location.origin+'/community/p/'+encodeURIComponent(t.id)).then(function(){b.textContent='Link copied';});return;}
-          if(a==='delpost'){if(!confirm('Delete this post?'))return;window.db.collection(COLLECTION).doc(t.id).delete().then(function(){items=items.filter(function(x){return x.id!==t.id;});render();}).catch(function(){alert("Couldn't delete that post.");});return;}
+          if(a==='delpost'){openDeletePost(t);return;}
         if(a==='pin'){window.db.collection('users').doc(me().uid).set({pinnedPostId:t.id},{merge:true}).then(function(){b.textContent='Pinned';}).catch(function(){alert("Couldn't pin that post.");});return;}
           if(a==='report'){reportContent('post',t.id,null,t.author);return;}
           if(a==='mute'){const m=mutedUsers();m.push({id:t.authorId||'',name:String(t.author||'').replace(/^u\//,'')});try{localStorage.setItem(MUTE_KEY,JSON.stringify(m));}catch(_){}render();return;}
@@ -1838,6 +1869,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
         if(a==='link'){navigator.clipboard.writeText(location.origin+'/community/p/'+encodeURIComponent(t.id)).then(function(){b.textContent='Link copied';});return;}
         if(a==='pin'){window.db.collection('users').doc(me().uid).set({pinnedPostId:t.id},{merge:true}).then(function(){b.textContent='Pinned';}).catch(function(){alert("Couldn't pin that post.");});return;}
         if(a==='com'){openThreads.has(t.id)?openThreads.delete(t.id):openThreads.add(t.id);}
+        else if(e.target.closest('[data-replies]')){const b=e.target.closest('[data-replies]'),box=document.getElementById('kids-'+b.getAttribute('data-replies'));if(box){const open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide replies':b.textContent.replace('Hide replies','Show replies');if(!open)b.textContent='Show replies';}}
         else if(fold!==null){folded.has(fold)?folded.delete(fold):folded.add(fold);}
         else if(a==='bk'){
           if(!me()){triggerLogin();return;}
@@ -1850,6 +1882,22 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       };
       if(!r)loadReposts(t.id).then(function(){paintSocial(feed,[t]);}).catch(function(){});
     });
+  }
+  function openDeletePost(t){
+    let ov=document.getElementById('delPostOverlay');
+    if(!ov){ov=document.createElement('div');ov.id='delPostOverlay';ov.className='del-overlay';
+      ov.innerHTML='<div class="del-box" role="dialog" aria-modal="true"><h3>Delete post</h3><p>This post will be permanently deleted. This cannot be undone.</p><div class="del-actions"><button type="button" class="del-cancel">Cancel</button><button type="button" class="del-confirm">Delete</button></div></div>';
+      document.body.appendChild(ov);
+      ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('open');});
+      ov.querySelector('.del-cancel').onclick=function(){ov.classList.remove('open');};
+    }
+    ov.querySelector('.del-confirm').onclick=function(){
+      const btn=this;btn.disabled=true;btn.textContent='Deleting…';
+      window.db.collection(COLLECTION).doc(t.id).delete().then(function(){
+        items=items.filter(function(x){return x.id!==t.id;});ov.classList.remove('open');btn.disabled=false;btn.textContent='Delete';render();
+      }).catch(function(){btn.disabled=false;btn.textContent='Delete';alert("Couldn't delete that post.");});
+    };
+    ov.classList.add('open');
   }
   async function loadReposts(id){
     const snap=await window.db.collection(COLLECTION).where('quotedPostId','==',id).get(), u=me();

@@ -1625,7 +1625,7 @@
                         const mine = snap.docs.find(d => { const x = d.data(); return x.authorId === user.uid && x.postType === 'repost'; });
                         if (mine) { await db.collection('community_trades').doc(mine.id).delete(); b.removeAttribute('aria-pressed'); }
                         else {
-                            await db.collection('community_trades').add({ postType:'repost', quotedPostId:b.dataset.trade, quotedAuthor:b.dataset.author||'', quotedTitle:b.dataset.title||'', quotedSummary:'', title:b.dataset.title||'', notes:'', author:'u/'+(user.displayName||(user.email||'fan').split('@')[0]), authorId:user.uid, votes:0, voters:{}, comments:[], createdAt:new Date().toISOString() });
+                            await db.collection('community_trades').add({ postType:'repost', quotedPostId:b.dataset.trade, quotedAuthor:b.dataset.author||'', quotedTitle:b.dataset.title||'', quotedSummary:'', quotedNotes:'', title:b.dataset.title||'', notes:'', author:'u/'+(user.displayName||(user.email||'fan').split('@')[0]), authorId:user.uid, authorPhoto:localStorage.getItem('photoURL')||user.photoURL||'', votes:0, voters:{}, comments:[], createdAt:new Date().toISOString() });
                             b.setAttribute('aria-pressed','true');
                         }
                     } catch(err) { alert("Couldn't update that repost."); }

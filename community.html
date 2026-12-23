@@ -1014,6 +1014,22 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .totd-inner{flex:1;min-width:0;border:1px solid var(--border);border-radius:16px;background:var(--card,#fff);overflow:hidden}
     html:is(.dark-mode,.navy-mode) .totd-inner{background:#0a0a0a;border-color:#262626}
     .totd-arrow{position:static!important;transform:none!important;pointer-events:auto!important}
+    /* v29 TOTD clean rebuild */
+    #tradeOfDay{border:0!important;background:transparent!important;overflow:visible!important;margin-bottom:1.4rem}
+    .totd2-head{display:flex;align-items:center;gap:.85rem;margin-bottom:.9rem}
+    .totd2-cal{width:52px;height:52px;border:1px solid var(--border-strong,#cbd5e1);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;background:var(--card,#fff);color:var(--ink);flex-shrink:0}
+    .totd2-cal span{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+    .totd2-cal b{font-size:1.35rem;font-weight:800}
+    .totd2-titles h2{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+    .totd2-titles p{margin:.15rem 0 0;font-size:.9rem;color:var(--ink)}
+    .totd2-view{margin-left:auto;font-weight:700;font-size:.9rem;color:var(--ink);text-decoration:none;border:1px solid var(--border-strong,#cbd5e1);border-radius:999px;padding:.5rem .95rem;white-space:nowrap}
+    .totd2-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:.7rem;align-items:center}
+    .totd2-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--border-strong,#cbd5e1);background:var(--card,#fff);color:var(--ink);font-size:1.1rem;cursor:pointer;pointer-events:auto}
+    .totd2-arrow:hover{border-color:var(--ink)}
+    .totd2-card{border:1px solid var(--border);border-radius:16px;background:var(--card,#fff);overflow:hidden;min-width:0}
+    .totd2-card .card{border:0;box-shadow:none;background:transparent;margin:0}
+    html:is(.dark-mode,.navy-mode) .totd2-cal,html:is(.dark-mode,.navy-mode) .totd2-arrow,html:is(.dark-mode,.navy-mode) .totd2-card{background:#0a0a0a;border-color:#2a2a2a;color:#fff}
+    @media(max-width:640px){.totd2-row{grid-template-columns:38px minmax(0,1fr) 38px;gap:.45rem}.totd2-arrow{width:38px;height:38px}}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1534,16 +1550,16 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     var body = buildCardBody(top);
     el.className = 'totd-as-card';
     el.innerHTML =
-      '<div class="totd-head"><div><h2>Trade of the day</h2><p>'+(totdIndex===0?'Today':topDate.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</p></div>'+
-        '<a class="btn btn-ghost" href="/community/p/'+encodeURIComponent(top.id)+'">View trade</a></div>'+
-      '<div class="totd-stage">'+
-      '<button type="button" class="totd-arrow totd-arrow-l" id="totdPrev" aria-label="Previous trade of the day">&larr;</button>'+
-      '<div class="totd-inner">'+
-      '<article class="card" data-id="'+esc(top.id)+'" style="cursor:pointer" role="link" tabindex="0">'+
-        '<div class="cbody">'+body+'<div class="social"></div></div>'+
-      '</article></div>'+
-      '<button type="button" class="totd-arrow totd-arrow-r" id="totdNext" aria-label="Next trade of the day">&rarr;</button>'+
-      '</div>';
+      '<div class="totd2-head">'
+      + '<div class="totd2-cal"><span>'+topDate.toLocaleDateString('en-US',{month:'short'})+'</span><b>'+topDate.getDate()+'</b></div>'
+      + '<div class="totd2-titles"><h2>Trade of the day</h2><p>'+(totdIndex===0?'Today':topDate.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</p></div>'
+      + '<a class="totd2-view" href="/community/p/'+encodeURIComponent(top.id)+'">View trade</a></div>'
+      + '<div class="totd2-row">'
+      + '<button type="button" class="totd2-arrow" id="totdPrev" aria-label="Previous trade of the day">&larr;</button>'
+      + '<div class="totd2-card"><article class="card" data-id="'+esc(top.id)+'" style="cursor:pointer" role="link" tabindex="0">'
+      + '<div class="cbody">'+body+'<div class="social"></div></div></article></div>'
+      + '<button type="button" class="totd2-arrow" id="totdNext" aria-label="Next trade of the day">&rarr;</button>'
+      + '</div>';
     var pv=document.getElementById('totdPrev'),nx=document.getElementById('totdNext');
     if(pv)pv.onclick=function(e){e.stopPropagation();totdIndex=(totdIndex+1)%Math.max(1,hist.length);renderTradeOfDay();};
     if(nx)nx.onclick=function(e){e.stopPropagation();totdIndex=(totdIndex-1+Math.max(1,hist.length))%Math.max(1,hist.length);renderTradeOfDay();};

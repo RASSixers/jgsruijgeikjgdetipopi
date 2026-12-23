@@ -985,5 +985,3 @@ html.dark-mode .home-inj-row {
 html.dark-mode .home-inj-comment {
   color: var(--mid) !important;
 }
-
-html.dark-mode a, html.navy-mode a { color: #ffffff; }

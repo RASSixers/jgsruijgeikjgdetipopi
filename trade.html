@@ -497,6 +497,36 @@
     .reason-opt{color:var(--ink);border:1px solid var(--border-strong,#cbd5e1);font-weight:550}
     #otherWrap{display:block!important}
     #reportOther{min-height:140px;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--border-strong,#cbd5e1);border-radius:12px;padding:.85rem 1rem;font-size:.95rem;line-height:1.55}
+
+    /* v13: post-page graphic matches profile wall — white, plain status */
+    .sh-hero{background:#ffffff!important;border:1px solid var(--border);border-radius:14px;box-shadow:none;color:#111418}
+    .sh-brand{color:#111418}
+    .sh-status-wrap{gap:.35rem;margin:1rem 0 .6rem}
+    .sh-status-icon{width:44px;height:44px;border-radius:0;background:none!important;box-shadow:none!important}
+    .sh-status-icon.ok{color:#16a34a}
+    .sh-status-icon.bad{color:#dc2626}
+    .sh-status-icon svg{width:44px;height:44px}
+    .sh-status{font-size:1.05rem;font-weight:700;letter-spacing:.01em;text-transform:none}
+    .sh-status.ok{color:#16a34a}
+    .sh-status.bad{color:#dc2626}
+    .sh-col{background:#ffffff!important;border:1px solid var(--border)}
+    .sh-col-foot{background:#ffffff!important;color:#111418;border-top:1px solid var(--border)}
+    .sh-team-abbr,.sh-empty{color:#111418}
+    .sh-arrow{background:#ffffff;color:#111418}
+    html:is(.dark-mode,.navy-mode) .sh-hero,html:is(.dark-mode,.navy-mode) .sh-col{background:#ffffff!important;color:#111418!important}
+    html:is(.dark-mode,.navy-mode) .sh-team-name,html:is(.dark-mode,.navy-mode) .sh-pname,html:is(.dark-mode,.navy-mode) .sh-brand{color:#111418!important}
+    /* repost label + quote modal modern */
+    .tw-repost-label{font-size:.9rem;font-weight:600;color:var(--ink);margin-bottom:.6rem}
+    .tw-repost-label svg{color:var(--ink)}
+    .quote-modal{background:var(--card);color:var(--ink);border:1px solid var(--border);border-radius:16px}
+    .quote-modal-body h3{font-size:1.2rem;font-weight:800;color:var(--ink)}
+    .quote-modal textarea{background:var(--surface,#fff);color:var(--ink);border:1px solid var(--border-strong,#cbd5e1);border-radius:12px;font-size:.95rem;line-height:1.55}
+    .quote-preview{background:transparent;border:1px solid var(--border);border-radius:12px}
+    .quote-preview .qp-author{color:var(--ink);font-size:.88rem}
+    .quote-preview .qp-title{color:var(--ink)}
+    .repost-menu{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.18);padding:.35rem}
+    .repost-menu button{color:var(--ink);border-radius:8px;font-weight:600}
+    .repost-menu button:hover{background:var(--hover,#f8fafc)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
@@ -1701,15 +1731,17 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
       const authorName=user.displayName||(user.email?user.email.split('@')[0]:'fan');
       const payload={
         postType: isQuote ? 'quote_repost' : 'repost',
-        title: (isQuote && quoteText) ? String(quoteText).slice(0,120) : ('Repost: '+(t.title||'Trade')).slice(0,120),
+        title: (isQuote && quoteText) ? String(quoteText).slice(0,120) : (t.title||'Trade').slice(0,120),
         summary: quoteText || ('Repost of '+(t.title||'a trade')),
         notes: quoteText || '',
         author: 'u/'+authorName,
         authorId: String(user.uid),
-        teamAbbrs: t.teamAbbrs || [],
-        sides: t.sides || [],
-        machineHash: t.machineHash || null,
-        isValid: t.isValid === true ? true : (t.isValid === false ? false : null),
+        teamAbbrs: [],
+        sides: null,
+        machineHash: null,
+        isValid: null,
+        authorPhoto: localStorage.getItem('photoURL') || user.photoURL || '',
+        embedUrl: t.embedUrl || '',
         quotedPostId: String(t.id),
         quotedAuthor: t.author || '',
         quotedAuthorId: t.authorId || '',

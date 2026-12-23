@@ -532,6 +532,10 @@
     html:is(.dark-mode,.navy-mode) .tw-repost-label{color:#ffffff}
     .tw-embedded-original{border:1px solid var(--border);border-radius:12px;background:#ffffff}
     html:is(.dark-mode,.navy-mode) .tw-embedded-original{background:transparent}
+
+    .quote-box{border:1px solid var(--border-strong,#cbd5e1);border-radius:16px;padding:.9rem 1rem;margin:.8rem 0;background:transparent}
+    .quote-box .tw-quote-card{border:0;padding:0;background:transparent}
+    .quote-box .sh-hero{margin:.8rem 0 0}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
@@ -1583,6 +1587,9 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
   }
 
   function render(t){
+    if(t && (t.postType==='repost'||t.type==='repost') && t.quotedPostId && !(t.notes||'').trim()){
+      location.replace(postUrl(t.quotedPostId)); return;
+    }
     trade=t;document.title=(t.title||'Post')+' - Sixers Hoops';
     const user=window.auth&&window.auth.currentUser;
     const userVote=user&&t.voters?t.voters[user.uid]:null;
@@ -1686,13 +1693,11 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
       if(t.image){html+='<div class="post-images" style="margin:0.75rem 0;"><img src="'+esc(t.image)+'" alt="" style="max-width:100%;height:auto;border-radius:12px;display:block;"></div>';}
       // Quote embed under the quote text (title/notes already above or as title)
       if(isQuoteRepost && t.quotedPostId){
-        html+='<a class="tw-quote-card" href="'+esc(qUrl)+'">';
-        html+='<div class="tw-quote-head"><div class="tw-quote-avatar">'+esc(qInitial)+'</div>';
-        html+='<span class="tw-quote-name">'+esc(qAuthor)+'</span>';
-        html+='<span class="tw-quote-handle">@'+esc(qAuthor.replace(/\\s+/g,''))+'</span></div>';
+        html+='<div class="quote-box" id="quoteBox"><a class="tw-quote-card" href="'+esc(qUrl)+'">';
+        html+='<div class="tw-quote-head"><span class="tw-quote-name">'+esc(qAuthor)+'</span></div>';
         html+='<div class="tw-quote-title">'+esc(qTitle)+'</div>';
         if(t.quotedSummary||t.quotedNotes) html+='<p class="tw-quote-body">'+esc((t.quotedSummary||t.quotedNotes||'').slice(0,280))+'</p>';
-        html+='</a>';
+        html+='</a></div>';
       } else if(t.quotedPostId){
         html+='<a class="tw-quote-card" href="'+esc(qUrl)+'">';
         html+='<div class="tw-quote-head"><div class="tw-quote-avatar">'+esc(qInitial)+'</div>';
@@ -1724,7 +1729,19 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
 
     if(ty==='poll')html+=renderPoll(t);
     html+=renderComments(t.comments||[]);
-    document.getElementById('root').innerHTML=html; if(t&&t.authorId){ setTimeout(function(){ hydratePostAuthorPhoto(t.authorId); }, 0); }
+    document.getElementById('root').innerHTML=html;
+    if(isQuoteRepost && t.quotedPostId && window.db){
+      window.db.collection(COLLECTION).doc(t.quotedPostId).get().then(function(d){
+        var box=document.getElementById('quoteBox'); if(!box||!d.exists)return;
+        var o=Object.assign({id:d.id},d.data());
+        var oa=String(o.author||'Original').replace(/^u\//,'');
+        box.innerHTML='<a href="'+esc(postUrl(o.id))+'" style="color:inherit;text-decoration:none;display:block">'
+          +'<div class="tw-quote-head"><span class="tw-quote-name">'+esc(oa)+'</span></div>'
+          +'<div class="tw-quote-title">'+esc(o.title||'Original post')+'</div>'
+          +((o.notes||o.summary)?'<p class="tw-quote-body">'+esc(String(o.notes||o.summary).slice(0,280))+'</p>':'')
+          +renderTradeGraphic(o)+'</a>';
+      }).catch(function(){});
+    } if(t&&t.authorId){ setTimeout(function(){ hydratePostAuthorPhoto(t.authorId); }, 0); }
 
     document.getElementById('btnUp').onclick=function(){handleVote('up');};
     document.getElementById('btnDown').onclick=function(){handleVote('down');};

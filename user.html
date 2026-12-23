@@ -1563,7 +1563,7 @@
                         <div class="inbox-reply-box" id="reply-box-${esc(item.commentId||item.id||'x')}"></div>
                     </div>`;
                 }
-                const postUrl = item.url || item.link || (item.postId || item.id ? `/community/p/${encodeURIComponent(item.postId || item.id)}` : '#');
+                const postUrl = (item.postType==='repost'&&item.quotedPostId) ? `/community/p/${encodeURIComponent(item.quotedPostId)}` : (item.url || item.link || (item.postId || item.id ? `/community/p/${encodeURIComponent(item.postId || item.id)}` : '#'));
                 const cardName = currentTab === 'likes'
                     ? String(item.author || 'fan').replace(/^u\//, '')
                     : name;

@@ -936,6 +936,20 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .repost-label{font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:.5rem}
     .xbar>button[data-a="rep"][aria-pressed="true"]{color:#16a34a!important}
     .tw-quote-card{background:transparent}
+    /* v19 My feed panel */
+    .feed-bar{background:transparent;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:.4rem 0 1.1rem;margin-bottom:1rem;box-shadow:none}
+    .feed-title{font-size:1.2rem;font-weight:800;color:var(--ink);margin-bottom:.25rem}
+    .feed-hint{font-size:.9rem;color:var(--ink);margin:0 0 .8rem}
+    .feed-bar-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+    .feed-search{flex:1;min-width:180px;background:transparent;border:1px solid var(--border-strong,#cbd5e1);border-radius:10px;padding:.6rem .8rem;font-size:.92rem;color:var(--ink)}
+    .follow-list{margin-top:.6rem}
+    .follow-row{display:flex;align-items:center;gap:.65rem;padding:.55rem 0;border-bottom:1px solid var(--border);cursor:pointer;color:var(--ink);font-size:.95rem;font-weight:600}
+    .follow-row:last-child{border-bottom:0}
+    .follow-pic{width:32px;height:32px;border-radius:50%;background:var(--surface-2,#fff);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;color:var(--ink)}
+    .follow-pic svg{width:20px;height:20px}
+    .follow-pic img{width:100%;height:100%;object-fit:cover}
+    .follow-name{flex:1;min-width:0}
+    .follow-row input[type=checkbox]{width:18px;height:18px;accent-color:#006bb6;flex-shrink:0}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1010,7 +1024,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     </div>
 
     <div class="feed-bar" id="feedBar">
-      <p class="feed-hint">Only people you follow. Uncheck names to filter, or leave them all on.</p>
+      <div class="feed-title">My feed</div><p class="feed-hint">Only people you follow. Uncheck names to filter, or leave them all on.</p>
       <div class="feed-bar-row">
         <input class="feed-search" id="feedSearch" placeholder="Find someone you follow..." />
         <button type="button" class="btn btn-ghost" id="feedSelectAll" style="font-size:.75rem;padding:.45rem .8rem">Select all</button>
@@ -1166,8 +1180,9 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     const selected = feedFilterIds || new Set(Object.keys(followingMap));
     list.innerHTML = filtered.map(function(e){
       const checked = selected.has(e.uid) ? ' checked' : '';
-      return '<label class="follow-row"><input type="checkbox" data-uid="'+e.uid+'"'+checked+' /> '+esc(e.name)+'</label>';
+      return '<label class="follow-row"><span class="follow-pic" data-author-pic="'+esc(e.uid)+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg></span><span class="follow-name">'+esc(e.name)+'</span><input type="checkbox" data-uid="'+e.uid+'"'+checked+' /></label>';
     }).join('');
+    hydrateAuthorPics(entries.map(function(e){return {authorId:e.uid};}));
     list.querySelectorAll('input[type=checkbox]').forEach(function(cb){
       cb.onchange = function(){
         const all = new Set(Object.keys(followingMap));
@@ -1323,7 +1338,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       html += '<div class="tw-repost-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> '+esc(authorClean)+' '+(isQuote?'quote reposted':'reposted')+'</div>';
     }
     var avHtml = t.authorPhoto ? '<img class="cmeta-avatar" src="'+esc(t.authorPhoto)+'" alt="">' : '<span class="cmeta-avatar cmeta-avatar-initial" data-author-pic="'+esc(t.authorId||'')+'">'+'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg>'+'</span>';
-    html += '<div class="cmeta">'+avHtml+'<span class="cmeta-left"><a class="author-link" href="/user/'+encodeURIComponent(slug)+'">'+esc(author)+'</a>'+((isPlain||isQuote)?'':' · '+esc(timeAgo(t.createdAt))+(t.editedAt?' · edited '+esc(timeAgo(t.editedAt)):''))+'</span><span class="cmeta-dots" data-dots-for="'+esc(t.id)+'"></span></div>';
+    if(!isPlain) html += '<div class="cmeta">'+avHtml+'<span class="cmeta-left"><a class="author-link" href="/user/'+encodeURIComponent(slug)+'">'+esc(author)+'</a>'+((isPlain||isQuote)?'':' · '+esc(timeAgo(t.createdAt))+(t.editedAt?' · edited '+esc(timeAgo(t.editedAt)):''))+'</span><span class="cmeta-dots" data-dots-for="'+esc(t.id)+'"></span></div>';
     if(isPlain){
       html += '<div class="repost-full" data-quoted="'+esc(t.quotedPostId)+'"><a class="tw-quote-card" href="'+esc(qUrl||('/community/p/'+encodeURIComponent(t.id)))+'" onclick="event.stopPropagation()">';
       html += '<div class="tw-quote-head"><div class="tw-quote-avatar">'+esc(qInitial)+'</div><span class="tw-quote-name">'+esc(qAuthor)+'</span></div>';

@@ -1586,7 +1586,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     var avatar=top.authorPhoto?'<img class="cmeta-avatar" src="'+esc(top.authorPhoto)+'" alt="">':'<span class="cmeta-avatar cmeta-avatar-initial" data-author-pic="'+esc(top.authorId||'')+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg></span>';
     var note=String(top.notes||'').replace(/Trade status:.*$/im,'').trim();
     var chevron=function(d){return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="'+d+'"/></svg>';};
-    var nav='<span class="td-count">'+(totdIndex+1)+' of '+Math.max(1,hist.length)+'</span>';
+    var nav='';
     var focused=el.contains(document.activeElement)?document.activeElement.id:'';
     el.innerHTML='<div class="td-head">'
       +'<div class="td-cal"><span>'+date.toLocaleDateString('en-US',{month:'short'})+'</span><b>'+date.getDate()+'</b></div>'
@@ -1599,7 +1599,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       +'<div class="td-by">'+avatar+'<a class="author-link" href="/user/'+encodeURIComponent(slug)+'">'+esc(author)+'</a><span>'+esc(timeAgo(top.createdAt))+'</span>'
       +(top.isValid===true?'<span class="td-ok">&#10003; Passes trade rules</span>':'')
       +'<span class="cmeta-dots"></span></div>'
-      +'<div class="td-sides">'+tradeSidesHtml(top)+'</div>'
+      +statusBadge(top)+renderFeedTradePreview(top)
       +(note?'<p class="td-note">'+esc(note.slice(0,220))+(note.length>220?'…':'')+'</p>':'')
       +embedHtml(note)
       +(top.image?'<img src="'+esc(top.image)+'" alt="" style="max-width:100%;max-height:220px;border-radius:12px;margin-top:.75rem">':'')
@@ -1908,7 +1908,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     const arrow=e.target.closest&&e.target.closest('#totdPrev,#totdNext');
     if(arrow){e.preventDefault();e.stopPropagation();
       const hist=totdHistory(); if(!hist.length)return;
-      totdIndex=arrow.id==='totdPrev'?(totdIndex+1)%hist.length:(totdIndex-1+hist.length)%hist.length;
+      totdIndex=arrow.id==='totdPrev'?Math.min(hist.length-1,totdIndex+1):Math.max(0,totdIndex-1);
       renderTradeOfDay(); return;}
     const card=e.target.closest&&e.target.closest('article.card[data-open-id]');
     if(!card)return;

@@ -1742,3 +1742,14 @@ html.dark-mode .footer {
   .dropdown:hover .dropdown-toggle { background: transparent; border-bottom-color: #006BB6; }
   .nav-link:hover { background: transparent; }
 }
+
+/* v36 desktop navbar restyle */
+@media (min-width: 901px) {
+  .navbar { height: 72px; padding: 0 3rem; background: var(--bg,#fff); backdrop-filter:none; box-shadow:none; border-bottom:1px solid var(--border,#e6e8eb); }
+  .nav-menu { gap: 2.1rem; margin: 0 auto; }
+  .nav-menu a, .nav-link, .dropdown-toggle { font-size: 1rem; font-weight: 700; letter-spacing:-.01em; padding:.5rem 0; border-bottom:0; background:transparent; color:var(--ink,#000); }
+  .nav-menu a:hover, .nav-link:hover, .dropdown:hover .dropdown-toggle { color:#006BB6; background:transparent; border-bottom:0; }
+  .nav-menu a.active, .nav-link.active { color:#006BB6; }
+  .brand-name { font-size:1.25rem; font-weight:800; }
+  .nav-logo { width:36px; height:36px; }
+}

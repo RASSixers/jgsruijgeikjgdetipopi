@@ -1723,3 +1723,14 @@ html.dark-mode .mobile-nav-link.active {
 html.dark-mode .footer {
   background: #000000;
 }
+
+/* v34 desktop navbar polish (mobile untouched) */
+@media (min-width: 901px) {
+  .navbar { height: 68px; padding: 0 2.5rem; background: color-mix(in srgb, var(--bg, #ffffff) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .nav-logo { width: 34px; height: 34px; }
+  .brand-name { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+  .nav-menu { gap: 1.6rem; }
+  .nav-menu a, .nav-link { font-size: .95rem; font-weight: 600; padding: .45rem 0; border-bottom: 3px solid transparent; text-decoration: none; }
+  .nav-menu a:hover, .nav-link:hover { border-bottom-color: #006BB6; }
+  .nav-menu a.active, .nav-link.active { border-bottom-color: #006BB6; font-weight: 800; }
+}

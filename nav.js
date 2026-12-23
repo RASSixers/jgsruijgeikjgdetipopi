@@ -308,6 +308,9 @@ document.addEventListener('DOMContentLoaded', function() {
             <li class="nav-item">
                 <a href="https://sixershoops.com/schedule" class="nav-link">Schedule</a>
             </li>
+            <li class="nav-item">
+                <a href="/community" class="nav-link">Community</a>
+            </li>
         </ul>
 
         <div class="nav-icons">

@@ -1003,6 +1003,15 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     #tradeOfDay .td-side{border:0;border-top:3px solid var(--tc);border-radius:0;padding:.9rem .2rem 0}
     html:is(.dark-mode,.navy-mode) #tradeOfDay .td-cal,html:is(.dark-mode,.navy-mode) #tradeOfDay .td-arrow{background:#0a0a0a;border-color:#2a2a2a;color:#fff}
     @media(max-width:640px){#tradeOfDay .td-row{grid-template-columns:38px minmax(0,1fr) 38px;gap:.45rem}#tradeOfDay .td-arrow{width:38px;height:38px}}
+    /* v33 create rework */
+    .studio-panel,.modal,.sheet{border-radius:20px}
+    .studio-form label,.modal label{font-size:.95rem;font-weight:700;color:var(--ink);text-transform:none;letter-spacing:0}
+    .studio-form input,.studio-form textarea,.studio-form select,.modal input,.modal textarea,.modal select{border:1px solid var(--border-strong,#cbd5e1);border-radius:12px;padding:.75rem .9rem;font-size:1rem;background:var(--card,#fff);color:var(--ink);box-shadow:none}
+    .studio-form input:focus,.studio-form textarea:focus,.modal input:focus,.modal textarea:focus{outline:2px solid var(--sixers-blue,#006bb6);outline-offset:1px;border-color:transparent}
+    .studio-bar h3,.modal h3{font-size:1.2rem;font-weight:800;letter-spacing:-.01em}
+    .studio-bar p{color:var(--ink)}
+    .chip-row button,.type-btn,.create-type button{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:.55rem .2rem;margin-right:1.1rem;font-weight:700;color:var(--ink);box-shadow:none}
+    .chip-row button.active,.type-btn.active,.create-type button.active{border-bottom-color:var(--sixers-blue,#006bb6);background:transparent;color:var(--ink)}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1772,7 +1781,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
   function mutedUsers(){try{return JSON.parse(localStorage.getItem(MUTE_KEY)||'[]');}catch(_){return[];}}
   function isMuted(t){const m=mutedUsers();return m.some(function(x){return (t.authorId&&x.id===t.authorId)||x.name===String(t.author||'').replace(/^u\//,'');});}
   let myRole=null;
-  async function loadMyRole(){const u=me();if(!u||myRole!==null)return myRole;try{const d=await window.db.collection('users').doc(u.uid).get();const x=d.exists?d.data():{};myRole=(x.isAdmin||x.role==='admin')?'admin':((x.role==='moderator'||x.role==='mod')?'mod':'user');}catch(_){myRole='user';}return myRole;}
+  async function loadMyRole(){const u=me();if(!u||myRole!==null)return myRole;try{const d=await window.db.collection('users').doc(u.uid).get();const x=d.exists?d.data():{};myRole=(x.isAdmin||x.role==='admin')?'admin':((x.role==='moderator'||x.role==='mod')?'mod':'user');window.__myRole=myRole;}catch(_){myRole='user';}return myRole;}
   function reportContent(kind,postId,commentId,authorName){
     const u=me();if(!u){triggerLogin();return;}
     let ov=document.getElementById('reportOverlay');
@@ -1942,7 +1951,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       // Top-of-card ⋯ menu
       var slot=card.querySelector('.cmeta-dots');
       if(slot){
-        slot.innerHTML='<details class="dots top-dots"><summary aria-label="Post options">⋯</summary><div><button type="button" data-a="link">Copy link</button>'+(u&&t.authorId===u.uid?'<button type="button" data-a="pin">Pin to my profile</button><button type="button" data-a="delpost" style="color:#dc2626">Delete post</button>':'<button type="button" data-a="report">Report post</button><button type="button" data-a="mute">Mute '+esc(String(t.author||'user'))+'</button>')+'</div></details>';
+        slot.innerHTML='<details class="dots top-dots"><summary aria-label="Post options">⋯</summary><div><button type="button" data-a="link">Copy link</button>'+(u&&t.authorId===u.uid?'<button type="button" data-a="pin">Pin to my profile</button><button type="button" data-a="delpost" style="color:#dc2626">Delete post</button>':'<button type="button" data-a="report">Report post</button><button type="button" data-a="mute">Mute '+esc(String(t.author||'user'))+'</button>'+(window.__myRole==='admin'||window.__myRole==='mod'?'<button type="button" data-a="delpost" style="color:#dc2626">Delete post</button>':''))+'</div></details>';
         slot.onclick=function(e){
           e.stopPropagation();
           var b=e.target.closest('button'); if(!b)return;

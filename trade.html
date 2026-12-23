@@ -532,6 +532,10 @@
     html:is(.dark-mode,.navy-mode) .tw-repost-label{color:#ffffff}
     .tw-embedded-original{border:1px solid var(--border);border-radius:12px;background:#ffffff}
     html:is(.dark-mode,.navy-mode) .tw-embedded-original{background:transparent}
+
+    /* v15 dark: white text, no light blue */
+    html:is(.dark-mode,.navy-mode) a,html:is(.dark-mode,.navy-mode) .author-link,html:is(.dark-mode,.navy-mode) .mention-link{color:#ffffff!important}
+    html:is(.dark-mode,.navy-mode) .ctitle,html:is(.dark-mode,.navy-mode) .tw-quote-title{color:#ffffff!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
@@ -1298,7 +1302,9 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
       const input=document.getElementById('commentInput');
       text=input?input.value.trim():'';
     }
-    if(!text)return;
+    if(!text && !(window._pendingCommentImage||''))return;
+    const _btn=document.getElementById(parentId?('reply-btn-'+parentId):'submitCommentBtn')||document.querySelector('.submit-reply');
+    if(_btn){_btn.disabled=true;_btn.dataset.orig=_btn.textContent;_btn.textContent='Posting…';}
     const comments=normalizeComments(trade.comments);
     const parent = parentId ? comments.find(function(x){return x.id===parentId;}) : null;
     const replyToAuthor = parent ? (parent.author || 'u/fan') : null;
@@ -1317,6 +1323,10 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
     };
     window._pendingCommentImage = '';
     comments.push(newComment);
+    const _prevComments=trade.comments;
+    trade.comments=comments;
+    const _sy=window.scrollY;
+    try{ render(trade); window.scrollTo(0,_sy); }catch(_){}
     try{
       await window.db.collection(COLLECTION).doc(trade.id).update({comments:comments});
       // Notifications: post owner gets notified for any comment/reply under their post
@@ -1365,7 +1375,8 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
       } catch (ne) { console.warn('notif write', ne); }
       replyToId=null;
       if(!parentId){const input=document.getElementById('commentInput');if(input)input.value='';}
-    }catch(e){alert("Couldn't post that comment.");}
+    }catch(e){trade.comments=_prevComments;try{render(trade);}catch(_){}alert("Couldn't post that comment.");}
+    finally{const b=document.getElementById('submitCommentBtn');if(b){b.disabled=false;b.textContent='Post';}}
   }
   function showReplyForm(cid, author){
     document.querySelectorAll('.reply-slot').forEach(function(el){el.innerHTML='';});

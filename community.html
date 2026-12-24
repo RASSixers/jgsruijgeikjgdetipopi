@@ -1100,14 +1100,23 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
 
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
-.sh-poll{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-width:520px;border:0;padding:0;background:none}
-.sh-poll.sh-poll button{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:46px;margin:0;padding:0 14px;border:1px solid var(--border-strong,#cbd5e1);border-radius:10px;background:transparent;color:var(--ink);font:600 14px/1.3 Lexend,system-ui,sans-serif;text-align:left;cursor:pointer}
-.sh-poll.sh-poll button:hover:not(:disabled):not(.disabled){border-color:#006BB6}
-.sh-poll.sh-poll button[aria-pressed=true]{border-color:#006BB6;box-shadow:inset 0 0 0 1px #006BB6}
+/* poll v2 */
+.sh-poll{display:flex;flex-direction:column;gap:8px;margin:14px 0;max-width:560px;border:0;padding:0;background:none}
+.sh-poll.sh-poll button{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;min-height:50px;margin:0;padding:10px 16px;border:1px solid var(--border-strong,#cbd5e1);border-radius:12px;background:transparent;color:var(--ink);font:500 14.5px/1.35 Lexend,system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s}
+.sh-poll.sh-poll button::before{content:"";flex:none;box-sizing:border-box;width:18px;height:18px;border-radius:50%;border:1.5px solid #94a3b8}
+.sh-poll.sh-poll button:hover:not(:disabled):not(.disabled){border-color:#006BB6;background:rgba(0,107,182,.05)}
+.sh-poll.sh-poll button:focus-visible{outline:2px solid #006BB6;outline-offset:2px}
 .sh-poll.sh-poll button:disabled,.sh-poll.sh-poll button.disabled{cursor:default}
-.sh-poll i{position:absolute;top:0;bottom:0;left:0;background:rgba(0,107,182,.14)}
-.sh-poll button span{position:relative;font-variant-numeric:tabular-nums}
-.sh-poll small{font:500 12.5px Lexend,system-ui,sans-serif;color:var(--ink)}
+.sh-poll.sh-poll button:has(i){border-color:transparent;background:rgba(100,116,139,.10)}
+.sh-poll i{position:absolute;z-index:-1;top:0;bottom:0;left:0;background:rgba(100,116,139,.16);transition:width .4s ease}
+.sh-poll [data-lead] i{background:rgba(0,107,182,.22)}
+.sh-poll [data-lead]{font-weight:700}
+.sh-poll.sh-poll button[aria-pressed=true]{border-color:#006BB6}
+.sh-poll.sh-poll button[aria-pressed=true]::before{border:0;background:#006BB6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.8 9.4l2.8 2.8 5.6-5.8'/%3E%3C/svg%3E") center/cover}
+.sh-poll button span{min-width:0;overflow-wrap:anywhere}
+.sh-poll button span+span{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.sh-poll small{font:500 12.5px Lexend,system-ui,sans-serif;color:var(--ink);opacity:.7;padding-top:2px}
+@media(prefers-reduced-motion:reduce){.sh-poll i{transition:none}}
 
 /* action row */
 #feed article.card{padding:16px 18px 6px!important}
@@ -1170,6 +1179,43 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
 /* new post */
 #createModal .mbox{border-radius:16px}
 #createModal .btn-primary,#createModal .btn-ghost{border-radius:8px}
+</style>
+<style>
+/* composer v2 */
+#createModal .mbox{display:flex;flex-direction:column;box-sizing:border-box;width:100%;max-width:560px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:0;overflow:hidden;border-radius:16px}
+#createModal .mhead{flex:none;display:flex;align-items:center;justify-content:space-between;padding:14px 16px 14px 22px}
+#createModal .mhead h3{margin:0}
+#createModal .cx{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:24px;cursor:pointer}
+#createModal .cx:hover{background:rgba(100,116,139,.14)}
+#createModal .mbody{flex:1;min-height:0;overflow-y:auto;padding:16px 22px 22px}
+#createModal .type-row{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:0;border-radius:12px;background:rgba(100,116,139,.12)}
+#createModal .type-opt{min-height:36px;padding:0!important;border:0!important;border-radius:9px!important;color:var(--ink);font:700 14px Lexend,sans-serif}
+#createModal .type-opt.active{background:var(--card,#fff)!important;box-shadow:0 1px 3px rgba(0,0,0,.14)!important}
+#createModal .fl{display:block;margin:18px 0 8px;font:700 13px Lexend,sans-serif}
+#createModal .fl em{font-style:normal;font-weight:400;opacity:.65}
+#createModal .flrow{display:flex;justify-content:space-between;align-items:flex-end}
+#createModal #cCount{margin-bottom:8px;font:400 12px Lexend,sans-serif;font-variant-numeric:tabular-nums;opacity:.6}
+#createModal .inp,#createModal .ta{font-size:16px;border-radius:10px;padding:12px 14px}
+#createModal #cTitle{font-size:17px;font-weight:600}
+#createModal .ta{min-height:96px}
+#createModal .poll-opt-row{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:0 6px 0 14px;border:1px solid var(--border-strong,#cbd5e1);border-radius:12px}
+#createModal .poll-opt-row::before{content:"";flex:none;width:15px;height:15px;border:1.5px solid #94a3b8;border-radius:50%}
+#createModal .poll-opt-row:focus-within{border-color:#006BB6;box-shadow:0 0 0 1px #006BB6}
+#createModal .poll-opt-row .inp{flex:1;min-width:0;border:0;outline:0;background:none;padding:12px 0;font-size:16px}
+#createModal .poll-opt-row .rm{flex:none;width:34px;height:34px;border:0;border-radius:8px;background:none;color:var(--ink);font-size:20px;opacity:.55;cursor:pointer}
+#createModal .poll-opt-row .rm:hover{opacity:1;background:rgba(100,116,139,.14)}
+#createModal .poll-opt-row .rm:disabled{visibility:hidden}
+#createModal #addPollOpt{width:100%;min-height:42px;border:1px dashed var(--border-strong,#cbd5e1);border-radius:12px;background:none;color:#006BB6;font:700 13px Lexend,sans-serif;cursor:pointer}
+#createModal .dur{display:flex;flex-wrap:wrap;gap:8px}
+#createModal .dur button{min-height:38px;padding:0 16px;border:1px solid var(--border-strong,#cbd5e1);border-radius:999px;background:none;color:var(--ink);font:600 13px Lexend,sans-serif;cursor:pointer}
+#createModal .dur button[aria-pressed=true]{border-color:#006BB6;background:#006BB6;color:#fff}
+#createModal #pollEnd{margin-top:10px}
+#createModal #pollEnd[hidden]{display:none}
+#createModal .mfoot{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px 12px 22px}
+#createModal .addimg{margin-right:auto;color:#006BB6;font:700 13px Lexend,sans-serif;cursor:pointer}
+#createModal #postImagePreview{display:flex;gap:6px;max-height:44px;overflow:hidden}
+#createModal #postImagePreview img{max-height:44px}
+#createModal .btn-primary,#createModal .btn-ghost{min-height:40px;border-radius:10px;padding:0 20px}
 </style>
 </head>
 <body>
@@ -1253,40 +1299,39 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
   </main>
 
   <div class="overlay" id="createModal">
-    <div class="mbox" onclick="event.stopPropagation()">
+    <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="cHead" onclick="event.stopPropagation()">
       <div class="mhead">
-        <h3>New post</h3>
-        <button type="button" class="btn btn-ghost" id="closeCreate" style="padding:.3rem .6rem;border:none">&times;</button>
+        <h3 id="cHead">New post</h3>
+        <button type="button" class="cx" id="closeCreate" aria-label="Close">&times;</button>
       </div>
       <div class="mbody">
-        <label class="fl">Type</label>
         <div class="type-row">
-          <div class="type-opt active" data-type="discussion"><strong>Discussion</strong><span>Just a take</span></div>
-          <div class="type-opt" data-type="poll"><strong>Poll</strong><span>Let people vote</span></div>
+          <button type="button" class="type-opt active" data-type="discussion">Post</button>
+          <button type="button" class="type-opt" data-type="poll">Poll</button>
         </div>
-        <div class="err" id="createErr"></div>
-        <label class="fl">Title</label>
+        <div class="err" id="createErr" role="alert"></div>
+        <div class="flrow"><label class="fl" for="cTitle" id="cTitleLabel">Title</label><span id="cCount">0/120</span></div>
         <input class="inp" id="cTitle" maxlength="120" placeholder="What's the take?" />
-        <label class="fl">More <span style="font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)">(optional)</span></label>
-        <textarea class="ta" id="cDesc" maxlength="2000" placeholder="Expand if you want — or leave it short."></textarea>
-        <div class="img-attach-row" style="margin-top:.6rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">
-          <label for="postImageInput" style="font-size:.78rem;font-weight:600;color:#006BB6;background:rgba(0,107,182,.08);border:1px solid rgba(0,107,182,.2);border-radius:6px;padding:.35rem .65rem;cursor:pointer;">Add image</label>
-          <input type="file" id="postImageInput" accept="image/*" style="display:none;">
-          <div id="postImagePreview" style="display:flex;gap:.4rem;flex-wrap:wrap;"></div>
-        </div>
-        <label class="fl">Video or post link <span style="font-weight:500">(YouTube, X, Instagram — optional)</span></label>
-        <div class="link-row"><input class="inp" id="cEmbed" placeholder="Paste a YouTube, X, or Instagram link" /></div>
-        <div id="embedPreview"></div>
         <div id="pollFields" style="display:none">
-          <label class="fl">Options</label>
+          <span class="fl">Options</span>
           <div id="pollOpts"></div>
-          <button type="button" class="btn btn-ghost" id="addPollOpt" style="margin-bottom:1rem;font-size:.75rem;padding:.4rem .8rem">+ Add option</button>
-          <label class="fl">Voting closes</label>
-          <input class="inp" id="pollEnd" type="datetime-local" />
-          <p class="hint">After this time, people can still see results — they just can't vote.</p>
+          <button type="button" id="addPollOpt">+ Add option</button>
+          <span class="fl">Poll length</span>
+          <div class="dur" role="group" aria-label="Poll length">
+            <button type="button" data-days="1">1 day</button><button type="button" data-days="3">3 days</button><button type="button" data-days="7">1 week</button><button type="button" data-days="0">Custom</button>
+          </div>
+          <input class="inp" id="pollEnd" type="datetime-local" aria-label="Poll end time" hidden />
         </div>
+        <label class="fl" for="cDesc">Details <em>(optional)</em></label>
+        <textarea class="ta" id="cDesc" maxlength="2000" placeholder="Add some context"></textarea>
+        <label class="fl" for="cEmbed">Link <em>(optional)</em></label>
+        <div class="link-row"><input class="inp" id="cEmbed" placeholder="YouTube, X or Instagram" /></div>
+        <div id="embedPreview"></div>
       </div>
       <div class="mfoot">
+        <label for="postImageInput" class="addimg">Add image</label>
+        <input type="file" id="postImageInput" accept="image/*" style="display:none;">
+        <div id="postImagePreview"></div>
         <button type="button" class="btn btn-ghost" id="cancelCreate">Cancel</button>
         <button type="button" class="btn btn-primary" id="submitCreate">Post</button>
       </div>
@@ -1571,7 +1616,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
         html += embedHtml(t.embedUrl||t.notes||t.summary||'');
         if(t.poll&&t.poll.options){var _tot=t.poll.options.reduce(function(a,o){return a+(o.votes||0);},0);var _closed=Date.parse(t.poll.endsAt)<=Date.now();var _u=me();
           var _show=_closed||t.poll.options.some(function(o){return _u&&o.voters&&o.voters[_u.uid];});
-          html+='<div class="wall-poll sh-poll">'+t.poll.options.map(function(o,n){var mine=_u&&o.voters&&o.voters[_u.uid];var pct=_tot?Math.round((o.votes||0)*100/_tot):0;return '<button type="button" class="opt" data-opt="'+n+'" aria-pressed="'+!!mine+'"'+(_closed?' disabled':'')+'>'+(_show?'<i style="width:'+pct+'%"></i>':'')+'<span>'+esc(o.text)+'</span>'+(_show?'<span>'+pct+'% · '+(o.votes||0)+'</span>':'')+'</button>';}).join('')+'<small>'+_tot+' vote'+(_tot===1?'':'s')+(_closed?' · Poll closed':' · Ends '+new Date(t.poll.endsAt).toLocaleDateString('en-US',{month:'short',day:'numeric'}))+'</small></div>';}
+          html+='<div class="wall-poll sh-poll">'+t.poll.options.map(function(o,n){var mine=_u&&o.voters&&o.voters[_u.uid];var pct=_tot?Math.round((o.votes||0)*100/_tot):0;return '<button type="button" class="opt" data-opt="'+n+'" aria-pressed="'+!!mine+'"'+(_show&&o.votes&&o.votes===Math.max.apply(null,t.poll.options.map(function(x){return x.votes||0;}))?' data-lead':'')+(_closed?' disabled':'')+'>'+(_show?'<i style="width:'+pct+'%"></i>':'')+'<span>'+esc(o.text)+'</span>'+(_show?'<span>'+pct+'%</span>':'')+'</button>';}).join('')+'<small>'+_tot+' vote'+(_tot===1?'':'s')+(_closed?' · Poll closed':' · '+(function(e){var m=(Date.parse(e)-Date.now())/6e4;var n=m>=1440?Math.round(m/1440):m>=60?Math.round(m/60):Math.max(1,Math.round(m));var w=m>=1440?' day':m>=60?' hour':' minute';return n+w+(n===1?'':'s')+' left';})(t.poll.endsAt))+'</small></div>';}
       }
       if(t.image && t.toolKind !== 'wordle') html += '<div style="margin-top:.5rem;"><img src="'+esc(t.image)+'" alt="" style="max-width:100%;max-height:220px;border-radius:12px;object-fit:cover;"></div>';
       if(t.toolKind === 'wordle' && t.toolPayload){
@@ -2160,9 +2205,8 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     document.getElementById('cDesc').value='';
     document.getElementById('createErr').style.display='none';
     resetPollOpts();
-    const end=document.getElementById('pollEnd');
-    const d=new Date(Date.now()+7*864e5);
-    end.value=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+    setPollDays(7);
+    setComposerType('discussion');
     modal.classList.add('open');
     document.body.style.overflow='hidden';
   }
@@ -2196,13 +2240,35 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     box.innerHTML='';
     addOpt('Yes');addOpt('No');
   }
+  function numberOpts(){
+    const rows=document.querySelectorAll('#pollOpts .poll-opt-row');
+    rows.forEach(function(r,i){r.querySelector('input').placeholder='Option '+(i+1);r.querySelector('.rm').disabled=rows.length<=2;});
+  }
+  function setPollDays(days){
+    const end=document.getElementById('pollEnd');
+    document.querySelectorAll('#createModal .dur button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.days===days));});
+    end.hidden=days!==0;
+    if(days){const d=new Date(Date.now()+days*864e5);end.value=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
+  }
+  function setComposerType(type){
+    const poll=type==='poll';
+    document.getElementById('pollFields').style.display=poll?'block':'none';
+    document.getElementById('cHead').textContent=poll?'New poll':'New post';
+    document.getElementById('cTitleLabel').textContent=poll?'Question':'Title';
+    document.getElementById('cTitle').placeholder=poll?'Should they trade X?':"What's the take?";
+    document.getElementById('submitCreate').textContent=poll?'Post poll':'Post';
+    document.getElementById('cCount').textContent=document.getElementById('cTitle').value.length+'/120';
+  }
+  document.querySelectorAll('#createModal .dur button').forEach(function(b){b.onclick=function(){setPollDays(+b.dataset.days);};});
+  document.getElementById('cTitle').addEventListener('input',function(){document.getElementById('cCount').textContent=this.value.length+'/120';});
   function addOpt(val){
     const box=document.getElementById('pollOpts');
     const row=document.createElement('div');
     row.className='poll-opt-row';
-    row.innerHTML='<input class="inp poll-opt" maxlength="80" placeholder="Option" value="'+esc(val||'')+'" /><button type="button" class="btn btn-ghost rm" style="padding:.5rem .7rem">×</button>';
+    row.innerHTML='<input class="inp poll-opt" maxlength="80" value="'+esc(val||'')+'" /><button type="button" class="rm" aria-label="Remove option">×</button>';
     box.appendChild(row);
-    row.querySelector('.rm').onclick=function(){if(box.children.length>2)row.remove();};
+    row.querySelector('.rm').onclick=function(){if(box.children.length>2){row.remove();numberOpts();}};
+    numberOpts();
   }
 
     var __el_closeCreate=document.getElementById('closeCreate'); if(__el_closeCreate) __el_closeCreate.onclick=closeCreate;
@@ -2213,8 +2279,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     el.onclick=function(){
       postType=el.getAttribute('data-type');
       document.querySelectorAll('.type-opt').forEach(function(x){x.classList.toggle('active',x===el);});
-      document.getElementById('pollFields').style.display=postType==='poll'?'block':'none';
-      document.getElementById('cTitle').placeholder=postType==='poll'?'Should they trade X?':"What's the take?";
+      setComposerType(postType);
     };
   });
   document.querySelectorAll('.tab').forEach(function(tab){
@@ -2283,7 +2348,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     }catch(e){
       console.error(e);
       err.style.display='block';err.textContent=e.message||"Couldn't post.";
-      btn.disabled=false;btn.textContent='Post';
+      btn.disabled=false;btn.textContent=postType==='poll'?'Post poll':'Post';
     }
   };
 

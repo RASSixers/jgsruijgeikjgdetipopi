@@ -1012,6 +1012,10 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .studio-bar p{color:var(--ink)}
     .chip-row button,.type-btn,.create-type button{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:.55rem .2rem;margin-right:1.1rem;font-weight:700;color:var(--ink);box-shadow:none}
     .chip-row button.active,.type-btn.active,.create-type button.active{border-bottom-color:var(--sixers-blue,#006bb6);background:transparent;color:var(--ink)}
+    /* v41 white page background */
+    body{background:#ffffff!important}
+    html:is(.dark-mode,.navy-mode) body{background:#000000!important}
+    .ad-slot{margin:1.2rem 0;min-height:90px;text-align:center}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1122,6 +1126,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
 
 
 <div id="tradeOfDay" style="display:none" aria-label="Trade of the day"></div>
+<div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="8048543537" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
 <div class="toolbar">
       <div class="tabs">
         <button type="button" class="tab active" data-sort="hot">Hot</button>
@@ -1150,6 +1155,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     <div id="feed">
       <div class="skel"></div><div class="skel"></div><div class="skel"></div>
     </div>
+<div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="2305950629" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
       </div><!-- /feed-wrap -->
   </main>
 
@@ -3265,6 +3271,14 @@ if($("studioGraphic")) $("studioGraphic").onclick=async function(){
   };
 })();
 
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8046070602394287" crossorigin="anonymous"></script>
+<script>
+(function(){function pushAds(){document.querySelectorAll('ins.adsbygoogle:not([data-ad-status])').forEach(function(){try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}});}
+function inject(){var feed=document.getElementById('feed');if(!feed)return;var cards=feed.querySelectorAll('article.card');
+cards.forEach(function(c,i){if((i+1)%6===0&&!c.nextElementSibling?.classList.contains('ad-slot')){var d=document.createElement('div');d.className='ad-slot';d.innerHTML='<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="7469959032" data-ad-format="auto" data-full-width-responsive="true"></ins>';c.after(d);}});pushAds();}
+new MutationObserver(function(){clearTimeout(window.__adT);window.__adT=setTimeout(inject,400);}).observe(document.getElementById('feed'),{childList:true});
+setTimeout(inject,800);})();
 </script>
 </body>
 </html>

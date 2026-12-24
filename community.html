@@ -1499,6 +1499,8 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       } else {
         if(t.notes||t.summary) html += '<p class="cexcerpt">'+esc(t.notes||t.summary)+'</p>';
         html += embedHtml(t.embedUrl||t.notes||t.summary||'');
+        if(t.poll&&t.poll.options){var _tot=t.poll.options.reduce(function(a,o){return a+(o.votes||0);},0);var _closed=Date.parse(t.poll.endsAt)<=Date.now();var _u=me();
+          html+='<div class="wall-poll">'+t.poll.options.map(function(o,n){var mine=_u&&o.voters&&o.voters[_u.uid];return '<button type="button" class="opt" data-opt="'+n+'" aria-pressed="'+!!mine+'"'+(_closed?' disabled':'')+'><span>'+esc(o.text)+'</span><span>'+(_tot?Math.round((o.votes||0)*100/_tot):0)+'%</span></button>';}).join('')+'<small>'+_tot+' vote'+(_tot===1?'':'s')+(_closed?' · Poll closed':' · Ends '+new Date(t.poll.endsAt).toLocaleDateString('en-US',{month:'short',day:'numeric'}))+'</small></div>';}
       }
       if(t.image && t.toolKind !== 'wordle') html += '<div style="margin-top:.5rem;"><img src="'+esc(t.image)+'" alt="" style="max-width:100%;max-height:220px;border-radius:12px;object-fit:cover;"></div>';
       if(t.toolKind === 'wordle' && t.toolPayload){
@@ -1962,13 +1964,6 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       const box=card.querySelector('.social'), u=me(), com=Array.isArray(t.comments)?t.comments:[];
       const saved=marks().includes(t.id), open=openThreads.has(t.id), r=reposts[t.id];
       let html='';
-      if(t.poll&&t.poll.options){
-        const total=t.poll.options.reduce(function(s,o){return s+(o.votes||0);},0), closed=Date.parse(t.poll.endsAt)<=Date.now();
-        html+='<div class="wall-poll">'+t.poll.options.map(function(o,n){
-          const mine=u&&o.voters&&o.voters[u.uid];
-          return '<button type="button" class="opt" data-opt="'+n+'" aria-pressed="'+!!mine+'"'+(closed?' disabled':'')+'><span>'+esc(o.text)+'</span><span>'+(total?Math.round((o.votes||0)*100/total):0)+'%</span></button>';
-        }).join('')+'<small>'+total+' vote'+(total===1?'':'s')+(closed?' · Poll closed':' · Ends '+new Date(t.poll.endsAt).toLocaleDateString('en-US',{month:'short',day:'numeric'}))+'</small></div>';
-      }
       const uv=u&&t.voters?t.voters[u.uid]:null;
       html+='<div class="xbar"><span class="votes"><button type="button" data-v="up" aria-label="Upvote" aria-pressed="'+(uv==='up')+'"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 14H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><b>'+(t.votes||0)+'</b><button type="button" data-v="down" aria-label="Downvote" aria-pressed="'+(uv==='down')+'"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19L4 5h16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></span>'+
         '<button type="button" data-a="com" aria-expanded="'+open+'">'+icon('M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z')+(com.length||t.commentCount||0)+'</button>'+
@@ -1977,6 +1972,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
         '</div>';
       if(open)html+='<div class="thr">'+(thread(com,null,new Set())||'<p>No comments yet.</p>')+'<a href="/community/p/'+encodeURIComponent(t.id)+'">Reply on the post</a></div>';
       box.innerHTML=html;
+      card.querySelectorAll('.wall-poll .opt').forEach(function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();pollVote(t,+b.getAttribute('data-opt'));};});
       // Top-of-card ⋯ menu
       var slot=card.querySelector('.cmeta-dots');
       if(slot){

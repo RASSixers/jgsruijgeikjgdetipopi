@@ -553,6 +553,21 @@ html:is(.dark-mode,.navy-mode) .e-pill,html:is(.dark-mode,.navy-mode) .e-split b
 html:is(.dark-mode,.navy-mode) .dots-btn svg{fill:var(--ink)!important}
 html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixers-blue)!important}
 </style>
+<style>
+.sh-poll{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-width:520px;border:0;padding:0;background:none}
+.sh-poll.sh-poll button{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:46px;margin:0;padding:0 14px;border:1px solid var(--border-strong,#cbd5e1);border-radius:10px;background:transparent;color:var(--ink);font:600 14px/1.3 Lexend,system-ui,sans-serif;text-align:left;cursor:pointer}
+.sh-poll.sh-poll button:hover:not(:disabled):not(.disabled){border-color:#006BB6}
+.sh-poll.sh-poll button[aria-pressed=true]{border-color:#006BB6;box-shadow:inset 0 0 0 1px #006BB6}
+.sh-poll.sh-poll button:disabled,.sh-poll.sh-poll button.disabled{cursor:default}
+.sh-poll i{position:absolute;top:0;bottom:0;left:0;background:rgba(0,107,182,.14)}
+.sh-poll button span{position:relative;font-variant-numeric:tabular-nums}
+.sh-poll small{font:500 12.5px Lexend,system-ui,sans-serif;color:var(--ink)}
+
+.engage{border-top:1px solid var(--border);padding-top:6px;gap:4px}
+.engage svg{width:20px;height:20px;flex:none}
+.engage .e-pill,.engage .e-split{height:44px}
+.engage .e-pill{font-size:14px}
+</style>
 </head>
 <body>
   <main><div class="wrap" id="root"><p class="state">Loading...</p></div></main>
@@ -1068,15 +1083,15 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
     const closed=!!poll.closed||(ends&&ends.getTime()<=Date.now());
     const total=poll.options.reduce(function(s,o){return s+(o.votes||0);},0)||0;
     let my=null;if(user){poll.options.forEach(function(o,i){if(o.voters&&o.voters[user.uid])my=i;});}
-    let html='<div class="poll-box" style="max-width:520px;margin:.7rem 0;border:0;padding:0;background:transparent">';
+    let html='<div class="sh-poll">';
     poll.options.forEach(function(o,i){
       const pct=total?Math.round((o.votes||0)*100/total):0;
       const showBar=closed||my!=null;
-      html+='<button type="button" class="poll-opt'+(my===i?' picked':'')+(closed?' disabled':'')+'" data-pi="'+i+'">';
-      if(showBar)html+='<span class="poll-bar" style="width:'+pct+'%"></span>';
-      html+='<span class="poll-opt-inner"><span>'+esc(o.text)+'</span>'+(showBar?'<span>'+pct+'% · '+(o.votes||0)+'</span>':'')+'</span></button>';
+      html+='<button type="button" class="poll-opt'+(my===i?' picked':'')+(closed?' disabled':'')+'" data-pi="'+i+'" aria-pressed="'+(my===i)+'">';
+      if(showBar)html+='<i style="width:'+pct+'%"></i>';
+      html+='<span>'+esc(o.text)+'</span>'+(showBar?'<span>'+pct+'% · '+(o.votes||0)+'</span>':'')+'</button>';
     });
-    html+='<div class="poll-meta">'+(closed?'Poll closed':(ends?'Ends '+ends.toLocaleDateString('en-US',{month:'long',day:'numeric'})+' at '+ends.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):''))+' · '+total+' vote'+(total===1?'':'s')+'</div></div>';
+    html+='<small>'+total+' vote'+(total===1?'':'s')+(closed?' · Poll closed':(ends?' · Ends '+ends.toLocaleDateString('en-US',{month:'short',day:'numeric'}):''))+'</small></div>';
     return html;
   }
 

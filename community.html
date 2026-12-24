@@ -1616,7 +1616,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
         html += embedHtml(t.embedUrl||t.notes||t.summary||'');
         if(t.poll&&t.poll.options){var _tot=t.poll.options.reduce(function(a,o){return a+(o.votes||0);},0);var _closed=Date.parse(t.poll.endsAt)<=Date.now();var _u=me();
           var _show=_closed||t.poll.options.some(function(o){return _u&&o.voters&&o.voters[_u.uid];});
-          html+='<div class="wall-poll sh-poll" data-ends="'+esc(t.poll.endsAt||'')+'" data-total="'+_tot+'">'+t.poll.options.map(function(o,n){var mine=_u&&o.voters&&o.voters[_u.uid];var pct=_tot?Math.round((o.votes||0)*100/_tot):0;return '<button type="button" class="opt" data-opt="'+n+'" data-votes="'+(o.votes||0)+'" aria-pressed="'+!!mine+'"'+(_show&&o.votes&&o.votes===Math.max.apply(null,t.poll.options.map(function(x){return x.votes||0;}))?' data-lead':'')+(_closed?' disabled':'')+'>'+(_show?'<i style="width:'+pct+'%"></i>':'')+'<span>'+esc(o.text)+'</span>'+(_show?'<span>'+pct+'%</span>':'')+'</button>';}).join('')+'<small>'+_tot+' vote'+(_tot===1?'':'s')+(_closed?' · Poll closed':' · '+(function(e){var m=(Date.parse(e)-Date.now())/6e4;var n=m>=1440?Math.round(m/1440):m>=60?Math.round(m/60):Math.max(1,Math.round(m));var w=m>=1440?' day':m>=60?' hour':' minute';return n+w+(n===1?'':'s')+' left';})(t.poll.endsAt))+'</small></div>';}
+          html+='<div class="wall-poll sh-poll" data-ends="'+esc(t.poll.endsAt||'')+'" data-total="'+_tot+'">'+t.poll.options.map(function(o,n){var mine=_u&&o.voters&&o.voters[_u.uid];var pct=_tot?Math.round((o.votes||0)*100/_tot):0;return '<button type="button" class="opt" data-opt="'+n+'" data-votes="'+(o.votes||0)+'" aria-pressed="'+!!mine+'"'+(_show&&o.votes&&o.votes===Math.max.apply(null,t.poll.options.map(function(x){return x.votes||0;}))?' data-lead':'')+(_closed?' disabled':'')+'>'+(_show?'<i style="width:'+pct+'%"></i>':'')+'<span>'+esc(o.text)+'</span>'+(_show?'<span>'+pct+'%</span>':'')+'</button>';}).join('')+'<small>'+_tot+' vote'+(_tot===1?'':'s')+(_closed?' · Poll closed':' · '+(function(e){var m=(Date.parse(e)-Date.now())/6e4;if(m<1){var sec=Math.max(1,Math.ceil(m*60));return sec+' second'+(sec===1?'':'s')+' left';}var n=m>=1440?Math.round(m/1440):m>=60?Math.floor(m/60):Math.floor(m);var w=m>=1440?' day':m>=60?' hour':' minute';return n+w+(n===1?'':'s')+' left';})(t.poll.endsAt))+'</small></div>';}
       }
       if(t.image && t.toolKind !== 'wordle') html += '<div style="margin-top:.5rem;"><img src="'+esc(t.image)+'" alt="" style="max-width:100%;max-height:220px;border-radius:12px;object-fit:cover;"></div>';
       if(t.toolKind === 'wordle' && t.toolPayload){
@@ -3471,6 +3471,29 @@ setTimeout(inject,800);})();
   }
   setInterval(tick,1000);
   document.addEventListener('visibilitychange',tick);
+})();
+</script>
+<script>
+/* Poll voters list */
+(function(){
+document.addEventListener('click',async function(e){
+ var note=e.target.closest&&e.target.closest('.sh-poll small'); if(!note)return;
+ var box=note.closest('.sh-poll'); var card=box.closest('[data-id],[data-href]'); var id=box.getAttribute('data-post-id')||(card&&card.getAttribute('data-id'));
+ if(!id&&card){var m=(card.getAttribute('data-href')||'').match(/\/community\/p\/([^/?#]+)/); if(m)id=decodeURIComponent(m[1]);}
+ if(!id||!window.db)return; e.preventDefault();e.stopPropagation();
+ var ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1400;display:flex;align-items:center;justify-content:center;padding:1rem';
+ ov.innerHTML='<div style="background:var(--card,#fff);color:var(--ink,#000);border-radius:20px;max-width:440px;width:100%;max-height:80vh;overflow:auto;padding:1.4rem"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:1.2rem;font-weight:800">Votes</h3><button type="button" style="border:0;background:none;font-size:1.4rem;cursor:pointer;color:inherit">&times;</button></div><div class="pv-body" style="margin-top:1rem">Loading…</div></div>';
+ document.body.appendChild(ov); ov.onclick=function(ev){if(ev.target===ov||ev.target.tagName==='BUTTON')ov.remove();};
+ try{
+  var doc=await window.db.collection('community_trades').doc(id).get(); var poll=(doc.data()||{}).poll||{options:[]};
+  var html='';
+  for(var o of poll.options){html+='<div style="font-weight:800;margin:1rem 0 .4rem">'+o.text.replace(/</g,'&lt;')+' · '+(o.votes||0)+'</div>';
+   var ids=Object.keys(o.voters||{}); if(!ids.length){html+='<div>No votes yet</div>';continue;}
+   for(var uid of ids){var name='fan',photo='';try{var u=await window.db.collection('users').doc(uid).get();if(u.exists){name=u.data().username||name;photo=u.data().photoURL||'';}}catch(_){}
+    html+='<a href="/user/'+encodeURIComponent(name)+'" style="display:flex;align-items:center;gap:.7rem;padding:.55rem 0;border-bottom:1px solid var(--border,#e5e5e5);color:inherit;text-decoration:none;font-weight:600">'+(photo?'<img src="'+photo+'" style="width:34px;height:34px;border-radius:50%;object-fit:cover">':'<span style="width:34px;height:34px;border-radius:50%;background:#001a57;color:#fff;display:grid;place-items:center">'+name.charAt(0).toUpperCase()+'</span>')+'u/'+name.replace(/</g,'&lt;')+'</a>';}}
+  ov.querySelector('.pv-body').innerHTML=html||'No votes yet';
+ }catch(err){ov.querySelector('.pv-body').textContent='Could not load votes.';}
+},true);
 })();
 </script>
 </body>

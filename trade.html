@@ -1068,7 +1068,7 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
     const closed=!!poll.closed||(ends&&ends.getTime()<=Date.now());
     const total=poll.options.reduce(function(s,o){return s+(o.votes||0);},0)||0;
     let my=null;if(user){poll.options.forEach(function(o,i){if(o.voters&&o.voters[user.uid])my=i;});}
-    let html='<div class="tb-label" style="margin-bottom:1rem">Poll</div><div class="poll-box">';
+    let html='<div class="poll-box" style="max-width:520px;margin:.7rem 0;border:0;padding:0;background:transparent">';
     poll.options.forEach(function(o,i){
       const pct=total?Math.round((o.votes||0)*100/total):0;
       const showBar=closed||my!=null;

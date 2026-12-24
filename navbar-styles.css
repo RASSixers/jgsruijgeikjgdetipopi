@@ -1761,3 +1761,13 @@ html:is(.dark-mode,.navy-mode) .navbar,:root.dark-mode .navbar{background:#00000
 .auth-nav-btn:hover{background:#000000!important;color:#ffffff!important}
 html:is(.dark-mode,.navy-mode) .auth-nav-btn,:root.dark-mode .auth-nav-btn{color:#ffffff!important;background:#000000!important;border-color:#ffffff!important}
 @media(min-width:901px){.navbar{border-bottom:1px solid #e5e5e5}.nav-menu{gap:2.4rem}}
+
+/* v40 smaller desktop navbar */
+@media (min-width: 901px) {
+  .navbar { height: 54px !important; padding: 0 1.75rem !important; }
+  .nav-logo { width: 26px !important; height: 26px !important; }
+  .brand-name { font-size: 1rem !important; }
+  .nav-menu { gap: 1.5rem !important; }
+  .nav-menu a, .nav-link, .dropdown-toggle { font-size: .9rem !important; font-weight: 600 !important; padding: .35rem 0 !important; }
+  .auth-nav-btn { font-size: .85rem !important; padding: .4rem .85rem !important; }
+}

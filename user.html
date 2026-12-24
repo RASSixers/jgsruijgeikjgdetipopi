@@ -550,6 +550,24 @@
         }
     .wall-poll{display:flex;flex-direction:column;gap:.45rem;margin:.7rem 0;max-width:520px}.wall-poll .opt{display:flex;justify-content:space-between;width:100%;box-sizing:border-box;border:1px solid var(--border-strong,#cbd5e1);border-radius:10px;padding:.65rem .9rem;background:var(--card,#fff);color:var(--ink);font-weight:600;cursor:pointer}.wall-poll .opt[aria-pressed='true']{border-color:#006bb6;background:rgba(0,107,182,.06)}
 </style>
+<style>
+.sh-poll{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-width:520px;border:0;padding:0;background:none}
+.sh-poll.sh-poll button{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:46px;margin:0;padding:0 14px;border:1px solid var(--border-strong,#cbd5e1);border-radius:10px;background:transparent;color:var(--ink);font:600 14px/1.3 Lexend,system-ui,sans-serif;text-align:left;cursor:pointer}
+.sh-poll.sh-poll button:hover:not(:disabled):not(.disabled){border-color:#006BB6}
+.sh-poll.sh-poll button[aria-pressed=true]{border-color:#006BB6;box-shadow:inset 0 0 0 1px #006BB6}
+.sh-poll.sh-poll button:disabled,.sh-poll.sh-poll button.disabled{cursor:default}
+.sh-poll i{position:absolute;top:0;bottom:0;left:0;background:rgba(0,107,182,.14)}
+.sh-poll button span{position:relative;font-variant-numeric:tabular-nums}
+.sh-poll small{font:500 12.5px Lexend,system-ui,sans-serif;color:var(--ink)}
+
+.feed-card.has-rail{display:flex;flex-direction:column;padding:16px 18px 6px}
+.feed-card.has-rail .profile-rail{order:9;position:static;flex-direction:row;align-items:center;width:auto;gap:4px;margin-top:12px;padding:6px 0 0;border-top:1px solid var(--border)}
+.feed-card.has-rail .profile-rail button{flex-direction:row;justify-content:center;gap:7px;width:auto;height:auto;min-width:44px;min-height:44px;padding:0 10px;border-radius:99px;font-size:14px}
+.feed-card.has-rail .profile-rail svg{width:20px;height:20px;flex:none}
+.feed-card.has-rail .profile-rail .rail-count{min-width:1.4em;text-align:center}
+.feed-card.has-rail .profile-rail .rail-bookmark{margin-left:auto}
+.profile-rail .rail-bookmark[aria-pressed=true] svg{fill:currentColor}
+</style>
 </head>
 <body>
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
@@ -1461,6 +1479,18 @@
                 if (pic) el.innerHTML = `<img src="${esc(pic)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
             });
         }
+        function pollHtml(item) {
+            const poll = item.poll; if (!poll || !poll.options) return '';
+            const total = poll.options.reduce((a, o) => a + (o.votes || 0), 0);
+            const closed = !!poll.closed || Date.parse(poll.endsAt) <= Date.now();
+            const picked = o => !!(gMyUid && o.voters && o.voters[gMyUid]);
+            const show = closed || poll.options.some(picked);
+            const id = esc(item.postId || item.id || '');
+            return `<div class="wall-poll sh-poll">${poll.options.map((o, n) => {
+                const pct = total ? Math.round((o.votes || 0) * 100 / total) : 0;
+                return `<button type="button" class="opt profile-poll-opt" data-trade="${id}" data-opt="${n}" aria-pressed="${picked(o)}"${closed ? ' disabled' : ''}>${show ? `<i style="width:${pct}%"></i>` : ''}<span>${esc(o.text)}</span>${show ? `<span>${pct}% · ${o.votes || 0}</span>` : ''}</button>`;
+            }).join('')}<small>${total} vote${total === 1 ? '' : 's'}${closed ? ' · Poll closed' : ' · Ends ' + new Date(poll.endsAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</small></div>`;
+        }
         function renderFeed() {
             const container = document.getElementById('feedContent');
             if (!container) return;
@@ -1592,7 +1622,7 @@
                 ${statusBadge(item)}
                 ${renderFeedTradePreview(item)}
                     ${item.body || item.content || item.notes || item.summary ? `<div class="feed-card-body">${esc(item.body || item.content || item.notes || item.summary)}</div>` : ''}
-                    ${item.poll&&item.poll.options?`<div class="wall-poll">${item.poll.options.map((o,n)=>{const tot=item.poll.options.reduce((a,x)=>a+(x.votes||0),0);const mine=gMyUid&&o.voters&&o.voters[gMyUid];return `<button type="button" class="opt profile-poll-opt" data-trade="${esc(item.postId||item.id||'')}" data-opt="${n}" aria-pressed="${!!mine}"><span>${esc(o.text)}</span><span>${tot?Math.round((o.votes||0)*100/tot):0}%</span></button>`;}).join('')}<small>${item.poll.options.reduce((a,x)=>a+(x.votes||0),0)} votes${Date.parse(item.poll.endsAt)<=Date.now()?' · Poll closed':' · Ends '+new Date(item.poll.endsAt).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</small></div>`:''}
+                    ${pollHtml(item)}
                     ${embedHtml(item.embedUrl || item.notes || item.body || item.content || '')}
                 </div>`;
             }).join('');

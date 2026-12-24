@@ -1044,6 +1044,7 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
       '<div class="sh-sub">2026-27 · TRADE SUMMARY</div>'+
       statusHtml+
       '<div class="sh-grid">'+grid+'</div>'+
+      renderTeamBreakdown(t)+
     '</div>';
   }
 
@@ -1718,7 +1719,7 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
         html+='</a>';
       }
     }
-    if(ty==='trade'){html+=renderTradeGraphic(t);html+=renderCbaErrors(t);html+=renderTeamBreakdown(t);}
+    if(ty==='trade'){html+=renderTradeGraphic(t);html+=renderCbaErrors(t);}
     var userNotes=(t.notes||'').trim();
     // Do not show auto-generated summary/status as the post description
     if(userNotes && !isQuoteRepost && !/^Trade status:/i.test(userNotes))html+='<p class="excerpt">'+esc(userNotes)+'</p>';

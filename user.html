@@ -2633,7 +2633,7 @@
 document.addEventListener('click',async function(e){
  var note=e.target.closest&&e.target.closest('.sh-poll small'); if(!note)return;
  var box=note.closest('.sh-poll'); var card=box.closest('[data-id],[data-href]'); var id=box.getAttribute('data-post-id')||(card&&card.getAttribute('data-id'));
- if(!id&&card){var m=(card.getAttribute('data-href')||'').match(/\/community\/p\/([^/?#]+)/); if(m)id=decodeURIComponent(m[1]);}
+ if(!id&&card){var m=(card.getAttribute('data-href')||'').match(/\/community\/p\/([^/?#]+)/); if(m)id=decodeURIComponent(m[1]);} if(!id){var m2=location.pathname.match(/\/community\/p\/([^/?#]+)/); if(m2)id=decodeURIComponent(m2[1]);} if(!id){var q=new URLSearchParams(location.search); id=q.get('id')||q.get('post');}
  if(!id||!window.db)return; e.preventDefault();e.stopPropagation();
  var ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1400;display:flex;align-items:center;justify-content:center;padding:1rem';
  ov.innerHTML='<div style="background:var(--card,#fff);color:var(--ink,#000);border-radius:20px;max-width:440px;width:100%;max-height:80vh;overflow:auto;padding:1.4rem"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:1.2rem;font-weight:800">Votes</h3><button type="button" style="border:0;background:none;font-size:1.4rem;cursor:pointer;color:inherit">&times;</button></div><div class="pv-body" style="margin-top:1rem">Loading…</div></div>';

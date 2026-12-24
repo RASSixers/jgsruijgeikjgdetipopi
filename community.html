@@ -1941,7 +1941,8 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       }
       const orig=quotedCache[id];
       if(orig&&(orig.postType==='repost')&&orig.quotedPostId){slot.innerHTML='<div class="repost-label">'+esc(String(orig.author||'').replace(/^u\//,''))+' reposted</div><div class="repost-full" data-quoted="'+esc(orig.quotedPostId)+'"></div>';hydrateReposts();}
-      else if(orig){slot.innerHTML=buildCardBody(orig);hydrateAuthorPics([orig]);}
+      else if(orig){slot.innerHTML=buildCardBody(orig);hydrateAuthorPics([orig]);
+        slot.querySelectorAll('.wall-poll .opt').forEach(function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();pollVote(orig,+b.getAttribute('data-opt'));};});}
     }));
   }
   document.addEventListener('click',function(e){
@@ -1972,7 +1973,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
         '</div>';
       if(open)html+='<div class="thr">'+(thread(com,null,new Set())||'<p>No comments yet.</p>')+'<a href="/community/p/'+encodeURIComponent(t.id)+'">Reply on the post</a></div>';
       box.innerHTML=html;
-      card.querySelectorAll('.wall-poll .opt').forEach(function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();pollVote(t,+b.getAttribute('data-opt'));};});
+      card.querySelectorAll('.wall-poll .opt').forEach(function(b){if(b.closest('.repost-full'))return;b.onclick=function(e){e.preventDefault();e.stopPropagation();pollVote(t,+b.getAttribute('data-opt'));};});
       // Top-of-card ⋯ menu
       var slot=card.querySelector('.cmeta-dots');
       if(slot){
@@ -2065,6 +2066,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
         poll.options.forEach(function(o){o.voters=o.voters||{};if(o.voters[u.uid]){delete o.voters[u.uid];o.votes=Math.max(0,(o.votes||0)-1);}});
         poll.options[n].voters[u.uid]=true;poll.options[n].votes=(poll.options[n].votes||0)+1;
         tx.update(ref,{poll:poll}); t.poll=poll;
+        items.concat(quotedCache[t.id]||[]).forEach(function(x){if(x.id===t.id)x.poll=poll;});
       });
       render();
     }catch(e){console.error(e);alert("Couldn't save that vote.");}
@@ -2254,6 +2256,8 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
 
   waitForDb(function(){
     openPostFromQuery();
+    // Sign-in can finish after the posts load; redraw so your vote shows
+    if(window.auth) window.auth.onAuthStateChanged(function(){ if(items.length) render(); });
     function applySnap(snap){
       items=snap.docs.map(function(d){const x=d.data();x.id=d.id;return x;});
       window.__communityItems=items;

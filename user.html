@@ -548,7 +548,8 @@
             .skeleton { animation: none; }
             .sh-toast { transition: none; }
         }
-    </style>
+    .wall-poll{display:flex;flex-direction:column;gap:.45rem;margin:.7rem 0;max-width:520px}.wall-poll .opt{display:flex;justify-content:space-between;width:100%;box-sizing:border-box;border:1px solid var(--border-strong,#cbd5e1);border-radius:10px;padding:.65rem .9rem;background:var(--card,#fff);color:var(--ink);font-weight:600;cursor:pointer}.wall-poll .opt[aria-pressed='true']{border-color:#006bb6;background:rgba(0,107,182,.06)}
+</style>
 </head>
 <body>
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
@@ -1591,6 +1592,7 @@
                 ${statusBadge(item)}
                 ${renderFeedTradePreview(item)}
                     ${item.body || item.content || item.notes || item.summary ? `<div class="feed-card-body">${esc(item.body || item.content || item.notes || item.summary)}</div>` : ''}
+                    ${item.poll&&item.poll.options?`<div class="wall-poll">${item.poll.options.map((o,n)=>{const tot=item.poll.options.reduce((a,x)=>a+(x.votes||0),0);const mine=gMyUid&&o.voters&&o.voters[gMyUid];return `<button type="button" class="opt profile-poll-opt" data-trade="${esc(item.postId||item.id||'')}" data-opt="${n}" aria-pressed="${!!mine}"><span>${esc(o.text)}</span><span>${tot?Math.round((o.votes||0)*100/tot):0}%</span></button>`;}).join('')}<small>${item.poll.options.reduce((a,x)=>a+(x.votes||0),0)} votes${Date.parse(item.poll.endsAt)<=Date.now()?' · Poll closed':' · Ends '+new Date(item.poll.endsAt).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</small></div>`:''}
                     ${embedHtml(item.embedUrl || item.notes || item.body || item.content || '')}
                 </div>`;
             }).join('');
@@ -1603,6 +1605,7 @@
                 saveProfileField(ud, 'pinnedPostId', ud.pinnedPostId === id ? null : id, renderFeed);
             });
             wireVoteReplyButtons(container);
+            container.querySelectorAll('.profile-poll-opt').forEach(b=>b.onclick=async e=>{e.preventDefault();e.stopPropagation();const user=ensureAuthUser();if(!user){document.getElementById('navSignInBtn')?.click();return;}const db=getDB();if(!db)return;const ref=db.collection('community_trades').doc(b.dataset.trade);try{await db.runTransaction(async tx=>{const poll=(await tx.get(ref)).data().poll;if(!poll||Date.parse(poll.endsAt)<=Date.now())return;const n=+b.dataset.opt;poll.options.forEach(o=>{o.voters=o.voters||{};if(o.voters[user.uid]){delete o.voters[user.uid];o.votes=Math.max(0,(o.votes||0)-1);}});poll.options[n].voters[user.uid]=true;poll.options[n].votes=(poll.options[n].votes||0)+1;tx.update(ref,{poll});});renderFeed();}catch(err){alert("Couldn't save that vote.");}});
         }
 
         function attachSort() {

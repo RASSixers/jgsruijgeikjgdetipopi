@@ -1076,7 +1076,7 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
       if(showBar)html+='<span class="poll-bar" style="width:'+pct+'%"></span>';
       html+='<span class="poll-opt-inner"><span>'+esc(o.text)+'</span>'+(showBar?'<span>'+pct+'% · '+(o.votes||0)+'</span>':'')+'</span></button>';
     });
-    html+='<div class="poll-meta">'+(closed?'Poll closed':'Ends '+esc(timeAgo(ends)))+' · '+total+' vote'+(total===1?'':'s')+'</div></div>';
+    html+='<div class="poll-meta">'+(closed?'Poll closed':(ends?'Ends '+ends.toLocaleDateString('en-US',{month:'long',day:'numeric'})+' at '+ends.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):''))+' · '+total+' vote'+(total===1?'':'s')+'</div></div>';
     return html;
   }
 
@@ -1436,9 +1436,8 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
         const doc=await tx.get(ref); if(!doc.exists)throw new Error('gone');
         const poll=JSON.parse(JSON.stringify(doc.data().poll||{}));
         if(!poll.options||!poll.options[pi])throw new Error('bad');
-        let already=false;
-        poll.options.forEach(function(o,i){o.voters=o.voters||{};if(o.voters[user.uid]){if(i===pi)already=true;o.votes=Math.max(0,(o.votes||0)-1);delete o.voters[user.uid];}});
-        if(!already){poll.options[pi].votes=(poll.options[pi].votes||0)+1;poll.options[pi].voters[user.uid]=true;}
+        poll.options.forEach(function(o){o.voters=o.voters||{};if(o.voters[user.uid]){o.votes=Math.max(0,(o.votes||0)-1);delete o.voters[user.uid];}});
+        poll.options[pi].votes=(poll.options[pi].votes||0)+1;poll.options[pi].voters[user.uid]=true;
         tx.update(ref,{poll:poll});
         trade.poll=poll;
       });

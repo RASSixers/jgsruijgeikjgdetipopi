@@ -1997,6 +1997,8 @@ setTimeout(function(){try{hydrateCommentPhotos(); if(trade&&trade.authorId) hydr
   function load(){
     const id=getId();if(!id){renderError('Not found');return;}
     waitForDb(function(){
+      // Sign-in can finish after the post loads; redraw so your vote and the results show
+      if(window.auth) window.auth.onAuthStateChanged(function(){ if(trade) render(trade); });
       if(unsub)unsub();
       unsub=window.db.collection(COLLECTION).doc(id).onSnapshot(function(doc){
         if(!doc.exists){renderError('Not found');return;}

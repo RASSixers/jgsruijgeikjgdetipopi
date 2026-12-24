@@ -1035,6 +1035,10 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     #createModal .btn-primary{background:#006bb6;color:#fff;border:0;border-radius:999px;padding:.65rem 1.6rem;font-weight:700;font-size:.95rem}
     #createModal .btn-ghost{background:transparent;border:1px solid var(--border-strong,#cbd5e1);border-radius:999px;padding:.65rem 1.3rem;font-weight:700;color:var(--ink)}
     .compose-bar{border:1px solid var(--border);border-radius:16px;background:var(--card,#fff);padding:.9rem 1.1rem}
+    .wall-poll{display:flex;flex-direction:column;gap:.45rem;margin:.7rem 0;max-width:520px}
+    .wall-poll .opt{display:flex;justify-content:space-between;width:100%;box-sizing:border-box;border:1px solid var(--border-strong,#cbd5e1);border-radius:10px;padding:.65rem .9rem;background:var(--card,#fff);color:var(--ink);font-weight:600;cursor:pointer}
+    .wall-poll .opt[aria-pressed="true"]{border-color:#006bb6;background:rgba(0,107,182,.06)}
+    #pollEnd{font-size:1rem;padding:.8rem .95rem}
     /* v4 dark-mode polish */
     html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
@@ -1960,10 +1964,10 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       let html='';
       if(t.poll&&t.poll.options){
         const total=t.poll.options.reduce(function(s,o){return s+(o.votes||0);},0), closed=Date.parse(t.poll.endsAt)<=Date.now();
-        html+=t.poll.options.map(function(o,n){
+        html+='<div class="wall-poll">'+t.poll.options.map(function(o,n){
           const mine=u&&o.voters&&o.voters[u.uid];
           return '<button type="button" class="opt" data-opt="'+n+'" aria-pressed="'+!!mine+'"'+(closed?' disabled':'')+'><span>'+esc(o.text)+'</span><span>'+(total?Math.round((o.votes||0)*100/total):0)+'%</span></button>';
-        }).join('')+'<small>'+total+' vote'+(total===1?'':'s')+(closed?' · Poll closed':'')+'</small>';
+        }).join('')+'<small>'+total+' vote'+(total===1?'':'s')+(closed?' · Poll closed':' · Ends '+new Date(t.poll.endsAt).toLocaleDateString('en-US',{month:'short',day:'numeric'}))+'</small></div>';
       }
       const uv=u&&t.voters?t.voters[u.uid]:null;
       html+='<div class="xbar"><span class="votes"><button type="button" data-v="up" aria-label="Upvote" aria-pressed="'+(uv==='up')+'"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 14H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><b>'+(t.votes||0)+'</b><button type="button" data-v="down" aria-label="Downvote" aria-pressed="'+(uv==='down')+'"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19L4 5h16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></span>'+
@@ -2062,9 +2066,8 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
       await window.db.runTransaction(async function(tx){
         const poll=(await tx.get(ref)).data().poll;
         if(Date.parse(poll.endsAt)<=Date.now())return;
-        const had=!!(poll.options[n].voters||{})[u.uid];
         poll.options.forEach(function(o){o.voters=o.voters||{};if(o.voters[u.uid]){delete o.voters[u.uid];o.votes=Math.max(0,(o.votes||0)-1);}});
-        if(!had){poll.options[n].voters[u.uid]=true;poll.options[n].votes=(poll.options[n].votes||0)+1;}
+        poll.options[n].voters[u.uid]=true;poll.options[n].votes=(poll.options[n].votes||0)+1;
         tx.update(ref,{poll:poll}); t.poll=poll;
       });
       render();
@@ -2090,7 +2093,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     resetPollOpts();
     const end=document.getElementById('pollEnd');
     const d=new Date(Date.now()+7*864e5);
-    end.value=d.toISOString().slice(0,16);
+    end.value=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
     modal.classList.add('open');
     document.body.style.overflow='hidden';
   }

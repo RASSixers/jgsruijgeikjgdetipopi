@@ -1051,13 +1051,13 @@ html:is(.dark-mode,.navy-mode) button:focus-visible{outline:2px solid var(--sixe
   function embedHtml(text){
     if(!text)return'';let out='';
     const yt=String(text).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-    if(yt)out+='<div class="embed-wrap"><iframe src="https://www.youtube-nocookie.com/embed/'+yt[1]+'" title="YouTube video" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+    if(yt)out+='<div class="embed-wrap" style="max-width:560px;margin:1.1rem auto;border-radius:12px;overflow:hidden;border:1px solid var(--border);text-align:center"><iframe style="display:block;width:100%;aspect-ratio:16/9;border:0" src="https://www.youtube-nocookie.com/embed/'+yt[1]+'" title="YouTube video" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
     const tw=String(text).match(/https?:\/\/(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/(\d+)/);
-    if(tw){out+='<div class="embed-wrap"><blockquote class="twitter-tweet" data-dnt="true"><a href="https://twitter.com/i/status/'+tw[1]+'"></a></blockquote></div>';
+    if(tw){out+='<div class="embed-wrap" style="max-width:560px;margin:1.1rem auto;border-radius:12px;overflow:hidden;border:1px solid var(--border);text-align:center"><blockquote class="twitter-tweet" data-dnt="true"><a href="https://twitter.com/i/status/'+tw[1]+'"></a></blockquote></div>';
       if(!document.querySelector('script[src*="platform.twitter.com"]')){const sc=document.createElement('script');sc.src='https://platform.twitter.com/widgets.js';sc.async=true;sc.onload=function(){if(window.twttr)window.twttr.widgets.load();};document.head.appendChild(sc);}
       else if(window.twttr&&window.twttr.widgets)setTimeout(function(){window.twttr.widgets.load();},50);}
     const ig=String(text).match(/https?:\/\/(?:www\.)?instagram\.com\/(?:p|reel)\/([A-Za-z0-9_-]+)/);
-    if(ig){out+='<div class="embed-wrap"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/'+ig[1]+'/"></blockquote></div>';
+    if(ig){out+='<div class="embed-wrap" style="max-width:560px;margin:1.1rem auto;border-radius:12px;overflow:hidden;border:1px solid var(--border);text-align:center"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/'+ig[1]+'/"></blockquote></div>';
       if(!document.querySelector('script[src*="instagram.com/embed"]')){const sc=document.createElement('script');sc.src='https://www.instagram.com/embed.js';sc.async=true;document.head.appendChild(sc);}}
     return out;
   }

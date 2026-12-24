@@ -2628,6 +2628,7 @@
 </script>
 <script>
 /* Poll voters list */
+(function(){function u(){document.querySelectorAll('.sh-poll small').forEach(function(n){if(n.dataset.u)return;n.dataset.u=1;n.style.cursor='pointer';n.innerHTML=n.innerHTML.replace(/^(\d+ votes?)/,'<span style="text-decoration:underline;text-underline-offset:3px">$1</span>');});}new MutationObserver(u).observe(document.body,{childList:true,subtree:true});u();})();
 (function(){
 document.addEventListener('click',async function(e){
  var note=e.target.closest&&e.target.closest('.sh-poll small'); if(!note)return;

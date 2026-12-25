@@ -4853,13 +4853,26 @@ html.dark-mode .team-card > div[style*="position:relative;height:7px"] { backgro
 })();
 </script>
 
-    <header class="page-hero">
-        <div class="hero-inner">
-            <p class="hero-title-top">NBA Trade Machine</p>
-            <p class="hero-title-bottom" style="display:none;">MACHINE</p>
-            <p class="hero-sub-line">SixersHoops fan tool for 2026-27. Not affiliated with the NBA.</p>
-        </div>
-    </header>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+      .tm-banner-wrap{max-width:880px;margin:0 auto;padding:1.5rem 1.15rem 0;background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+      html:is(.dark-mode,.navy-mode) .tm-banner-wrap{background:transparent;box-shadow:none}
+      .tm-banner-wrap+.tm-wrapper{padding-top:1.25rem}
+      .tm-banner{text-align:center;border-bottom:1px solid var(--border);padding:2.75rem 1.25rem 2.1rem;font-family:Lexend,system-ui,sans-serif}
+      .tm-banner h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+      .tm-banner-top,.tm-banner-bottom{margin:0;font:700 clamp(2.4rem,6vw,4rem)/.9 Lexend,system-ui,sans-serif;letter-spacing:-.04em;color:var(--ink)}
+      .tm-banner-bottom{color:var(--sixers-blue,#006BB6)}
+      .tm-banner-sub{margin:.85rem auto 0;max-width:32rem;font-size:.92rem;font-weight:500;color:var(--ink)}
+      @media (max-width:720px){.tm-banner-wrap{padding:1.1rem .9rem 0}}
+    </style>
+    <div class="tm-banner-wrap">
+        <header class="tm-banner">
+            <h1>Trade Machine</h1>
+            <p class="tm-banner-top" aria-hidden="true">SIXERS</p>
+            <p class="tm-banner-bottom" aria-hidden="true">TRADE MACHINE</p>
+            <p class="tm-banner-sub">SixersHoops fan tool for 2026-27. Not affiliated with the NBA.</p>
+        </header>
+    </div>
 
     <div class="tm-wrapper">
 
@@ -8131,11 +8144,14 @@ picks: [
             cashOut: 0,
             hardCappedAt: null
         });
-        renderAll();
-        try {
-            var card = document.querySelector('[data-team-id="' + id + '"]');
-            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } catch (_) {}
+        renderAll({ onlyChanged: true });
+        // Scroll after the new card has painted, so the click responds right away
+        requestAnimationFrame(function () {
+            setTimeout(function () {
+                var card = document.querySelector('.team-card[data-team-id="' + id + '"]');
+                if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 0);
+        });
     }
 
     function removeTeam(id) {
@@ -8192,7 +8208,7 @@ picks: [
         t.cashOut = 0;
         t.hardCappedAt = null;
         t.activeTab = 'roster';
-        try { renderAll(); } catch (e) { console.error(e); }
+        try { renderAll({ onlyChanged: true }); } catch (e) { console.error(e); }
         try { updateStats(); } catch (_) {}
     }
 
@@ -9845,7 +9861,7 @@ picks: [
         renderTeamCard(teamId);
     }
 
-    function renderAll() {
+    function renderAll(opts) {
         if (typeof ensurePlayerDestinations === 'function') ensurePlayerDestinations();
         if (typeof closeAllDropdowns === 'function') closeAllDropdowns();
         const grid = document.getElementById('tradeGrid');
@@ -9864,7 +9880,10 @@ picks: [
                 card.dataset.teamId = t.id;
                 grid.appendChild(card);
             }
-            card.innerHTML = buildTeamCard(t);
+            const html = buildTeamCard(t);
+            if (opts && opts.onlyChanged && card._tmHtml === html) return;
+            card._tmHtml = html;
+            card.innerHTML = html;
             try { tmHydrateStatsIn(card); } catch (e) {}
         });
         updateStats();
@@ -9889,7 +9908,49 @@ picks: [
         const t = teams.find(t => t.id === teamId);
         if (!t) return;
         const card = document.querySelector(`[data-team-id="${teamId}"]`);
-        if (card) { card.innerHTML = buildTeamCard(t); try { tmHydrateStatsIn(card); } catch (e) {} }
+        if (card) { card._tmHtml = buildTeamCard(t); card.innerHTML = card._tmHtml; try { tmHydrateStatsIn(card); } catch (e) {} }
+    }
+
+    // Built when the picker opens: 30 logos per card made every render slow
+    function teamPickerHtml(t) {
+        const usedAbbrSet = new Set(teams.filter(x => x.id !== t.id && x.abbr).map(x => x.abbr));
+
+        const eastTeams = Object.entries(NBA_TEAMS).filter(([,v]) => v.conference === 'East').sort((a,b) => a[1].name.localeCompare(b[1].name));
+        const westTeams = Object.entries(NBA_TEAMS).filter(([,v]) => v.conference === 'West').sort((a,b) => a[1].name.localeCompare(b[1].name));
+        function makeOptions(list) {
+            return list.map(([abbr, info]) => {
+                const isUsed = usedAbbrSet.has(abbr);
+                const isSelected = t.abbr === abbr;
+                const cls = ['team-tile'];
+                if (isUsed && !isSelected) cls.push('disabled');
+                if (isSelected) cls.push('selected');
+                const fallback = `this.outerHTML='<div class=&quot;team-tile-logo&quot; style=&quot;background:${info.color};border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:.65rem;color:#fff;&quot;>${abbr}</div>'`;
+                const canPick = !isUsed || isSelected;
+                return `<div class="${cls.join(' ')}"
+                    role="button"
+                    tabindex="${canPick ? '0' : '-1'}"
+                    data-team-pick="${canPick ? '1' : '0'}"
+                    data-team-id="${t.id}"
+                    data-team-abbr="${abbr}"
+                    data-name="${info.name.toLowerCase()}"
+                    data-abbr="${abbr.toLowerCase()}"
+                    title="${info.name}">
+                    <img class="team-tile-logo" src="${teamLogoUrl(abbr)}" alt="${abbr}" onerror="${fallback}">
+                    <span class="team-tile-abbr">${abbr}</span>
+                </div>`;
+            }).join('');
+        }
+
+        return `
+                    <div class="team-grid-picker" data-section="east">
+                        <div class="team-grid-section-label">Eastern Conference</div>
+                        ${makeOptions(eastTeams)}
+                    </div>
+                    <div class="team-grid-picker" data-section="west">
+                        <div class="team-grid-section-label">Western Conference</div>
+                        ${makeOptions(westTeams)}
+                    </div>
+`;
     }
 
     function buildTeamCard(t) {
@@ -10245,7 +10306,7 @@ picks: [
             rosterContent += `</div>`;
             rosterContent += `</div>`;
         }
-        panels += `<div class="team-tab-panel ${rosterActive}">${rosterContent}</div>`;
+        panels += `<div class="team-tab-panel ${rosterActive}">${rosterActive ? rosterContent : ''}</div>`;
 
         // PICKS panel
         const picksActive = t.activeTab === 'picks' ? 'active' : '';
@@ -10350,7 +10411,7 @@ picks: [
             }
             picksContent += `</div>`;
         }
-        panels += `<div class="team-tab-panel ${picksActive}">${picksContent}</div>`;
+        panels += `<div class="team-tab-panel ${picksActive}">${picksActive ? picksContent : ''}</div>`;
 
         // TPE panel
         const tpeActive = t.activeTab === 'tpe' ? 'active' : '';
@@ -10417,7 +10478,7 @@ picks: [
             </div>`;
         }
 
-        panels += `<div class="team-tab-panel ${tpeActive}">${tpeContent}</div>`;
+        panels += `<div class="team-tab-panel ${tpeActive}">${tpeActive ? tpeContent : ''}</div>`;
 
                 // EXTENSIONS panel
         const extActive = t.activeTab === 'extensions' ? 'active' : '';
@@ -10505,8 +10566,8 @@ picks: [
         }
 
         
-        panels += `<div class="team-tab-panel ${extActive}">${extContent}</div>`;
-        panels += `<div class="team-tab-panel ${faActive}">${faContent}</div>`;
+        panels += `<div class="team-tab-panel ${extActive}">${extActive ? extContent : ''}</div>`;
+        panels += `<div class="team-tab-panel ${faActive}">${faActive ? faContent : ''}</div>`;
 
         const sheetActive = t.activeTab === 'sheet' ? 'active' : '';
         let sheetContent = '';
@@ -10627,7 +10688,7 @@ picks: [
                 <div style="margin-top:.5rem;font-size:.7rem;color:#0b1220;line-height:1.4;">Live post-trade sheet (updates as you select players). Future years ~5%/yr when contractYears known. Cap ${fmtM(CBA.salaryCap)}, Tax ${fmtM(CBA.luxuryTax)}, 1st ${fmtM(CBA.firstApron)}, 2nd ${fmtM(CBA.secondApron)}</div>
             </div>`;
         }
-        panels += `<div class="team-tab-panel ${sheetActive}">${sheetContent}</div>`;
+        panels += `<div class="team-tab-panel ${sheetActive}">${sheetActive ? sheetContent : ''}</div>`;
 
         const teamSal = data ? fmtM(data.teamSalary || 0) : ' - ';
         const sendingStr = sendingSalary > 0 ? `Sending: ${fmtM(sendingSalary)}` : 'Select players to trade';
@@ -10710,34 +10771,6 @@ picks: [
         }
 
         const displayName = teamInfo ? teamInfo.name : null;
-        const usedAbbrSet = new Set(teams.filter(x => x.id !== t.id && x.abbr).map(x => x.abbr));
-
-        const eastTeams = Object.entries(NBA_TEAMS).filter(([,v]) => v.conference === 'East').sort((a,b) => a[1].name.localeCompare(b[1].name));
-        const westTeams = Object.entries(NBA_TEAMS).filter(([,v]) => v.conference === 'West').sort((a,b) => a[1].name.localeCompare(b[1].name));
-        function makeOptions(list) {
-            return list.map(([abbr, info]) => {
-                const isUsed = usedAbbrSet.has(abbr);
-                const isSelected = t.abbr === abbr;
-                const cls = ['team-tile'];
-                if (isUsed && !isSelected) cls.push('disabled');
-                if (isSelected) cls.push('selected');
-                const fallback = `this.outerHTML='<div class=&quot;team-tile-logo&quot; style=&quot;background:${info.color};border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:.65rem;color:#fff;&quot;>${abbr}</div>'`;
-                const canPick = !isUsed || isSelected;
-                return `<div class="${cls.join(' ')}"
-                    role="button"
-                    tabindex="${canPick ? '0' : '-1'}"
-                    data-team-pick="${canPick ? '1' : '0'}"
-                    data-team-id="${t.id}"
-                    data-team-abbr="${abbr}"
-                    data-name="${info.name.toLowerCase()}"
-                    data-abbr="${abbr.toLowerCase()}"
-                    title="${info.name}">
-                    <img class="team-tile-logo" src="${teamLogoUrl(abbr)}" alt="${abbr}" onerror="${fallback}">
-                    <span class="team-tile-abbr">${abbr}</span>
-                </div>`;
-            }).join('');
-        }
-
         return `
         <div class="team-card-header" id="hdr-${t.id}" onclick="toggleDropdown(${t.id},event)">
             <div class="team-color-bar" style="background:${color};"></div>
@@ -10762,14 +10795,6 @@ picks: [
                         autocomplete="off" />
                 </div>
                 <div class="team-dropdown-list" id="ddlist-${t.id}">
-                    <div class="team-grid-picker" data-section="east">
-                        <div class="team-grid-section-label">Eastern Conference</div>
-                        ${makeOptions(eastTeams)}
-                    </div>
-                    <div class="team-grid-picker" data-section="west">
-                        <div class="team-grid-section-label">Western Conference</div>
-                        ${makeOptions(westTeams)}
-                    </div>
                 </div>
             </div>
         </div>
@@ -14109,6 +14134,14 @@ picks: [
         }
 
         closeAllDropdowns();
+
+        var pickerTeam = teams.find(function (x) { return x.id === teamId; });
+        var list = document.getElementById('ddlist-' + teamId);
+        if (pickerTeam && list) {
+            list.innerHTML = teamPickerHtml(pickerTeam);
+            var search = document.getElementById('ddsearch-' + teamId);
+            if (search && search.value) filterDropdown(teamId, search.value);
+        }
 
         try {
             if (dd.parentElement !== document.body) {

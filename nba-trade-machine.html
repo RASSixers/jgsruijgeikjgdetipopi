@@ -5006,7 +5006,7 @@ body .team-tile.disabled .team-tile-abbr{text-decoration:line-through}
 
 
     <div id="postTradeModal" class="modal-overlay" onclick="if(event.target===this)closePostTradeModal()" style="display:none;">
-        <div class="modal-box" style="max-width:480px;" onclick="event.stopPropagation()">
+        <div class="modal-box" style="max-width:640px;" onclick="event.stopPropagation()">
             <div class="modal-header" style="background:#f6f8fc;border-bottom:1px solid #e4e8f0;">
                 <div class="modal-header-left">
                     <div>
@@ -5019,15 +5019,15 @@ body .team-tile.disabled .team-tile-abbr{text-decoration:line-through}
             <div class="modal-body" style="padding:1.35rem 1.5rem;">
                 <label style="display:block;font-family:Arial,Helvetica,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:0;color:#0b1220;margin-bottom:.4rem;">Title</label>
                 <input id="postTradeTitle" type="text" maxlength="120" placeholder="e.g. Embiid for a wing + picks?"
-                    style="width:100%;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;font-size:.95rem;font-weight:600;
-                           padding:.75rem 1rem;border:1.5px solid #e2e8f0;border-radius:4px;color:#0f172a;outline:none;margin-bottom:1rem;"
-                    onfocus="this.style.borderColor='#0066cc';this.style.boxShadow='0 0 0 4px rgba(0,102,204,.1)'"
+                    style="width:100%;box-sizing:border-box;font-family:Lexend,Arial,Helvetica,sans-serif;font-size:1.05rem;font-weight:600;
+                           padding:.9rem 1.1rem;border:1.5px solid #e2e8f0;border-radius:12px;color:#0f172a;outline:none;margin-bottom:1.15rem;"
+                    onfocus="this.style.borderColor='#0066cc';this.style.boxShadow='0 0 0 4px rgba(0,102,204,.12)'"
                     onblur="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'">
                 <label style="display:block;font-family:Arial,Helvetica,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:0;color:#0b1220;margin-bottom:.4rem;">Your take <span style="font-weight:600;letter-spacing:0;text-transform:none;color:#0b1220;">(optional)</span></label>
-                <textarea id="postTradeDesc" rows="4" maxlength="2000" placeholder="Thoughts? Who wins this? Cap notes if you want — whatever you'd say in the group chat."
-                    style="width:100%;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;font-size:.88rem;line-height:1.55;
-                           padding:.75rem 1rem;border:1.5px solid #e2e8f0;border-radius:4px;color:#0f172a;outline:none;resize:vertical;min-height:110px;"
-                    onfocus="this.style.borderColor='#0066cc';this.style.boxShadow='0 0 0 4px rgba(0,102,204,.1)'"
+                <textarea id="postTradeDesc" rows="10" maxlength="2000" placeholder="Thoughts? Who wins this? Cap notes if you want — whatever you'd say in the group chat."
+                    style="width:100%;box-sizing:border-box;font-family:Lexend,Arial,Helvetica,sans-serif;font-size:1rem;line-height:1.65;
+                           padding:1rem 1.15rem;border:1.5px solid #e2e8f0;border-radius:12px;color:#0f172a;outline:none;resize:vertical;min-height:220px;"
+                    onfocus="this.style.borderColor='#0066cc';this.style.boxShadow='0 0 0 4px rgba(0,102,204,.12)'"
                     onblur="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'"></textarea>
                 <div id="postTradeError" style="display:none;margin-top:.75rem;font-family:Arial,Helvetica,sans-serif;font-size:.8rem;color:#dc2626;font-weight:600;"></div>
             </div>

@@ -1227,6 +1227,14 @@ window.shPollLeft=function(end){
   return n+' '+w+(n===1?'':'s')+' left';
 };
 </script>
+<style>
+#tradeOfDay{overflow-x:clip}
+#tradeOfDay>*{transition:transform .35s ease,opacity .35s ease}
+#tradeOfDay.td-out>*{transform:translateX(-60px);opacity:0}
+#tradeOfDay.td-in>*{animation:td-in .45s ease both}
+@keyframes td-in{from{transform:translateX(60px);opacity:0}}
+@media(prefers-reduced-motion:reduce){#tradeOfDay>*{transition:none}#tradeOfDay.td-in>*{animation:none}}
+</style>
 </head>
 <body>
   <main class="wrap">
@@ -1704,20 +1712,42 @@ window.shPollLeft=function(end){
   }
 
   var totdIndex=0;
+  /* One card per calendar day, newest first; index 0 is always today. */
   function totdHistory(){
-    var ok=(items||[]).filter(function(t){return !/repost/.test(t.postType||t.type||'') && ((t.sides||t.teams||[]).length>=2 || t.machineHash);});
-    var byDay={};
-    ok.forEach(function(t){var d=new Date(tradeTimestamp(t));if(isNaN(d))return;var k=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
-      if(!byDay[k]||totdScore(t)>totdScore(byDay[k].t))byDay[k]={t:t,date:d};});
-    var days=Object.keys(byDay).map(function(k){return byDay[k];}).sort(function(a,b){return b.date-a.date;}).slice(0,14);
-    if(days.length<2){
-      var seen={}; days.forEach(function(d){seen[d.t.id]=1;});
-      ok.slice().sort(function(a,b){return totdScore(b)-totdScore(a);}).forEach(function(t){
-        if(days.length<7 && !seen[t.id]){days.push({t:t,date:new Date(tradeTimestamp(t))});seen[t.id]=1;}
-      });
+    var list=(items||[]).filter(function(t){return !/repost/.test(t.postType||t.type||'') && t.isValid!==false && (t.votes||0)>=0 && ((t.sides||t.teams||[]).length>=2 || t.machineHash) && !isNaN(new Date(tradeTimestamp(t)));});
+    var now=new Date(), used={}, days=[];
+    for(var back=13;back>=0;back--){
+      var start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-back);
+      var end=new Date(now.getFullYear(),now.getMonth(),now.getDate()-back+1);
+      var pool=list.filter(function(t){return new Date(tradeTimestamp(t))<end;});
+      if(!pool.length) continue;
+      var fresh=pool.filter(function(t){return new Date(tradeTimestamp(t))>=start;});
+      // that day's own trades first; otherwise one that hasn't been featured yet
+      var pick=(fresh.length?fresh:pool).slice().sort(function(a,b){
+        return (fresh.length?0:(used[a.id]||0)-(used[b.id]||0)) || totdScore(b)-totdScore(a) || tradeTimestamp(b)-tradeTimestamp(a);
+      })[0];
+      used[pick.id]=14-back;
+      days.unshift({t:pick,date:start});
     }
     return days;
   }
+  /* At midnight the new day's card slides in. */
+  var totdDay=new Date().toDateString();
+  function totdRollover(){
+    var today=new Date().toDateString();
+    if(today===totdDay) return;
+    totdDay=today;
+    var el=document.getElementById('tradeOfDay');
+    if(!el) return;
+    el.classList.add('td-out');
+    setTimeout(function(){
+      totdIndex=0; renderTradeOfDay();
+      el.classList.remove('td-out'); el.classList.add('td-in');
+      setTimeout(function(){el.classList.remove('td-in');},500);
+    },350);
+  }
+  setInterval(totdRollover,1000);
+  document.addEventListener('visibilitychange',totdRollover);
   function tradeSidesHtml(t){
     return (t.sides||t.teams||[]).map(function(side){
       var abbr=side.abbr||'', recv=side.receiving||side.receives||[], total=0;
@@ -1743,7 +1773,7 @@ window.shPollLeft=function(end){
       el.innerHTML='<div class="td-panel td-empty"><div><h2 class="td-label">Trade of the day</h2><p class="td-date">No legal trade has been posted yet.</p></div><a class="td-view" href="/nba-trade-machine.html">Build a trade</a></div>';
       return;
     }
-    var date=hist.length?hist[totdIndex].date:new Date(tradeTimestamp(top));
+    var date=hist.length?hist[totdIndex].date:new Date();
     var day=date.toDateString()===new Date().toDateString()?'Today, ':'';
     day+=date.toLocaleDateString('en-US',day?{month:'long',day:'numeric'}:{weekday:'long',month:'long',day:'numeric'});
     var url='/community/p/'+encodeURIComponent(top.id);

@@ -1236,6 +1236,59 @@ window.shPollLeft=function(end){
 @media(prefers-reduced-motion:reduce){#tradeOfDay>*{transition:none}#tradeOfDay.td-in>*{animation:none}}
 </style>
 <style>#tradeOfDay .td-arrow:disabled{opacity:.3;cursor:default}</style>
+
+<style id="sh-rich-css">
+.sh-post-img{display:block;margin:.65rem auto;max-width:min(100%,560px);max-height:520px;width:auto;height:auto;object-fit:contain;border-radius:12px}
+.post-images{display:block;text-align:center}
+.post-images img,.c-text img{display:block;margin:.5rem auto;max-width:min(100%,560px);max-height:520px;width:auto;height:auto;object-fit:contain;border-radius:12px}
+.sh-rich{white-space:pre-wrap;overflow-wrap:anywhere}
+.sh-rich .sh-size-small{font-size:.85em}.sh-rich .sh-size-large{font-size:1.25em;line-height:1.4}.sh-rich .sh-size-xl{font-size:1.6em;line-height:1.3;font-weight:700}
+.sh-rich ul{margin:.35rem 0 .35rem 1.2rem;padding:0;white-space:normal}
+.sh-rich a{color:#006BB6;text-decoration:underline}
+.sh-toolbar{display:flex;flex-wrap:wrap;gap:2px;align-items:center;border:1px solid var(--border-strong,#cbd5e1);border-bottom:0;border-radius:10px 10px 0 0;padding:6px 8px;background:var(--card,#fff)}
+.sh-toolbar button{min-width:34px;height:32px;border:0;border-radius:6px;background:none;color:var(--ink,#000);font:600 14px Lexend,sans-serif;cursor:pointer;padding:0 8px}
+.sh-toolbar button:hover{background:rgba(100,116,139,.14)}
+.sh-toolbar select{height:32px;border:0;background:none;color:var(--ink,#000);font:600 13px Lexend,sans-serif;cursor:pointer}
+.sh-toolbar .sh-sep{width:1px;height:20px;background:var(--border,#e2e8f0);margin:0 4px}
+#createModal #cDesc{border-radius:0 0 10px 10px}
+.sh-preview{margin-top:8px;font-size:.95rem;line-height:1.6;color:var(--ink,#000)}
+.sh-preview:empty{display:none}
+</style>
+<script id="sh-rich-js">
+window.shPlain=function(s){return String(s||'').replace(/\[size=(small|large|xl)\]/g,'').replace(/\[\/size\]/g,'').replace(/\*\*([^*]+)\*\*/g,'$1').replace(/__([^_]+)__/g,'$1').replace(/~~([^~]+)~~/g,'$1').replace(/\*([^*]+)\*/g,'$1').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'$1');};
+window.shRich=function(s){
+  var h=String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  h=h.replace(/\[size=(small|large|xl)\]([\s\S]*?)\[\/size\]/g,'<span class="sh-size-$1">$2</span>');
+  h=h.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  h=h.replace(/__([^_]+)__/g,'<u>$1</u>');
+  h=h.replace(/~~([^~]+)~~/g,'<s>$1</s>');
+  h=h.replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>');
+  h=h.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s&]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">$1</a>');
+  h=h.replace(/(^|[\s(])@([A-Za-z0-9_]{2,30})/g,'$1<a href="/user/$2" onclick="event.stopPropagation()">@$2</a>');
+  var lines=h.split('\n'),out=[],inList=false;
+  lines.forEach(function(l){var m=l.match(/^\s*-\s+(.*)$/);if(m){if(!inList){out.push('<ul>');inList=true;}out.push('<li>'+m[1]+'</li>');}else{if(inList){out.push('</ul>');inList=false;}out.push(l);}});
+  if(inList)out.push('</ul>');
+  return out.join('\n');
+};
+window.shToolbar=function(ta){
+  if(!ta||ta._shToolbar)return; ta._shToolbar=true;
+  var bar=document.createElement('div');bar.className='sh-toolbar';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Text formatting');
+  bar.innerHTML='<button type="button" data-f="bold" title="Bold"><strong>B</strong></button><button type="button" data-f="italic" title="Italics"><em>I</em></button><button type="button" data-f="underline" title="Underline"><u>U</u></button><button type="button" data-f="strike" title="Strikethrough"><s>S</s></button><span class="sh-sep"></span><select data-f="size" title="Text size" aria-label="Text size"><option value="">Size</option><option value="small">Small</option><option value="large">Large</option><option value="xl">Extra large</option></select><span class="sh-sep"></span><button type="button" data-f="list" title="List">List</button><button type="button" data-f="link" title="Link">Link</button>';
+  ta.parentNode.insertBefore(bar,ta);
+  var prev=document.createElement('div');prev.className='sh-preview sh-rich';prev.setAttribute('aria-label','Preview');ta.parentNode.insertBefore(prev,ta.nextSibling);
+  function sync(){prev.innerHTML=ta.value.trim()?window.shRich(ta.value):'';}
+  ta.addEventListener('input',sync);
+  function wrap(a,b,ph){var s=ta.selectionStart||0,e=ta.selectionEnd||0,sel=ta.value.slice(s,e)||ph;ta.value=ta.value.slice(0,s)+a+sel+b+ta.value.slice(e);ta.focus();ta.setSelectionRange(s+a.length,s+a.length+sel.length);ta.dispatchEvent(new Event('input',{bubbles:true}));}
+  bar.addEventListener('mousedown',function(e){if(e.target.tagName!=='SELECT')e.preventDefault();});
+  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var f=b.getAttribute('data-f');
+    if(f==='bold')wrap('**','**','bold text');else if(f==='italic')wrap('*','*','italic text');
+    else if(f==='underline')wrap('__','__','underlined text');else if(f==='strike')wrap('~~','~~','struck text');
+    else if(f==='list'){var s=ta.selectionStart||0;ta.value=ta.value.slice(0,s)+'\n- list item\n- list item\n'+ta.value.slice(ta.selectionEnd||s);ta.focus();ta.dispatchEvent(new Event('input',{bubbles:true}));}
+    else if(f==='link'){var url=prompt('Link URL (https://...)');if(url&&/^https?:\/\//i.test(url.trim()))wrap('[',']('+url.trim()+')','link text');}});
+  bar.querySelector('select').addEventListener('change',function(){if(this.value)wrap('[size='+this.value+']','[/size]','sized text');this.value='';});
+};
+document.addEventListener('DOMContentLoaded',function(){window.shToolbar(document.getElementById('cDesc'));new MutationObserver(function(){['commentInput','quoteModalText'].forEach(function(id){window.shToolbar(document.getElementById(id));});}).observe(document.body,{childList:true,subtree:true});});
+</script>
 </head>
 <body>
   <main class="wrap">
@@ -1342,7 +1395,7 @@ window.shPollLeft=function(end){
           <input class="inp" id="pollEnd" type="datetime-local" aria-label="Poll end time" hidden />
         </div>
         <label class="fl" for="cDesc">Details <em>(optional)</em></label>
-        <textarea class="ta" id="cDesc" maxlength="2000" placeholder="Add some context"></textarea>
+        <textarea class="ta" id="cDesc" maxlength="4000" placeholder="Add some context"></textarea>
         <label class="fl" for="cEmbed">Link <em>(optional)</em></label>
         <div class="link-row"><input class="inp" id="cEmbed" placeholder="YouTube, X or Instagram" /></div>
         <div id="embedPreview"></div>
@@ -1502,7 +1555,7 @@ window.shPollLeft=function(end){
         '<div style="font-size:.75rem;margin-bottom:.5rem"><a href="/community" style="color:var(--sixers-blue);font-weight:700">← Community</a></div>' +
         '<h2 class="ctitle">'+esc(t.title||'Untitled')+'</h2>' +
         '<div class="cmeta">'+esc(t.author||'u/fan')+' · '+(t.isValid===true?'Appears legal':(t.isValid===false?'Invalid / restricted':''))+'</div>' +
-        (t.notes ? '<p class="cexcerpt" style="-webkit-line-clamp:unset">'+esc(t.notes)+'</p>' : '') +
+        (t.notes ? '<p class="cexcerpt sh-rich" style="-webkit-line-clamp:unset">'+window.shRich(t.notes)+'</p>' : '') +
         sidesHtml +
         '<div style="margin-top:.75rem;font-size:.85rem;font-weight:700">'+(t.votes||0)+' votes · '+(t.comments||[]).length+' comments</div>' +
         (t.machineHash ? '<p style="margin-top:.75rem"><a class="btn btn-primary" style="text-decoration:none" href="/nba-trade-machine.html#trade='+encodeURIComponent(t.machineHash)+'">Open in Trade Machine</a></p>' : '') +
@@ -1627,17 +1680,17 @@ window.shPollLeft=function(end){
         var note = String(t.notes||'').trim();
         if(note){
           note = note.replace(/Trade status:.*$/im,'').trim();
-          if(note) html += '<p class="cexcerpt">'+esc(note.slice(0,220))+(note.length>220?'…':'')+'</p>';
+          if(note) html += '<p class="cexcerpt sh-rich">'+window.shRich(note)+'</p>';
           html += embedHtml(note);
         }
       } else {
-        if(t.notes||t.summary) html += '<p class="cexcerpt">'+esc(t.notes||t.summary)+'</p>';
+        if(t.notes||t.summary) html += '<p class="cexcerpt sh-rich">'+window.shRich(t.notes||t.summary)+'</p>';
         html += embedHtml(t.embedUrl||t.notes||t.summary||'');
         if(t.poll&&t.poll.options){var _tot=t.poll.options.reduce(function(a,o){return a+(o.votes||0);},0);var _closed=Date.parse(t.poll.endsAt)<=Date.now();var _u=me();
           var _show=_closed||t.poll.options.some(function(o){return _u&&o.voters&&o.voters[_u.uid];});
           html+='<div class="wall-poll sh-poll" data-ends="'+esc(t.poll.endsAt||'')+'" data-total="'+_tot+'">'+t.poll.options.map(function(o,n){var mine=_u&&o.voters&&o.voters[_u.uid];var pct=_tot?Math.round((o.votes||0)*100/_tot):0;return '<button type="button" class="opt" data-opt="'+n+'" data-votes="'+(o.votes||0)+'" aria-pressed="'+!!mine+'"'+(_show&&o.votes&&o.votes===Math.max.apply(null,t.poll.options.map(function(x){return x.votes||0;}))?' data-lead':'')+(_closed?' disabled':'')+'>'+(_show?'<i style="width:'+pct+'%"></i>':'')+'<span>'+esc(o.text)+'</span>'+(_show?'<span>'+pct+'%</span>':'')+'</button>';}).join('')+'<small role="button" tabindex="0" title="See who voted" data-post="'+esc(t.id)+'">'+_tot+' vote'+(_tot===1?'':'s')+(_closed?' · Poll closed':' · '+(window.shPollLeft)(t.poll.endsAt))+'</small></div>';}
       }
-      if(t.image && t.toolKind !== 'wordle') html += '<div style="margin-top:.5rem;"><img src="'+esc(t.image)+'" alt="" style="max-width:100%;max-height:220px;border-radius:12px;object-fit:cover;"></div>';
+      if(t.image && t.toolKind !== 'wordle') html += '<img class="sh-post-img" src="'+esc(t.image)+'" alt="">';
       if(t.toolKind === 'wordle' && t.toolPayload){
         html += '<div class="wd-game" data-wd-post="'+esc(t.id)+'" onclick="event.stopPropagation()">'
           + '<p class="wd-game-prompt">'+esc((t.toolPayload.prompt)||'Sports Wordle')+'</p>'
@@ -1795,7 +1848,7 @@ window.shPollLeft=function(end){
       +statusBadge(top)+renderFeedTradePreview(top)
       +(note?'<p class="td-note">'+esc(note.slice(0,220))+(note.length>220?'…':'')+'</p>':'')
       +embedHtml(note)
-      +(top.image?'<img src="'+esc(top.image)+'" alt="" style="max-width:100%;max-height:220px;border-radius:12px;margin-top:.75rem">':'')
+      +(top.image?'<img class="sh-post-img" src="'+esc(top.image)+'" alt="">':'')
       +'<div class="td-foot"><div class="social"></div><a class="td-view" href="'+url+'">View trade</a></div>'
       +'</article></div>'
       +next
@@ -2357,8 +2410,8 @@ window.shPollLeft=function(end){
     const doc={
       postType:postType,
       title:title.slice(0,120),
-      notes:notes.slice(0,2000),
-      summary:notes.slice(0,400),
+      notes:notes.slice(0,4000),
+      summary:window.shPlain(notes).slice(0,400),
       author:'u/'+authorName,
       authorId:user.uid,
       authorPhoto: localStorage.getItem('photoURL')||user.photoURL||'',
@@ -3322,8 +3375,8 @@ if($("studioGraphic")) $("studioGraphic").onclick=async function(){
     var doc={
       postType:"discussion",
       title:String($("gTitle").value.trim()||p.title||"Community board").slice(0,120),
-      notes:notes.slice(0,2000),
-      summary:notes.slice(0,400),
+      notes:notes.slice(0,4000),
+      summary:window.shPlain(notes).slice(0,400),
       author:"u/"+authorName,
       authorId:user.uid,
       authorPhoto:localStorage.getItem("photoURL")||user.photoURL||"",

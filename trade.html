@@ -692,7 +692,7 @@ window.shToolbar=function(ta){
     else if(f==='link'){var url=prompt('Link URL (https://...)');if(url&&/^https?:\/\//i.test(url.trim()))wrap('[',']('+url.trim()+')','link text');}});
   bar.querySelector('select').addEventListener('change',function(){if(this.value)wrap('[size='+this.value+']','[/size]','sized text');this.value='';});
 };
-document.addEventListener('DOMContentLoaded',function(){window.shToolbar(document.getElementById('cDesc'));new MutationObserver(function(){['commentInput','quoteModalText'].forEach(function(id){window.shToolbar(document.getElementById(id));});}).observe(document.body,{childList:true,subtree:true});});
+document.addEventListener('DOMContentLoaded',function(){window.shToolbar(document.getElementById('cDesc'));window.shToolbar(document.getElementById('editDesc'));new MutationObserver(function(){['commentInput','quoteModalText','editDesc'].forEach(function(id){window.shToolbar(document.getElementById(id));});}).observe(document.body,{childList:true,subtree:true});});
 </script>
 
 <style id="sh-editor-v63">
@@ -877,12 +877,12 @@ html:is(.dark-mode,.navy-mode) #quoteModalText{
 <body>
   <main><div class="wrap" id="root"><p class="state">Loading...</p></div></main>
 
-  <div class="overlay" id="editModal"><div class="mbox" onclick="event.stopPropagation()">
-    <div class="mhead"><h3>EDIT POST</h3><button type="button" class="dots-btn" id="closeEditX">&times;</button></div>
+  <div class="overlay" id="editModal"><div class="mbox" onclick="event.stopPropagation()" style="max-width:min(860px,96vw);width:100%;border-radius:20px;">
+    <div class="mhead"><h3>Edit post</h3><button type="button" class="dots-btn" id="closeEditX">&times;</button></div>
     <div class="mbody">
       <p class="hint">Title and description only. The trade package cannot be changed after posting.</p>
-      <label class="fl">TITLE</label><input class="inp" id="editTitle" maxlength="120" />
-      <label class="fl">DESCRIPTION</label><textarea class="ta" id="editDesc" maxlength="2000"></textarea>
+      <label class="fl">Title</label><input class="inp" id="editTitle" maxlength="120" style="font-size:1.1rem;font-weight:600;padding:14px 16px;border-radius:12px;" />
+      <label class="fl">Description</label><textarea class="ta" id="editDesc" maxlength="2000" style="min-height:280px;font-size:16px;line-height:1.65;padding:16px 18px;border-radius:0 0 12px 12px;"></textarea>
       <div id="editError" style="display:none;color:#dc2626;font-size:.8rem;font-weight:600"></div>
     </div>
     <div class="mfoot"><button type="button" class="btn btn-ghost" id="cancelEdit">Cancel</button><button type="button" class="btn btn-primary" id="saveEditBtn">Save Changes</button></div>
@@ -1772,6 +1772,7 @@ html:is(.dark-mode,.navy-mode) #quoteModalText{
     document.getElementById('editError').style.display='none';
     document.getElementById('editModal').classList.add('open');
     document.body.style.overflow='hidden';
+    if(typeof window.shToolbar==='function') window.shToolbar(document.getElementById('editDesc'));
   }
   function closeEdit(){document.getElementById('editModal').classList.remove('open');document.body.style.overflow='';}
   document.getElementById('closeEditX').onclick=closeEdit;

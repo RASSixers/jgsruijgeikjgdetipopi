@@ -4826,6 +4826,24 @@ body .tool-btn.primary:disabled{background:transparent!important;color:var(--tm-
 body .team-tile.disabled .team-tile-abbr{text-decoration:line-through}
 ::placeholder{color:currentColor!important;opacity:1!important}
 </style>
+
+<style id="post-auth-zfix
+/* Auth modal must sit above trade analyze / post overlays */
+#authModalOverlay.active,
+.auth-modal-overlay.active {
+  z-index: 100080 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+#postTradeModal.open,
+#postTradeModal[style*="display: flex"],
+#postTradeModal[style*="display:flex"] {
+  z-index: 100040 !important;
+}
+</style>
+
 </head>
 <body>
 <div id="tm-admin-gate" style="display:none !important;position:fixed;inset:0;z-index:9999;background:#f4f6f9;align-items:center;justify-content:center;padding:1.5rem;font-family:Arial,Helvetica,sans-serif;">
@@ -5007,8 +5025,7 @@ body .team-tile.disabled .team-tile-abbr{text-decoration:line-through}
                         Share Graphic
                     </button>
                     <button class="btn-analyze" id="postToCommunityBtn" onclick="postToCommunity()" style="font-size:.82rem;padding:.6rem 1.3rem;box-shadow:none;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                        Share to feed
+                        Post
                     </button>
                     <button class="btn-ghost" onclick="closeModal()" style="margin-left:auto;">Close</button>
                 </div>
@@ -5018,37 +5035,40 @@ body .team-tile.disabled .team-tile-abbr{text-decoration:line-through}
 
 
     <div id="postTradeModal" class="modal-overlay" onclick="if(event.target===this)closePostTradeModal()" style="display:none;">
-        <div class="modal-box" style="max-width:640px;" onclick="event.stopPropagation()">
-            <div class="modal-header" style="background:#f6f8fc;border-bottom:1px solid #e4e8f0;">
-                <div class="modal-header-left">
+        <div class="modal-box post-compose-box" style="max-width:720px;width:min(720px,96vw);border-radius:18px;overflow:hidden;box-shadow:0 24px 64px rgba(15,23,42,.18);" onclick="event.stopPropagation()">
+            <div class="modal-header" style="background:#fff;border-bottom:1px solid #e8eef5;padding:1rem 1.35rem;">
+                <div class="modal-header-left" style="display:flex;align-items:center;gap:.75rem;">
+                    <div style="width:40px;height:40px;border-radius:50%;background:#001a57;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0;" id="postTradeAvatar">?</div>
                     <div>
-                        <div class="modal-title" style="font-size:1.05rem;">Share this trade</div>
-                        <div class="modal-sub">Drops it in the Community feed so people can vote and reply</div>
+                        <div class="modal-title" style="font-size:1.1rem;font-weight:800;letter-spacing:-.02em;color:#0f172a;">New post</div>
+                        <div class="modal-sub" style="font-size:.78rem;color:#64748b;margin-top:1px;">Community · Trade machine</div>
                     </div>
                 </div>
                 <button type="button" class="modal-close-btn" onclick="closePostTradeModal()" aria-label="Close">&times;</button>
             </div>
-            <div class="modal-body" style="padding:1.35rem 1.5rem;">
-                <label style="display:block;font-family:Arial,Helvetica,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:0;color:#0b1220;margin-bottom:.4rem;">Title</label>
-                <input id="postTradeTitle" type="text" maxlength="120" placeholder="e.g. Embiid for a wing + picks?"
-                    style="width:100%;box-sizing:border-box;font-family:Lexend,Arial,Helvetica,sans-serif;font-size:1.05rem;font-weight:600;
-                           padding:.9rem 1.1rem;border:1.5px solid #e2e8f0;border-radius:12px;color:#0f172a;outline:none;margin-bottom:1.15rem;"
-                    onfocus="this.style.borderColor='#0066cc';this.style.boxShadow='0 0 0 4px rgba(0,102,204,.12)'"
-                    onblur="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'">
-                <label style="display:block;font-family:Arial,Helvetica,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:0;color:#0b1220;margin-bottom:.4rem;">Your take <span style="font-weight:600;letter-spacing:0;text-transform:none;color:#0b1220;">(optional)</span></label>
-                <textarea id="postTradeDesc" rows="10" maxlength="2000" placeholder="Thoughts? Who wins this? Cap notes if you want — whatever you'd say in the group chat."
-                    style="width:100%;box-sizing:border-box;font-family:Lexend,Arial,Helvetica,sans-serif;font-size:1rem;line-height:1.65;
-                           padding:1rem 1.15rem;border:1.5px solid #e2e8f0;border-radius:12px;color:#0f172a;outline:none;resize:vertical;min-height:220px;"
-                    onfocus="this.style.borderColor='#0066cc';this.style.boxShadow='0 0 0 4px rgba(0,102,204,.12)'"
-                    onblur="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'"></textarea>
-                <div id="postTradeError" style="display:none;margin-top:.75rem;font-family:Arial,Helvetica,sans-serif;font-size:.8rem;color:#dc2626;font-weight:600;"></div>
+            <div class="modal-body" style="padding:1.25rem 1.5rem 1.5rem;background:#fff;">
+                <input id="postTradeTitle" type="text" maxlength="120" placeholder="Title your trade…"
+                    style="width:100%;box-sizing:border-box;font-family:Lexend,system-ui,sans-serif;font-size:1.25rem;font-weight:800;
+                           padding:.35rem 0 .75rem;border:0;border-bottom:1px solid #eef2f7;border-radius:0;color:#0f172a;outline:none;margin-bottom:1rem;
+                           letter-spacing:-.02em;"
+                    onfocus="this.style.borderBottomColor='#0066cc'"
+                    onblur="this.style.borderBottomColor='#eef2f7'">
+                <textarea id="postTradeDesc" rows="8" maxlength="2000" placeholder="Add a description — who wins, why the deal works, cap notes…"
+                    style="width:100%;box-sizing:border-box;font-family:Lexend,system-ui,sans-serif;font-size:1rem;line-height:1.65;
+                           padding:.5rem 0;border:0;border-radius:0;color:#0f172a;outline:none;resize:vertical;min-height:200px;background:transparent;"
+                    onfocus="this.style.outline='none'"
+                    onblur=""></textarea>
+                <div id="postTradeError" style="display:none;margin-top:.75rem;font-family:Lexend,system-ui,sans-serif;font-size:.82rem;color:#dc2626;font-weight:600;"></div>
+                <div style="margin-top:1rem;padding:.85rem 1rem;border-radius:12px;background:#f8fafc;border:1px solid #e8eef5;font-size:.78rem;color:#64748b;line-height:1.45;">
+                    Your trade package from the machine is attached automatically. Fans can open it in the Trade Machine from the post.
+                </div>
             </div>
-            <div class="modal-footer" style="justify-content:space-between;gap:.6rem;flex-wrap:wrap;">
+            <div class="modal-footer" style="justify-content:space-between;gap:.6rem;flex-wrap:wrap;background:#fafbfc;border-top:1px solid #e8eef5;padding:1rem 1.35rem;">
                 <button type="button" class="btn-ghost" id="saveDraftTradeBtn" onclick="saveTradeDraft()" style="margin-right:auto;">Save draft</button>
                 <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
                     <button type="button" class="btn-ghost" onclick="closePostTradeModal()">Cancel</button>
-                    <button type="button" class="btn-analyze" id="confirmPostTradeBtn" onclick="confirmPostTrade()" style="font-size:.85rem;padding:.65rem 1.4rem;">
-                        Post it
+                    <button type="button" class="btn-analyze" id="confirmPostTradeBtn" onclick="confirmPostTrade()" style="font-size:.9rem;font-weight:700;padding:.7rem 1.6rem;border-radius:999px;">
+                        Post
                     </button>
                 </div>
             </div>
@@ -8156,6 +8176,17 @@ picks: [
         if (titleEl) titleEl.value = titleVal;
         if (descEl) descEl.value = '';
         if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; errEl.style.color = '#dc2626'; }
+        // Avatar initial from current user
+        try {
+            var av = document.getElementById('postTradeAvatar');
+            var u = window.auth && window.auth.currentUser;
+            if (av && u) {
+                var name = (u.displayName || (u.email || 'F').split('@')[0] || 'F').trim();
+                av.textContent = (name.charAt(0) || 'F').toUpperCase();
+            } else if (av) {
+                av.textContent = '?';
+            }
+        } catch (_) {}
         m.style.display = 'flex';
         m.classList.add('open');
         document.body.style.overflow = 'hidden';
@@ -8165,13 +8196,6 @@ picks: [
     }
 
     function postToCommunity() {
-        var user = window.auth ? window.auth.currentUser : null;
-        if (!user) {
-            var signIn = document.getElementById('navSignInBtn');
-            if (signIn) signIn.click();
-            else alert('Sign in to post a trade.');
-            return;
-        }
         var active = teams.filter(function (t) {
             return t.abbr && TEAM_DATA[t.abbr] && (
                 (t.selectedPlayers && t.selectedPlayers.length) ||
@@ -8185,8 +8209,71 @@ picks: [
             alert('Need at least two teams with something in the deal.');
             return;
         }
+
+        var user = window.auth ? window.auth.currentUser : null;
+        if (!user) {
+            // Remember intent so we can open the post composer right after sign-in
+            try {
+                window.__pendingPostTrade = true;
+                window.__pendingPostTradeTitle = buildHumanTradeTitle(active);
+            } catch (_) {
+                window.__pendingPostTrade = true;
+            }
+            // Open login immediately (do not rely on a possibly hidden nav button)
+            if (typeof window.openAuthModal === 'function') {
+                window.openAuthModal();
+            } else {
+                var signIn = document.getElementById('navSignInBtn') || document.getElementById('mobileSignInBtn');
+                if (signIn) {
+                    signIn.click();
+                } else {
+                    // Last resort: wait briefly for nav.js to finish injecting the modal
+                    var tries = 0;
+                    var timer = setInterval(function () {
+                        tries++;
+                        if (typeof window.openAuthModal === 'function') {
+                            clearInterval(timer);
+                            window.openAuthModal();
+                        } else if (tries > 20) {
+                            clearInterval(timer);
+                            alert('Sign in to post a trade.');
+                        }
+                    }, 100);
+                }
+            }
+            return;
+        }
         openPostTradeModal(buildHumanTradeTitle(active));
     }
+
+    // After successful sign-in, resume post flow if the user had clicked Post while logged out
+    (function wirePendingPostAfterAuth() {
+        if (window.__pendingPostAuthWired) return;
+        window.__pendingPostAuthWired = true;
+        function tryResume() {
+            if (!window.__pendingPostTrade) return;
+            var user = window.auth && window.auth.currentUser;
+            if (!user) return;
+            window.__pendingPostTrade = false;
+            var title = window.__pendingPostTradeTitle || '';
+            window.__pendingPostTradeTitle = null;
+            // Close auth modal if still open, then open compose
+            try { if (typeof window.closeAuthModal === 'function') window.closeAuthModal(); } catch (_) {}
+            setTimeout(function () {
+                try { openPostTradeModal(title); } catch (e) { console.error(e); }
+            }, 120);
+        }
+        // Firebase auth state
+        try {
+            if (window.auth && typeof window.auth.onAuthStateChanged === 'function') {
+                window.auth.onAuthStateChanged(function (u) { if (u) tryResume(); });
+            }
+        } catch (_) {}
+        // Also poll briefly after openAuthModal in case auth loads late
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) tryResume();
+        });
+    })();
 
     async function confirmPostTrade() {
         var btn = document.getElementById('confirmPostTradeBtn');

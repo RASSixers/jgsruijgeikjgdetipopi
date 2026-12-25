@@ -577,6 +577,16 @@
 .feed-card.has-rail .profile-rail .rail-bookmark{margin-left:auto}
 .profile-rail .rail-bookmark[aria-pressed=true] svg{fill:currentColor}
 </style>
+<script>
+window.shPollLeft=function(end){
+  var ms=Date.parse(end)-Date.now(),n,w;
+  if(ms>=864e5){n=Math.round(ms/864e5);w='day';}
+  else if(ms>=36e5){n=Math.floor(ms/36e5);w='hour';}
+  else if(ms>=6e4){n=Math.floor(ms/6e4);w='minute';}
+  else{n=Math.max(1,Math.ceil(ms/1000));w='second';}
+  return n+' '+w+(n===1?'':'s')+' left';
+};
+</script>
 </head>
 <body>
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
@@ -1498,7 +1508,7 @@
             return `<div class="wall-poll sh-poll"${closed ? '' : ` data-ends="${esc(poll.endsAt || '')}"`} data-total="${total}">${poll.options.map((o, n) => {
                 const pct = total ? Math.round((o.votes || 0) * 100 / total) : 0;
                 return `<button type="button" class="opt profile-poll-opt" data-trade="${id}" data-opt="${n}" data-votes="${o.votes || 0}" aria-pressed="${picked(o)}"${show && o.votes && o.votes === Math.max(...poll.options.map(x => x.votes || 0)) ? ' data-lead' : ''}${closed ? ' disabled' : ''}>${show ? `<i style="width:${pct}%"></i>` : ''}<span>${esc(o.text)}</span>${show ? `<span>${pct}%</span>` : ''}</button>`;
-            }).join('')}<small>${total} vote${total === 1 ? '' : 's'}${closed ? ' · Poll closed' : ' · ' + (function(e){var m=(Date.parse(e)-Date.now())/6e4;if(m<1){var sec=Math.max(1,Math.ceil(m*60));return sec+' second'+(sec===1?'':'s')+' left';}var n=m>=1440?Math.round(m/1440):m>=60?Math.floor(m/60):Math.floor(m);var w=m>=1440?' day':m>=60?' hour':' minute';return n+w+(n===1?'':'s')+' left';})(poll.endsAt)}</small></div>`;
+            }).join('')}<small role="button" tabindex="0" title="See who voted" data-post="${id}">${total} vote${total === 1 ? '' : 's'}${closed ? ' · Poll closed' : ' · ' + (window.shPollLeft)(poll.endsAt)}</small></div>`;
         }
         function renderFeed() {
             const container = document.getElementById('feedContent');
@@ -2591,14 +2601,6 @@
 <script>
 /* Live poll countdown: closes a poll on screen the moment it ends, no refresh needed. */
 (function(){
-  function left(ms){
-    var n,w;
-    if(ms>=864e5){n=Math.round(ms/864e5);w='day';}
-    else if(ms>=36e5){n=Math.floor(ms/36e5);w='hour';}
-    else if(ms>=6e4){n=Math.floor(ms/6e4);w='minute';}
-    else{n=Math.ceil(ms/1000);w='second';}
-    return n+' '+w+(n===1?'':'s')+' left';
-  }
   function close(box){
     var buttons=[].slice.call(box.querySelectorAll('button'));
     var votes=buttons.map(function(b){return +b.getAttribute('data-votes')||0;});
@@ -2617,37 +2619,111 @@
     document.querySelectorAll('.sh-poll[data-ends]').forEach(function(box){
       var ms=Date.parse(box.getAttribute('data-ends'))-Date.now(); if(isNaN(ms))return;
       var note=box.querySelector('small'), total=+box.getAttribute('data-total')||0;
-      var text=total+' vote'+(total===1?'':'s')+' · '+(ms>0?left(ms):'Poll closed');
+      var text=total+' vote'+(total===1?'':'s')+' · '+(ms>0?window.shPollLeft(box.getAttribute('data-ends')):'Poll closed');
       if(note&&note.textContent!==text)note.textContent=text;
       if(ms<=0){close(box);box.removeAttribute('data-ends');}
     });
   }
-  setInterval(tick,1000);
+  setInterval(tick,250);
   document.addEventListener('visibilitychange',tick);
 })();
 </script>
+<style>
+.sh-poll small[role=button]{align-self:flex-start;cursor:pointer;padding:4px 0;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
+.sh-poll small[role=button]::after{content:" \203A";font-size:15px}
+.sh-poll small[role=button]:hover,.sh-poll small[role=button]:focus-visible{opacity:1;text-decoration-color:currentColor}
+#shVoters{box-sizing:border-box;width:min(440px,calc(100% - 24px));max-height:min(620px,calc(100% - 24px));margin:auto;padding:0;border:1px solid var(--border,#e2e8f0);border-radius:16px;background:var(--card,#fff);color:var(--ink,#0d0f1a);font-family:Lexend,system-ui,sans-serif;overflow:hidden}
+#shVoters[open]{display:flex;flex-direction:column}
+#shVoters::backdrop{background:rgba(0,14,48,.6)}
+#shVoters header{display:flex;align-items:flex-start;gap:12px;padding:18px 16px 14px 20px;border-bottom:1px solid var(--border,#e2e8f0)}
+#shVoters header div{flex:1;min-width:0}
+#shVoters h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+#shVoters header p{margin:4px 0 0;font-size:13px;opacity:.65;overflow-wrap:anywhere}
+#shVoters header button{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:none;color:inherit;font-size:24px;cursor:pointer}
+#shVoters header button:hover{background:rgba(100,116,139,.14)}
+#shVoters .vb{overflow-y:auto;padding:0 12px 14px}
+#shVoters h3{position:sticky;top:0;display:flex;justify-content:space-between;gap:12px;margin:0;padding:16px 8px 8px;background:var(--card,#fff);font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+#shVoters h3 span{flex:none;font-weight:500;opacity:.65}
+#shVoters .bar{height:4px;margin:0 8px 6px;border-radius:2px;background:rgba(100,116,139,.18);overflow:hidden}
+#shVoters .bar i{display:block;height:100%;background:#006BB6}
+#shVoters a{display:flex;align-items:center;gap:12px;padding:8px;border-radius:10px;color:inherit;text-decoration:none;font-size:14px;font-weight:600}
+#shVoters a[href]:hover{background:rgba(100,116,139,.12)}
+#shVoters .av{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#001a57;color:#fff;font-size:14px}
+#shVoters .av img{width:100%;height:100%;object-fit:cover}
+#shVoters .you{margin-left:auto;font-size:12px;font-weight:500;opacity:.6}
+#shVoters .msg{margin:0;padding:28px 8px 20px;text-align:center;font-size:14px;opacity:.7}
+#shVoters h3+.bar+.msg{padding:6px 8px;text-align:left;font-size:13px}
+</style>
 <script>
-/* Poll voters list */
-(function(){function u(){document.querySelectorAll('.sh-poll small').forEach(function(n){if(n.dataset.u)return;n.dataset.u=1;n.style.cursor='pointer';n.innerHTML=n.innerHTML.replace(/^(\d+ votes?)/,'<span style="text-decoration:underline;text-underline-offset:3px">$1</span>');});}new MutationObserver(u).observe(document.body,{childList:true,subtree:true});u();})();
+/* Click the vote count on any poll to see who voted. */
 (function(){
-document.addEventListener('click',async function(e){
- var note=e.target.closest&&e.target.closest('.sh-poll small'); if(!note)return;
- var box=note.closest('.sh-poll'); var card=box.closest('[data-id],[data-href]'); var id=box.getAttribute('data-post-id')||(card&&card.getAttribute('data-id'));
- if(!id&&card){var m=(card.getAttribute('data-href')||'').match(/\/community\/p\/([^/?#]+)/); if(m)id=decodeURIComponent(m[1]);} if(!id){var m2=location.pathname.match(/\/community\/p\/([^/?#]+)/); if(m2)id=decodeURIComponent(m2[1]);} if(!id){var q=new URLSearchParams(location.search); id=q.get('id')||q.get('post');}
- if(!id||!window.db)return; e.preventDefault();e.stopPropagation();
- var ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1400;display:flex;align-items:center;justify-content:center;padding:1rem';
- ov.innerHTML='<div style="background:var(--card,#fff);color:var(--ink,#000);border-radius:20px;max-width:440px;width:100%;max-height:80vh;overflow:auto;padding:1.4rem"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:1.2rem;font-weight:800">Votes</h3><button type="button" style="border:0;background:none;font-size:1.4rem;cursor:pointer;color:inherit">&times;</button></div><div class="pv-body" style="margin-top:1rem">Loading…</div></div>';
- document.body.appendChild(ov); ov.onclick=function(ev){if(ev.target===ov||ev.target.tagName==='BUTTON')ov.remove();};
- try{
-  var doc=await window.db.collection('community_trades').doc(id).get(); var poll=(doc.data()||{}).poll||{options:[]};
-  var html='';
-  for(var o of poll.options){html+='<div style="font-weight:800;margin:1rem 0 .4rem">'+o.text.replace(/</g,'&lt;')+' · '+(o.votes||0)+'</div>';
-   var ids=Object.keys(o.voters||{}); if(!ids.length){html+='<div>No votes yet</div>';continue;}
-   for(var uid of ids){var name='fan',photo='';try{var u=await window.db.collection('users').doc(uid).get();if(u.exists){name=u.data().username||name;photo=u.data().photoURL||'';}}catch(_){}
-    html+='<a href="/user/'+encodeURIComponent(name)+'" style="display:flex;align-items:center;gap:.7rem;padding:.55rem 0;border-bottom:1px solid var(--border,#e5e5e5);color:inherit;text-decoration:none;font-weight:600">'+(photo?'<img src="'+photo+'" style="width:34px;height:34px;border-radius:50%;object-fit:cover">':'<span style="width:34px;height:34px;border-radius:50%;background:#001a57;color:#fff;display:grid;place-items:center">'+name.charAt(0).toUpperCase()+'</span>')+'u/'+name.replace(/</g,'&lt;')+'</a>';}}
-  ov.querySelector('.pv-body').innerHTML=html||'No votes yet';
- }catch(err){ov.querySelector('.pv-body').textContent='Could not load votes.';}
-},true);
+  var cache={}, dlg, body, sub, request=0;
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  function build(){
+    dlg=el('dialog');dlg.id='shVoters';dlg.setAttribute('aria-labelledby','shVotersTitle');
+    var head=el('header'),box=el('div'),h=el('h2',null,'Votes'),x=el('button',null,'\u00d7');
+    h.id='shVotersTitle';sub=el('p');x.type='button';x.setAttribute('aria-label','Close');
+    x.onclick=function(){dlg.close();};
+    box.appendChild(h);box.appendChild(sub);head.appendChild(box);head.appendChild(x);
+    body=el('div','vb');dlg.appendChild(head);dlg.appendChild(body);
+    dlg.addEventListener('click',function(e){e.stopPropagation();if(e.target===dlg)dlg.close();});
+    document.body.appendChild(dlg);
+  }
+  function message(text){body.textContent='';body.appendChild(el('p','msg',text));}
+  async function person(db,uid){
+    if(cache[uid])return cache[uid];
+    try{
+      var snap=await db.collection('users').doc(uid).get(), d=(snap.exists&&snap.data())||{};
+      return cache[uid]={name:String(d.username||d.displayName||'').replace(/^u\//,''),photo:d.photoURL||'',color:d.avatarColor||''};
+    }catch(e){return {name:'',photo:'',color:''};}
+  }
+  function row(p,isMe){
+    var a=el('a'),av=el('span','av'),label=p.name||'Unnamed fan';
+    if(p.name)a.href='/user/'+encodeURIComponent(p.name);
+    if(p.photo){var img=el('img');img.alt='';img.src=p.photo;av.appendChild(img);}
+    else{av.textContent=label.charAt(0).toUpperCase();if(p.color)av.style.background=p.color;}
+    a.appendChild(av);a.appendChild(el('span',null,p.name?'u/'+p.name:label));
+    if(isMe)a.appendChild(el('span','you','You'));
+    return a;
+  }
+  async function open(id){
+    if(!dlg)build();
+    var mine=++request;
+    sub.textContent='';message('Loading votes\u2026');
+    if(!dlg.open)dlg.showModal();
+    try{
+      var db=window.db||window.firebase.firestore();
+      var data=(await db.collection('community_trades').doc(id).get()).data()||{}, poll=data.poll;
+      if(mine!==request)return;
+      if(!poll||!poll.options){message('This poll is no longer available.');return;}
+      sub.textContent=data.title||'';
+      var me=window.auth&&window.auth.currentUser, uid=me&&me.uid;
+      var lists=poll.options.map(function(o){return Object.keys(o.voters||{});});
+      var total=lists.reduce(function(a,l){return a+l.length;},0);
+      var closed=!!poll.closed||Date.parse(poll.endsAt)<=Date.now();
+      if(!closed&&!lists.some(function(l){return uid&&l.indexOf(uid)>-1;})){message('Vote on this poll to see who voted.');return;}
+      if(!total){message(closed?'Nobody voted on this poll.':'No votes yet.');return;}
+      var people=await Promise.all(lists.map(function(l){return Promise.all(l.map(function(u){return person(db,u);}));}));
+      if(mine!==request)return;
+      body.textContent='';
+      poll.options.forEach(function(o,i){
+        var pct=Math.round(lists[i].length*100/total), section=el('section'), h=el('h3',null,o.text);
+        h.appendChild(el('span',null,pct+'% \u00b7 '+lists[i].length));
+        var bar=el('div','bar'), fill=el('i');fill.style.width=pct+'%';bar.appendChild(fill);
+        section.appendChild(h);section.appendChild(bar);
+        if(!lists[i].length)section.appendChild(el('p','msg','No votes'));
+        people[i].forEach(function(p,j){section.appendChild(row(p,lists[i][j]===uid));});
+        body.appendChild(section);
+      });
+    }catch(e){console.error(e);if(mine===request)message("Couldn't load the votes. Close this and try again.");}
+  }
+  function onUse(e){
+    if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;
+    var s=e.target.closest&&e.target.closest('.sh-poll small[data-post]'); if(!s)return;
+    e.preventDefault();e.stopPropagation();open(s.getAttribute('data-post'));
+  }
+  document.addEventListener('click',onUse,true);
+  document.addEventListener('keydown',onUse,true);
 })();
 </script>
 </body>

@@ -646,13 +646,25 @@
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            gap: 6px;
+            gap: .4rem;
             flex-shrink: 0;
-            margin-left: auto;
-            max-width: 52%;
-            position: relative;
-            z-index: 4;
-            pointer-events: auto;
+            max-width: 46%;
+            min-width: 120px;
+        }
+        .pick-right .pick-prot-select {
+            width: 100%;
+            max-width: 160px;
+            font-size: .68rem;
+            font-weight: 600;
+            padding: .28rem .4rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: #fff;
+            color: #0f172a;
+            cursor: pointer;
+        }
+        .pick-right .pick-prot-select:hover {
+            border-color: #006BB6;
         }
         .pick-swap-row {
             display: flex;
@@ -8789,7 +8801,7 @@ picks: [
             if (other && other.pickMods && other.pickMods[link.pickId]) {
                 const om = other.pickMods[link.pickId];
                 // only clear if still linked back to us
-                if (om.swapLink && om.swapLink.teamId === teamId && om.swapLink.pickId === pickId) {
+                if (om.swapLink && om.swapLink.teamId === teamId && String(om.swapLink.pickId) === String(pickId)) {
                     delete om.swap;
                     delete om.swapOffer;
                     delete om.swapYou;
@@ -8797,6 +8809,17 @@ picks: [
                     delete om.swapMenuOpen;
                     delete om.swapLink;
                     if (!om.protection) delete other.pickMods[link.pickId];
+                    // Drop partner pick from selection if it was only held for the swap
+                    // and is itself ineligible to hard-trade
+                    try {
+                        const od = TEAM_DATA[other.abbr];
+                        const opk = od && (od.picks || []).find(function (p) { return p.id === link.pickId; });
+                        if (opk && typeof isPickIneligible === 'function' && isPickIneligible(opk) && other.selectedPicks) {
+                            const i = other.selectedPicks.indexOf(link.pickId);
+                            if (i >= 0) other.selectedPicks.splice(i, 1);
+                            if (other.pickDestinations) delete other.pickDestinations[link.pickId];
+                        }
+                    } catch (_) {}
                 }
             }
         }
@@ -9114,7 +9137,7 @@ picks: [
     window.setPickSwap = setPickSwap;
     window.setPickProtection = setPickProtection;
 
-    // Capture-phase so Offer Best / Offer Worst always receive clicks
+    // Capture-phase so Offer Best / Offer Worst always receive clicks (never toggles the pick)
     if (!window.__pickSwapClickBound) {
         window.__pickSwapClickBound = true;
         document.addEventListener('click', function (e) {
@@ -9135,30 +9158,70 @@ picks: [
         }, true);
     }
 
+    // Protection select changes (delegation so re-renders do not drop listeners)
+    if (!window.__pickProtChangeBound) {
+        window.__pickProtChangeBound = true;
+        document.addEventListener('change', function (e) {
+            var sel = e.target && e.target.closest && e.target.closest('select.pick-prot-select');
+            if (!sel) return;
+            e.stopPropagation();
+            var teamId = Number(sel.getAttribute('data-prot-team'));
+            var pickId = sel.getAttribute('data-prot-pick');
+            try {
+                setPickProtection(teamId, pickId, sel.value);
+            } catch (err) {
+                console.error('setPickProtection', err);
+            }
+        }, true);
+        // Prevent select open from toggling the pick row
+        document.addEventListener('mousedown', function (e) {
+            var sel = e.target && e.target.closest && e.target.closest('select.pick-prot-select, .pick-right, .pick-swap-panel, .pick-offer-swap, .pick-swap-btn');
+            if (sel) {
+                e.stopPropagation();
+            }
+        }, true);
+    }
+
     function togglePick(teamId, pickId) {
         const t = teams.find(function (x) { return x.id === teamId; });
         if (!t || !t.abbr) return;
         const data = TEAM_DATA[t.abbr];
         const pk = data && data.picks ? data.picks.find(function (p) { return p.id === pickId; }) : null;
+        if (!t.selectedPicks) t.selectedPicks = [];
         const idx = t.selectedPicks.indexOf(pickId);
-        const hasSwap = t.pickMods && t.pickMods[pickId] && (t.pickMods[pickId].swapLink || t.pickMods[pickId].swap);
-        // Untradeable picks cannot be hard-traded; swap-linked ones can be cleared via toggle
-        if (pk && isPickIneligible(pk) && idx < 0 && !hasSwap) return;
+        const hasSwap = !!(t.pickMods && t.pickMods[pickId] && (t.pickMods[pickId].swapLink || t.pickMods[pickId].swap));
+
+        // Untradeable picks cannot be hard-traded; only swap-linked rows can be cleared by clicking
+        if (pk && isPickIneligible(pk) && idx < 0 && !hasSwap) {
+            if (typeof showTmToast === 'function') {
+                showTmToast({
+                    title: 'Pick not tradeable',
+                    body: (pk.name || 'This pick') + ' cannot be traded right now (Stepien / frozen / encumbered). You can still use Offer Swap on first-round rights when applicable.'
+                });
+            }
+            return;
+        }
+
+        // Deselect
         if (idx >= 0 || hasSwap) {
             if (idx >= 0) t.selectedPicks.splice(idx, 1);
             if (t.pickDestinations) delete t.pickDestinations[pickId];
-            // Deselecting a swapped pick clears the swap pair so the other side doesn't stay half-linked
-            if (t.pickMods && t.pickMods[pickId] && t.pickMods[pickId].swapLink) {
+            // Clear both sides of a swap so the partner does not stay half-linked
+            if (t.pickMods && t.pickMods[pickId] && (t.pickMods[pickId].swapLink || t.pickMods[pickId].swap)) {
                 clearPickSwapLink(teamId, pickId);
+            } else if (t.pickMods && t.pickMods[pickId] && t.pickMods[pickId].swapMenuOpen) {
+                delete t.pickMods[pickId].swapMenuOpen;
+                if (!t.pickMods[pickId].protection) delete t.pickMods[pickId];
             }
-            updateStats();
-            renderAll();
+            try { updateStats(); } catch (_) {}
+            try { renderAll(); } catch (e) { console.error(e); }
             return;
         }
+
+        // Multi-team: ask where the pick goes
         if (needsDestPrompt(teamId)) {
             const others = otherTeamsWithAbbr(teamId);
-            var _tForPick = teams.find(function(x){ return x.id === teamId; });
-            var label = pk ? ((typeof formatPickName === 'function') ? formatPickName(pk, _tForPick) : (pk.name || 'Pick')) : 'Pick';
+            var label = pk ? ((typeof formatPickName === 'function') ? formatPickName(pk, t) : (pk.name || 'Pick')) : 'Pick';
             openDestModal({
                 title: 'Send pick to which team?',
                 subtitle: label + ' will appear under Incoming on the team you choose.',
@@ -9168,17 +9231,18 @@ picks: [
                     if (t.selectedPicks.indexOf(pickId) < 0) t.selectedPicks.push(pickId);
                     if (!t.pickDestinations) t.pickDestinations = {};
                     t.pickDestinations[pickId] = Number(destId);
-                    updateStats();
-                    renderAll();
+                    try { updateStats(); } catch (_) {}
+                    try { renderAll(); } catch (e) { console.error(e); }
                 },
                 onCancel: function () {}
             });
             return;
         }
-        t.selectedPicks.push(pickId);
+
+        if (t.selectedPicks.indexOf(pickId) < 0) t.selectedPicks.push(pickId);
         if (t.pickDestinations) delete t.pickDestinations[pickId];
-        updateStats();
-        renderAll();
+        try { updateStats(); } catch (_) {}
+        try { renderAll(); } catch (e) { console.error(e); }
     }
 
     function toggleTPE(teamId, tpeId) { return; }
@@ -10645,8 +10709,8 @@ picks: [
             const seconds = data.picks.filter(pk => Number(pk.round) === 2 || Number(pk.round) !== 1);
             const renderPickItem = (pk) => {
                 const holdKind = (typeof getPickHoldKind === 'function') ? getPickHoldKind(pk) : null;
-                const ineligible = !!holdKind;
-                const holdTag = pickHoldLabel(holdKind);
+                const ineligible = (typeof isPickIneligible === 'function') ? isPickIneligible(pk) : !!holdKind;
+                const holdTag = ineligible ? (pickHoldLabel(holdKind) || 'Ineligible') : '';
                 const mod = (t.pickMods && t.pickMods[pk.id]) || {};
                 const isSwapLinked = !!(mod.swap === 'best' || mod.swap === 'worst' || mod.swapLink);
                 // Ineligible picks can still appear selected when included as swap rights
@@ -10698,7 +10762,28 @@ picks: [
                     swapMenu = `<button type="button" class="pick-offer-swap" data-swap-team="${t.id}" data-swap-pick="${pk.id}" data-swap-mode="open">Offer Swap</button>`;
                 }
 
-                const rightUi = `<div class="pick-right">
+                // Protection dropdown for eligible picks
+                let protUi = '';
+                if (!ineligible) {
+                    const protOpts = ['Unprotected','Top-3 Protected','Top-5 Protected','Top-10 Protected','Top-14 Protected','Lottery Protected'];
+                    const curProt = (mod.protection != null && mod.protection !== '')
+                        ? mod.protection
+                        : ((pk.protections && String(pk.protections).trim()) || 'Unprotected');
+                    let optsHtml = '';
+                    let saw = false;
+                    protOpts.forEach(function (o) {
+                        const isSel = o === curProt;
+                        if (isSel) saw = true;
+                        optsHtml += '<option value="' + o + '"' + (isSel ? ' selected' : '') + '>' + o + '</option>';
+                    });
+                    if (!saw && curProt) {
+                        optsHtml = '<option value="' + String(curProt).replace(/"/g, '&quot;') + '" selected>' + String(curProt).replace(/</g, '&lt;') + '</option>' + optsHtml;
+                    }
+                    protUi = '<select class="pick-prot-select" data-prot-team="' + t.id + '" data-prot-pick="' + pk.id + '" title="Protection for this trade" onclick="event.stopPropagation()" onmousedown="event.stopPropagation()">' + optsHtml + '</select>';
+                }
+
+                const rightUi = `<div class="pick-right" onclick="event.stopPropagation()" onmousedown="event.stopPropagation()">
+                    ${protUi}
                     <div class="pick-swap-row">
                         ${swapMenu}
                     </div>
@@ -14091,6 +14176,9 @@ picks: [
         });
     }
     function isPickIneligible(pk) {
+        if (!pk) return true;
+        // Explicit data flag (Stepien / already conveyed / locked)
+        if (pk.tradeEligible === false) return true;
         return !!getPickHoldKind(pk);
     }
     function pickHoldLabel(kind) {

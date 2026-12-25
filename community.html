@@ -1235,6 +1235,7 @@ window.shPollLeft=function(end){
 @keyframes td-in{from{transform:translateX(60px);opacity:0}}
 @media(prefers-reduced-motion:reduce){#tradeOfDay>*{transition:none}#tradeOfDay.td-in>*{animation:none}}
 </style>
+<style>#tradeOfDay .td-arrow:disabled{opacity:.3;cursor:default}</style>
 </head>
 <body>
   <main class="wrap">
@@ -1712,22 +1713,16 @@ window.shPollLeft=function(end){
   }
 
   var totdIndex=0;
-  /* One card per calendar day, newest first; index 0 is always today. */
+  /* Each day's card uses only trades posted 12:00 AM to 11:59 PM that day. Index 0 is always today. */
   function totdHistory(){
     var list=(items||[]).filter(function(t){return !/repost/.test(t.postType||t.type||'') && t.isValid!==false && (t.votes||0)>=0 && ((t.sides||t.teams||[]).length>=2 || t.machineHash) && !isNaN(new Date(tradeTimestamp(t)));});
-    var now=new Date(), used={}, days=[];
-    for(var back=13;back>=0;back--){
+    var now=new Date(), days=[];
+    for(var back=0;back<14;back++){
       var start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-back);
       var end=new Date(now.getFullYear(),now.getMonth(),now.getDate()-back+1);
-      var pool=list.filter(function(t){return new Date(tradeTimestamp(t))<end;});
-      if(!pool.length) continue;
-      var fresh=pool.filter(function(t){return new Date(tradeTimestamp(t))>=start;});
-      // that day's own trades first; otherwise one that hasn't been featured yet
-      var pick=(fresh.length?fresh:pool).slice().sort(function(a,b){
-        return (fresh.length?0:(used[a.id]||0)-(used[b.id]||0)) || totdScore(b)-totdScore(a) || tradeTimestamp(b)-tradeTimestamp(a);
-      })[0];
-      used[pick.id]=14-back;
-      days.unshift({t:pick,date:start});
+      var pool=list.filter(function(t){var at=new Date(tradeTimestamp(t));return at>=start && at<end;});
+      pool.sort(function(a,b){return totdScore(b)-totdScore(a) || tradeTimestamp(b)-tradeTimestamp(a);});
+      if(pool.length||back===0) days.push({t:pool[0]||null,date:start});
     }
     return days;
   }
@@ -1767,28 +1762,30 @@ window.shPollLeft=function(end){
     if(!el) return;
     var hist=totdHistory();
     if(totdIndex>=hist.length) totdIndex=Math.max(0,hist.length-1);
-    var top=hist.length?hist[totdIndex].t:pickTradeOfDay(items);
+    var top=hist[totdIndex].t;
     el.style.display='block';
-    if(!top){
-      el.innerHTML='<div class="td-panel td-empty"><div><h2 class="td-label">Trade of the day</h2><p class="td-date">No legal trade has been posted yet.</p></div><a class="td-view" href="/nba-trade-machine.html">Build a trade</a></div>';
-      return;
-    }
-    var date=hist.length?hist[totdIndex].date:new Date();
+    var date=hist[totdIndex].date;
     var day=date.toDateString()===new Date().toDateString()?'Today, ':'';
     day+=date.toLocaleDateString('en-US',day?{month:'long',day:'numeric'}:{weekday:'long',month:'long',day:'numeric'});
+    var chevron=function(d){return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="'+d+'"/></svg>';};
+    var head='<div class="td-head">'
+      +'<div class="td-cal"><span>'+date.toLocaleDateString('en-US',{month:'short'})+'</span><b>'+date.getDate()+'</b></div>'
+      +'<div class="td-head-titles"><h2 class="td-label">Trade of the day</h2><p class="td-date">'+esc(day)+'</p></div></div>';
+    var prev='<button type="button" class="td-arrow" id="totdPrev" aria-label="Older trade"'+(totdIndex>=hist.length-1?' disabled':'')+'>'+chevron('M15 6l-6 6 6 6')+'</button>';
+    var next='<button type="button" class="td-arrow" id="totdNext" aria-label="Newer trade"'+(totdIndex<=0?' disabled':'')+'>'+chevron('M9 6l6 6-6 6')+'</button>';
+    if(!top){
+      el.innerHTML=head+'<div class="td-row">'+prev+'<div class="td-panel td-empty"><div><p class="td-date">No trade has been posted today yet.</p></div><a class="td-view" href="/nba-trade-machine.html">Build a trade</a></div>'+next+'</div>';
+      return;
+    }
     var url='/community/p/'+encodeURIComponent(top.id);
     var author=String(top.author||'u/fan');
     var slug=author.replace(/^u\//,'').toLowerCase().replace(/[^a-z0-9_-]+/g,'-');
     var avatar=top.authorPhoto?'<img class="cmeta-avatar" src="'+esc(top.authorPhoto)+'" alt="">':'<span class="cmeta-avatar cmeta-avatar-initial" data-author-pic="'+esc(top.authorId||'')+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg></span>';
     var note=String(top.notes||'').replace(/Trade status:.*$/im,'').trim();
-    var chevron=function(d){return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="'+d+'"/></svg>';};
-    var nav='';
     var focused=el.contains(document.activeElement)?document.activeElement.id:'';
-    el.innerHTML='<div class="td-head">'
-      +'<div class="td-cal"><span>'+date.toLocaleDateString('en-US',{month:'short'})+'</span><b>'+date.getDate()+'</b></div>'
-      +'<div class="td-head-titles"><h2 class="td-label">Trade of the day</h2><p class="td-date">'+esc(day)+'</p></div>'+nav+'</div>'
+    el.innerHTML=head
       +'<div class="td-row">'
-      +'<button type="button" class="td-arrow" id="totdPrev" aria-label="Older trade">'+chevron('M15 6l-6 6 6 6')+'</button>'
+      +prev
       +'<div class="td-panel">'
       +'<article class="card" data-id="'+esc(top.id)+'" tabindex="0">'
       +'<h3 class="td-title">'+esc(top.title||'Untitled')+'</h3>'
@@ -1801,7 +1798,7 @@ window.shPollLeft=function(end){
       +(top.image?'<img src="'+esc(top.image)+'" alt="" style="max-width:100%;max-height:220px;border-radius:12px;margin-top:.75rem">':'')
       +'<div class="td-foot"><div class="social"></div><a class="td-view" href="'+url+'">View trade</a></div>'
       +'</article></div>'
-      +'<button type="button" class="td-arrow" id="totdNext" aria-label="Newer trade">'+chevron('M9 6l6 6-6 6')+'</button>'
+      +next
       +'</div>';
     if(focused && document.getElementById(focused)) document.getElementById(focused).focus();
     paintSocial(el,[top]); hydrateAuthorPics([top]);

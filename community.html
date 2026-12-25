@@ -1276,7 +1276,7 @@ window.shToolbar=function(ta){
   bar.innerHTML='<button type="button" data-f="bold" title="Bold"><strong>B</strong></button><button type="button" data-f="italic" title="Italics"><em>I</em></button><button type="button" data-f="underline" title="Underline"><u>U</u></button><button type="button" data-f="strike" title="Strikethrough"><s>S</s></button><span class="sh-sep"></span><select data-f="size" title="Text size" aria-label="Text size"><option value="">Size</option><option value="small">Small</option><option value="large">Large</option><option value="xl">Extra large</option></select><span class="sh-sep"></span><button type="button" data-f="list" title="List">List</button><button type="button" data-f="link" title="Link">Link</button>';
   ta.parentNode.insertBefore(bar,ta);
   var prev=document.createElement('div');prev.className='sh-preview sh-rich';prev.setAttribute('aria-label','Preview');ta.parentNode.insertBefore(prev,ta.nextSibling);
-  function sync(){prev.innerHTML=ta.value.trim()?window.shRich(ta.value):'';}
+  function sync(){prev.innerHTML=ta.value.trim()?window.shRich(ta.value):'';ta.style.height='auto';ta.style.height=Math.max(ta.id==='cDesc'?340:150,Math.min(ta.scrollHeight,Math.round(innerHeight*.56)))+'px';}
   ta.addEventListener('input',sync);
   function wrap(a,b,ph){var s=ta.selectionStart||0,e=ta.selectionEnd||0,sel=ta.value.slice(s,e)||ph;ta.value=ta.value.slice(0,s)+a+sel+b+ta.value.slice(e);ta.focus();ta.setSelectionRange(s+a.length,s+a.length+sel.length);ta.dispatchEvent(new Event('input',{bubbles:true}));}
   bar.addEventListener('mousedown',function(e){if(e.target.tagName!=='SELECT')e.preventDefault();});
@@ -1289,6 +1289,37 @@ window.shToolbar=function(ta){
 };
 document.addEventListener('DOMContentLoaded',function(){window.shToolbar(document.getElementById('cDesc'));new MutationObserver(function(){['commentInput','quoteModalText'].forEach(function(id){window.shToolbar(document.getElementById(id));});}).observe(document.body,{childList:true,subtree:true});});
 </script>
+
+<style id="sh-editor-v63">
+/* v63 big modern editor */
+#createModal .mbox{max-width:780px;border-radius:18px}
+#createModal .mbody{padding:20px 28px 26px}
+#createModal .mhead{padding:18px 20px 6px 28px}
+#createModal .mhead h3{font:800 1.35rem Lexend,sans-serif;letter-spacing:-.02em}
+#createModal .fl{font:700 14px Lexend,sans-serif;margin:22px 0 10px}
+#createModal #cTitle{font:700 22px/1.3 Lexend,sans-serif;padding:16px 18px;border-radius:12px}
+#createModal .inp{padding:14px 16px;border-radius:12px}
+.sh-toolbar{padding:8px 10px;border-radius:12px 12px 0 0;gap:4px}
+.sh-toolbar button{min-width:40px;height:38px;font-size:15px;border-radius:8px}
+.sh-toolbar select{height:38px;font-size:14px}
+#createModal #cDesc{display:block;width:100%;box-sizing:border-box;min-height:340px;max-height:56dvh;resize:vertical;overflow-y:auto;padding:18px;font:400 17px/1.65 Lexend,sans-serif;border-radius:0 0 12px 12px}
+textarea:has(+.sh-preview:not(:empty)){border-radius:0!important}
+.sh-preview{margin-top:0;padding:14px 18px;border:1px solid var(--border-strong,#cbd5e1);border-top:0;border-radius:0 0 12px 12px;font-size:1rem;line-height:1.65}
+.sh-preview::before{content:"Preview";display:block;font:700 12px Lexend,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+#commentInput,#quoteModalText{display:block;width:100%;box-sizing:border-box;min-height:150px;max-height:44dvh;resize:vertical;overflow-y:auto;padding:14px 16px;font:400 16px/1.6 Lexend,sans-serif}
+#quoteModalText{min-height:180px}
+html:is(.dark-mode,.navy-mode) #createModal .mbox,html:is(.dark-mode,.navy-mode) .sh-toolbar,html:is(.dark-mode,.navy-mode) .sh-preview{background:#000!important;color:#fff!important;border-color:#262626!important}
+html:is(.dark-mode,.navy-mode) .sh-toolbar button,html:is(.dark-mode,.navy-mode) .sh-toolbar select{color:#fff!important;background:#000!important}
+html:is(.dark-mode,.navy-mode) #createModal #cDesc,html:is(.dark-mode,.navy-mode) #createModal #cTitle,html:is(.dark-mode,.navy-mode) #commentInput,html:is(.dark-mode,.navy-mode) #quoteModalText{background:#000!important;color:#fff!important;border-color:#262626!important}
+@media(max-width:640px){
+ #createModal .mbox{max-width:100%;max-height:100dvh;border-radius:0}
+ #createModal .mbody{padding:16px 18px 22px}
+ #createModal .mhead{padding:14px 14px 4px 18px}
+ #createModal #cTitle{font-size:20px;padding:14px 16px}
+ #createModal #cDesc{min-height:300px;min-height:44dvh;font-size:16px;padding:16px}
+ #commentInput{min-height:130px}
+}
+</style>
 </head>
 <body>
   <main class="wrap">
@@ -2318,8 +2349,17 @@ document.addEventListener('DOMContentLoaded',function(){window.shToolbar(documen
       else av.textContent = initial;
     }
     paintComposeAvatar();
+    document.addEventListener('sh:profile-updated',paintComposeAvatar);
     try{
-      if(window.auth) window.auth.onAuthStateChanged(paintComposeAvatar);
+      if(window.auth) window.auth.onAuthStateChanged(function(u){
+        paintComposeAvatar();
+        if(u&&window.db&&!localStorage.getItem('photoURL')){
+          window.db.collection('users').doc(u.uid).get().then(function(doc){
+            var d=doc.exists?(doc.data()||{}):{};
+            if(d.photoURL){try{localStorage.setItem('photoURL',d.photoURL);}catch(_){} paintComposeAvatar();}
+          }).catch(function(){});
+        }
+      });
     }catch(_){}
   })();
 

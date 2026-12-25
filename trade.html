@@ -620,42 +620,26 @@ window.shPollLeft=function(end){
 #comments .comments-empty p{margin:0;font:400 13.5px Lexend,sans-serif;opacity:.65}
 </style>
 <style>
-.tx{--line:#e2e8f0;margin:18px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;color:#0d0f1a;font-family:Lexend,system-ui,sans-serif;text-align:left}
-.tx-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
-.tx-status{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
-.tx-status svg{width:26px;height:26px;box-sizing:border-box;padding:5px;border-radius:50%;background:currentColor}
-.tx-status svg path{stroke:#fff}
-.tx-status.ok{color:#15803d}.tx-status.bad{color:#c81e1e}
-.tx-brand{font-weight:800;font-size:13px}
-.tx-brand small{margin-left:8px;font-weight:500;font-size:12px;color:#64748b}
-.tx-sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line)}
-.tx-side{display:flex;flex-direction:column;background:#fff;border-top:4px solid var(--tc);padding:16px 20px 14px}
-.tx-side header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.tx-logo,.tx-badge{width:40px;height:40px;flex:none;object-fit:contain}
-.tx-badge{display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:800;font-size:11px}
-.tx-side header strong{display:block;font-size:17px;font-weight:800;line-height:1.2}
-.tx-side header small{font-size:12.5px;color:#64748b}
-.tx-side ul{flex:1;list-style:none;margin:0;padding:0}
-.tx-side li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #eef2f6;font-size:14.5px;font-weight:600}
-.tx-side li span:last-child{font-weight:500;color:#475569;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tx-side li.none{color:#64748b;font-weight:400}
-.tx-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;border-top:2px solid #0d0f1a;font-size:13px;color:#475569}
-.tx-total strong{font-size:19px;font-weight:800;color:#0d0f1a;font-variant-numeric:tabular-nums}
-.tx-break{border-top:1px solid var(--line);padding:18px 20px 8px;background:#f8fafc}
-.tx-break h3{margin:0 0 4px;font-size:16px;font-weight:800}
-.tx-scroll{overflow-x:auto}
-.tx-break table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
-.tx-break th,.tx-break td{padding:9px 0 9px 12px;text-align:right;white-space:nowrap;border:0;background:none;color:inherit}
-.tx-break tr>:first-child{padding-left:0;text-align:left}
-.tx-break thead th{font-weight:800;font-size:13.5px;border-bottom:2px solid #0d0f1a}
-.tx-break tbody th{font-weight:500;color:#475569}
-.tx-break tbody th small{margin-left:6px;font-size:11.5px;color:#94a3b8}
-.tx-break tbody td{font-weight:700}
-.tx-break tbody tr:not(.tx-group){border-bottom:1px solid #e9eef4}
-.tx-break tbody tr:last-child{border-bottom:0}
-.tx-break .tx-group th{padding-top:18px;padding-bottom:6px;font-weight:700;font-size:12.5px;color:#006BB6;border-bottom:1px solid var(--line)}
-.tx-break td.pos{color:#15803d}.tx-break td.neg{color:#c81e1e}
-@media(max-width:520px){.tx-sides{grid-template-columns:1fr}.tx-top,.tx-side,.tx-break{padding-left:14px;padding-right:14px}.tx-break table{font-size:12.5px}.tx-break tbody th small{display:block;margin:0}}
+/* team breakdown: same 650px width as the two team cards, so each column sits under its team */
+.tb-wrap{max-width:650px;margin:28px auto 24px}
+.tb-wrap>.tb-label{text-align:center;margin:0 0 14px}
+.tb-wrap .tb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));column-gap:50px;row-gap:24px}
+.tb-wrap .tb-card{min-width:0;margin:0;padding:0;border-top-width:2px}
+.tb-wrap .tb-card-head{padding:12px 0 8px;margin:0;font-size:1.05rem;border:0}
+.tb-wrap .tb-logo,.tb-wrap .tb-logo-fallback{width:24px;height:24px;font-size:.55rem}
+.tb-wrap .tb-row{gap:10px;padding:4px 0;margin:0;font-size:.84rem}
+.tb-wrap .tb-row-val{white-space:nowrap}
+.tb-wrap .tb-divider{margin:8px 0}
+.tb-wrap .tb-sub{margin:10px 0 4px;text-align:left;font-size:.84rem!important}
+.quote-box .tb-wrap{margin:16px auto 4px}
+</style>
+<style>
+.sh-grid.many{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.sh-grid.many .sh-arrow{display:none}
+.sh-grid.many .sh-col{width:auto;max-width:none;min-width:0;align-self:stretch}
+.sh-hero:has(.many)+.tb-wrap{max-width:780px}
+.sh-hero:has(.many)+.tb-wrap .tb-grid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));column-gap:20px}
+.sh-hero:has(.many)+.tb-wrap .tb-row{gap:6px;font-size:.75rem}
 </style>
 </head>
 <body>
@@ -1039,39 +1023,45 @@ window.shPollLeft=function(end){
       return fmtM(Number(n)) || '$0';
     }
 
-    var teams = rows.map(function(r){
-      var send = Number(r.sendingSalary) || 0, recv = Number(r.receivingSalary) || 0;
+    var cards = rows.map(function(r){
+      var send = Number(r.sendingSalary) || 0;
+      var recv = Number(r.receivingSalary) || 0;
+      // Resolve pre-trade payroll: saved value → TEAM_PAYROLL lookup by abbr
       var pre = Number(r.currentSalary) || 0;
-      if (pre <= 0 && r.abbr && typeof TEAM_PAYROLL !== 'undefined' && TEAM_PAYROLL[r.abbr]) pre = Number(TEAM_PAYROLL[r.abbr]) || 0;
-      return { name: r.abbr || r.name || 'Team', send: send, recv: recv, pre: pre, post: pre > 0 ? pre - send + recv : 0 };
-    });
-    function line(label, cell, note){
-      return '<tr><th scope="row">'+label+(note?'<small>'+esc(note)+'</small>':'')+'</th>'+teams.map(cell).join('')+'</tr>';
-    }
-    function td(text, cls){ return '<td'+(cls?' class="'+cls+'"':'')+'>'+esc(text)+'</td>'; }
-    function room(limit){
-      return function(r){
-        if(!(r.pre > 0)) return td('—');
-        var d = limit - r.post;
-        return td(money(Math.abs(d))+(d < 0 ? ' over' : ' under'), d < 0 ? 'neg' : 'pos');
-      };
-    }
-    function group(title){ return '<tr class="tx-group"><th colspan="'+(teams.length+1)+'" scope="colgroup">'+title+'</th></tr>'; }
-    return '<div class="tx-break"><h3>Team breakdown</h3><div class="tx-scroll"><table>'+
-      '<thead><tr><td></td>'+teams.map(function(r){return '<th scope="col">'+esc(r.name)+'</th>';}).join('')+'</tr></thead><tbody>'+
-      group('Salary in this trade')+
-      line('Sending out', function(r){ return td(money(r.send)); })+
-      line('Taking in', function(r){ return td(money(r.recv)); })+
-      line('Net change', function(r){ var n = r.recv - r.send; return td((n > 0 ? '+' : n < 0 ? '−' : '') + money(Math.abs(n)), n > 0 ? 'neg' : (n < 0 ? 'pos' : '')); })+
-      group('Team payroll')+
-      line('Before', function(r){ return td(r.pre > 0 ? money(r.pre) : '—'); })+
-      line('After', function(r){ return td(r.pre > 0 ? money(r.post) : '—'); })+
-      group('Room after the trade')+
-      line('Salary cap', room(salaryCap), money(salaryCap))+
-      line('Luxury tax', room(luxuryTax), money(luxuryTax))+
-      line('1st apron', room(firstApron), money(firstApron))+
-      line('2nd apron', room(secondApron), money(secondApron))+
-      '</tbody></table></div></div>';
+      if (pre <= 0 && r.abbr && typeof TEAM_PAYROLL !== 'undefined' && TEAM_PAYROLL[r.abbr]) {
+        pre = Number(TEAM_PAYROLL[r.abbr]) || 0;
+      }
+      var post = pre > 0 ? (pre - send + recv) : (r.postSalary != null ? Number(r.postSalary) : 0);
+      if (pre > 0) post = pre - send + recv;
+      var hasPayroll = pre > 0;
+      var net = recv - send;
+      var netCls = net > 0 ? 'neg' : (net < 0 ? 'pos' : '');
+      var netStr = (net >= 0 ? '+' : '') + (fmtM(net) || '$0');
+      var cap = hasPayroll ? distLabel(salaryCap, post) : { cls: '', text: '—' };
+      var tax = hasPayroll ? distLabel(luxuryTax, post) : { cls: '', text: '—' };
+      var a1 = hasPayroll ? distLabel(firstApron, post) : { cls: '', text: '—' };
+      var a2 = hasPayroll ? distLabel(secondApron, post) : { cls: '', text: '—' };
+      var logoHtml = r.abbr
+        ? '<img class="tb-logo" src="'+esc(teamLogoUrl(r.abbr))+'" alt="'+esc(r.abbr)+'" onerror="this.style.display=\'none\';this.nextElementSibling&&(this.nextElementSibling.style.display=\'flex\')"><span class="tb-logo-fallback" style="background:'+esc(r.color||'#64748b')+';display:none">'+esc((r.abbr||'').slice(0,3))+'</span>'
+        : '<span class="tb-logo-fallback" style="background:'+esc(r.color||'#64748b')+'">'+esc((r.name||'T').slice(0,3))+'</span>';
+      return '<div class="tb-card">'+
+        '<div class="tb-card-head">'+logoHtml+esc(r.name||r.abbr||'Team')+'</div>'+
+        '<div class="tb-row"><span class="tb-row-label">Sending out</span><span class="tb-row-val">'+esc(money(send))+'</span></div>'+
+        '<div class="tb-row"><span class="tb-row-label">Taking in</span><span class="tb-row-val">'+esc(money(recv))+'</span></div>'+
+        '<div class="tb-row"><span class="tb-row-label">Net change</span><span class="tb-row-val '+netCls+'">'+esc(netStr)+'</span></div>'+
+        '<div class="tb-divider"></div>'+
+        '<div class="tb-row"><span class="tb-row-label">Pre-trade payroll</span><span class="tb-row-val">'+esc(hasPayroll ? money(pre) : '—')+'</span></div>'+
+        '<div class="tb-row"><span class="tb-row-label">Post-trade payroll</span><span class="tb-row-val">'+esc(hasPayroll ? money(post) : '—')+'</span></div>'+
+        '<div class="tb-divider"></div>'+
+        '<div class="tb-sub">Distance from Thresholds</div>'+
+        '<div class="tb-row"><span class="tb-row-label">Salary Cap ('+esc(money(salaryCap))+')</span><span class="tb-row-val '+cap.cls+'">'+esc(cap.text)+'</span></div>'+
+        '<div class="tb-row"><span class="tb-row-label">Luxury Tax ('+esc(money(luxuryTax))+')</span><span class="tb-row-val '+tax.cls+'">'+esc(tax.text)+'</span></div>'+
+        '<div class="tb-row"><span class="tb-row-label">1st Apron ('+esc(money(firstApron))+')</span><span class="tb-row-val '+a1.cls+'">'+esc(a1.text)+'</span></div>'+
+        '<div class="tb-row"><span class="tb-row-label">2nd Apron ('+esc(money(secondApron))+')</span><span class="tb-row-val '+a2.cls+'">'+esc(a2.text)+'</span></div>'+
+      '</div>';
+    }).join('');
+
+    return '<div class="tb-wrap"><div class="tb-label">Team Breakdown</div><div class="tb-grid">'+cards+'</div></div>';
   }
 
   function renderCbaErrors(t){
@@ -1102,9 +1092,13 @@ window.shPollLeft=function(end){
     if(!sides||!sides.length)return'';
     const isValid=t.isValid===true;
     const isFail=t.isValid===false;
-    const statusHtml=(isValid||isFail)
-      ? '<span class="tx-status '+(isValid?'ok':'bad')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(isValid?'M5 12.5l4.5 4.5L19 7':'M7 7l10 10M17 7L7 17')+'"/></svg>'+(isValid?'Trade successful':'Trade failed')+'</span>'
-      : '<span class="tx-status">Trade</span>';
+    const statusIcon=isValid
+      ? '<div class="sh-status-icon ok" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="2.5"/><path d="M10.5 18.5l5 5 10-11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
+      : (isFail
+        ? '<div class="sh-status-icon bad" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="2.5"/><path d="M12 12l12 12M24 12L12 24" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></div>'
+        : '');
+    const statusText=isValid?'Trade Successful':(isFail?'Trade Failed':'');
+    const statusHtml=statusText?('<div class="sh-status-wrap">'+statusIcon+'<div class="sh-status '+(isValid?'ok':'bad')+'">'+statusText+'</div></div>'):'';
 
     const cols=sides.map(function(side){
       const color=side.color||'#0066cc';
@@ -1114,23 +1108,32 @@ window.shPollLeft=function(end){
       let total=0;
       recv.forEach(function(a){const n=Number(a.salary);if(isFinite(n))total+=n;});
       const body=recv.length
-        ? recv.map(function(a){return '<li><span>'+esc(a.name||a)+'</span><span>'+(a.salary!=null?esc(fmtM(a.salary)):'')+'</span></li>';}).join('')
-        : '<li class="none">No players in</li>';
-      const badge='<span class="tx-badge" style="background:'+esc(color)+'">'+esc((abbr||name).slice(0,3).toUpperCase())+'</span>';
+        ? recv.map(function(a){return '<div class="sh-player"><span class="sh-pname">'+esc(a.name||a)+'</span><span class="sh-psal">'+(a.salary!=null?esc(fmtM(a.salary)):'')+'</span></div>';}).join('')
+        : '<div class="sh-player"><span class="sh-pname" style="color:#94a3b8">No players in</span></div>';
       const logo = abbr
-        ? '<img class="tx-logo" src="'+esc(teamLogoUrl(abbr))+'" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'+badge.replace('style="','style="display:none;')
-        : badge;
-      return '<section class="tx-side" style="--tc:'+esc(color)+'">'+
-        '<header>'+logo+'<div><strong>'+esc(name)+'</strong><small>receives</small></div></header>'+
-        '<ul>'+body+'</ul>'+
-        '<div class="tx-total"><span>Total in</span><strong>'+esc(fmtM(total)||'$0')+'</strong></div></section>';
+        ? '<img class="sh-logo" src="'+esc(teamLogoUrl(abbr))+'" alt="'+esc(abbr)+'" onerror="this.style.display=\'none\';this.nextElementSibling&&(this.nextElementSibling.style.display=\'flex\')"><div class="sh-logo-fallback" style="background:'+esc(color)+';display:none">'+esc((abbr||name).slice(0,3).toUpperCase())+'</div>'
+        : '<div class="sh-logo-fallback" style="background:'+esc(color)+'">'+esc((abbr||name).slice(0,3).toUpperCase())+'</div>';
+      return '<div class="sh-col"><div class="sh-col-bar" style="background:'+esc(color)+'"></div>'+
+        '<div class="sh-col-head">'+logo+
+        '<div class="sh-col-head-text"><div class="sh-team-name">'+esc(name)+'</div>'+(abbr&&abbr!==name?'<div class="sh-team-abbr">'+esc(abbr)+'</div>':'')+'</div></div>'+
+        '<div class="sh-col-body">'+body+'</div>'+
+        '<div class="sh-col-foot"><span>TOTAL IN</span><span>'+esc(fmtM(total)||'$0')+'</span></div></div>';
     });
 
-    return '<div class="tx">'+
-      '<div class="tx-top">'+statusHtml+'<span class="tx-brand">SixersHoops<small>2026-27</small></span></div>'+
-      '<div class="tx-sides">'+cols.join('')+'</div>'+
-      renderTeamBreakdown(t)+
-    '</div>';
+    let grid='';
+    if(cols.length===2){
+      grid=cols[0]+'<div class="sh-arrow">&harr;</div>'+cols[1];
+    } else {
+      grid=cols.join('<div class="sh-arrow">+</div>');
+    }
+
+    return '<div class="sh-hero">'+
+      '<div class="sh-brand">SixersHoops</div>'+
+      '<div class="sh-sub">2026-27 · TRADE SUMMARY</div>'+
+      statusHtml+
+      '<div class="sh-grid'+(cols.length>2?' many':'')+'">'+grid+'</div>'+
+    '</div>'+
+    renderTeamBreakdown(t);
   }
 
   function embedHtml(text){

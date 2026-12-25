@@ -587,6 +587,21 @@ window.shPollLeft=function(end){
   return n+' '+w+(n===1?'':'s')+' left';
 };
 </script>
+<style>
+.feed-card.has-rail{overflow:visible}
+.dots summary{width:36px;height:36px}
+.dots>div{box-shadow:0 12px 32px rgba(0,14,48,.16)}
+.dots>div .del-btn{color:#dc2626}
+.del-dialog{box-sizing:border-box;width:min(360px,calc(100% - 32px));margin:auto;padding:22px;border:1px solid var(--border);border-radius:16px;background:var(--card,#fff);color:var(--ink);font-family:Lexend,system-ui,sans-serif}
+.del-dialog::backdrop{background:rgba(0,14,48,.6)}
+.del-dialog h2{margin:0 0 6px;font-size:18px;font-weight:800}
+.del-dialog p{margin:0;font-size:14px;opacity:.75}
+.del-dialog .del-err{color:#dc2626;opacity:1;margin-top:10px}
+.del-dialog .del-err:empty{display:none}
+.del-dialog div{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.del-dialog button{min-height:40px;padding:0 18px;border:1px solid var(--border-strong,#cbd5e1);border-radius:10px;background:none;color:inherit;font:700 13.5px Lexend,sans-serif;cursor:pointer}
+.del-dialog button[data-ok]{background:#dc2626;border-color:#dc2626;color:#fff}
+</style>
 </head>
 <body>
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
@@ -1635,7 +1650,7 @@ window.shPollLeft=function(end){
                         <span data-pic-user="${cardPhoto ? '' : esc(item.authorId||'')}" style="display:inline-flex;border-radius:50%;overflow:hidden;">${mkAvatar(cardPhoto, cardName, cardColor, 30)}</span>
                         <span class="feed-card-username">${esc(cardName)}</span>
                         <span class="feed-card-time">${timeAgo(item.createdAt)}</span>
-                        ${isOwn && currentTab === 'posts' ? `<details class="dots top-dots"><summary aria-label="Post options">⋯</summary><div><button type="button" class="pin-btn" data-pin="${esc(item.postId||item.id||'')}">${isPinned(item) ? 'Unpin from profile' : 'Pin to top'}</button></div></details>` : ''}
+                        ${isOwn && currentTab === 'posts' ? `<details class="dots top-dots"><summary aria-label="Post options">⋯</summary><div><button type="button" class="pin-btn" data-pin="${esc(item.postId||item.id||'')}">${isPinned(item) ? 'Unpin from profile' : 'Pin to top'}</button><button type="button" class="del-btn" data-del="${esc(item.postId||item.id||'')}">Delete post</button></div></details>` : ''}
                     </div>
                     ${item.title || item.headline ? `<div class="feed-card-title">${esc(item.title || item.headline)}</div>` : ''}
                 ${statusBadge(item)}
@@ -1653,9 +1668,55 @@ window.shPollLeft=function(end){
                 const id = b.dataset.pin;
                 saveProfileField(ud, 'pinnedPostId', ud.pinnedPostId === id ? null : id, renderFeed);
             });
+            container.querySelectorAll('.del-btn').forEach(b => b.onclick = e => {
+                e.preventDefault(); e.stopPropagation();
+                b.closest('details').open = false;
+                confirmDelete(b.dataset.del);
+            });
             wireVoteReplyButtons(container);
             container.querySelectorAll('.profile-poll-opt').forEach(b=>b.onclick=async e=>{e.preventDefault();e.stopPropagation();const user=ensureAuthUser();if(!user){document.getElementById('navSignInBtn')?.click();return;}const db=getDB();if(!db)return;const ref=db.collection('community_trades').doc(b.dataset.trade);try{await db.runTransaction(async tx=>{const poll=(await tx.get(ref)).data().poll;if(!poll||Date.parse(poll.endsAt)<=Date.now())return;const n=+b.dataset.opt;poll.options.forEach(o=>{o.voters=o.voters||{};if(o.voters[user.uid]){delete o.voters[user.uid];o.votes=Math.max(0,(o.votes||0)-1);}});poll.options[n].voters[user.uid]=true;poll.options[n].votes=(poll.options[n].votes||0)+1;tx.update(ref,{poll});gPosts.concat(gLikes||[]).forEach(x=>{if((x.postId||x.id)===b.dataset.trade)x.poll=poll;});});renderFeed();}catch(err){alert("Couldn't save that vote.");}});
         }
+
+        function confirmDelete(id) {
+            const post = gPosts.find(p => (p.postId || p.id) === id);
+            if (!post) return;
+            const dlg = document.createElement('dialog');
+            dlg.className = 'del-dialog';
+            dlg.innerHTML = '<h2>Delete this post?</h2><p>This can\u2019t be undone.</p><p class="del-err" role="alert"></p><div><button type="button" data-x>Cancel</button><button type="button" data-ok>Delete</button></div>';
+            document.body.appendChild(dlg);
+            dlg.addEventListener('close', () => dlg.remove());
+            dlg.querySelector('[data-x]').onclick = () => dlg.close();
+            const ok = dlg.querySelector('[data-ok]');
+            ok.onclick = async () => {
+                ok.disabled = true; ok.textContent = 'Deleting\u2026';
+                const db = getDB();
+                try {
+                    try {
+                        await db.collection(post._col || 'community_trades').doc(id).delete();
+                    } catch (err) {
+                        // Old collections may no longer allow deletes: hide the post from the profile instead.
+                        if (!err || err.code !== 'permission-denied' || post._col === 'community_trades') throw err;
+                        const hidden = (gUserData.hiddenPosts || []).concat(id);
+                        await db.collection('users').doc(gUserData._uid).set({ hiddenPosts: hidden }, { merge: true });
+                        gUserData.hiddenPosts = hidden;
+                    }
+                    gPosts = gPosts.filter(p => (p.postId || p.id) !== id);
+                    if (gLikes) gLikes = gLikes.filter(p => (p.postId || p.id) !== id);
+                    gComments = gComments.filter(c => c.postId !== id);
+                    dlg.close();
+                    renderBanner(gUserData, gPosts.length, gMyUid);
+                    renderFeed();
+                } catch (err) {
+                    console.error(err);
+                    dlg.querySelector('.del-err').textContent = "Couldn't delete this post. " + (err && err.code === 'permission-denied' ? 'Your database rules blocked it.' : 'Try again.');
+                    ok.disabled = false; ok.textContent = 'Delete';
+                }
+            };
+            dlg.showModal();
+        }
+        document.addEventListener('click', e => {
+            document.querySelectorAll('details.dots[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+        });
 
         function attachSort() {
                 document.querySelectorAll('.rail-bookmark').forEach(b => {
@@ -2497,11 +2558,11 @@ window.shPollLeft=function(end){
                 async function loadByAuthor(col) {
                     try {
                         const ps = await db.collection(col).where('authorId','==',ud._uid).orderBy('createdAt','desc').limit(50).get();
-                        return ps.docs.map(d => ({ postId: d.id, id: d.id, ...d.data() }));
+                        return ps.docs.map(d => ({ postId: d.id, id: d.id, ...d.data(), _col: col }));
                     } catch(_) {
                         try {
                             const ps = await db.collection(col).where('authorId','==',ud._uid).limit(50).get();
-                            return ps.docs.map(d => ({ postId: d.id, id: d.id, ...d.data() }));
+                            return ps.docs.map(d => ({ postId: d.id, id: d.id, ...d.data(), _col: col }));
                         } catch(__) { return []; }
                     }
                 }
@@ -2513,6 +2574,8 @@ window.shPollLeft=function(end){
                 // Drop ghost/empty posts (deleted content leftovers)
                 posts = posts.filter(p => {
                     if (!p || !p.postId && !p.id) return false;
+                    if (p.deleted || p.isDeleted || p.status === 'deleted') return false;
+                    if ((ud.hiddenPosts || []).includes(p.postId || p.id)) return false;
                     const hasTitle = !!(p.title && String(p.title).trim());
                     const hasBody = !!(p.notes || p.summary || p.body || p.content);
                     const hasTrade = !!(p.sides && p.sides.length) || !!p.machineHash;
@@ -2589,7 +2652,7 @@ window.shPollLeft=function(end){
     // Whole card opens the post
     document.addEventListener('click', e => {
         const card = e.target.closest('.feed-card[data-href]');
-        if (!card || card.dataset.href === '#' || e.target.closest('a,button,input,textarea,select,.feed-vote')) return;
+        if (!card || card.dataset.href === '#' || e.target.closest('a,button,input,textarea,select,details,summary,dialog,.feed-vote')) return;
         if (window.getSelection && String(window.getSelection())) return;
         if (e.metaKey || e.ctrlKey) window.open(card.dataset.href, '_blank'); else location.href = card.dataset.href;
     });

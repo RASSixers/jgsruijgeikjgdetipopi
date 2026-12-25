@@ -602,6 +602,59 @@ window.shPollLeft=function(end){
 .del-dialog button{min-height:40px;padding:0 18px;border:1px solid var(--border-strong,#cbd5e1);border-radius:10px;background:none;color:inherit;font:700 13.5px Lexend,sans-serif;cursor:pointer}
 .del-dialog button[data-ok]{background:#dc2626;border-color:#dc2626;color:#fff}
 </style>
+
+<style id="sh-rich-css">
+.sh-post-img{display:block;margin:.65rem auto;max-width:min(100%,560px);max-height:520px;width:auto;height:auto;object-fit:contain;border-radius:12px}
+.post-images{display:block;text-align:center}
+.post-images img,.c-text img{display:block;margin:.5rem auto;max-width:min(100%,560px);max-height:520px;width:auto;height:auto;object-fit:contain;border-radius:12px}
+.sh-rich{white-space:pre-wrap;overflow-wrap:anywhere}
+.sh-rich .sh-size-small{font-size:.85em}.sh-rich .sh-size-large{font-size:1.25em;line-height:1.4}.sh-rich .sh-size-xl{font-size:1.6em;line-height:1.3;font-weight:700}
+.sh-rich ul{margin:.35rem 0 .35rem 1.2rem;padding:0;white-space:normal}
+.sh-rich a{color:#006BB6;text-decoration:underline}
+.sh-toolbar{display:flex;flex-wrap:wrap;gap:2px;align-items:center;border:1px solid var(--border-strong,#cbd5e1);border-bottom:0;border-radius:10px 10px 0 0;padding:6px 8px;background:var(--card,#fff)}
+.sh-toolbar button{min-width:34px;height:32px;border:0;border-radius:6px;background:none;color:var(--ink,#000);font:600 14px Lexend,sans-serif;cursor:pointer;padding:0 8px}
+.sh-toolbar button:hover{background:rgba(100,116,139,.14)}
+.sh-toolbar select{height:32px;border:0;background:none;color:var(--ink,#000);font:600 13px Lexend,sans-serif;cursor:pointer}
+.sh-toolbar .sh-sep{width:1px;height:20px;background:var(--border,#e2e8f0);margin:0 4px}
+#createModal #cDesc{border-radius:0 0 10px 10px}
+.sh-preview{margin-top:8px;font-size:.95rem;line-height:1.6;color:var(--ink,#000)}
+.sh-preview:empty{display:none}
+</style>
+<script id="sh-rich-js">
+window.shPlain=function(s){return String(s||'').replace(/\[size=(small|large|xl)\]/g,'').replace(/\[\/size\]/g,'').replace(/\*\*([^*]+)\*\*/g,'$1').replace(/__([^_]+)__/g,'$1').replace(/~~([^~]+)~~/g,'$1').replace(/\*([^*]+)\*/g,'$1').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'$1');};
+window.shRich=function(s){
+  var h=String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  h=h.replace(/\[size=(small|large|xl)\]([\s\S]*?)\[\/size\]/g,'<span class="sh-size-$1">$2</span>');
+  h=h.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  h=h.replace(/__([^_]+)__/g,'<u>$1</u>');
+  h=h.replace(/~~([^~]+)~~/g,'<s>$1</s>');
+  h=h.replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>');
+  h=h.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s&]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">$1</a>');
+  h=h.replace(/(^|[\s(])@([A-Za-z0-9_]{2,30})/g,'$1<a href="/user/$2" onclick="event.stopPropagation()">@$2</a>');
+  var lines=h.split('\n'),out=[],inList=false;
+  lines.forEach(function(l){var m=l.match(/^\s*-\s+(.*)$/);if(m){if(!inList){out.push('<ul>');inList=true;}out.push('<li>'+m[1]+'</li>');}else{if(inList){out.push('</ul>');inList=false;}out.push(l);}});
+  if(inList)out.push('</ul>');
+  return out.join('\n');
+};
+window.shToolbar=function(ta){
+  if(!ta||ta._shToolbar)return; ta._shToolbar=true;
+  var bar=document.createElement('div');bar.className='sh-toolbar';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Text formatting');
+  bar.innerHTML='<button type="button" data-f="bold" title="Bold"><strong>B</strong></button><button type="button" data-f="italic" title="Italics"><em>I</em></button><button type="button" data-f="underline" title="Underline"><u>U</u></button><button type="button" data-f="strike" title="Strikethrough"><s>S</s></button><span class="sh-sep"></span><select data-f="size" title="Text size" aria-label="Text size"><option value="">Size</option><option value="small">Small</option><option value="large">Large</option><option value="xl">Extra large</option></select><span class="sh-sep"></span><button type="button" data-f="list" title="List">List</button><button type="button" data-f="link" title="Link">Link</button>';
+  ta.parentNode.insertBefore(bar,ta);
+  var prev=document.createElement('div');prev.className='sh-preview sh-rich';prev.setAttribute('aria-label','Preview');ta.parentNode.insertBefore(prev,ta.nextSibling);
+  function sync(){prev.innerHTML=ta.value.trim()?window.shRich(ta.value):'';}
+  ta.addEventListener('input',sync);
+  function wrap(a,b,ph){var s=ta.selectionStart||0,e=ta.selectionEnd||0,sel=ta.value.slice(s,e)||ph;ta.value=ta.value.slice(0,s)+a+sel+b+ta.value.slice(e);ta.focus();ta.setSelectionRange(s+a.length,s+a.length+sel.length);ta.dispatchEvent(new Event('input',{bubbles:true}));}
+  bar.addEventListener('mousedown',function(e){if(e.target.tagName!=='SELECT')e.preventDefault();});
+  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var f=b.getAttribute('data-f');
+    if(f==='bold')wrap('**','**','bold text');else if(f==='italic')wrap('*','*','italic text');
+    else if(f==='underline')wrap('__','__','underlined text');else if(f==='strike')wrap('~~','~~','struck text');
+    else if(f==='list'){var s=ta.selectionStart||0;ta.value=ta.value.slice(0,s)+'\n- list item\n- list item\n'+ta.value.slice(ta.selectionEnd||s);ta.focus();ta.dispatchEvent(new Event('input',{bubbles:true}));}
+    else if(f==='link'){var url=prompt('Link URL (https://...)');if(url&&/^https?:\/\//i.test(url.trim()))wrap('[',']('+url.trim()+')','link text');}});
+  bar.querySelector('select').addEventListener('change',function(){if(this.value)wrap('[size='+this.value+']','[/size]','sized text');this.value='';});
+};
+document.addEventListener('DOMContentLoaded',function(){window.shToolbar(document.getElementById('cDesc'));new MutationObserver(function(){['commentInput','quoteModalText'].forEach(function(id){window.shToolbar(document.getElementById(id));});}).observe(document.body,{childList:true,subtree:true});});
+</script>
 </head>
 <body>
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
@@ -1655,7 +1708,8 @@ window.shPollLeft=function(end){
                     ${item.title || item.headline ? `<div class="feed-card-title">${esc(item.title || item.headline)}</div>` : ''}
                 ${statusBadge(item)}
                 ${renderFeedTradePreview(item)}
-                    ${item.body || item.content || item.notes || item.summary ? `<div class="feed-card-body">${esc(item.body || item.content || item.notes || item.summary)}</div>` : ''}
+                    ${item.body || item.content || item.notes || item.summary ? `<div class="feed-card-body sh-rich">${window.shRich(item.body || item.content || item.notes || item.summary)}</div>` : ''}
+                    ${item.image ? `<img class="sh-post-img" src="${esc(item.image)}" alt="">` : ''}
                     ${pollHtml(item)}
                     ${embedHtml(item.embedUrl || item.notes || item.body || item.content || '')}
                 </div>`;
@@ -1903,7 +1957,7 @@ window.shPollLeft=function(end){
                     <div class="bm-title">${esc(title)}</div>
                     ${statusBadge(p)}
                     ${renderFeedTradePreview(p)}
-                    ${(p.notes||p.summary) ? `<div class="bm-text">${esc(p.notes||p.summary)}</div>` : ''}
+                    ${(p.notes||p.summary) ? `<div class="bm-text sh-rich">${window.shRich(p.notes||p.summary)}</div>` : ''}
                     <div class="bm-foot"><span>${p.votes || p.upvotes || 0} votes</span><span>${(p.comments && p.comments.length) || p.commentCount || 0} comments</span></div>
                   </a>`;
                 }).join('');

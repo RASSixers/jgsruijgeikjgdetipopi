@@ -8677,7 +8677,7 @@ picks: [
             '<div class="tm-toast-card" role="dialog" aria-modal="true">' +
             '<div class="tm-toast-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg></div>' +
             '<div class="tm-toast-title">' + (opts.title || 'Almost there') + '</div>' +
-            '<div class="tm-toast-body">' + (opts.body || 'Choose two teams first, then select players to trade.') + '</div>' +
+            '<div class="tm-toast-body">' + cleanFailText(opts.body || 'Choose two teams first. Then select players to trade.') + '</div>' +
             '<button type="button" class="tm-toast-btn" id="tmToastOk">Got it</button>' +
             '</div>';
         document.body.appendChild(ov);
@@ -9181,16 +9181,7 @@ picks: [
         renderAll();
     }
 
-    function toggleTPE(teamId, tpeId) {
-        // Optional preference only: TPEs auto-apply on Analyze regardless
-        const t = teams.find(t => t.id === teamId);
-        if (!t) return;
-        const idx = t.selectedTPEs.indexOf(tpeId);
-        if (idx >= 0) t.selectedTPEs.splice(idx, 1);
-        else t.selectedTPEs.push(tpeId);
-        updateStats();
-        renderAll();
-    }
+    function toggleTPE(teamId, tpeId) { return; }
 
     // Stretch length = 2 × remaining seasons + 1.
     // 2026-27: last day to waive & stretch = August 29, 2026.
@@ -10310,7 +10301,7 @@ picks: [
         // Tab bar
         const rosterCount = t.selectedPlayers.length;
         const picksCount = t.selectedPicks.length;
-        const tpeCount = t.selectedTPEs.length;
+        const tpeCount = 0;
 
         let tabBar = `<div class="team-tabs">`;
         const faCount = (t.faSignings || []).length;
@@ -10762,14 +10753,12 @@ picks: [
             tpeContent = `<div class="tpe-list">`;
             if (trueTPEs.length) {
                 tpeContent += `<div style="font-family:Arial,Helvetica,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:0;color:#0b1220;padding:.35rem .7rem .2rem;">Traded player exceptions</div>`;
-                tpeContent += `<div style="font-family:Arial,Helvetica,sans-serif;font-size:.62rem;color:#0b1220;padding:0 .7rem .45rem;line-height:1.35;">TPEs auto-apply on Analyze. Expired TPEs are ignored. Optional: pin a preferred TPE (click): otherwise the largest available room is used first.</div>`;
+                tpeContent += `<div style="font-family:Arial,Helvetica,sans-serif;font-size:.62rem;color:#0b1220;padding:0 .7rem .45rem;line-height:1.35;">Trade exceptions apply on their own when matching needs them. Expired exceptions are ignored.</div>`;
                 trueTPEs.forEach(tpe => {
-                    const sel = t.selectedTPEs.includes(tpe.id) ? 'selected' : '';
-                    tpeContent += `<div class="tpe-item ${sel}" onclick="toggleTPE(${t.id},'${tpe.id}')">
-                        <div class="tpe-checkbox"><svg style="display:${sel?'block':'none'}" xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    tpeContent += `<div class="tpe-item" style="cursor:default">
                         <div>
                             <div class="tpe-name">${fmtM(tpe.amount)} TPE</div>
-                            <div class="tpe-detail">Expires: ${tpe.expires || 'TBD'}, From ${tpe.source || 'Trade'}</div>
+                            <div class="tpe-detail">Expires ${tpe.expires || 'TBD'} from ${tpe.source || 'Trade'}</div>
                         </div>
                     </div>`;
                 });
@@ -10782,7 +10771,7 @@ picks: [
                         <div class="tpe-checkbox" style="border-color:#cbd5e1;"></div>
                         <div>
                             <div class="tpe-name">${fmtM(tpe.amount)} ${tpe.source || 'Exception'}</div>
-                            <div class="tpe-detail">Expires: ${tpe.expires || 'TBD'}, FA signing only</div>
+                            <div class="tpe-detail">Expires ${tpe.expires || 'TBD'}. FA signing only</div>
                         </div>
                     </div>`;
                 });
@@ -11130,57 +11119,113 @@ picks: [
 
 
     
-    function showTpeApplyModal(opts) {
-        opts = opts || {};
-        var existing = document.getElementById('tpe-confirm-overlay');
-        if (existing) existing.remove();
-        var amt = typeof fmtM === 'function' ? fmtM(opts.amount || 0) : String(opts.amount || '');
-        var meta = String(opts.source || 'Trade exception');
-        if (opts.expires) meta += ', Exp ' + opts.expires;
-        var overlay = document.createElement('div');
-        overlay.id = 'tpe-confirm-overlay';
-        overlay.className = 'tpe-confirm-overlay';
-        overlay.innerHTML =
-            '<div class="tpe-confirm-modal" role="dialog" aria-modal="true">' +
-              '<div class="tpe-confirm-kicker">Trade exception</div>' +
-              '<div class="tpe-confirm-amount">' + amt + '</div>' +
-              '<div class="tpe-confirm-meta">' + meta.replace(/</g, '') + '</div>' +
-              '<div class="tpe-confirm-actions">' +
-                '<button type="button" class="tpe-confirm-cancel" id="tpe-confirm-cancel">Cancel</button>' +
-                '<button type="button" class="tpe-confirm-ok" id="tpe-confirm-ok">Apply</button>' +
-              '</div>' +
-            '</div>';
-        document.body.appendChild(overlay);
-        function close() { try { overlay.remove(); } catch (e) {} }
-        overlay.querySelector('#tpe-confirm-cancel').addEventListener('click', close);
-        overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
-        overlay.querySelector('#tpe-confirm-ok').addEventListener('click', function () {
-            close();
-            if (typeof opts.onApply === 'function') opts.onApply();
-        });
-        setTimeout(function () {
-            var ok = document.getElementById('tpe-confirm-ok');
-            if (ok) ok.focus();
-        }, 30);
+
+    // v61. Failure reasons stay short and plain. No em dashes. No colons. No semicolons.
+    function cleanFailText(msg) {
+        var out = String(msg == null ? '' : msg);
+        out = out.replace(/\u2014|\u2013/g, ' ');
+        out = out.replace(/;/g, '.');
+        out = out.replace(/:/g, ' ');
+        out = out.replace(/\bFAIL\b/g, '');
+        out = out.replace(/\s+/g, ' ').replace(/\s+\./g, '.').replace(/\.\./g, '.').trim();
+        // Keep the first two short sentences at most
+        var parts = out.split('. ').filter(Boolean);
+        if (parts.length > 2) out = parts.slice(0, 2).join('. ');
+        if (out && out.slice(-1) !== '.') out += '.';
+        return out;
     }
+    window.cleanFailText = cleanFailText;
+
+    // v61. Trade exceptions apply on their own when matching needs them.
+    // Each incoming player fits one exception or normal matching. Exceptions never combine on one player.
+    function autoApplyTradeExceptions(teamSummary, incomingPlayers, legalMax) {
+        var result = { used: 0, consumed: [], covered: 0, blockedReason: '' };
+        if (!teamSummary || !teamSummary.data) return result;
+        var matchable = Number(teamSummary.matchableReceivingSalary) || 0;
+        var need = matchable - (Number(legalMax) || 0);
+        if (need <= 0 || matchable <= 0) return result;
+        if ((Number(teamSummary.currentSalary) || 0) <= CBA.salaryCap) return result;
+        var fa = (teamSummary.faSignings || []).reduce(function (sum, f) { return sum + (Number(f.salary) || 0); }, 0);
+        var post = (Number(teamSummary.currentSalary) || 0) - (Number(teamSummary.sendingSalary) || 0)
+            + (Number(teamSummary.receivingSalary) || 0) + fa;
+        var info = getSelectedTPERoom(teamSummary);
+        var priorCutoff = new Date(2027, 6, 1);
+        var usable = (info.tpes || []).filter(function (x) {
+            var exp = parseTpeExpiry(x.expires);
+            var priorYear = exp && exp < priorCutoff;
+            x._priorYear = !!priorYear;
+            if (post > CBA.secondApron) return false;
+            if (priorYear && post > CBA.firstApron) return false;
+            return (Number(x.amount) || 0) > 0;
+        }).sort(function (a, b) {
+            var ea = parseTpeExpiry(a.expires), eb = parseTpeExpiry(b.expires);
+            if (ea && eb && ea - eb) return ea - eb;
+            return (Number(a.amount) || 0) - (Number(b.amount) || 0);
+        });
+        if (!usable.length) {
+            if ((info.tpes || []).length) result.blockedReason = post > CBA.secondApron ? 'second' : 'first';
+            return result;
+        }
+        var players = (incomingPlayers || []).filter(function (x) { return x.salary > CBA.minExceptionCap; })
+            .sort(function (a, b) { return b.salary - a.salary; }).slice(0, 12);
+        var best = null;
+        function score(covered, usedCount) {
+            if (covered >= need) return 1000000000 - (covered - need) - usedCount;
+            return covered;
+        }
+        function search(i, covered, assign, remaining) {
+            if (i >= players.length) {
+                var sc = score(covered, assign.length);
+                if (!best || sc > best.sc) best = { sc: sc, covered: covered, assign: assign.slice(), remaining: remaining.slice() };
+                return;
+            }
+            search(i + 1, covered, assign, remaining);
+            for (var j = 0; j < usable.length; j++) {
+                if (remaining[j] >= players[i].salary) {
+                    remaining[j] -= players[i].salary;
+                    assign.push({ player: players[i], tpeIndex: j });
+                    search(i + 1, covered + players[i].salary, assign, remaining);
+                    assign.pop();
+                    remaining[j] += players[i].salary;
+                }
+            }
+        }
+        search(0, 0, [], usable.map(function (x) { return Number(x.amount) || 0; }));
+        if (!best || best.covered <= 0) return result;
+        var byTpe = {};
+        best.assign.forEach(function (a) {
+            var tpe = usable[a.tpeIndex];
+            if (!byTpe[tpe.id]) byTpe[tpe.id] = { id: tpe.id, source: tpe.source, amount: 0, full: Number(tpe.amount) || 0, expires: tpe.expires, priorYear: !!tpe._priorYear, players: [] };
+            byTpe[tpe.id].amount += a.player.salary;
+            byTpe[tpe.id].players.push(a.player.name);
+        });
+        result.consumed = Object.keys(byTpe).map(function (k) {
+            var c = byTpe[k];
+            c.remaining = Math.max(0, c.full - c.amount);
+            return c;
+        });
+        result.covered = best.covered;
+        result.used = best.covered;
+        return result;
+    }
+    window.autoApplyTradeExceptions = autoApplyTradeExceptions;
 
     function analyzeTrade() {
         const panel = document.getElementById('resultPanel');
         if (panel) panel.classList.add('visible');
-        window.__tpePromptShown = false;
         try {
         const violations = [];
         const warnings = [];
         const infos = [];
 
         // Basic checks
-        const teamsWithSelections = teams.filter(t => t.selectedPlayers.length > 0 || t.selectedPicks.length > 0 || t.selectedTPEs.length > 0 || (t.faSignings||[]).length > 0);
+        const teamsWithSelections = teams.filter(t => t.selectedPlayers.length > 0 || t.selectedPicks.length > 0 || (t.faSignings||[]).length > 0);
         if (teamsWithSelections.length < 1) {
             showResult(false, 'Incomplete Trade', 'Select players, picks, or add FA signings for at least one team.', [{ type:'error', msg:'Select players, picks, or add FA signings for at least one team.' }], []);
             return;
         }
         // Trades require 2+ teams: FA-only analysis (no counterparty) is allowed as standalone check
-        const teamsInTrade = teams.filter(t => t.selectedPlayers.length > 0 || t.selectedPicks.length > 0 || t.selectedTPEs.length > 0);
+        const teamsInTrade = teams.filter(t => t.selectedPlayers.length > 0 || t.selectedPicks.length > 0);
         const teamsWithFAOnly = teams.filter(t => (t.faSignings||[]).length > 0 && t.selectedPlayers.length === 0 && t.selectedPicks.length === 0);
         const teamsWithoutAbbr = teams.filter(t => !t.abbr && (t.selectedPlayers.length > 0));
         if (teamsWithoutAbbr.length > 0) {
@@ -11208,10 +11253,10 @@ picks: [
             const slots = countRosterSlots(remaining);
             const name = (NBA_TEAMS[t.abbr] && NBA_TEAMS[t.abbr].name) || t.abbr;
             if (slots.standard > CBA.standardRosterMax) {
-                violations.push({ type: 'error', msg: name + ': Roster over 15 (' + slots.standard + '/15). Two-ways do not count.' });
+                violations.push({ type: 'error', msg: name + ' would have ' + slots.standard + ' standard players. The limit is 15.' });
             }
             if (slots.twoWay > CBA.twoWayMax) {
-                violations.push({ type: 'error', msg: name + ': Too many two-ways (' + slots.twoWay + '/3).' });
+                violations.push({ type: 'error', msg: name + ' would have ' + slots.twoWay + ' two way players. The limit is 3.' });
             }
         });
 
@@ -11247,36 +11292,45 @@ picks: [
             t.tpeRoom = tpeInfo.room;
             t.tpeUsed = 0;
             t.tpeList = tpeInfo.tpes;
-            if (tpeInfo.exceptions.length > 0) {
-                // Should not be selectable anymore, but guard if stale selection exists
-                t.selectedTPEs = (t.selectedTPEs || []).filter(id => tpeInfo.tpes.some(x => x.id === id));
-            }
             t.tpesConsumed = [];
-            // Prior TPEs cannot be used by teams at/above the First Apron after the deal,
-            // or at/above the Second Apron before the deal (Art. VII).
-            const faForApron = (t.faSignings || []).reduce((s, f) => s + (Number(f.salary) || 0), 0);
-            const preSecondApron = (t.currentSalary || 0) > CBA.secondApron;
-            const postProj = (t.currentSalary || 0) - (t.sendingSalary || 0) + (t.receivingSalary || 0) + faForApron;
-            const postFirstApron = postProj > CBA.firstApron;
-            const postSecondApron = postProj > CBA.secondApron;
-            const tpeBlocked = preSecondApron || postSecondApron || postFirstApron;
-            if (!tpeBlocked && tpeInfo.room > 0 && t.matchableReceivingSalary > 0) {
-                let remaining = t.matchableReceivingSalary;
-                for (const tpe of tpeInfo.tpes) {
-                    if (remaining <= 0) break;
-                    const use = Math.min(tpe.amount || 0, remaining);
-                    if (use > 0) {
-                        t.tpesConsumed.push({ id: tpe.id, source: tpe.source, amount: use, full: tpe.amount, expires: tpe.expires });
-                        remaining -= use;
-                        t.tpeUsed += use;
-                    }
+            t.blockedTPEByApron = false;
+            t.blockedTPEReason = '';
+            // Trade exceptions apply on their own only when normal matching falls short
+            const incomingPlayersForTpe = [];
+            teams.forEach(function (other) {
+                if (other.id === t.id || !other.abbr || !TEAM_DATA[other.abbr]) return;
+                (other.selectedPlayers || []).forEach(function (pid) {
+                    const pp = TEAM_DATA[other.abbr].players.find(function (x) { return x.id === pid; });
+                    if (!pp || (typeof isTwoWay === 'function' && isTwoWay(pp))) return;
+                    const dest = (other.playerDestinations || {})[pid];
+                    const isTwo = teams.filter(function (x) { return x.abbr; }).length === 2;
+                    if (!isTwo && dest != null && Number(dest) !== t.id) return;
+                    if (!isTwo && dest == null) return;
+                    incomingPlayersForTpe.push({ name: pp.name, salary: incomingSalaryWithBonus(pp) });
+                });
+            });
+            const faForTpe = (t.faSignings || []).reduce((sum, f) => sum + (Number(f.salary) || 0), 0);
+            const postForTpe = (t.currentSalary || 0) - (t.sendingSalary || 0) + (t.receivingSalary || 0) + faForTpe;
+            let legalMaxForTpe = 0;
+            if ((t.sendingSalary || 0) > 0) {
+                if ((t.currentSalary || 0) > CBA.firstApron) legalMaxForTpe = t.sendingSalary;
+                else if (postForTpe <= CBA.firstApron) legalMaxForTpe = standardMatchMax(t.sendingSalary);
+                else legalMaxForTpe = t.sendingSalary;
+            }
+            const autoTpe = autoApplyTradeExceptions(t, incomingPlayersForTpe, legalMaxForTpe);
+            if (autoTpe.used > 0) {
+                t.tpeUsed = autoTpe.used;
+                t.tpesConsumed = autoTpe.consumed;
+                t.matchableReceivingSalary = Math.max(0, (t.matchableReceivingSalary || 0) - autoTpe.covered);
+                t.usedTPE = true;
+                if (autoTpe.consumed.some(function (c) { return c.priorYear; })) {
+                    t.hardCappedAt = 'firstApron';
+                    const liveTpe = teams.find(x => x.id === t.id);
+                    if (liveTpe) liveTpe.hardCappedAt = 'firstApron';
                 }
-                t.matchableReceivingSalary = remaining;
-                t.usedTPE = t.tpeUsed > 0;
-            } else if (tpeBlocked && tpeInfo.room > 0 && t.matchableReceivingSalary > 0) {
-                // Leave matchable intact; surface why TPE room was not applied
+            } else if (autoTpe.blockedReason) {
                 t.blockedTPEByApron = true;
-                t.blockedTPEReason = (preSecondApron || postSecondApron) ? 'second-apron' : 'first-apron';
+                t.blockedTPEReason = autoTpe.blockedReason === 'second' ? 'second-apron' : 'first-apron';
             }
             // TPE creation: over-cap team sends more salary than it takes back → residual becomes a new TPE
             t.createdTPE = 0;
@@ -11290,7 +11344,7 @@ picks: [
         if (isMultiTeamTrade) {
             tradeSummary.forEach(t => {
                 if (t.unassignedSalary > 0) {
-                    violations.push({ type: 'error', msg: `${t.teamInfo ? t.teamInfo.name : (t.abbr || 'A team')}: This is a 3+ team trade: use the "Send to" dropdown next to each selected player to assign a destination before this trade can be analyzed. $${fmtFull(t.unassignedSalary)} in outgoing salary is currently unassigned.` });
+                    violations.push({ type: 'error', msg: `${t.teamInfo ? t.teamInfo.name : (t.abbr || 'A team')} needs a destination for each player. $${fmtFull(t.unassignedSalary)} has no destination.` });
                 }
             });
         }
@@ -11305,36 +11359,36 @@ picks: [
                 if (!p) return;
                 const hold = getPlayerTradeHold(p);
                 if (p.guaranteeDate) { var _ng=ngProratedGuarantee(p,getAsOfDate());
-                  infos.push({type:'info',msg:`${name}: ${p.name} non-guaranteed until ${p.guaranteeDate}; prorated guaranteed amount as of trade date $${fmtFull(_ng)} (matching uses full salary).`}); }
+                  infos.push({type:'info',msg:`${name} ${p.name} non-guaranteed until ${p.guaranteeDate}. prorated guaranteed amount as of trade date $${fmtFull(_ng)} (matching uses full salary).`}); }
                 if (!hold) return;
                 const untilStr = hold.until ? ` until ${hold.until}` : '';
                 const detail = hold.note ? ` ${hold.note}` : '';
                 if (hold.hard) {
                     violations.push({
                         type: 'error',
-                        msg: `${name}: ${p.name} cannot be traded: ${hold.label}${untilStr}.${detail}`,
+                        msg: `${name} ${p.name} cannot be traded. ${hold.label}${untilStr}.${detail}`,
                         timedHold: !!hold.until,
                         until: hold.until || null,
                         playerName: p.name,
                     });
                 } else if (hold.key === 'recently-traded') {
                     aggRestricted.push(p);
-                    infos.push({ type: 'info', msg: `${name}: ${p.name} has a 60-day aggregation restriction${untilStr}: can be traded alone, but cannot combine his salary with other outgoing players.` });
+                    infos.push({ type: 'info', msg: `${name} ${p.name} has a 60-day aggregation restriction${untilStr}. He can be traded alone, but cannot combine his salary with other outgoing players.` });
                 } else {
-                    warnings.push({ type: 'warning', msg: `${name}: ${p.name}: ${hold.label}.${detail}` });
+                    warnings.push({ type: 'warning', msg: `${name} ${p.name} ${hold.label}.${detail}` });
                 }
             });
             // Enforce aggregation restriction: if any recently-traded player is sent with other
             // outgoing salary, the incoming match must fit under a single non-restricted outgoing
             // salary (or under the restricted player's salary alone if he's the only piece used to match).
             if (aggRestricted.length > 0 && t.selectedPlayers.length > 1) {
-                violations.push({ type: 'error', msg: `${name}: ${aggRestricted.map(p => p.name).join(', ')} cannot be aggregated with other outgoing players until their 60-day restriction ends. Send them in a separate trade, or match incoming salary using only unrestricted outgoing players.` });
+                violations.push({ type: 'error', msg: `${name} ${aggRestricted.map(p => p.name).join(', ')} cannot be combined with other outgoing salary yet. Trade him alone or wait until the restriction ends.` });
             }
         });
 
         // Modeling limitations disclosure: shown once so numbers aren't taken as more precise
         // than the underlying data actually supports.
-        infos.push({ type: 'info', msg: `Modeling notes: uses full listed salary for Non-Guaranteed contracts (not a partial-guarantee amount, which isn't in this dataset), models trade kickers per DECISIONS.md (triggered kickers not double-added; receiving salary includes current-year allocation) and unlikely bonuses in apron salary only; does not model likely-to-be-earned bonuses beyond cap hit or Sign-and-Trade Base Year Compensation, and uses standard Team Salary rather than the CBA's Apron-specific Team Salary definition (which adjusts for incentives and cap holds). Figures near an apron line should be independently verified. Player trade holds (recently signed / recently traded / rookie-scale) apply when those fields are set on the player data.` });
+        infos.push({ type: 'info', msg: `Modeling notes. Uses full listed salary for Non-Guaranteed contracts (not a partial-guarantee amount, which isn't in this dataset), models trade kickers per DECISIONS.md (triggered kickers not double-added. receiving salary includes current-year allocation) and unlikely bonuses in apron salary only. does not model likely-to-be-earned bonuses beyond cap hit or Sign-and-Trade Base Year Compensation, and uses standard Team Salary rather than the CBA's Apron-specific Team Salary definition (which adjusts for incentives and cap holds). Figures near an apron line should be independently verified. Player trade holds (recently signed / recently traded / rookie-scale) apply when those fields are set on the player data.` });
 
         // Model: for each team, identify which restricted transaction(s) are being used,
         // apply the Applicable Apron from the Transaction Restrictions Table, and FAIL
@@ -11450,11 +11504,7 @@ picks: [
                 const overBy = incomingTotal - outgoing;
                 violations.push({
                     type: 'error',
-                    msg: `${name}: Over the first apron (${fmtM(CBA.firstApron)}; payroll $${fmtFull(currentSalary)}). Incoming salary ($${fmtFull(incomingTotal)}) exceeds 100% of outgoing ($${fmtFull(outgoing)}). Teams already above the First Apron cannot take back more than they send, including players at the minimum.`
-                });
-                violations.push({
-                    type: 'error',
-                    msg: `${name}: Over by $${fmtFull(overBy)} (incoming $${fmtFull(incomingTotal)} vs max allowed $${fmtFull(outgoing)}).`
+                    msg: `${name} is over the first apron. Incoming $${fmtFull(incomingTotal)} is more than outgoing $${fmtFull(outgoing)}.`
                 });
             }
             // Teams below First Apron that try Expanded but would finish ABOVE it:
@@ -11492,11 +11542,7 @@ picks: [
                 const overBy = postSalary - hardCapCeiling;
                 violations.push({
                     type: 'error',
-                    msg: `${name}: Hard-capped at the ${hardCapLabel} (${fmtM(hardCapCeiling)}) via ${hardCapReason}. Post-trade payroll ($${fmtFull(postSalary)}) would exceed that ceiling. A hard-capped team cannot go over its apron at any point during the season.`
-                });
-                violations.push({
-                    type: 'error',
-                    msg: `${name}: Over by $${fmtFull(overBy)} (post-trade $${fmtFull(postSalary)} vs ${hardCapLabel} max $${fmtFull(hardCapCeiling)}).`
+                    msg: `${name} is hard capped at the ${hardCapLabel} at ${fmtM(hardCapCeiling)}. Post trade payroll would be $${fmtFull(postSalary)}.`
                 });
             }
 
@@ -11550,11 +11596,7 @@ picks: [
                     const overBy = postSalary - applicableApron;
                     violations.push({
                         type: 'error',
-                        msg: `${name}: Over apron (salary $${fmtFull(postSalary)} / limit ${applicableLabel}, ${fmtM(applicableApron)}) for: ${applicableReason}. Under Art. VII §2(e), a team may not complete a restricted transaction that leaves it above that apron.`
-                    });
-                    violations.push({
-                        type: 'error',
-                        msg: `${name}: Over by $${fmtFull(overBy)} (post-trade $${fmtFull(postSalary)} vs ${applicableLabel} max $${fmtFull(applicableApron)}).`
+                        msg: `${name} would finish over the ${applicableLabel} at $${fmtFull(postSalary)}. The limit is ${fmtM(applicableApron)}.`
                     });
                 }
             }
@@ -11563,43 +11605,43 @@ picks: [
             if (usingExpandedTPE && postSalary <= CBA.firstApron) {
                 t.hardCappedAt = 'firstApron';
                 if (persistedTeam) persistedTeam.hardCappedAt = 'firstApron';
-                infos.push({ type: 'info', msg: `${name}: Expanded Traded Player Exception used: team is hard-capped at the First Apron (${fmtM(CBA.firstApron)}) for the rest of the Salary Cap Year.` });
+                infos.push({ type: 'info', msg: `${name} Expanded Traded Player Exception used: team is hard-capped at the First Apron (${fmtM(CBA.firstApron)}) for the rest of the Salary Cap Year.` });
             }
             if ((usingAggregatedTPE || cashOut > 0) && postSalary <= CBA.secondApron) {
                 t.hardCappedAt = 'secondApron';
                 if (persistedTeam) persistedTeam.hardCappedAt = 'secondApron';
                 if (usingAggregatedTPE) {
-                    infos.push({ type: 'info', msg: `${name}: Aggregated Standard TPE used: team is hard-capped at the Second Apron (${fmtM(CBA.secondApron)}) for the rest of the Salary Cap Year.` });
+                    infos.push({ type: 'info', msg: `${name} Aggregated Standard TPE used. Team is hard-capped at the Second Apron (${fmtM(CBA.secondApron)}) for the rest of the Salary Cap Year.` });
                 }
                 if (cashOut > 0) {
-                    infos.push({ type: 'info', msg: `${name}: Cash paid in trade: team is hard-capped at the Second Apron (${fmtM(CBA.secondApron)}) for the rest of the Salary Cap Year.` });
+                    infos.push({ type: 'info', msg: `${name} Cash paid in trade. Team is hard-capped at the Second Apron (${fmtM(CBA.secondApron)}) for the rest of the Salary Cap Year.` });
                 }
             }
 
             const teamCashRem = (t.data && t.data.cashRemaining != null) ? Number(t.data.cashRemaining) : CBA.cashLimit;
             const effectiveCashLimit = Math.min(CBA.cashLimit, teamCashRem);
             if (cashOut > effectiveCashLimit) {
-                violations.push({ type: 'error', msg: `${name}: Cash over limit (sent $${fmtFull(cashOut)} / remaining $${fmtFull(effectiveCashLimit)}).` });
+                violations.push({ type: 'error', msg: `${name} Cash sent is over the limit. Sent $${fmtFull(cashOut)} / remaining $${fmtFull(effectiveCashLimit)}.` });
             }
 
             // ── TPE absorption blocked when finishing at/above First Apron ─
             // Prior TPEs: Expanded TPE use requires finishing ≤ First Apron (row E).
             // Second Apron teams cannot use prior TPEs in the same spirit as rows F/H.
-            if (t.blockedTPEByApron && ((t.selectedTPEs || []).length > 0 || incomingMatchable > outgoing + 1)) {
+            if (t.blockedTPEByApron && incomingMatchable > outgoing + 1) {
                 const why = t.blockedTPEReason === 'first-apron'
-                    ? 'Finishing at/above the First Apron bars use of prior / Expanded Traded Player Exceptions for this deal'
-                    : 'Second Apron status bars use of prior Traded Player Exceptions';
-                violations.push({ type: 'error', msg: `${name}: FAIL: ${why}. TPE room was not applied; remaining matchable incoming is $${fmtFull(incomingMatchable)}.` });
+                    ? 'Finishing over the first apron blocks prior year trade exceptions'
+                    : 'Finishing over the second apron blocks trade exceptions';
+                violations.push({ type: 'error', msg: `${name} ${why}. Trade exceptions cannot help here. Salary left to match is $${fmtFull(incomingMatchable)}.` });
             }
             if (t.tpeUsed > 0 && t.tpesConsumed && t.tpesConsumed.length) {
                 const parts = t.tpesConsumed.map(x => `${fmtM(x.amount)} from ${x.source || 'TPE'}${x.expires ? ' (exp ' + x.expires + ')' : ''}`);
-                infos.push({ type: 'info', msg: `${name}: Applied ${fmtM(t.tpeUsed)} TPE room: ${parts.join('; ')}. Remaining to match: ${fmtM(incomingMatchable)}.` });
+                infos.push({ type: 'info', msg: `${name} Applied ${fmtM(t.tpeUsed)} TPE room: ${parts.join('. ')}. Remaining to match is ${fmtM(incomingMatchable)}.` });
             }
             if (t.createdTPE > 0) {
-                infos.push({ type: 'info', msg: `${name}: Creates a ${fmtM(t.createdTPE)} Traded Player Exception from this deal.` });
+                infos.push({ type: 'info', msg: `${name} Creates a ${fmtM(t.createdTPE)} Traded Player Exception from this deal.` });
             }
             if (t.minExceptionSalary > 0) {
-                infos.push({ type: 'info', msg: `${name}: $${fmtFull(t.minExceptionSalary)} incoming qualifies for the Minimum Player Salary Exception (excluded from matching).` });
+                infos.push({ type: 'info', msg: `${name} $${fmtFull(t.minExceptionSalary)} incoming qualifies for the Minimum Player Salary Exception (excluded from matching).` });
             }
 
             // Over-cap teams must fit incoming matchable under the exception they are using.
@@ -11626,27 +11668,26 @@ picks: [
                 }
 
                 if (outgoing <= 0) {
-                    violations.push({ type: 'error', msg: `${name}: Needs a match for $${fmtFull(incomingMatchable)}) but sending $0.` });
+                    violations.push({ type: 'error', msg: `${name} Needs a match for $${fmtFull(incomingMatchable)} but sending $0.` });
                 } else if (incomingMatchable > legalMax + 1) {
                     // Skip duplicate if HARD FAIL #1 already reported the same First-Apron breach
                     const alreadyReported = alreadyAboveFirst && incomingTotal > outgoing + 1;
                     if (!alreadyReported) {
                         const overBy = incomingMatchable - legalMax;
-                        violations.push({ type: 'error', msg: `${name}: Incoming $${fmtFull(incomingMatchable)}) over max match ($${fmtFull(legalMax)}) under ${regimeLabel}. Outgoing total $${fmtFull(outgoing)}${outgoingPlayers.length > 1 ? `; largest single $${fmtFull(maxSingleOutgoing)}` : ''}.` });
-                        violations.push({ type: 'error', msg: `${name}: Over by $${fmtFull(overBy)} (incoming $${fmtFull(incomingMatchable)} vs max allowed $${fmtFull(legalMax)}).` });
+                        violations.push({ type: 'error', msg: `${name} Incoming $${fmtFull(incomingMatchable)} is over max match ($${fmtFull(legalMax)}) under ${regimeLabel}. Outgoing total $${fmtFull(outgoing)}${outgoingPlayers.length > 1 ? ' Largest single salary is $' + fmtFull(maxSingleOutgoing) + '.' : ''}.` });
                     }
                 } else if (usingExpandedTPE) {
-                    infos.push({ type: 'info', msg: `${name}: Matching legal under Expanded TPE (max $${fmtFull(legalMax)} on $${fmtFull(outgoing)} out). Hard-capped at First Apron.` });
+                    infos.push({ type: 'info', msg: `${name} Matching legal under Expanded TPE (max $${fmtFull(legalMax)} on $${fmtFull(outgoing)} out). Hard-capped at First Apron.` });
                 } else if (alreadyAboveFirst && incomingMatchable > 0) {
-                    infos.push({ type: 'info', msg: `${name}: Already above First Apron this year: matching limited to 100% of outgoing ($${fmtFull(legalMax)}). Expanded / 125%–200% bands unavailable.` });
+                    infos.push({ type: 'info', msg: `${name} Already above First Apron this year. Matching limited to 100% of outgoing ($${fmtFull(legalMax)}). Expanded / 125 to 200 percent bands unavailable.` });
                 }
             }
 
                         // Status line
             if (preSecond || postSecond) {
-                infos.push({ type: 'info', msg: `${name}: ${preSecond ? 'Currently' : 'Would finish'} above the Second Apron: Aggregated TPE and cash-out are prohibited unless post-trade salary stays ≤ Second Apron; matching buffer is $0 if also over First Apron.` });
+                infos.push({ type: 'info', msg: `${name} ${preSecond ? 'Currently' : 'Would finish'} above the Second Apron. Aggregated TPE and cash-out are prohibited unless post-trade salary stays ≤ Second Apron. matching buffer is $0 if also over First Apron.` });
             } else if (preFirst || postFirst) {
-                infos.push({ type: 'info', msg: `${name}: ${preFirst ? 'Currently' : 'Would finish'} above the First Apron: Expanded TPE and S&T acquisitions prohibited; $250k matching buffer is zeroed.` });
+                infos.push({ type: 'info', msg: `${name} ${preFirst ? 'Currently' : 'Would finish'} above the First Apron. Expanded TPE and S&T acquisitions prohibited. $250k matching buffer is zeroed.` });
             }
         });
 
@@ -11674,10 +11715,10 @@ picks: [
                 const isSwapOnly = mod && (mod.swap === 'best' || mod.swap === 'worst' || mod.swapLink);
                 if (isSwapOnly) {
                     const side = mod.swap === 'best' ? 'Best' : (mod.swap === 'worst' ? 'Worst' : 'Rights');
-                    infos.push({ type: 'info', msg: `${name}: ${p.name} included as pick-swap rights (Swap ${side}): not conveyed as a hard trade.` });
+                    infos.push({ type: 'info', msg: `${name} ${p.name} included as pick-swap rights. Swap ${side}. Not conveyed as a hard trade.` });
                     return;
                 }
-                violations.push({ type: 'error', msg: `${name}: Cannot trade ${p.name}: this pick is not eligible to be traded (${p.protections || 'restricted'}).` });
+                violations.push({ type: 'error', msg: `${name} Cannot trade ${p.name}. This pick cannot be traded (${p.protections || 'restricted'}).` });
             });
 
             // ── Second Apron: cannot trade 1st-round picks 7+ years out (Art. VII) ──
@@ -11689,7 +11730,7 @@ picks: [
                     const pickYear = parseInt(yearMatch[1], 10);
                     // 7+ years from the next draft class is prohibited
                     if (pickYear >= CURRENT_DRAFT_YEAR + 6) {
-                        violations.push({ type: 'error', msg: `${name}: Second Apron teams cannot trade first-round picks seven or more years out (${p.name}).` });
+                        violations.push({ type: 'error', msg: `${name} Second apron teams cannot trade first round picks seven or more years out (${p.name}).` });
                     }
                 });
             }
@@ -11728,7 +11769,7 @@ picks: [
                 const checkEnd = CURRENT_DRAFT_YEAR + 5;
                 for (let yr = checkStart; yr < checkEnd; yr++) {
                     if (!ownedYears.has(yr) && !ownedYears.has(yr + 1)) {
-                        violations.push({ type: 'error', msg: `${name}: Stepien Rule violation: after this trade, team would have no first-round pick in consecutive years ${yr} and ${yr + 1}.` });
+                        violations.push({ type: 'error', msg: `${name} Stepien rule. No first round pick in consecutive years ${yr} and ${yr + 1}.` });
                         break;
                     }
                 }
@@ -11737,7 +11778,7 @@ picks: [
             // Warn if a team is trying to send a pick that belongs to another team
             picksBeingSent.forEach(p => {
                 if (p.owner && p.owner !== t.abbr) {
-                    warnings.push({ type: 'warning', msg: `${name}: ${p.name} is owned by ${p.owner}: verify this pick is legitimately tradeable by ${name}.` });
+                    warnings.push({ type: 'warning', msg: `${name} ${p.name} is owned by ${p.owner}. Verify this pick is legitimately tradeable by ${name}.` });
                 }
             });
         });
@@ -11779,17 +11820,17 @@ picks: [
                 if (isAboveCap) {
                     // Non-Taxpayer MLE check
                     if (!isAboveFirstApron && annualSalary > CBA.nonTaxpayerMLE) {
-                        violations.push({ type: 'error', msg: `${name}: FA signing of ${s.name} at ${fmtM(annualSalary)}/yr over the Non-Taxpayer MLE (${fmtM(CBA.nonTaxpayerMLE)}). Below First Apron teams may use Non-Taxpayer MLE.` });
+                        violations.push({ type: 'error', msg: `${name} FA signing of ${s.name} at ${fmtM(annualSalary)}/yr over the Non-Taxpayer MLE (${fmtM(CBA.nonTaxpayerMLE)}). Below First Apron teams may use Non-Taxpayer MLE.` });
                     } else if (isAboveFirstApron && !isAboveSecondApron && annualSalary > CBA.taxpayerMLE) {
-                        violations.push({ type: 'error', msg: `${name}: FA signing of ${s.name} at ${fmtM(annualSalary)}/yr over the Taxpayer MLE (${fmtM(CBA.taxpayerMLE)}). First-Apron teams are limited to the Taxpayer MLE.` });
+                        violations.push({ type: 'error', msg: `${name} FA signing of ${s.name} at ${fmtM(annualSalary)}/yr over the Taxpayer MLE (${fmtM(CBA.taxpayerMLE)}). First-Apron teams are limited to the Taxpayer MLE.` });
                     } else if (isAboveSecondApron && annualSalary > CBA.taxpayerMLE) {
-                        violations.push({ type: 'error', msg: `${name}: Second Apron teams cannot use the Non-Taxpayer MLE. Direct signing of ${s.name} at ${fmtM(annualSalary)}/yr may only use TMLE (${fmtM(CBA.taxpayerMLE)}) or veteran/minimum contracts.` });
+                        violations.push({ type: 'error', msg: `${name} Second Apron teams cannot use the Non-Taxpayer MLE. Direct signing of ${s.name} at ${fmtM(annualSalary)}/yr may only use TMLE (${fmtM(CBA.taxpayerMLE)}) or veteran/minimum contracts.` });
                     } else if (isAboveFirstApron && annualSalary <= CBA.taxpayerMLE) {
                         const mlePost = currentSalary + annualSalary;
                         if (mlePost > CBA.secondApron) {
-                            violations.push({ type: 'error', msg: `${name}: Taxpayer MLE signing of ${s.name} leaves apron salary at (${fmtM(mlePost)}) above the Second Apron. Row K restricts TMLE at the Second Apron.` });
+                            violations.push({ type: 'error', msg: `${name} Taxpayer MLE signing of ${s.name} leaves apron salary at (${fmtM(mlePost)}) above the Second Apron. Row K restricts TMLE at the Second Apron.` });
                         } else {
-                            infos.push({ type: 'info', msg: `${name}: Signing ${s.name} using Taxpayer MLE (${fmtM(annualSalary)}/yr). Hard-capped at the Second Apron.` });
+                            infos.push({ type: 'info', msg: `${name} Signing ${s.name} using Taxpayer MLE (${fmtM(annualSalary)}/yr). Hard-capped at the Second Apron.` });
                             t.hardCappedAt = 'secondApron';
                             const liveT = teams.find(x => x.id === t.id);
                             if (liveT) liveT.hardCappedAt = 'secondApron';
@@ -11797,9 +11838,9 @@ picks: [
                     } else if (!isAboveFirstApron && annualSalary <= CBA.nonTaxpayerMLE && annualSalary > CBA.taxpayerMLE) {
                         const mlePost = currentSalary + annualSalary;
                         if (mlePost > CBA.firstApron) {
-                            violations.push({ type: 'error', msg: `${name}: Non-Taxpayer MLE signing of ${s.name} leaves apron salary at (${fmtM(mlePost)}) above the First Apron. Row B restricts NT-MLE at the First Apron.` });
+                            violations.push({ type: 'error', msg: `${name} Non-Taxpayer MLE signing of ${s.name} leaves apron salary at (${fmtM(mlePost)}) above the First Apron. Row B restricts NT-MLE at the First Apron.` });
                         } else {
-                            infos.push({ type: 'info', msg: `${name}: Signing ${s.name} using Non-Taxpayer MLE (${fmtM(annualSalary)}/yr). Hard-capped at the First Apron.` });
+                            infos.push({ type: 'info', msg: `${name} Signing ${s.name} using Non-Taxpayer MLE (${fmtM(annualSalary)}/yr). Hard-capped at the First Apron.` });
                             t.usedNonTaxpayerMLE = true;
                             t.hardCappedAt = 'firstApron';
                             const liveM = teams.find(x => x.id === t.id);
@@ -11808,24 +11849,24 @@ picks: [
                     }
                     // Bi-Annual exception check (≤ $5M, only usable below tax line)
                     if (annualSalary <= CBA.biAnnual && currentSalary < CBA.luxuryTax) {
-                        infos.push({ type: 'info', msg: `${name}: ${s.name} could be signed using the Bi-Annual Exception (${fmtM(CBA.biAnnual)} max): only available below luxury tax line.` });
+                        infos.push({ type: 'info', msg: `${name} ${s.name} could be signed using the Bi-Annual Exception (${fmtM(CBA.biAnnual)} max): only available below luxury tax line.` });
                     }
                 } else {
                     // Under cap: can sign directly up to cap space
                     const capSpace = CBA.salaryCap - currentSalary;
                     if (annualSalary > capSpace) {
-                        warnings.push({ type: 'warning', msg: `${name}: Signing ${s.name} at ${fmtM(annualSalary)}/yr over available cap space (${fmtM(capSpace)}). Team would need to use an exception or clear additional space.` });
+                        warnings.push({ type: 'warning', msg: `${name} Signing ${s.name} at ${fmtM(annualSalary)}/yr over available cap space (${fmtM(capSpace)}). Team would need to use an exception or clear additional space.` });
                     } else {
-                        infos.push({ type: 'info', msg: `${name}: ${s.name} signed using cap space (${fmtM(annualSalary)}/yr). ${fmtM(capSpace - annualSalary)} cap space remaining after signing.` });
+                        infos.push({ type: 'info', msg: `${name} ${s.name} signed using cap space (${fmtM(annualSalary)}/yr). ${fmtM(capSpace - annualSalary)} cap space remaining after signing.` });
                     }
                 }
 
                 // Max years check (direct FA: max 4 yrs for Bird rights, 3 for non-Bird MLE/BAE)
                 if (isAboveCap && s.years > 3) {
-                    warnings.push({ type: 'warning', msg: `${name}: MLE/exception contracts are limited to 3 years max (${s.name} set to ${s.years}yr). Only Bird-rights signings allow 4+ years.` });
+                    warnings.push({ type: 'warning', msg: `${name} MLE/exception contracts are limited to 3 years max (${s.name} set to ${s.years}yr). Only Bird-rights signings allow 4+ years.` });
                 }
                 if (projPost > CBA.secondApron) {
-                    violations.push({ type: 'error', msg: `${name}: After signing ${s.name}, projected payroll (${fmtM(projPost)}) exceeds the Second Apron (${fmtM(CBA.secondApron)}).` });
+                    violations.push({ type: 'error', msg: `${name} After signing ${s.name}, projected payroll (${fmtM(projPost)}) exceeds the Second Apron (${fmtM(CBA.secondApron)}).` });
                 }
             });
 
@@ -11836,7 +11877,7 @@ picks: [
                 // Illegal if post-trade Apron Team Salary would exceed the First Apron.
                 const satPost = currentSalary + annualSalary + (t.receivingSalary || 0) - (t.sendingSalary || 0);
                 if (satPost > CBA.firstApron || currentSalary > CBA.firstApron) {
-                    violations.push({ type: 'error', msg: `${name}: Cannot acquire ${s.name} via Sign-and-Trade. S&T acquisitions are restricted at the First Apron (Art. VII §2(e) row C / §8(e)). Post-trade Apron Team Salary would be ${fmtM(satPost)} (First Apron ${fmtM(CBA.firstApron)}).` });
+                    violations.push({ type: 'error', msg: `${name} cannot acquire ${s.name} by sign and trade over the first apron. Post trade payroll would be ${fmtM(satPost)}.` });
                     return;
                 }
                 t.usedSignAndTrade = true;
@@ -11847,7 +11888,7 @@ picks: [
                 // S&T cap: max 3 yrs for the receiving team if it would put them in tax
                 const projPost = currentSalary + annualSalary + t.receivingSalary - t.sendingSalary;
                 if (projPost > CBA.luxuryTax && s.years > 3) {
-                    warnings.push({ type: 'warning', msg: `${name}: Acquiring ${s.name} via S&T into luxury tax territory: max contract is 3 years in this scenario.` });
+                    warnings.push({ type: 'warning', msg: `${name} Acquiring ${s.name} via S&T into luxury tax territory. Max contract is 3 years in this scenario.` });
                 }
 
                 // The SENDING team (the team trading the player out) must be identified
@@ -11857,17 +11898,17 @@ picks: [
                     other.selectedPlayers.length > 0
                 );
                 if (!sendingTeam) {
-                    warnings.push({ type: 'warning', msg: `${name}: S&T of ${s.name} requires an identified sending team: ensure the team trading this player has him selected in the trade.` });
+                    warnings.push({ type: 'warning', msg: `${name} S&T of ${s.name} requires an identified sending team. Make sure the team trading this player has him selected in the trade.` });
                 }
 
                 // S&T: the outgoing team (player's old team) must be above cap (otherwise just direct signing)
                 if (sendingTeam && sendingTeam.currentSalary <= CBA.salaryCap) {
-                    infos.push({ type: 'info', msg: `Note: ${sendingTeam.abbr} appears to be under the cap: ${s.name} may not require an S&T mechanism. Consider a direct FA signing instead.` });
+                    infos.push({ type: 'info', msg: `Note: ${sendingTeam.abbr} appears to be under the cap. ${s.name} may not require an S&T mechanism. Consider a direct FA signing instead.` });
                 }
 
                 // Max contract length in S&T: 4 years
                 if (s.years > 4) {
-                    violations.push({ type: 'error', msg: `${name}: Sign-and-Trade contracts are capped at 4 years (${s.name} set to ${s.years}yr).` });
+                    violations.push({ type: 'error', msg: `${name} Sign-and-Trade contracts are capped at 4 years (${s.name} set to ${s.years}yr).` });
                 }
 
             });  // end FA/S&T checks
@@ -11892,9 +11933,9 @@ picks: [
             const finalProjected = (t.postSalary || 0) + faTotal;
             const triggerStr = triggers.join(' and ');
             if (finalProjected > CBA.firstApron) {
-                violations.push({ type: 'error', msg: `${name}: ${triggerStr} hard-caps at the first apron (${fmtM(CBA.firstApron)}) for the rest of the season, but the combined post-trade/post-signing payroll ($${fmtFull(finalProjected)}) already exceeds it.` });
+                violations.push({ type: 'error', msg: `${name} ${triggerStr} hard-caps at the first apron (${fmtM(CBA.firstApron)}) for the rest of the season, but the combined post-trade/post-signing payroll ($${fmtFull(finalProjected)}) already exceeds it.` });
             } else {
-                infos.push({ type: 'info', msg: `${name}: ${triggerStr} hard-caps at the first apron (${fmtM(CBA.firstApron)}) for the rest of the season: total salary cannot exceed that line in any later move.` });
+                infos.push({ type: 'info', msg: `${name} ${triggerStr} hard-caps at the first apron (${fmtM(CBA.firstApron)}) for the rest of the season. Total salary cannot exceed that line in any later move.` });
             }
 
             // Persist the hard cap onto the live team object (Fix #2) so it's still enforced
@@ -11928,14 +11969,14 @@ picks: [
                 const slots = countRosterSlots(remaining);
                 // Two-ways do NOT count toward the 15 standard roster spots
                 if (slots.standard > CBA.standardRosterMax) {
-                    violations.push({ type: 'error', msg: name + ': Roster over 15 (' + slots.standard + '/15). Two-ways do not count.' });
+                    violations.push({ type: 'error', msg: name + ' would have ' + slots.standard + ' standard players. The limit is 15.' });
                 }
                 if (slots.twoWay > CBA.twoWayMax) {
-                    violations.push({ type: 'error', msg: name + ': Too many two-ways (' + slots.twoWay + '/3).' });
+                    violations.push({ type: 'error', msg: name + ' would have ' + slots.twoWay + ' two way players. The limit is 3.' });
                 }
                 // Soft floor: at least 8 bodies on the roster (standard + two-way, dead money excluded)
                 if (slots.standard + slots.twoWay < 8) {
-                    violations.push({ type: 'error', msg: name + ': Only ' + (slots.standard + slots.twoWay) + ' players left (minimum 8).' });
+                    violations.push({ type: 'error', msg: name + ' would have only ' + (slots.standard + slots.twoWay) + ' players. The minimum is 8.' });
                 }
             })();
         });
@@ -11958,12 +11999,12 @@ picks: [
                         if (others.length === 1) destAbbr = others[0].abbr;
                     }
                     if (destAbbr && p.ntcTeams.map(a => String(a).toUpperCase()).includes(String(destAbbr).toUpperCase())) {
-                        violations.push({ type: 'error', msg: `${name}: ${p.name} has a limited no-trade clause that blocks a trade to ${destAbbr}. Player must waive the clause for that destination.` });
+                        violations.push({ type: 'error', msg: `${name} ${p.name} can block a trade to ${destAbbr}. He must waive it first.` });
                     }
                 }
                 // Non-guaranteed: still tradeable, but note partial guarantee / timing risk
                 if ((p.contractType || '') === 'Non-Guaranteed') {
-                    warnings.push({ type: 'warning', msg: `${name}: ${p.name} is on a Non-Guaranteed contract: listed salary is used for matching; partial guarantees and waiver timing are not modeled.` });
+                    warnings.push({ type: 'warning', msg: `${name} ${p.name} is on a Non-Guaranteed contract. Listed salary is used for matching. partial guarantees and waiver timing are not modeled.` });
                 }
             });
         });
@@ -11978,7 +12019,7 @@ picks: [
                 if (!tpe) return;
                 const isExc = (tpe.type === 'exception') || /mid-level|bi-annual|room mid|taxpayer mid|non-taxpayer/i.test(tpe.source || '');
                 if (isExc) {
-                    violations.push({ type: 'error', msg: `${name}: ${tpe.source || 'Exception'} (${fmtM(tpe.amount)}) is an FA exception, not a Traded Player Exception: it cannot absorb trade salary.` });
+                    violations.push({ type: 'error', msg: `${name} ${tpe.source || 'Exception'} (${fmtM(tpe.amount)}) is a free agent exception. It cannot absorb trade salary.` });
                 }
             });
         });
@@ -11996,7 +12037,7 @@ picks: [
             earliestUntil = timedHolds.reduce((max, v) => (!max || v.until > max ? v.until : max), null);
         }
 
-        const allMessages = [...violations, ...warnings]; // info tips removed from results UI
+        const allMessages = [...violations, ...warnings].map(function (m) { return Object.assign({}, m, { msg: cleanFailText(m.msg) }); }).filter(function (m, i, arr) { return arr.findIndex(function (x) { return x.msg === m.msg; }) === i; });
         if (allTimedOnly && earliestUntil) {
             allMessages.unshift({
                 type: 'warning',
@@ -12021,66 +12062,13 @@ picks: [
 
         window.__lastTradeMessages = allMessages.slice();
         window.__lastTradeValid = isValid;
-        // If illegal only on matching, suggest applying a TPE that would cover the gap
-        if (!isValid) {
-            try {
-                tradeSummary.forEach(function (ts) {
-                    if (!ts.abbr || !ts.data) return;
-                    var gap = Math.max(0, (ts.matchableReceivingSalary || 0) - (ts.legalMax || 0));
-                    // recompute a simple gap if legalMax not stored
-                    if (!gap && ts.matchableReceivingSalary > 0 && (ts.sendingSalary || 0) >= 0) {
-                        // leave gap 0; detailed suggestion uses TPE list vs matchable
-                    }
-                    var room = (typeof getSelectedTPERoom === 'function') ? getSelectedTPERoom(ts) : [];
-                    // Prefer true TPEs from data not already fully used
-                    var candidates = (ts.data.tpes || []).filter(function (tp) {
-                        if (!tp || tp.type === 'exception') return false;
-                        var isExc = /mid-level|bi-annual|room mid|taxpayer mid|non-taxpayer|BAE|MLE/i.test(tp.source || '');
-                        return !isExc && Number(tp.amount) > 0;
-                    }).sort(function (a, b) { return Number(b.amount) - Number(a.amount); });
-                    if (!candidates.length) return;
-                    var need = Number(ts.matchableReceivingSalary || 0) - Number(ts.sendingSalary || 0);
-                    if (need <= 0) return;
-                    // Only when matching is the problem for this team
-                    var teamLabel = (ts.teamInfo && ts.teamInfo.name) || ts.abbr || '';
-                    var hasMatchErr = (allMessages || []).some(function (m) {
-                        return m && m.type === 'error' && String(m.msg || '').indexOf(teamLabel) >= 0 && /match|Incoming salary/i.test(m.msg || '');
-                    });
-                    if (!hasMatchErr) return;
-                    // Only a TPE that fully covers the matching gap
-                    var best = candidates.find(function (c) { return Number(c.amount) >= need; });
-                    if (!best) return;
-                    var already = (ts.selectedTPEs || []).indexOf(best.id) >= 0;
-                    if (already) return;
-                    // One prompt per analysis pass
-                    if (window.__tpePromptShown) return;
-                    window.__tpePromptShown = true;
-                    showTpeApplyModal({
-                        teamName: teamLabel,
-                        amount: best.amount,
-                        source: best.source || 'Prior trade',
-                        expires: best.expires || '',
-                        onApply: function () {
-                            var live = teams.find(function (x) { return x.id === ts.id; });
-                            if (live) {
-                                if (!live.selectedTPEs) live.selectedTPEs = [];
-                                if (live.selectedTPEs.indexOf(best.id) < 0) live.selectedTPEs.push(best.id);
-                                try { renderAll(); } catch (_) {}
-                                setTimeout(function () { try { analyzeTrade(); } catch (e) { console.warn(e); } }, 50);
-                            }
-                        }
-                    });
-
-                });
-            } catch (e) { console.warn(e); }
-        }
         showResult(isValid, title, sub, allMessages, tradeSummary, allTimedOnly ? earliestUntil : null);
         } catch (err) {
             console.error('analyzeTrade error', err);
             try {
-                showResult(false, 'Analysis error', (err && err.message) ? err.message : String(err), [{ type:'error', msg: 'Trade analysis failed: ' + ((err && err.message) || String(err)) }], []);
+                showResult(false, 'Analysis error', (err && err.message) ? err.message : String(err), [{ type:'error', msg: 'Trade analysis failed. ' + ((err && err.message) || String(err)) }], []);
             } catch (e2) {
-                alert('Trade analysis failed: ' + ((err && err.message) || String(err)));
+                alert(cleanFailText('Trade analysis failed. ' + ((err && err.message) || String(err))));
             }
         }
     }
@@ -12727,7 +12715,8 @@ picks: [
         else lines.push('<strong>This trade does not pass</strong> under the current CBA model.');
         var errs = (messages || []).filter(function (m) { return m && m.type === 'error'; });
         if (errs.length) {
-            lines.push('Main issues: ' + errs.slice(0, 3).map(function (m) {
+            lines.push('Main issues. ' + errs.slice(0, 3).map(function (m) { return cleanFailText(m.msg); }).join(' '));
+            if (false) lines.push('Main issues ' + errs.slice(0, 3).map(function (m) {
                 return String(m.msg || '').replace(/</g, '&lt;');
             }).join(', '));
         }
@@ -12771,7 +12760,7 @@ picks: [
         subEl.textContent   = sub;
 
         // Messages: errors & warnings only (no info tips)
-        const msgList = messages.slice().filter(function(m){ return m && m.type !== 'info'; });
+        const msgList = messages.slice().filter(function(m){ return m && m.type !== 'info'; }).map(function(m){ return Object.assign({}, m, { msg: cleanFailText(m.msg) }); });
         const failBlock = msgList.length ? (
             msgList.map(m => `
             <div class="violation-item ${m.type}">
@@ -13099,8 +13088,7 @@ picks: [
                         html += '</div>';
                         return html;
                     })()}
-                    ${t.tpeUsed > 0 ? `<div class="breakdown-row"><span class="breakdown-row-label">TPE absorbed</span><span class="breakdown-row-val positive">${fmtM(t.tpeUsed)}</span></div>` : ''}
-                    ${t.selectedTPEs && t.selectedTPEs.length > 0 ? `<div class="breakdown-row"><span class="breakdown-row-label">TPEs selected</span><span class="breakdown-row-val">${t.selectedTPEs.length}${t.tpeRoom ? ' (' + fmtM(t.tpeRoom) + ' room)' : ''}</span></div>` : ''}
+                    ${(t.tpesConsumed || []).map(function (c) { return '<div class="breakdown-row"><span class="breakdown-row-label">Trade exception used from ' + (c.source || 'prior trade') + '</span><span class="breakdown-row-val positive">' + fmtM(c.amount) + ' used. ' + fmtM(c.remaining) + ' left</span></div>'; }).join('')}
                     ${(t.faSignings||[]).length > 0 ? `<div class="breakdown-row"><span class="breakdown-row-label">FA signings</span><span class="breakdown-row-val">${(t.faSignings||[]).filter(s=>s.type==='direct').length} direct${(t.faSignings||[]).filter(s=>s.type==='sat').length > 0 ? ', '+(t.faSignings||[]).filter(s=>s.type==='sat').length+' S&T' : ''}</span></div>` : ''}
                     <div style="margin-top:.5rem;"><span class="apron-pill ${apronStatus.cls}">${apronStatus.label}</span></div>
                 </div>

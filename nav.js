@@ -1191,6 +1191,18 @@ document.addEventListener('DOMContentLoaded', function() {
         } catch (e) { console.warn('setPersistence', e); }
 
         window.auth.onAuthStateChanged(function (user) {
+            // Drop cached profile data from a previous account so a stale
+            // photo never shows for the wrong user.
+            try {
+                var cachedUid = localStorage.getItem('shUid');
+                if (!user || (cachedUid && cachedUid !== user.uid)) {
+                    localStorage.removeItem('photoURL');
+                    localStorage.removeItem('avatarColor');
+                    localStorage.removeItem('usernameLower');
+                }
+                if (user) localStorage.setItem('shUid', user.uid);
+                else localStorage.removeItem('shUid');
+            } catch (e) {}
             // Update nav immediately — do not wait on Firestore
             try {
                 renderUserNav(user || null);
@@ -1228,6 +1240,20 @@ document.addEventListener('DOMContentLoaded', function() {
                     });
                 }
                 var d = doc.data() || {};
+                // The user doc is the source of truth for the profile pic.
+                // The first nav render may have used a missing/stale cached
+                // photo, so sync it now and re-render without a refresh.
+                try {
+                    var prevPhoto = localStorage.getItem('photoURL') || '';
+                    var prevColor = localStorage.getItem('avatarColor') || '';
+                    if (d.photoURL) localStorage.setItem('photoURL', d.photoURL);
+                    else if (!user.photoURL) localStorage.removeItem('photoURL');
+                    if (d.avatarColor) localStorage.setItem('avatarColor', d.avatarColor);
+                    if ((d.photoURL || '') !== prevPhoto || (d.avatarColor || '') !== prevColor) {
+                        renderUserNav(user);
+                    }
+                    document.dispatchEvent(new CustomEvent('sh:profile-updated', { detail: { photoURL: d.photoURL || user.photoURL || '', avatarColor: d.avatarColor || '' } }));
+                } catch (e) {}
                 var lower = (d.usernameLower || '').toString().trim();
                 if (!lower) {
                     lower = (d.username || display).toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || usernameLower;

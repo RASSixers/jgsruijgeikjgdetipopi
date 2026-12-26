@@ -4912,7 +4912,8 @@ body .team-tile.disabled .team-tile-abbr{text-decoration:line-through}
         </header>
     </div>
 
-<div class="tm-ad" aria-label="Advertisement"><!-- trademachine1 --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="8227742590" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <div class="tm-ad tm-ad--top" aria-label="Advertisement"><!-- trademachine1 --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="8227742590" data-ad-format="auto" data-full-width-responsive="false"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     <div class="tm-wrapper">
 
         <div class="tm-board">
@@ -4964,7 +4965,7 @@ body .team-tile.disabled .team-tile-abbr{text-decoration:line-through}
 
 
 
-<div class="tm-ad" aria-label="Advertisement"><!-- trademachine2 --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="6282079415" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
         <div class="result-panel" id="resultPanel">
             <div class="result-header" id="resultHeader">
                 <span class="result-badge" id="resultBadge">Valid</span>
@@ -4986,12 +4987,15 @@ body .team-tile.disabled .team-tile-abbr{text-decoration:line-through}
             </div>
         </div>
 
-<div class="tm-ad" aria-label="Advertisement"><!-- trademachine3 --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="1620458874" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
-<div class="tm-ad" aria-label="Advertisement"><!-- trademachine5 multiplex --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="2370754568" data-ad-format="autorelaxed"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+
+        <div class="tm-ad tm-ad--mid" aria-label="Advertisement"><!-- trademachine2 --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="6282079415" data-ad-format="auto" data-full-width-responsive="false"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div class="tm-ad tm-ad--bottom" aria-label="Advertisement"><!-- trademachine3 --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="1620458874" data-ad-format="auto" data-full-width-responsive="false"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
         <footer class="tm-footer">
             <div class="tm-footer-title">SixersHoops Trade Machine, version 1.0</div>
             Independent fan tool. Not affiliated with, endorsed by, or connected to the NBA, NBPA, or any NBA team. Salary and roster data are estimates and figures are approximate. Verify critical numbers independently. Trades are saved in this browser and can be shared via Copy Link.
         </footer>
+<div class="tm-ad tm-ad--multi" aria-label="Advertisement"><!-- trademachine5 multiplex --><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-8046070602394287" data-ad-slot="2370754568"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
     </div>
 
     <div id="tradeModal" class="modal-overlay" onclick="closeModalOverlay(event)">
@@ -15334,14 +15338,37 @@ html.navy-mode body .hold-pop-line, html.navy-mode body .tm-status, html.navy-mo
 }
 </style>
 <style>
-/* v73 AdSense placements */
-.tm-ad{max-width:970px;margin:1.25rem auto;padding:0 1rem;text-align:center;min-height:90px}
-.tm-ad ins{display:block;margin:0 auto}
+/* v81 AdSense placements: fixed capped sizes, nothing inside the trade workflow */
+.tm-ad{margin:0 auto;text-align:center;line-height:0}
+.tm-ad ins{display:block;margin:0 auto;overflow:hidden}
+/* unfilled units collapse instead of leaving a blank block */
+.tm-ad:has(ins[data-ad-status="unfilled"]),
+.tm-ad-rail:has(ins[data-ad-status="unfilled"]){display:none !important}
+/* 1: leaderboard under the banner, capped at 90px tall */
+.tm-ad--top{padding:18px 16px 4px}
+.tm-ad--top ins{width:728px;height:90px;max-width:100%}
+/* 2: leaderboard below Trade Analysis. 3: rectangle above footer. Hairline separated */
+.tm-ad--mid,.tm-ad--bottom{max-width:728px;padding:26px 16px;border-top:1px solid var(--border,#e5e7eb)}
+.tm-ad--mid ins{width:728px;height:90px;max-width:100%}
+.tm-ad--bottom ins{width:336px;height:280px;max-width:100%}
+/* 5: multiplex, separated at the very bottom below the footer */
+.tm-ad--multi{max-width:970px;padding:28px 16px 8px;border-top:1px solid var(--border,#e5e7eb);line-height:normal}
+.tm-ad--multi ins{width:100%}
+/* 4: side rail only when there is real empty space beside the 1400px board */
 .tm-ad-rail{display:none}
-@media (min-width:1750px){
-  .tm-ad-rail{display:block;position:fixed;right:12px;top:120px;width:160px;min-height:600px;z-index:5;text-align:center}
+@media (min-width:1920px){
+  .tm-ad-rail{display:block;position:fixed;right:24px;top:140px;width:160px;z-index:5;text-align:center;line-height:0}
+  .tm-ad-rail ins{width:160px;height:600px;max-height:calc(100vh - 180px)}
+}
+@media (max-width:760px){
+  .tm-ad--top{padding:12px 8px 2px}
+  .tm-ad--top ins{width:320px;height:50px}
+  .tm-ad--mid,.tm-ad--bottom{padding:20px 8px}
+  .tm-ad--mid ins,.tm-ad--bottom ins{width:320px;height:100px}
+  .tm-ad--multi{padding:22px 8px 4px}
 }
 </style>
-<div class="tm-ad-rail" aria-label="Advertisement"><!-- trademachine4 --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="2941279403" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+<div class="tm-ad-rail" aria-label="Advertisement"><!-- trademachine4 --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8046070602394287" data-ad-slot="2941279403" data-ad-format="auto" data-full-width-responsive="false"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </body>
 </html>

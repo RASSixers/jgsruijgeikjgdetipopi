@@ -1816,6 +1816,88 @@
   }
 
 
+  /* —— Homepage bottom half: editorial layout —— */
+  .news-section, .home-duo, .updates-section { --mid: var(--ink); background: var(--cream,#fff); }
+  .news-section { border-top:none; padding:2.6rem 0 2.2rem; }
+  .news-inner,.updates-inner,.home-duo-inner { max-width:1180px; margin:0 auto; padding:0 1.5rem; box-sizing:border-box; }
+  .news-heading,.updates-heading { align-items:baseline; border-bottom:2px solid var(--ink); padding-bottom:.65rem; margin-bottom:1.35rem; }
+  .news-title { font-size:1.45rem; font-weight:800; letter-spacing:-.03em; color:var(--ink); }
+  .news-heading-link { border:none; border-radius:0; padding:.2rem 0; font-size:.8rem; font-weight:600; color:var(--ink); background:transparent; }
+  .news-heading-link:hover { background:transparent; border-color:transparent; color:var(--sixers-blue); }
+  .news-grid { grid-template-columns:1.55fr 1fr; gap:2.4rem; align-items:start; }
+  .news-feature { background:transparent; border:none; border-radius:0; padding:0; overflow:visible; }
+  .news-feature:hover { border-color:transparent; box-shadow:none; }
+  .news-feature-visual { margin:0 0 1rem; border:none; border-radius:8px; box-shadow:none; }
+  .news-feature-visual img { width:100%; aspect-ratio:16/9; object-fit:cover; }
+  .news-feature-cat { display:none; }
+  .news-feature-title { font-size:clamp(1.35rem,2.4vw,1.75rem); line-height:1.22; margin:0; }
+  .news-feature-excerpt { color:var(--ink); font-size:.92rem; line-height:1.55; margin:.55rem 0 0; }
+  .news-feature-meta { border-top:none; padding-top:.6rem; margin-top:0; color:var(--ink); font-size:.78rem; }
+  .news-cards { background:transparent; border:none; border-radius:0; box-shadow:none; overflow:visible; }
+  .news-card { padding:.95rem 0; border-bottom:1px solid var(--border-light); }
+  .news-card:first-child { padding-top:.15rem; }
+  .news-card:hover { background:transparent; }
+  .news-card-title { font-size:.98rem; font-weight:700; line-height:1.35; margin-bottom:.35rem; }
+  .news-card-meta { color:var(--ink); font-size:.76rem; }
+  .news-card-meta .date::before { color:var(--ink); }
+  .news-empty,.news-loading { background:transparent; border:none; border-radius:0; color:var(--ink); }
+
+  .home-duo { padding:1.4rem 0 2.4rem; }
+  .home-duo-inner { display:grid; grid-template-columns:1.55fr 1fr; gap:2.4rem; align-items:start; }
+  .standings-mini-section,.poll-section { max-width:none; margin:0; padding:0; }
+  .standings-mini-heading,.poll-heading { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; border-bottom:2px solid var(--ink); padding-bottom:.65rem; margin-bottom:.4rem; }
+  .standings-mini-heading .news-eyebrow { display:none; }
+  .standings-mini-card { background:transparent; border:none; border-radius:0; box-shadow:none; overflow:visible; }
+  .standings-mini-table { font-size:.88rem; }
+  .standings-mini-table thead th { color:var(--ink); background:transparent; font-size:.7rem; padding:.65rem .5rem; border-bottom:1px solid var(--border-light); }
+  .standings-mini-table tbody td { color:var(--ink); padding:.72rem .5rem; border-bottom:1px solid var(--border-light); }
+  .standings-mini-table tbody tr.is-phi { background:rgba(0,107,182,.08); box-shadow:inset 3px 0 0 var(--sixers-blue); }
+  .standings-mini-table tbody tr.is-phi td:first-child { color:var(--sixers-blue); }
+  .standings-mini-rank { color:var(--ink); width:auto; }
+  .standings-mini-team img { display:none; }
+  .standings-mini-loading,.standings-mini-error { color:var(--ink); padding:1rem 0; }
+  .poll-inner { background:transparent; border:none; border-radius:0; padding:.75rem 0 0; }
+  .poll-card { gap:.8rem; }
+  .poll-card .news-eyebrow { display:none; }
+  .poll-question { font-size:1.08rem; line-height:1.35; }
+  .poll-options { gap:.55rem; }
+  .poll-option { background:var(--cream,#fff); border:1px solid var(--border-light); border-radius:6px; padding:.72rem .85rem; font-size:.88rem; color:var(--ink); }
+  .poll-option:hover:not(:disabled) { border-color:var(--sixers-blue); background:var(--cream,#fff); }
+  .poll-option-fill { background:rgba(0,107,182,.14); border-radius:6px 0 0 6px; }
+  .poll-option-pct { color:var(--ink); font-weight:600; }
+  .poll-total { color:var(--ink); font-size:.8rem; margin:0; }
+  .poll-loading,.poll-empty { color:var(--ink); }
+
+  .updates-section { border-top:none; padding:1.2rem 0 3rem; }
+  .updates-heading .news-eyebrow { display:none; }
+  .updates-feed { grid-template-columns:1fr; gap:1.6rem; }
+  @media (min-width:900px){ .updates-feed{grid-template-columns:repeat(3,1fr);} .updates-inner{padding:0 1.5rem;} }
+  .update-card { background:transparent; border:none; border-top:1px solid var(--border-light); border-radius:0; box-shadow:none; padding:.85rem 0 0; overflow:visible; }
+  .update-card:hover { border-color:var(--border-light); box-shadow:none; }
+  .update-meta { display:flex; justify-content:space-between; gap:1rem; margin-bottom:.45rem; font-size:.8rem; color:var(--ink); }
+  .update-handle { color:var(--sixers-blue); font-weight:600; }
+  .update-card p,.update-card .update-text { color:var(--ink); font-size:.9rem; line-height:1.55; }
+  .updates-pagination { margin:0; gap:.6rem; }
+  .updates-page-btn { border:none; background:transparent; border-radius:0; padding:.2rem 0; font-size:.8rem; font-weight:600; color:var(--ink); }
+  .updates-page-btn:hover:not(:disabled){background:transparent;border-color:transparent;color:var(--sixers-blue);}
+  .updates-page-btn:disabled{opacity:.45;}
+  .updates-page-label{color:var(--ink);font-size:.8rem;font-weight:600;}
+  .updates-loading,.updates-empty{color:var(--ink);}
+
+  @media (max-width:900px){
+    .news-grid,.home-duo-inner{grid-template-columns:1fr;gap:1.8rem;}
+  }
+  @media (max-width:640px){
+    .news-section{padding:2rem 0 1.6rem;}
+    .news-inner,.updates-inner,.home-duo-inner{padding:0 1.1rem;}
+    .news-title{font-size:1.25rem;}
+    .news-feature-title{font-size:1.3rem;}
+    .standings-mini-table .hide-sm{display:table-cell;}
+    .standings-mini-table{font-size:.82rem;}
+    .standings-mini-table thead th,.standings-mini-table tbody td{padding:.6rem .35rem;}
+    .updates-heading{align-items:baseline;}
+  }
+
 </style>
 </head>
 <body>
@@ -1960,27 +2042,31 @@
     </script>
   </div>
 
-  <section id="fan-poll" class="poll-section">
-    <div class="poll-inner" id="poll-box">
-      <div class="poll-loading">Loading poll…</div>
-    </div>
-  </section>
-
-  <!-- East standings mini widget -->
-  <section id="standings-mini" class="standings-mini-section" aria-label="Eastern Conference standings">
-    <div class="standings-mini-inner">
-      <div class="standings-mini-heading">
-        <div>
-          <span class="news-eyebrow" style="display:block">Standings</span>
-          <h2 class="news-title">Eastern Conference</h2>
+  <div class="home-duo">
+    <div class="home-duo-inner">
+      <!-- East standings mini widget -->
+      <section id="standings-mini" class="standings-mini-section" aria-label="Eastern Conference standings">
+        <div class="standings-mini-inner">
+          <div class="standings-mini-heading">
+            <h2 class="news-title">Eastern Conference</h2>
+            <a href="/standings" class="news-heading-link">Full standings →</a>
+          </div>
+          <div class="standings-mini-card" id="standings-mini-card">
+            <div class="standings-mini-loading">Loading standings…</div>
+          </div>
         </div>
-        <a href="/standings" class="news-heading-link">Full standings →</a>
-      </div>
-      <div class="standings-mini-card" id="standings-mini-card">
-        <div class="standings-mini-loading">Loading standings…</div>
-      </div>
+      </section>
+
+      <section id="fan-poll" class="poll-section">
+        <div class="poll-heading">
+          <h2 class="news-title">Fan Poll</h2>
+        </div>
+        <div class="poll-inner" id="poll-box">
+          <div class="poll-loading">Loading poll…</div>
+        </div>
+      </section>
     </div>
-  </section>
+  </div>
 
   <!-- Mobile-only ad (after standings) — uses former after-poll unit -->
   <div class="ad-slot ad-slot-home-mobile" aria-label="Advertisement">
@@ -1999,18 +2085,15 @@
   <section id="updates" class="updates-section">
     <div class="updates-inner">
       <div class="updates-heading">
-        <div>
-          <span class="news-eyebrow">From the desk</span>
-          <h2 class="news-title">Sixers Updates</h2>
+        <h2 class="news-title">Sixers Updates</h2>
+        <div class="updates-pagination" id="updates-pagination" hidden>
+          <button type="button" class="updates-page-btn" id="updates-prev">Previous</button>
+          <span class="updates-page-label" id="updates-page-label"></span>
+          <button type="button" class="updates-page-btn" id="updates-next">Next</button>
         </div>
       </div>
       <div class="updates-feed" id="updates-feed">
         <div class="updates-loading">Loading updates…</div>
-      </div>
-      <div class="updates-pagination" id="updates-pagination" hidden>
-        <button type="button" class="updates-page-btn" id="updates-prev">Previous</button>
-        <span class="updates-page-label" id="updates-page-label"></span>
-        <button type="button" class="updates-page-btn" id="updates-next">Next</button>
       </div>
     </div>
   </section>
@@ -2127,9 +2210,8 @@ function renderNews(articles) {
   const featuredHtml =
     '<a href="' + articleUrl(featured) + '" class="news-feature">' +
       '<div class="news-feature-body">' +
-        (featured.category ? '<span class="news-feature-cat">' + escapeHtml(featured.category) + '</span>' : '') +
-        '<h3 class="news-feature-title">' + escapeHtml(featured.title) + '</h3>' +
         visualHtml +
+        '<h3 class="news-feature-title">' + escapeHtml(featured.title) + '</h3>' +
         (featured.excerpt ? '<p class="news-feature-excerpt">' + escapeHtml(featured.excerpt) + '</p>' : '') +
         '<div class="news-feature-meta">' +
           '<span>' + escapeHtml(byline(featured)) + '</span>' +
@@ -2312,9 +2394,9 @@ function renderPoll(poll) {
   }).join('');
   box.innerHTML =
     '<div class="poll-card">' +
-      '<span class="news-eyebrow">Fan Poll</span>' +
-      '<h2 class="poll-question">' + escapeHtml(poll.question || '') + '</h2>' +
+      '<h3 class="poll-question">' + escapeHtml(poll.question || '') + '</h3>' +
       '<div class="poll-options">' + optionsHtml + '</div>' +
+      '<p class="poll-total">' + total.toLocaleString() + (total === 1 ? ' vote' : ' votes') + (voted ? ' · Thanks for voting' : ' · Tap an option to vote') + '</p>' +
     '</div>';
   if (!voted) {
     box.querySelectorAll('.poll-option').forEach(function (btn) {
@@ -2344,6 +2426,8 @@ function listenToPoll() {
       },
       function () {
         document.getElementById('poll-box').innerHTML = '';
+        var section = document.getElementById('fan-poll');
+        if (section) section.style.display = 'none';
       }
     );
   });
@@ -2427,7 +2511,10 @@ function renderUpdatesPage() {
       hasTweet = true;
       body = tweetCardEmbed(tweet);
     } else if (p.text) {
-      body = '<p class="update-text">' + escapeHtml(p.text) + '</p>';
+      var when = timeAgo(toDate(p.createdAt));
+      body = '<div class="update-meta"><span class="update-handle">@SixersHoops</span>' +
+        (when ? '<span>' + escapeHtml(when) + '</span>' : '') + '</div>' +
+        '<p class="update-text">' + escapeHtml(p.text) + '</p>';
     } else {
       body = '';
     }
@@ -2435,7 +2522,7 @@ function renderUpdatesPage() {
   }).join('');
 
   pager.hidden = totalPages <= 1;
-  label.textContent = 'Page ' + (updatesPage + 1) + ' of ' + totalPages;
+  label.textContent = (updatesPage + 1) + ' / ' + totalPages;
   prev.disabled = updatesPage === 0;
   next.disabled = updatesPage >= totalPages - 1;
 
@@ -2540,7 +2627,7 @@ listenToUpdates();
         return ra - rb;
       });
 
-      const rows = sorted.map(function (e, idx) {
+      const rows = sorted.slice(0, 6).map(function (e, idx) {
         const team = e.team || {};
         const abbr = team.abbreviation || '';
         const name = team.displayName || team.shortDisplayName || abbr;

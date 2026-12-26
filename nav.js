@@ -508,6 +508,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="mobile-menu-panel">
             <p class="mobile-menu-label">Navigate</p>
             <a href="/" class="mobile-nav-link">Home</a>
+            <a href="/community" class="mobile-nav-link">Community</a>
             <a href="/pickem" class="mobile-nav-link">Pick'em</a>
             <a href="https://sixershoops.com/schedule" class="mobile-nav-link">Schedule</a>
 
@@ -709,6 +710,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <h3 class="footer-title">Explore</h3>
                         <ul class="footer-links">
                             <li><a href="/">Home</a></li>
+                            <li><a href="/community">Community</a></li>
                             <li><a href="/pickem">Pick'em</a></li>
                             <li><a href="/nba-trade-machine">Trade Machine</a></li>
                             <li><a href="/schedule">Schedule</a></li>

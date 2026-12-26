@@ -15339,40 +15339,53 @@ html.navy-mode body .hold-pop-line, html.navy-mode body .tm-status, html.navy-mo
 }
 </style>
 <style>
-/* v82 AdSense placements: left + right rails on wide screens, both in-flow below that, units under content stay */
-.tm-ad{margin:0 auto;text-align:center;line-height:0}
-.tm-ad ins{display:block;margin:0 auto;overflow:hidden}
-/* unfilled units collapse instead of leaving a blank block */
+/* v83 AdSense placements: framed, labeled panels. Fixed 160x600 rails on large screens, in-flow otherwise */
+.tm-ad{box-sizing:border-box;max-width:762px;margin:24px auto;padding:0 0 14px;text-align:center;line-height:0;
+  background:var(--tm-surface-2,#f7f9fb);border:1px solid var(--tm-border,#e3e8ef);border-radius:14px}
+.tm-ad::before{content:"Advertisement";display:block;padding:9px 0 10px;font:500 11px/14px Lexend,Arial,sans-serif;color:var(--tm-ink,#0f172a)}
+.tm-ad ins{display:block;margin:0 auto;overflow:hidden;max-width:100%}
+/* no frame until AdSense has processed the slot, and none for unfilled units */
+.tm-ad:not(:has(ins[data-adsbygoogle-status])){background:none;border-color:transparent}
+.tm-ad:not(:has(ins[data-adsbygoogle-status]))::before{visibility:hidden}
 .tm-ad:has(ins[data-ad-status="unfilled"]){display:none !important}
-/* 1 (left rail) in-flow under the banner and 4 (right rail) in-flow under Trade Analysis
-   whenever the screen is too narrow for side rails. Never hidden. */
-.tm-ad--rail-left{padding:18px 16px 4px}
-.tm-ad--rail-left ins{width:728px;height:90px;max-width:100%}
-.tm-ad--rail-right{max-width:728px;padding:26px 16px;border-top:1px solid var(--border,#e5e7eb)}
-.tm-ad--rail-right ins{width:336px;height:280px;max-width:100%}
-/* 2: leaderboard below the right-rail unit. 3: rectangle above footer. Hairline separated */
-.tm-ad--mid,.tm-ad--bottom{max-width:728px;padding:26px 16px;border-top:1px solid var(--border,#e5e7eb)}
-.tm-ad--mid ins{width:728px;height:90px;max-width:100%}
-.tm-ad--bottom ins{width:336px;height:280px;max-width:100%}
-/* 5: multiplex, separated at the very bottom below the footer */
-.tm-ad--multi{max-width:970px;padding:28px 16px 8px;border-top:1px solid var(--border,#e5e7eb);line-height:normal}
+.tm-ad--rail-left{width:calc(100% - 24px)}
+.tm-ad--rail-left ins,.tm-ad--mid ins{width:728px;height:90px}
+.tm-ad--rail-right ins,.tm-ad--bottom ins{width:336px;height:280px}
+.tm-ad--multi{max-width:970px;padding:0 12px 12px;line-height:normal}
 .tm-ad--multi ins{width:100%}
-/* Wide screens: 1 and 4 become fixed 160x600 rails beside the 1400px board.
-   1800px = 1400 board + 160 rail + 24 edge + 16 gap on each side, so rails never overlap the board. */
-@media (min-width:1800px){
-  .tm-ad--rail-left,.tm-ad--rail-right{position:fixed;top:140px;width:160px;max-width:none;padding:0;border-top:0;z-index:5}
-  .tm-ad--rail-left{left:24px}
-  .tm-ad--rail-right{right:24px}
-  .tm-ad--rail-left ins,.tm-ad--rail-right ins{width:160px;height:600px;max-height:calc(100vh - 180px)}
+/* Rails need room in both directions so the 600px creative is never cropped */
+@media (min-width:1800px) and (min-height:780px){
+  .tm-ad--rail-left,.tm-ad--rail-right{position:fixed;top:128px;width:178px;margin:0;padding:0 8px 8px;z-index:5;box-shadow:0 8px 24px rgba(15,23,42,.07)}
+  .tm-ad--rail-left{left:20px}
+  .tm-ad--rail-right{right:20px}
+  .tm-ad--rail-left ins,.tm-ad--rail-right ins{width:160px;height:600px}
 }
 @media (max-width:760px){
-  .tm-ad--rail-left{padding:12px 8px 2px}
+  .tm-ad{margin:18px auto;padding-bottom:10px;border-radius:12px}
+  .tm-ad--rail-left{width:calc(100% - 16px);margin:12px auto 0}
   .tm-ad--rail-left ins{width:320px;height:50px}
-  .tm-ad--rail-right{padding:20px 8px}
-  .tm-ad--rail-right ins{width:320px;height:100px}
-  .tm-ad--mid,.tm-ad--bottom{padding:20px 8px}
-  .tm-ad--mid ins,.tm-ad--bottom ins{width:320px;height:100px}
-  .tm-ad--multi{padding:22px 8px 4px}
+  .tm-ad--rail-right ins,.tm-ad--mid ins,.tm-ad--bottom ins{width:320px;height:100px}
+  .tm-ad--multi{padding:0 6px 8px}
+}
+
+/* v83 Cap thresholds: one panel, four steps, color rising with the restriction level */
+html body .tm-cap-overview{padding:0 !important;overflow:hidden}
+html body .tm-cap-title{margin:0 !important;padding:14px 20px !important;border-bottom:1px solid var(--tm-border);
+  font-size:.95rem !important;letter-spacing:0 !important;text-transform:none !important;color:var(--tm-ink) !important}
+html body .tm-league{display:grid;grid-template-columns:repeat(4,1fr);gap:1px !important;background:var(--tm-border)}
+html body .tm-league>div{position:relative;background:var(--tm-surface) !important;border:0 !important;border-radius:0 !important;padding:18px 20px 16px !important}
+html body .tm-league>div::before{content:"";position:absolute;left:20px;top:0;width:32px;height:3px;border-radius:0 0 3px 3px;background:#006bb6}
+html body .tm-league>div:nth-child(2)::before{background:#d99a00}
+html body .tm-league>div:nth-child(3)::before{background:#e8650c}
+html body .tm-league>div:nth-child(4)::before{background:#d6173f}
+html body .tm-league span{font-size:.78rem !important;letter-spacing:0 !important}
+html body .tm-league strong{font-size:1.6rem !important;line-height:1.15;letter-spacing:-.02em !important}
+@media (max-width:720px){
+  html body .tm-league{grid-template-columns:1fr 1fr !important}
+  html body .tm-cap-title{padding:12px 14px !important}
+  html body .tm-league>div{padding:14px 14px 12px !important}
+  html body .tm-league>div::before{left:14px}
+  html body .tm-league strong{font-size:1.3rem !important}
 }
 </style>
 

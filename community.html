@@ -1716,6 +1716,105 @@ html:is(.dark-mode,.navy-mode) .gw-skel-row i{border-color:rgba(255,255,255,.3)}
  .gw-bottomnav a,.gw-bottomnav button{min-height:52px}
  .compose-placeholder{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+
+/* === Community batch 2 fixes: people rows, follow state, top, TOTD placement, mobile === */
+html,body{overflow-x:clip;max-width:100%}
+img,video,iframe{max-width:100%}
+.gw-center{padding-top:0}
+.gw-topbar{padding:26px 0 2px}
+.gw-top-row{display:block}
+.gw-wordmark{font-size:30px;line-height:1.08}
+.gw-topbar .hero-sub{font-size:15px;margin-top:6px}
+.gw-create-pill{display:none!important}
+@media(min-width:761px){.gw-top-search{display:none!important}}
+.gw-plus{width:44px;height:44px}
+.compose-go{display:none!important}
+.xbar>button[data-a="bk"]{margin-left:auto}
+/* People rows: avatar, name, handle, follow pill. Nothing else. */
+.gw-person{align-items:center;gap:12px;margin-bottom:18px;min-height:56px}
+.gw-person-main{min-width:0;flex:1}
+.gw-person b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gw-person .gw-handle{font-size:14px;line-height:1.35;margin:2px 0 0;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gw-person .gw-person-add{margin-left:0;min-width:92px;min-height:44px;height:44px;padding:0 16px;border:1px solid #000;background:#fff;color:#000;font:600 14px Lexend,system-ui,sans-serif}
+.gw-person .gw-person-add[aria-pressed="true"]{background:#000;color:#fff;border-color:#000}
+.follow-author{min-height:44px;padding:8px 16px}
+.follow-author[aria-pressed="true"]{background:#000;color:#fff;border-color:#000}
+html:is(.dark-mode,.navy-mode) .gw-person .gw-handle{color:#fff}
+html:is(.dark-mode,.navy-mode) .gw-person .gw-person-add{border-color:#fff;background:#000;color:#fff}
+html:is(.dark-mode,.navy-mode) .gw-person .gw-person-add[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+/* Trade of the Day lives in the left tab and the right side panel on desktop.
+   The in-feed row only exists on phones, below the feed, never at the top. */
+.gw-totd-entry{border-bottom:0;padding:0;margin:0}
+.feed-wrap #feed{order:5}
+.feed-wrap .gw-totd-row{order:6}
+.feed-wrap .gw-people-mobile{order:7}
+.feed-wrap .gw-ad-mobile{order:8}
+.feed-wrap .gw-ad2{order:9}
+@media(min-width:761px) and (max-width:1180px){.gw-totd-row{display:none!important}}
+/* Media and long words never push the column wider than the phone. */
+.ctitle,.cexcerpt,.tw-quote-title,.tw-quote-body{overflow-wrap:anywhere}
+.sh-post-img{width:auto;height:auto;max-width:100%}
+.embed-wrap{max-width:100%;overflow:hidden}
+.embed-wrap iframe{width:100%;max-width:100%}
+.wall-poll{max-width:100%}
+.wall-poll .opt{min-height:48px;gap:12px;align-items:center}
+.wall-poll .opt span:first-child{min-width:0;overflow-wrap:anywhere;text-align:left}
+.ad-slot,.gw-ad-mobile,.gw-ad-rail{max-width:100%;overflow:hidden;text-align:center}
+.ad-slot ins,.gw-ad-mobile ins,.gw-ad-rail ins{max-width:100%!important}
+@media(max-width:760px){
+ .gw-center{padding:0 16px calc(112px + env(safe-area-inset-bottom,0px));overflow-x:clip}
+ .gw-topbar{padding:18px 0 2px}
+ .gw-wordmark{font-size:26px}
+ .gw-topbar .hero-sub{font-size:14px}
+ .gw-top-search{margin-top:14px;min-height:48px;padding:12px 16px}
+ .gw-top-search input{font-size:16px}
+ .tabs{gap:18px;overflow:visible}
+ .tab{font-size:15px;padding:16px 0 13px;min-height:48px}
+ .gw-plus{display:none}
+ .compose-bar{gap:10px;padding:14px 0}
+ .compose-avatar{width:40px;height:40px}
+ .compose-placeholder{min-height:48px;display:flex;align-items:center;padding:12px 16px;font-size:15px}
+ .compose-go{display:none}
+ .cmeta{gap:8px}
+ .cmeta-avatar{width:36px;height:36px}
+ .cmeta-left{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .cmeta a{font-size:15px}
+ .follow-author{padding:8px 13px;font-size:13px}
+ .ctitle{font-size:20px}
+ .cexcerpt{font-size:15px}
+ #feed article.card{padding:20px 0 6px!important}
+ #feed article.card .xbar,#tradeOfDay article.card .xbar{gap:0;justify-content:space-between;padding:10px 0 8px}
+ .xbar .votes{gap:0}
+ .xbar .votes button{min-width:44px;min-height:44px;padding:8px 4px}
+ .xbar .votes b{min-width:18px;font-size:14px}
+ .xbar>button{min-width:44px;min-height:44px;padding:8px 4px;gap:4px;font-size:14px;justify-content:center}
+ .tv-grid{grid-template-columns:1fr!important;gap:0}
+ .tv-side{padding:14px;min-width:0}
+ .tv-player{gap:10px}
+ .tv-pname{min-width:0}
+ .quote-box{padding:12px}
+ .gw-person .gw-person-add{min-width:88px;padding:0 13px}
+ .gw-people-mobile{padding:22px 0 6px}
+ .gw-totd-row{min-height:56px}
+ .feed-bar-row{flex-wrap:wrap}
+ .feed-bar-row .btn{min-height:44px}
+ .follow-row{min-height:48px}
+ #tradeOfDay .td-arrow{width:44px;height:44px}
+ #tradeOfDay .td-top{flex-wrap:wrap;padding:12px 14px}
+ .gw-totd-panel{width:100%;max-width:100%}
+ .type-row{grid-template-columns:1fr}
+ .type-opt{min-height:52px}
+ .mfoot .btn,.mfoot button{min-height:44px}
+}
+@media(max-width:360px){
+ .gw-center{padding-left:14px;padding-right:14px}
+ .tabs{gap:15px}
+ .tab{font-size:14.5px}
+ .gw-person{gap:10px}
+ .gw-person .gw-pava{width:42px;height:42px}
+ .gw-person .gw-person-add{min-width:84px;padding:0 11px}
+}
 </style>
 </head>
 <body>
@@ -1741,7 +1840,6 @@ html:is(.dark-mode,.navy-mode) .gw-skel-row i{border-color:rgba(255,255,255,.3)}
           <p class="hero-sub">Trades, rankings and predictions from Sixers fans.</p>
         </div>
         <label class="gw-top-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gwTopSearch" type="search" placeholder="Search here..." aria-label="Search community posts"></label>
-        <button type="button" class="gw-create-pill" data-gw-write>Create post</button>
       </div>
     </header>
 
@@ -1815,14 +1913,15 @@ html:is(.dark-mode,.navy-mode) .gw-skel-row i{border-color:rgba(255,255,255,.3)}
       </div><!-- /feed-wrap -->
 </div><!-- /gw-center -->
 <aside class="gw-right">
-<button type="button" class="gw-totd-entry" data-totd-open><b>Trade of the day</b><span data-totd-preview>Loading…</span><span class="gw-totd-open">Open trade of the day ›</span></button>
-<div class="gw-ad-rail" id="gwAdRail" aria-label="Advertisement"><div class="ad-slot gw-ad1"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px" data-ad-client="ca-pub-8046070602394287" data-ad-slot="8048543537" data-ad-format="rectangle"></ins></div></div>
 <h3>Recent articles</h3>
 <div id="gwArticles"><p class="gw-empty">Loading articles…</p></div>
 <a class="gw-seemore" href="/">See more articles…</a>
 <hr>
+<button type="button" class="gw-totd-entry" data-totd-open><b>Trade of the day</b><span data-totd-preview>Loading…</span><span class="gw-totd-open">Open trade of the day ›</span></button>
+<hr>
 <h3>People you may know</h3>
 <div id="gwPeople" data-gw-people><p class="gw-empty">Loading people…</p></div>
+<div class="gw-ad-rail" id="gwAdRail" aria-label="Advertisement"><div class="ad-slot gw-ad1"><ins class="adsbygoogle" style="display:inline-block;width:300px;max-width:100%;height:250px" data-ad-client="ca-pub-8046070602394287" data-ad-slot="8048543537" data-ad-format="rectangle"></ins></div></div>
 </aside>
 </main>
 <div class="gw-totd-modal" id="totdModal" role="dialog" aria-modal="true" aria-label="Trade of the day">
@@ -1944,6 +2043,7 @@ html:is(.dark-mode,.navy-mode) .gw-skel-row i{border-color:rgba(255,255,255,.3)}
       followingLoaded = true;
       return;
     }
+    gwFollowCacheLoad();
     try{
       const snap = await window.db.collection('follows').where('followerId','==',user.uid).limit(200).get();
       followingMap = {};
@@ -1954,6 +2054,7 @@ html:is(.dark-mode,.navy-mode) .gw-skel-row i{border-color:rgba(255,255,255,.3)}
       items.forEach(function(post){
         if(post.authorId && followingMap[post.authorId] && post.author) followingMap[post.authorId] = post.author;
       });
+      gwFollowCacheSave();
       renderFollowList();
       followingLoaded = true;
     }catch(e){
@@ -2145,7 +2246,7 @@ html:is(.dark-mode,.navy-mode) .gw-skel-row i{border-color:rgba(255,255,255,.3)}
     }
     var avHtml = t.authorPhoto ? '<img class="cmeta-avatar" src="'+esc(t.authorPhoto)+'" alt="">' : '<span class="cmeta-avatar cmeta-avatar-initial" data-author-pic="'+esc(t.authorId||'')+'">'+'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg>'+'</span>';
     var _me=me();
-    var followBtn=(t.authorId&&(!_me||_me.uid!==t.authorId))?'<button type="button" class="follow-author" data-follow-uid="'+esc(t.authorId)+'" data-follow-name="'+esc(authorClean)+'">'+(followingMap[t.authorId]?'Following':'Follow')+'</button>':'';
+    var followBtn=(t.authorId&&(!_me||_me.uid!==t.authorId))?'<button type="button" class="follow-author" data-follow-uid="'+esc(t.authorId)+'" data-follow-name="'+esc(authorClean)+'" aria-pressed="'+!!followingMap[t.authorId]+'" aria-label="'+(followingMap[t.authorId]?'Unfollow ':'Follow ')+esc(authorClean)+'">'+(followingMap[t.authorId]?'\u2713 Followed':'Follow')+'</button>':'';
     if(!isPlain) html += '<div class="cmeta">'+avHtml+'<span class="cmeta-left"><a class="author-link" href="/user/'+encodeURIComponent(slug)+'">'+esc(author)+'</a>'+((isPlain||isQuote)?'':' · '+esc(timeAgo(t.createdAt))+(t.editedAt?' · edited '+esc(timeAgo(t.editedAt)):''))+'</span>'+followBtn+'<span class="cmeta-dots" data-dots-for="'+esc(t.id)+'"></span></div>';
     if(isPlain){
       html += '<div class="repost-full" data-quoted="'+esc(t.quotedPostId)+'"><a class="tw-quote-card" href="'+esc(qUrl||('/community/p/'+encodeURIComponent(t.id)))+'" onclick="event.stopPropagation()">';
@@ -3066,14 +3167,43 @@ html:is(.dark-mode,.navy-mode) .gw-skel-row i{border-color:rgba(255,255,255,.3)}
     if(navigator.share){ navigator.share({title:t.title||'Sixers Hoops',url:url}).then(done).catch(function(){}); }
     else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(done).catch(function(){}); }
   }
+  var gwFollowPinned={};
+  function gwFollowCacheSave(){
+    var u=me(); if(!u)return;
+    try{localStorage.setItem('sixershoops_following_cache_v1',JSON.stringify({owner:u.uid,map:followingMap}));}catch(e){}
+  }
+  function gwFollowCacheLoad(){
+    var u=me(); if(!u)return false;
+    try{
+      var raw=JSON.parse(localStorage.getItem('sixershoops_following_cache_v1')||'null');
+      if(raw&&raw.owner===u.uid&&raw.map&&typeof raw.map==='object'){followingMap=raw.map;return true;}
+    }catch(e){}
+    return false;
+  }
+  function paintFollowButtons(uid){
+    var on=!!followingMap[uid];
+    document.querySelectorAll('[data-follow-uid="'+uid+'"]').forEach(function(b){
+      b.textContent=on?'\u2713 Followed':'Follow';
+      b.setAttribute('aria-pressed',String(on));
+      b.setAttribute('aria-label',(on?'Unfollow ':'Follow ')+(b.getAttribute('data-follow-name')||''));
+      b.classList.toggle('is-followed',on);
+    });
+  }
   async function toggleFollowAuthor(uid,name,btn){
     var u=me(); if(!u){triggerLogin();return;}
     if(!window.db||!uid||u.uid===uid)return;
-    if(btn)btn.disabled=true;
+    if(btn&&btn.dataset.busy)return;
+    if(btn)btn.dataset.busy='1';
+    var wasFollowing=!!followingMap[uid];
+    /* Show the new state at once and keep the row in place so Followed is
+       visible and the same tap can unfollow. Firestore plus the local
+       cache below make the state persist across reloads. */
+    gwFollowPinned[uid]=true;
+    if(wasFollowing)delete followingMap[uid]; else followingMap[uid]=name||uid;
+    paintFollowButtons(uid); gwFollowCacheSave(); renderFollowList();
     try{
       var ref=window.db.collection('follows').doc(u.uid+'_'+uid);
-      var snap=await ref.get();
-      if(snap.exists){ await ref.delete(); delete followingMap[uid]; }
+      if(wasFollowing){ await ref.delete(); }
       else{
         await ref.set(JSON.parse(JSON.stringify({
           followerId:String(u.uid), followingId:String(uid),
@@ -3081,18 +3211,15 @@ html:is(.dark-mode,.navy-mode) .gw-skel-row i{border-color:rgba(255,255,255,.3)}
           followingName:String(name||'').replace(/^u\//,''),
           createdAt:String(new Date().toISOString())
         })));
-        followingMap[uid]=name||uid;
       }
-      document.querySelectorAll('[data-follow-uid="'+uid+'"]').forEach(function(b){
-        b.textContent=b.classList.contains('gw-person-add')?(followingMap[uid]?'Following':'+'):(followingMap[uid]?'Following':'Follow');
-      });
-      renderFollowList(); renderPeople();
       if(sortMode==='feed') render();
     }catch(e){
+      if(wasFollowing)followingMap[uid]=name||uid; else delete followingMap[uid];
+      paintFollowButtons(uid); gwFollowCacheSave(); renderFollowList();
       var msg=(e&&e.message)?e.message:String(e);
       alert(/permission|insufficient/i.test(msg)?'Follow blocked by Firestore rules on the follows collection.':"Couldn't update follow: "+msg);
     }
-    if(btn)btn.disabled=false;
+    if(btn)delete btn.dataset.busy;
   }
   /* People you may know: scored from activity, followers, mutual follows and recency.
      Falls back to the users collection so it shows signed-out and on first load too. */
@@ -3105,13 +3232,14 @@ html:is(.dark-mode,.navy-mode) .gw-skel-row i{border-color:rgba(255,255,255,.3)}
   function peopleCandidates(){
     var u=me(), byUid={};
     function get(uid){
-      return byUid[uid]||(byUid[uid]={uid:uid,name:'',photo:'',posts:0,votes:0,comments:0,followers:0,mutual:0,latest:0});
+      return byUid[uid]||(byUid[uid]={uid:uid,name:'',handle:'',photo:'',posts:0,votes:0,comments:0,followers:0,mutual:0,latest:0});
     }
     (items||[]).forEach(function(t){
       if(t.authorId&&!/repost/.test(t.postType||t.type||'')){
         var p=get(t.authorId);
         p.posts++; p.votes+=t.votes||0;
         if(!p.name)p.name=String(t.author||'').replace(/^u\//,'');
+        if(!p.handle)p.handle=p.name;
         if(!p.photo&&t.authorPhoto)p.photo=t.authorPhoto;
         p.latest=Math.max(p.latest,peopleTs(t.createdAt));
       }
@@ -3119,6 +3247,7 @@ html:is(.dark-mode,.navy-mode) .gw-skel-row i{border-color:rgba(255,255,255,.3)}
         if(m&&m.authorId){
           var cp=get(m.authorId); cp.comments++;
           if(!cp.name&&m.author)cp.name=String(m.author).replace(/^u\//,'');
+          if(!cp.handle)cp.handle=cp.name;
           cp.latest=Math.max(cp.latest,peopleTs(m.createdAt));
         }
       });
@@ -3126,7 +3255,8 @@ html:is(.dark-mode,.navy-mode) .gw-skel-row i{border-color:rgba(255,255,255,.3)}
     if(peopleState.users){
       Object.keys(peopleState.users).forEach(function(uid){
         var x=peopleState.users[uid], p=get(uid);
-        if(!p.name)p.name=x.name;
+        if(x.name)p.name=x.name;
+        if(x.handle)p.handle=x.handle;
         if(!p.photo)p.photo=x.photo;
         if(x.followers>p.followers)p.followers=x.followers;
         p.latest=Math.max(p.latest,x.latest);
@@ -3143,18 +3273,18 @@ html:is(.dark-mode,.navy-mode) .gw-skel-row i{border-color:rgba(255,255,255,.3)}
     return Object.keys(byUid).map(function(k){return byUid[k];}).filter(function(p){
       if(!p.name)return false;
       if(u&&p.uid===u.uid)return false;
-      if(followingMap[p.uid])return false;
       if(muted.some(function(m){return m.id===p.uid||m.name===p.name;}))return false;
       return true;
     }).map(function(p){
       var ageDays=p.latest?(Date.now()-p.latest)/86400000:9999;
       var recency=ageDays<=2?12:(ageDays<=7?8:(ageDays<=30?4:(ageDays<=90?1:0)));
       p.score=p.posts*4+p.comments*2+Math.max(0,p.votes)+p.followers*3+p.mutual*10+recency+(p.photo?1:0);
-      p.reason=p.mutual?('Followed by '+p.mutual+' '+(p.mutual===1?'person':'people')+' you follow')
-        :(p.posts?(p.posts+' post'+(p.posts===1?'':'s')+' in the community')
-        :(p.followers?(p.followers+' follower'+(p.followers===1?'':'s')):'New to Sixers Hoops'));
+      p.followed=!!followingMap[p.uid];
       return p;
-    }).sort(function(a,b){return b.score-a.score||b.latest-a.latest;}).slice(0,5);
+    }).sort(function(a,b){
+      function rank(p){return gwFollowPinned[p.uid]?0:(p.followed?2:1);}
+      return rank(a)-rank(b)||b.score-a.score||b.latest-a.latest;
+    }).slice(0,5);
   }
   function paintPeople(people){
     var boxes=document.querySelectorAll('[data-gw-people]');
@@ -3168,11 +3298,13 @@ html:is(.dark-mode,.navy-mode) .gw-skel-row i{border-color:rgba(255,255,255,.3)}
     }
     var html=people.map(function(p){
       var av=p.photo?'<img src="'+esc(p.photo)+'" alt="">':'<span data-author-pic="'+esc(p.uid)+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg></span>';
-      var slug=p.name.toLowerCase().replace(/[^a-z0-9_-]+/g,'-');
+      var handle=String(p.handle||p.name||'').replace(/^u\//,'').replace(/^@/,'');
+      var slug=handle.toLowerCase().replace(/[^a-z0-9_-]+/g,'-');
+      var on=!!followingMap[p.uid];
       return '<div class="gw-person"><a class="gw-pava" href="/user/'+encodeURIComponent(slug)+'">'+av+'</a>'
-        +'<div><a href="/user/'+encodeURIComponent(slug)+'"><b>'+esc(p.name)+'</b></a>'
-        +'<p>'+esc(p.reason)+'</p></div>'
-        +'<button type="button" class="gw-person-add" data-follow-uid="'+esc(p.uid)+'" data-follow-name="'+esc(p.name)+'" aria-label="Follow '+esc(p.name)+'">+</button></div>';
+        +'<div class="gw-person-main"><a href="/user/'+encodeURIComponent(slug)+'"><b>'+esc(p.name)+'</b></a>'
+        +'<p class="gw-handle">@'+esc(handle)+'</p></div>'
+        +'<button type="button" class="gw-person-add'+(on?' is-followed':'')+'" data-follow-uid="'+esc(p.uid)+'" data-follow-name="'+esc(p.name)+'" aria-pressed="'+on+'" aria-label="'+(on?'Unfollow ':'Follow ')+esc(p.name)+'">'+(on?'\u2713 Followed':'Follow')+'</button></div>';
     }).join('');
     boxes.forEach(function(box){box.innerHTML=html;});
     hydrateAuthorPics(people.map(function(p){return {authorId:p.uid};}));
@@ -3182,10 +3314,12 @@ html:is(.dark-mode,.navy-mode) .gw-skel-row i{border-color:rgba(255,255,255,.3)}
       var out={};
       snap.docs.forEach(function(d){
         var x=d.data()||{};
-        var name=String(x.username||x.displayName||x.name||x.handle||'').replace(/^u\//,'').trim();
+        var handle=String(x.username||x.handle||x.displayName||x.name||'').replace(/^u\//,'').replace(/^@/,'').trim();
+        var name=String(x.displayName||x.name||x.username||x.handle||'').replace(/^u\//,'').trim();
         if(!name)return;
         out[d.id]={
           name:name,
+          handle:handle||name,
           photo:x.photoURL||x.photo||x.avatarUrl||x.avatar||x.profilePic||'',
           followers:Number(x.followerCount||x.followersCount||(Array.isArray(x.followers)?x.followers.length:0))||0,
           latest:Math.max(peopleTs(x.lastActiveAt),peopleTs(x.updatedAt),peopleTs(x.createdAt))

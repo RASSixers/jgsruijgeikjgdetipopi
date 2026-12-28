@@ -498,7 +498,7 @@
     #otherWrap{display:block!important}
     #reportOther{min-height:140px;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--border-strong,#cbd5e1);border-radius:12px;padding:.85rem 1rem;font-size:.95rem;line-height:1.55}
 
-    /* v13: post-page graphic matches profile wall — white, plain status */
+    /* v13: post-page graphic matches profile wall, white, plain status */
     .sh-hero{background:#ffffff!important;border:1px solid var(--border);border-radius:14px;box-shadow:none;color:#111418}
     .sh-brand{color:#111418}
     .sh-status-wrap{gap:.35rem;margin:1rem 0 .6rem}
@@ -727,7 +727,7 @@ html:is(.dark-mode,.navy-mode) #createModal #cDesc,html:is(.dark-mode,.navy-mode
 </style>
 
 <style id="sh-editor-v70">
-/* v70 — modern professional toolbar + larger post box */
+/* v70, modern professional toolbar + larger post box */
 .sh-toolbar{
   display:flex;flex-wrap:wrap;align-items:center;gap:6px;
   padding:10px 12px;
@@ -830,7 +830,7 @@ textarea:has(+.sh-preview:not(:empty)){border-radius:0!important}
   color:#64748b;margin-bottom:10px;
 }
 
-/* Comment / quote boxes — roomier + same modern toolbar */
+/* Comment / quote boxes, roomier + same modern toolbar */
 #commentInput,#quoteModalText{
   display:block;width:100%;box-sizing:border-box;
   min-height:180px;max-height:48dvh;
@@ -891,7 +891,6 @@ body{background:#fff;color:#000}
 .engage:has(#btnUp.active-up) .e-count{color:#dc2626}
 .engage:has(#btnDown.active-down) .e-count{color:#2563eb}
 .engage #btnBookmark.booked svg{fill:currentColor}
-.gw-counts{order:7;margin-left:auto;font-size:14px;font-weight:500;color:#000;white-space:nowrap}
 .follow-btn{border:1px solid #000;border-radius:999px;padding:6px 16px;font:600 13px Lexend,sans-serif;background:none;color:#000;cursor:pointer}
 .follow-btn.following{background:#000;color:#fff;border-color:#000}
 .quote-box{border:1px solid rgba(0,0,0,.3);border-radius:16px;padding:1rem 1.1rem;margin-top:.25rem;background:transparent}
@@ -900,7 +899,6 @@ body{background:#fff;color:#000}
 .post-avatar svg{width:70%;height:70%}
 .tw-quote-avatar svg{width:70%;height:70%}
 @media(max-width:760px){
- .gw-counts{display:none}
  .engage{flex-wrap:wrap}
  .engage .e-pill{min-width:42px;padding:8px 7px}
  .wrap{padding-bottom:104px}
@@ -912,7 +910,6 @@ html:is(.dark-mode,.navy-mode) .engage .e-split button.active-down{color:#2563eb
 html:is(.dark-mode,.navy-mode) .engage .e-count{color:#fff}
 html:is(.dark-mode,.navy-mode) .engage:has(#btnUp.active-up) .e-count{color:#dc2626}
 html:is(.dark-mode,.navy-mode) .engage:has(#btnDown.active-down) .e-count{color:#2563eb}
-html:is(.dark-mode,.navy-mode) .gw-counts{color:#fff}
 html:is(.dark-mode,.navy-mode) .follow-btn{border-color:#fff;color:#fff}
 html:is(.dark-mode,.navy-mode) .follow-btn.following{background:#fff;color:#000;border-color:#fff}
 html:is(.dark-mode,.navy-mode) .quote-box{border-color:rgba(255,255,255,.4)}
@@ -1200,7 +1197,7 @@ html:is(.dark-mode,.navy-mode) .quote-box{border-color:rgba(255,255,255,.4)}
   function profileUrlForAuthor(author, authorId){
     const handle=String(author||'').replace(/^u\//,'');
     const slug=handle.toLowerCase().replace(/[^a-z0-9_-]+/g,'-') || 'user';
-    // Live site format: /user/(name) — uid helps resolve exact account
+    // Live site format: /user/(name), uid helps resolve exact account
     return '/user/'+encodeURIComponent(slug)+(authorId?('?uid='+encodeURIComponent(authorId)):'');
   }
   function triggerLogin(){const b=document.getElementById('navSignInBtn');if(b)b.click();else alert('Please sign in.');}
@@ -1308,7 +1305,7 @@ html:is(.dark-mode,.navy-mode) .quote-box{border-color:rgba(255,255,255,.4)}
       return { cls: cls, text: text };
     }
     function money(n){
-      if(n==null || !isFinite(Number(n))) return '—';
+      if(n==null || !isFinite(Number(n))) return ', ';
       return fmtM(Number(n)) || '$0';
     }
 
@@ -1326,10 +1323,10 @@ html:is(.dark-mode,.navy-mode) .quote-box{border-color:rgba(255,255,255,.4)}
       var net = recv - send;
       var netCls = net > 0 ? 'neg' : (net < 0 ? 'pos' : '');
       var netStr = (net >= 0 ? '+' : '') + (fmtM(net) || '$0');
-      var cap = hasPayroll ? distLabel(salaryCap, post) : { cls: '', text: '—' };
-      var tax = hasPayroll ? distLabel(luxuryTax, post) : { cls: '', text: '—' };
-      var a1 = hasPayroll ? distLabel(firstApron, post) : { cls: '', text: '—' };
-      var a2 = hasPayroll ? distLabel(secondApron, post) : { cls: '', text: '—' };
+      var cap = hasPayroll ? distLabel(salaryCap, post) : { cls: '', text: ', ' };
+      var tax = hasPayroll ? distLabel(luxuryTax, post) : { cls: '', text: ', ' };
+      var a1 = hasPayroll ? distLabel(firstApron, post) : { cls: '', text: ', ' };
+      var a2 = hasPayroll ? distLabel(secondApron, post) : { cls: '', text: ', ' };
       var logoHtml = r.abbr
         ? '<img class="tb-logo" src="'+esc(teamLogoUrl(r.abbr))+'" alt="'+esc(r.abbr)+'" onerror="this.style.display=\'none\';this.nextElementSibling&&(this.nextElementSibling.style.display=\'flex\')"><span class="tb-logo-fallback" style="background:'+esc(r.color||'#64748b')+';display:none">'+esc((r.abbr||'').slice(0,3))+'</span>'
         : '<span class="tb-logo-fallback" style="background:'+esc(r.color||'#64748b')+'">'+esc((r.name||'T').slice(0,3))+'</span>';
@@ -1339,8 +1336,8 @@ html:is(.dark-mode,.navy-mode) .quote-box{border-color:rgba(255,255,255,.4)}
         '<div class="tb-row"><span class="tb-row-label">Taking in</span><span class="tb-row-val">'+esc(money(recv))+'</span></div>'+
         '<div class="tb-row"><span class="tb-row-label">Net change</span><span class="tb-row-val '+netCls+'">'+esc(netStr)+'</span></div>'+
         '<div class="tb-divider"></div>'+
-        '<div class="tb-row"><span class="tb-row-label">Pre-trade payroll</span><span class="tb-row-val">'+esc(hasPayroll ? money(pre) : '—')+'</span></div>'+
-        '<div class="tb-row"><span class="tb-row-label">Post-trade payroll</span><span class="tb-row-val">'+esc(hasPayroll ? money(post) : '—')+'</span></div>'+
+        '<div class="tb-row"><span class="tb-row-label">Pre-trade payroll</span><span class="tb-row-val">'+esc(hasPayroll ? money(pre) : ', ')+'</span></div>'+
+        '<div class="tb-row"><span class="tb-row-label">Post-trade payroll</span><span class="tb-row-val">'+esc(hasPayroll ? money(post) : ', ')+'</span></div>'+
         '<div class="tb-divider"></div>'+
         '<div class="tb-sub">Distance from Thresholds</div>'+
         '<div class="tb-row"><span class="tb-row-label">Salary Cap ('+esc(money(salaryCap))+')</span><span class="tb-row-val '+cap.cls+'">'+esc(cap.text)+'</span></div>'+
@@ -1698,7 +1695,7 @@ html:is(.dark-mode,.navy-mode) .quote-box{border-color:rgba(255,255,255,.4)}
     if(!text && !(window._pendingCommentImage||''))return;
     try{
       var _now=Date.now(),_hits=JSON.parse(localStorage.getItem('sh_comment_times')||'[]').filter(function(x){return _now-x<60000;});
-      if(_hits.length && _now-_hits[_hits.length-1]<3000){showToast('Slow down — wait a few seconds between comments.');return;}
+      if(_hits.length && _now-_hits[_hits.length-1]<3000){showToast('Slow down, wait a few seconds between comments.');return;}
       if(_hits.length>=5){showToast('Too many comments too fast. Try again in a minute.');return;}
       _hits.push(_now);localStorage.setItem('sh_comment_times',JSON.stringify(_hits));
     }catch(_){}
@@ -2031,7 +2028,7 @@ html:is(.dark-mode,.navy-mode) .quote-box{border-color:rgba(255,255,255,.4)}
     var photo = (cachedAuthor && cachedAuthor.photoURL) || t.authorPhoto || t.photoURL || '';
     if (cachedAuthor && cachedAuthor.name) { displayName = cachedAuthor.name; handle = cachedAuthor.name; }
     html+='<div class="post-head-row">';
-    // Avatar — real profile pic from users/{authorId}
+    // Avatar, real profile pic from users/{authorId}
     html+='<div class="post-avatar" id="postAuthorAvatar"'+(t.authorId?(' data-author-id="'+esc(t.authorId)+'"'):'')+'>';
     if(photo) html+='<img src="'+esc(photo)+'" alt="">';
     else html+='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg>';
@@ -2041,7 +2038,7 @@ html:is(.dark-mode,.navy-mode) .quote-box{border-color:rgba(255,255,255,.4)}
     html+='<div class="post-head-meta">';
     html+='<span class="posted-by">Posted by </span>';
     html+='<a class="post-author-name" href="'+esc(profileUrlForAuthor(author,t.authorId))+'">u/'+esc(handle)+'</a>';
-    // createdAt may be {} if an old sanitize stripped serverTimestamp — treat empty objects as missing
+    // createdAt may be {} if an old sanitize stripped serverTimestamp, treat empty objects as missing
     function isEmptyTime(v){
       if(v==null||v==='') return true;
       if(typeof v==='object' && !Array.isArray(v) && typeof v.toDate!=='function' && typeof v.toMillis!=='function' && v.seconds==null && v._seconds==null){
@@ -2139,7 +2136,6 @@ html:is(.dark-mode,.navy-mode) .quote-box{border-color:rgba(255,255,255,.4)}
     html+='</div></div>';
     html+='<button type="button" class="e-pill" id="btnActivity" title="Likes and reposts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-11"/></svg>Activity</button>';
     html+='<button type="button" class="e-pill" id="btnShare"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> Share</button>';
-    html+='<span class="gw-counts">'+(t.votes||0)+' votes · '+commentCount+' comments</span>';
     html+='</div>';
 
     html+=renderComments(t.comments||[]);

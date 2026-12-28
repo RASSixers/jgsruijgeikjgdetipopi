@@ -777,7 +777,7 @@ body{background:#fff;color:#000;padding-top:64px}
 .profile-cover-word{font-size:34px;font-weight:800;letter-spacing:.14em;text-align:center;padding:0 16px}
 .profile-cover-bar{width:64px;height:5px;background:#006BB6;border-radius:999px}
 .profile-identity{display:flex;align-items:flex-start;gap:18px;padding:0 6px}
-.profile-avatar-wrap{flex:none;margin-top:-56px;position:relative;z-index:2}
+.profile-avatar-wrap{flex:none;margin-top:16px;position:relative;z-index:2}
 .profile-avatar-large{width:112px;height:112px;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:2rem;color:#fff;overflow:hidden;background:#000;box-sizing:border-box}
 .profile-avatar-large img{width:100%;height:100%;object-fit:cover}
 .profile-avatar-large svg{width:70%;height:70%}
@@ -893,7 +893,7 @@ body{background:#fff;color:#000;padding-top:64px}
  .profile-cover{height:128px;border-radius:8px}
  .profile-cover-word{font-size:22px}
  .profile-identity{flex-wrap:wrap;gap:0 14px;padding:0}
- .profile-avatar-wrap{margin-top:-42px}
+ .profile-avatar-wrap{margin-top:14px}
  .profile-avatar-large{width:84px;height:84px;border-width:3px}
  .profile-identity-info{padding-top:10px}
  .profile-displayname{font-size:20px}
@@ -983,6 +983,60 @@ html:is(.dark-mode,.navy-mode) .inbox-actions .feed-vote{color:#fff}
 html:is(.dark-mode,.navy-mode) .profile-avatar-large{color:#fff;border-color:#000}
 html:is(.dark-mode,.navy-mode) .feed-card-avatar{color:#fff}
 html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255,255,.5)}
+
+/* Tab switching: slim progress bar plus a short fade, no blank flash */
+#tabProgress{position:fixed;top:0;left:0;right:0;height:3px;z-index:10060;pointer-events:none;opacity:0;transition:opacity .18s ease}
+#tabProgress span{display:block;height:100%;width:0;background:#000;transition:width .32s ease}
+#tabProgress.on{opacity:1}
+html:is(.dark-mode,.navy-mode) #tabProgress span{background:#fff}
+#pageContent{transition:opacity .16s ease,transform .16s ease}
+#pageContent.tab-leaving{opacity:.25;transform:translateY(3px)}
+@keyframes tabEnter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+#pageContent.tab-entering{animation:tabEnter .28s ease both}
+.profile-tabs .profile-tab{transition:color .15s ease,border-color .15s ease}
+@media (prefers-reduced-motion:reduce){
+ #pageContent{transition:none}
+ #pageContent.tab-leaving{opacity:1;transform:none}
+ #pageContent.tab-entering{animation:none}
+ #tabProgress span{transition:none}
+}
+/* Follow pending spinner, shared by the profile pill and recommend rows */
+.profile-actions .btn-follow,.gw-follow-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.follow-spinner{width:14px;height:14px;flex:none;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:followSpin .7s linear infinite}
+@keyframes followSpin{to{transform:rotate(360deg)}}
+.profile-actions .btn-follow:disabled,.gw-follow-btn:disabled{opacity:1;cursor:default}
+@media (prefers-reduced-motion:reduce){.follow-spinner{animation-duration:1.6s}}
+/* Banner upload controls, own profile only */
+.profile-cover-controls{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;gap:8px}
+.profile-cover-btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 15px;border:1px solid #000;border-radius:999px;background:#fff;color:#000;font:600 13.5px Lexend,system-ui,sans-serif;cursor:pointer}
+.profile-cover-btn svg{width:16px;height:16px;flex:none}
+.profile-cover-btn:hover{background:#000;color:#fff}
+.profile-cover-btn:disabled{opacity:.55;cursor:default}
+html:is(.dark-mode,.navy-mode) .profile-cover-btn{background:#000;color:#fff;border-color:#fff}
+html:is(.dark-mode,.navy-mode) .profile-cover-btn:hover{background:#fff;color:#000}
+.banner-modal-overlay{position:fixed;inset:0;z-index:10070;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:18px;box-sizing:border-box}
+.banner-modal{width:min(640px,100%);background:#fff;color:#000;border:1px solid rgba(0,0,0,.25);border-radius:18px;padding:22px;box-sizing:border-box;max-height:calc(100vh - 36px);overflow:auto}
+.banner-modal h2{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;color:#000}
+.banner-modal p{font-size:14.5px;line-height:1.5;margin:0 0 16px;color:#000}
+.banner-preview{height:190px;border-radius:10px;overflow:hidden;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative}
+.banner-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner-modal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.banner-modal-actions button{min-height:44px;padding:0 22px;border-radius:999px;font:600 15px Lexend,system-ui,sans-serif;cursor:pointer;border:1px solid #000;background:#fff;color:#000}
+.banner-modal-actions button.primary{background:#000;color:#fff}
+.banner-modal-actions button:disabled{opacity:.55;cursor:default}
+.banner-modal-error{display:none;margin-top:14px;font-size:14px;font-weight:600;color:#dc2626}
+.banner-modal-error.show{display:block}
+html:is(.dark-mode,.navy-mode) .banner-modal{background:#000;color:#fff;border-color:rgba(255,255,255,.4)}
+html:is(.dark-mode,.navy-mode) .banner-modal h2,html:is(.dark-mode,.navy-mode) .banner-modal p{color:#fff}
+html:is(.dark-mode,.navy-mode) .banner-preview{background:#fff;color:#000}
+html:is(.dark-mode,.navy-mode) .banner-modal-actions button{background:#000;color:#fff;border-color:#fff}
+html:is(.dark-mode,.navy-mode) .banner-modal-actions button.primary{background:#fff;color:#000}
+@media(max-width:760px){
+ .banner-preview{height:128px}
+ .profile-cover-controls{right:10px;bottom:10px}
+ .profile-cover-btn{min-height:36px;padding:0 12px;font-size:13px}
+ .banner-modal{padding:18px}
+}
 </style>
 </head>
 <body>
@@ -1012,7 +1066,7 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
             <div class="profile-banner-inner">
                 <div class="profile-cover"><div class="profile-cover-word">SIXERS HOOPS</div><div class="profile-cover-bar"></div></div>
                 <div class="profile-identity">
-                    <div class="skeleton" style="width:112px;height:112px;border-radius:50%;flex-shrink:0;margin-top:-56px;"></div>
+                    <div class="skeleton" style="width:112px;height:112px;border-radius:50%;flex-shrink:0;margin-top:16px;"></div>
                     <div style="flex:1;padding-top:14px;">
                         <div class="skeleton" style="height:26px;width:38%;margin-bottom:10px;"></div>
                         <div class="skeleton" style="height:14px;width:24%;"></div>
@@ -1021,6 +1075,7 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
             </div>
         </div>
     </div>
+    <div id="tabProgress" aria-hidden="true"><span></span></div>
     <div class="profile-content" id="pageContent">
         <div id="feedContent">
             <div class="skeleton" style="height:20px;width:120px;margin:1.4rem 0 1.2rem;"></div>
@@ -1099,24 +1154,10 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
 
         let { slug, sub: currentSubPage } = parseRoute();
 
-        // Re-render on back/forward
-        window.addEventListener('popstate', () => {
-            const r = parseRoute();
-            currentSubPage = r.sub;
-            if (gUserData) {
-                renderBanner(gUserData, gPosts.length, gMyUid);
-                parkSidebar();
-                document.getElementById('pageContent').innerHTML = '<div id="feedContent"></div>';
-                renderSidebar(gUserData, gPosts.length, gMyUid);
-                if (currentSubPage === 'inbox') renderInbox(gMyUid);
-                else if (currentSubPage === 'notifications') renderNotifications(gMyUid);
-                else if (currentSubPage === 'bookmarks') renderBookmarks(gMyUid);
-                else if (currentSubPage === 'settings') renderSettings(gUserData, gMyUid);
-                else if (currentTab === 'about') renderAbout();
-                else if (currentTab === 'following') renderFollowingPanel();
-                else renderFeed();
-            }
-        });
+        // Back/forward and in-page tab nav share one route handler. It keeps
+        // the banner in place on tab switches, so the follow pill and banner
+        // image never flash back to a default state.
+        window.addEventListener('popstate', () => { handleRouteChange(); });
         // Legacy hashchange support
         window.addEventListener('hashchange', () => window.dispatchEvent(new Event('popstate')));
 
@@ -1130,6 +1171,493 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
         let gLikes = null;
         let likesFilter = 'all'; // all | posts | comments
         let gLikesLoading = false;
+
+        // ── Tab switching ─────────────────────────────────────────
+        // One switch path for every tab. The old content fades while a slim
+        // progress bar runs, then the new tab fades in. Tabs whose content is
+        // already loaded are cached as live DOM nodes, so returning to them
+        // restores the exact content and listeners with the same animation.
+        // Inbox, notifications and about always render fresh: inbox and
+        // notifications mark items read, and about borrows the sidebar node.
+        let activeTabKey = null;
+        const tabDomCache = {};
+        const TAB_CACHEABLE = { posts: 1, comments: 1, likes: 1, following: 1, bookmarks: 1, settings: 1 };
+        let tabSwitchSeq = 0;
+        let tabSwitchBusy = false;
+        let pendingTabSwitch = null;
+
+        function tabDelay(ms) { return new Promise(r => setTimeout(r, ms)); }
+        function reducedMotion() {
+            try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; }
+        }
+        function tabProgressStart() {
+            const bar = document.getElementById('tabProgress');
+            if (!bar) return;
+            const fill = bar.querySelector('span');
+            bar.classList.add('on');
+            if (fill) { fill.style.width = '0'; requestAnimationFrame(() => { fill.style.width = '72%'; }); }
+        }
+        function tabProgressDone(seq) {
+            const bar = document.getElementById('tabProgress');
+            if (!bar || seq !== tabSwitchSeq) return;
+            const fill = bar.querySelector('span');
+            if (fill) fill.style.width = '100%';
+            setTimeout(() => {
+                if (seq !== tabSwitchSeq) return;
+                bar.classList.remove('on');
+                if (fill) fill.style.width = '0';
+            }, 220);
+        }
+        function syncActiveTabs() {
+            document.querySelectorAll('#profileTabs .profile-tab').forEach(tab => {
+                const sub = tab.getAttribute('data-sub');
+                const feed = tab.getAttribute('data-tab');
+                const active = currentSubPage ? sub === currentSubPage : (!sub && feed === currentTab);
+                tab.classList.toggle('active', !!active);
+                if (active) tab.setAttribute('aria-current', 'page');
+                else tab.removeAttribute('aria-current');
+            });
+        }
+        function renderTabTarget(key) {
+            if (key === 'inbox') renderInbox(gMyUid);
+            else if (key === 'notifications') renderNotifications(gMyUid);
+            else if (key === 'bookmarks') renderBookmarks(gMyUid);
+            else if (key === 'settings') renderSettings(gUserData, gMyUid);
+            else if (key === 'about') renderAbout();
+            else if (key === 'following') renderFollowingPanel();
+            else renderFeed();
+        }
+        function captureTabCache(key) {
+            const fc = document.getElementById('feedContent');
+            if (!fc || !key || !TAB_CACHEABLE[key] || !fc.firstChild) return;
+            if (fc.querySelector('.loading-state')) return; // never cache a loading shell
+            const holder = document.createElement('div');
+            while (fc.firstChild) holder.appendChild(fc.firstChild);
+            tabDomCache[key] = holder;
+        }
+        async function switchTabContent(key) {
+            const pc = document.getElementById('pageContent');
+            const fc = document.getElementById('feedContent');
+            if (!pc || !fc) { renderTabTarget(key); return; }
+            if (key === activeTabKey && fc.firstChild && !tabSwitchBusy) {
+                const seq = ++tabSwitchSeq;
+                tabProgressStart();
+                pc.setAttribute('aria-busy', 'true');
+                pc.classList.remove('tab-entering');
+                void pc.offsetWidth;
+                pc.classList.add('tab-entering');
+                await tabDelay(reducedMotion() ? 60 : 340);
+                if (seq === tabSwitchSeq) { pc.setAttribute('aria-busy', 'false'); tabProgressDone(seq); }
+                return;
+            }
+            if (tabSwitchBusy) { pendingTabSwitch = key; return; }
+            tabSwitchBusy = true;
+            const seq = ++tabSwitchSeq;
+            const started = Date.now();
+            tabProgressStart();
+            pc.setAttribute('aria-busy', 'true');
+            const prevKey = activeTabKey;
+            const prevHeight = pc.offsetHeight;
+            if (prevHeight) pc.style.minHeight = prevHeight + 'px';
+            pc.classList.remove('tab-entering');
+            pc.classList.add('tab-leaving');
+            await tabDelay(reducedMotion() ? 0 : 150);
+            parkSidebar();
+            if (prevKey && prevKey !== key) captureTabCache(prevKey);
+            activeTabKey = key;
+            const cached = TAB_CACHEABLE[key] ? tabDomCache[key] : null;
+            if (cached) {
+                delete tabDomCache[key];
+                fc.innerHTML = '';
+                while (cached.firstChild) fc.appendChild(cached.firstChild);
+            } else {
+                fc.innerHTML = '';
+                renderTabTarget(key);
+            }
+            pc.classList.remove('tab-leaving');
+            void pc.offsetWidth;
+            pc.classList.add('tab-entering');
+            pc.style.minHeight = '';
+            while (seq === tabSwitchSeq) {
+                const elapsed = Date.now() - started;
+                if (elapsed >= 340 && !fc.querySelector('.loading-state')) break;
+                if (elapsed > 5000) break;
+                await tabDelay(60);
+            }
+            if (seq === tabSwitchSeq) { pc.setAttribute('aria-busy', 'false'); tabProgressDone(seq); }
+            tabSwitchBusy = false;
+            if (pendingTabSwitch && pendingTabSwitch !== activeTabKey) {
+                const next = pendingTabSwitch;
+                pendingTabSwitch = null;
+                switchTabContent(next);
+            } else {
+                pendingTabSwitch = null;
+            }
+        }
+        function handleRouteChange() {
+            const r = parseRoute();
+            currentSubPage = r.sub;
+            if (!gUserData) return;
+            const key = currentSubPage || currentTab || 'posts';
+            const banner = document.getElementById('pageBanner');
+            const bannerReady = banner && banner.dataset.profileUid === String(gUserData._uid || '')
+                && document.getElementById('profileTabs');
+            if (!bannerReady) {
+                renderBanner(gUserData, gPosts.length, gMyUid);
+                parkSidebar();
+                document.getElementById('pageContent').innerHTML = '<div id="feedContent"></div>';
+                renderSidebar(gUserData, gPosts.length, gMyUid);
+                activeTabKey = null;
+            }
+            syncActiveTabs();
+            switchTabContent(key);
+        }
+
+        // ── Follow state, one store for every follow button ───────
+        // The profile pill and every recommend row read and write this store,
+        // keyed by target uid, so the same person updates everywhere at once.
+        // Firestore follows docs stay the source of truth across reloads.
+        const followStore = new Map();
+        let followStoreOwner = null;
+        function followEntry(uid) {
+            uid = String(uid || '');
+            if (!followStore.has(uid)) {
+                followStore.set(uid, { known: false, following: false, pending: false, pendingTarget: false, loadFailed: false });
+            }
+            return followStore.get(uid);
+        }
+        function resetFollowStoreIfOwnerChanged(myUid) {
+            const owner = myUid || null;
+            if (followStoreOwner !== owner) { followStoreOwner = owner; followStore.clear(); }
+        }
+        function paintFollowButtons(uid) {
+            const entry = followEntry(uid);
+            document.querySelectorAll('[data-follow-uid]').forEach(btn => {
+                if (btn.getAttribute('data-follow-uid') !== String(uid)) return;
+                btn.classList.toggle('following', entry.following);
+                btn.classList.toggle('followed', entry.following);
+                btn.setAttribute('aria-pressed', entry.following ? 'true' : 'false');
+                if (entry.pending) {
+                    btn.disabled = true;
+                    btn.setAttribute('aria-busy', 'true');
+                    btn.innerHTML = '<span class="follow-spinner" aria-hidden="true"></span><span>'
+                        + (entry.pendingTarget ? 'Following' : 'Unfollowing') + '</span>';
+                } else if (!entry.known && followStoreOwner && !entry.loadFailed) {
+                    // Signed in but state not loaded yet. Disabled with a spinner
+                    // so a fast click cannot toggle the wrong way.
+                    btn.disabled = true;
+                    btn.setAttribute('aria-busy', 'true');
+                    btn.innerHTML = '<span class="follow-spinner" aria-hidden="true"></span><span>Follow</span>';
+                } else {
+                    btn.disabled = false;
+                    btn.removeAttribute('aria-busy');
+                    btn.textContent = entry.following ? 'Followed' : 'Follow';
+                }
+            });
+        }
+        function seedFollowState(uid, following) {
+            const entry = followEntry(uid);
+            if (entry.pending) return;
+            entry.known = true;
+            entry.following = !!following;
+            entry.loadFailed = false;
+            paintFollowButtons(uid);
+        }
+        async function loadFollowState(uid) {
+            const entry = followEntry(uid);
+            if (entry.known || entry.pending) { paintFollowButtons(uid); return; }
+            const db = getDB();
+            const me = ensureAuthUser();
+            if (!db || !me || me.uid === uid) return;
+            paintFollowButtons(uid);
+            try {
+                const snap = await db.collection('follows').doc(me.uid + '_' + uid).get();
+                if (entry.pending) return;
+                entry.known = true;
+                entry.following = snap.exists;
+                entry.loadFailed = false;
+            } catch (err) {
+                console.error(err);
+                entry.loadFailed = true;
+            }
+            paintFollowButtons(uid);
+        }
+        async function toggleFollow(targetUid, targetName) {
+            targetUid = String(targetUid || '');
+            if (!targetUid) return;
+            const me = ensureAuthUser();
+            if (!me) { document.getElementById('navSignInBtn')?.click(); return; }
+            if (me.uid === targetUid) return;
+            resetFollowStoreIfOwnerChanged(me.uid);
+            const entry = followEntry(targetUid);
+            if (entry.pending) return; // double click guard
+            const db = getDB();
+            if (!db) { alert('Not connected. Try again.'); return; }
+            const previous = entry.following;
+            const next = !previous;
+            entry.pending = true;
+            entry.pendingTarget = next;
+            paintFollowButtons(targetUid);
+            const delay = tabDelay(500); // pending state shows for at least half a second
+            let succeeded = false;
+            try {
+                const ref = db.collection('follows').doc(me.uid + '_' + targetUid);
+                const snap = await ref.get();
+                const already = snap.exists;
+                if (next && !already) {
+                    await ref.set(JSON.parse(JSON.stringify({
+                        followerId: String(me.uid), followingId: targetUid,
+                        followerName: String(me.displayName || (me.email ? me.email.split('@')[0] : 'fan')),
+                        followingName: String(targetName || ''),
+                        createdAt: String(new Date().toISOString())
+                    })));
+                    if (gUserData && String(gUserData._uid) === targetUid) {
+                        try {
+                            const c = Number(gUserData.followerCount || 0) + 1;
+                            await db.collection('users').doc(targetUid).set({ followerCount: c }, { merge: true });
+                            gUserData.followerCount = c;
+                        } catch (_) {}
+                    }
+                    try {
+                        await db.collection('notifications').add(JSON.parse(JSON.stringify({
+                            recipientId: targetUid, type: 'follow', fromUserId: String(me.uid),
+                            fromName: String(me.displayName || 'fan'), text: 'started following you',
+                            message: 'started following you', read: false,
+                            createdAt: String(new Date().toISOString())
+                        })));
+                    } catch (_) {}
+                } else if (!next && already) {
+                    await ref.delete();
+                    if (gUserData && String(gUserData._uid) === targetUid) {
+                        try {
+                            const c = Math.max(0, Number(gUserData.followerCount || 1) - 1);
+                            await db.collection('users').doc(targetUid).set({ followerCount: c }, { merge: true });
+                            gUserData.followerCount = c;
+                        } catch (_) {}
+                    }
+                }
+                await delay;
+                entry.known = true;
+                entry.following = next;
+                entry.loadFailed = false;
+                succeeded = true;
+            } catch (err) {
+                await delay;
+                entry.following = previous; // revert every instance together
+                console.error('Follow error:', err);
+                const msg = (err && err.message) ? err.message : String(err);
+                if (/permission|insufficient/i.test(msg)) {
+                    alert('Follow blocked by Firestore rules. Allow signed in users to create and delete docs in the follows collection.');
+                } else {
+                    alert('Could not update follow. Try again.');
+                }
+            } finally {
+                entry.pending = false;
+                paintFollowButtons(targetUid);
+                if (gUserData && String(gUserData._uid) === targetUid) {
+                    const strongs = document.querySelectorAll('.profile-stats-row strong');
+                    if (strongs[0]) strongs[0].textContent = String(gUserData.followerCount || 0);
+                }
+                if (succeeded) {
+                    delete tabDomCache.following;
+                    if (activeTabKey === 'following' && gUserData && gMyUid === gUserData._uid) {
+                        renderFollowingPanel();
+                    }
+                }
+            }
+        }
+
+        // ── Profile banner upload, own profile only ───────────────
+        // Same pattern as the avatar upload in settings: there is no Firebase
+        // Storage SDK on this page, so the image is compressed in the browser
+        // and saved on the user doc in Firestore, here as bannerURL. The
+        // banner target size is tighter than the avatar one so a user with
+        // both images stays well under the Firestore document limit.
+        function coverUrlFor(ud) {
+            return (ud && (ud.bannerURL || ud.coverURL || ud.bannerImage || ud.coverImage)) || '';
+        }
+        function repaintCover(ud) {
+            const cover = document.querySelector('#pageBanner .profile-cover');
+            if (!cover) return;
+            const url = coverUrlFor(ud);
+            const controls = cover.querySelector('.profile-cover-controls');
+            const input = cover.querySelector('#bannerFileInput');
+            Array.from(cover.children).forEach(ch => {
+                if (ch !== controls && ch !== input) ch.remove();
+            });
+            const frag = document.createElement('div');
+            frag.innerHTML = url
+                ? `<img src="${esc(url)}" alt="">`
+                : '<div class="profile-cover-word">SIXERS HOOPS</div><div class="profile-cover-bar"></div>';
+            while (frag.firstChild) cover.insertBefore(frag.firstChild, controls || null);
+            const removeBtn = cover.querySelector('[data-banner-remove]');
+            if (removeBtn) removeBtn.style.display = url ? '' : 'none';
+            const label = cover.querySelector('[data-banner-change-label]');
+            if (label) label.textContent = url ? 'Change banner' : 'Add banner';
+        }
+        function compressBanner(file, maxW, quality) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Could not read that image. Try another file.'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('That file is not a readable image. Try a JPG or PNG.'));
+                    img.onload = () => {
+                        const targetAspect = 3.2;
+                        let sw = img.width, sh = img.height, sx = 0, sy = 0;
+                        if (img.width / img.height > targetAspect) {
+                            sw = Math.round(img.height * targetAspect);
+                            sx = Math.round((img.width - sw) / 2);
+                        } else {
+                            sh = Math.round(img.width / targetAspect);
+                            sy = Math.round((img.height - sh) / 2);
+                        }
+                        const w = Math.min(maxW, sw);
+                        const h = Math.max(1, Math.round(w / targetAspect));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w; canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        async function bannerFileToDataUrl(file) {
+            const steps = [[1600, 0.72], [1280, 0.64], [1024, 0.56], [880, 0.5]];
+            let last = '';
+            for (const [maxW, quality] of steps) {
+                last = await compressBanner(file, maxW, quality);
+                if (last.length <= 420000) return last;
+            }
+            return last;
+        }
+        function openBannerPreview(ud, dataUrl) {
+            document.querySelectorAll('.banner-modal-overlay').forEach(el => el.remove());
+            const overlay = document.createElement('div');
+            overlay.className = 'banner-modal-overlay';
+            overlay.setAttribute('role', 'dialog');
+            overlay.setAttribute('aria-modal', 'true');
+            overlay.setAttribute('aria-label', 'Preview banner');
+            overlay.innerHTML = `
+                <div class="banner-modal">
+                    <h2>Preview banner</h2>
+                    <p>This is how your banner will look. It is cropped to fill the banner area on desktop and mobile.</p>
+                    <div class="banner-preview"><img src="${esc(dataUrl)}" alt=""></div>
+                    <div class="banner-modal-error" role="alert"></div>
+                    <div class="banner-modal-actions">
+                        <button type="button" class="primary" data-banner-save>Save banner</button>
+                        <button type="button" data-banner-cancel>Cancel</button>
+                    </div>
+                </div>`;
+            document.body.appendChild(overlay);
+            const saveBtn = overlay.querySelector('[data-banner-save]');
+            const cancelBtn = overlay.querySelector('[data-banner-cancel]');
+            const errorEl = overlay.querySelector('.banner-modal-error');
+            const close = () => {
+                overlay.remove();
+                document.removeEventListener('keydown', onKey);
+            };
+            const onKey = (e) => { if (e.key === 'Escape') close(); };
+            document.addEventListener('keydown', onKey);
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+            cancelBtn.onclick = close;
+            saveBtn.onclick = async () => {
+                saveBtn.disabled = true;
+                cancelBtn.disabled = true;
+                saveBtn.textContent = 'Saving...';
+                errorEl.classList.remove('show');
+                try {
+                    const db = getDB();
+                    if (!db) throw new Error('Not connected. Try again.');
+                    await db.collection('users').doc(ud._uid).set({
+                        bannerURL: dataUrl,
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+                    ud.bannerURL = dataUrl;
+                    if (gUserData && gUserData._uid === ud._uid) gUserData.bannerURL = dataUrl;
+                    repaintCover(ud);
+                    close();
+                    showToast('Banner saved');
+                } catch (err) {
+                    console.error(err);
+                    const msg = (err && err.message) ? err.message : String(err);
+                    errorEl.textContent = /permission|insufficient/i.test(msg)
+                        ? 'Could not save your banner. Your database rules blocked it.'
+                        : 'Could not save your banner. Try again.';
+                    errorEl.classList.add('show');
+                    saveBtn.disabled = false;
+                    cancelBtn.disabled = false;
+                    saveBtn.textContent = 'Save banner';
+                }
+            };
+            saveBtn.focus();
+        }
+        function wireBannerUpload(ud) {
+            const input = document.getElementById('bannerFileInput');
+            const changeBtn = document.querySelector('[data-banner-change]');
+            const removeBtn = document.querySelector('[data-banner-remove]');
+            if (!input || !changeBtn) return;
+            changeBtn.onclick = () => input.click();
+            input.onchange = async () => {
+                const file = input.files && input.files[0];
+                input.value = '';
+                if (!file) return;
+                if (!file.type || !file.type.startsWith('image/')) {
+                    alert('Please choose an image file for your banner.');
+                    return;
+                }
+                if (file.size > 8 * 1024 * 1024) {
+                    alert('Banner image must be under 8 MB. Choose a smaller image.');
+                    return;
+                }
+                const label = changeBtn.querySelector('[data-banner-change-label]');
+                changeBtn.disabled = true;
+                if (label) label.textContent = 'Processing...';
+                try {
+                    const dataUrl = await bannerFileToDataUrl(file);
+                    if (dataUrl.length > 520000) {
+                        alert('That banner is still too large after compression. Try a smaller or simpler image.');
+                        return;
+                    }
+                    openBannerPreview(ud, dataUrl);
+                } catch (err) {
+                    console.error(err);
+                    alert(err.message || 'Could not process that banner image. Try another file.');
+                } finally {
+                    changeBtn.disabled = false;
+                    if (label) label.textContent = coverUrlFor(ud) ? 'Change banner' : 'Add banner';
+                }
+            };
+            if (removeBtn) {
+                removeBtn.onclick = async () => {
+                    if (!confirm('Remove your profile banner?')) return;
+                    removeBtn.disabled = true;
+                    try {
+                        const db = getDB();
+                        if (!db) throw new Error('Not connected. Try again.');
+                        await db.collection('users').doc(ud._uid).set({
+                            bannerURL: null, coverURL: null, bannerImage: null, coverImage: null,
+                            updatedAt: new Date().toISOString()
+                        }, { merge: true });
+                        ud.bannerURL = null; ud.coverURL = null;
+                        ud.bannerImage = null; ud.coverImage = null;
+                        if (gUserData && gUserData._uid === ud._uid) {
+                            gUserData.bannerURL = null; gUserData.coverURL = null;
+                            gUserData.bannerImage = null; gUserData.coverImage = null;
+                        }
+                        repaintCover(ud);
+                        showToast('Banner removed');
+                    } catch (err) {
+                        console.error(err);
+                        alert('Could not remove your banner. Try again.');
+                    } finally {
+                        removeBtn.disabled = false;
+                    }
+                };
+            }
+        }
 
         // ── Utils ─────────────────────────────────────────────────
         function esc(s) {
@@ -1210,6 +1738,7 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
             if (!db || !gUserData._uid) { fc.innerHTML = '<div class="following-panel"><h2>Following</h2>' + emptyState('Following unavailable', 'Try again in a moment.') + '</div>'; return; }
             try {
                 const snap = await db.collection('follows').where('followerId', '==', gUserData._uid).limit(100).get();
+                if (activeTabKey !== 'following') return;
                 const ids = snap.docs.map(d => (d.data() || {}).followingId).filter(Boolean);
                 if (!ids.length) { fc.innerHTML = '<div class="following-panel"><h2>Following</h2>' + emptyState('Not following anyone yet', 'People this profile follows will show up here.', '/community', 'Browse community') + '</div>'; return; }
                 const users = {};
@@ -1227,9 +1756,11 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
                     const av = u.photoURL ? `<span class="fr-av"><img src="${esc(u.photoURL)}" alt=""></span>` : `<span class="fr-av">${SILHOUETTE}</span>`;
                     return `<a class="following-row" href="/user/${encodeURIComponent(slug2)}">${av}<span><b>${esc(name)}</b><span>u/${esc(handle)}</span></span></a>`;
                 }).join('');
+                if (activeTabKey !== 'following') return;
                 fc.innerHTML = '<div class="following-panel"><h2>Following</h2>' + rows + '</div>';
             } catch (err) {
                 console.error(err);
+                if (activeTabKey !== 'following') return;
                 fc.innerHTML = '<div class="following-panel"><h2>Following</h2>' + emptyState('Could not load following', 'Something went wrong reaching the server. Refresh and try again.') + '</div>';
             }
         }
@@ -1266,48 +1797,27 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
             }
             if (!recBox) return;
             const paintRec = (people, followed) => {
+                resetFollowStoreIfOwnerChanged(myUid);
+                if (followed) {
+                    // Seed every known follow, including the profile being viewed,
+                    // so the banner pill and these rows agree from the start.
+                    Object.keys(followed).forEach(uid => seedFollowState(uid, true));
+                }
                 if (!people.length) { recBox.innerHTML = '<p class="gw-empty">No people to suggest right now.</p>'; return; }
                 recBox.innerHTML = people.map(person => {
                     const slug2 = String(person.handle).toLowerCase().replace(/[^a-z0-9_-]+/g, '-');
                     const av = person.photo ? `<img src="${esc(person.photo)}" alt="">` : SILHOUETTE;
-                    const isF = !!followed[person.uid];
-                    return `<div class="gw-person"><a class="gw-pava" href="/user/${encodeURIComponent(slug2)}">${av}</a><div class="gw-pinfo"><a href="/user/${encodeURIComponent(slug2)}"><b>${esc(person.name)}</b><span class="gw-handle">u/${esc(person.handle)}</span></a></div><button type="button" class="gw-follow-btn${isF ? ' followed' : ''}" data-rec-uid="${esc(person.uid)}" data-rec-name="${esc(person.name)}" aria-pressed="${isF}">${isF ? 'Followed' : 'Follow'}</button></div>`;
+                    const entry = followEntry(person.uid);
+                    if (followed && !entry.known && !entry.pending) seedFollowState(person.uid, !!followed[person.uid]);
+                    const isF = followEntry(person.uid).following;
+                    return `<div class="gw-person"><a class="gw-pava" href="/user/${encodeURIComponent(slug2)}">${av}</a><div class="gw-pinfo"><a href="/user/${encodeURIComponent(slug2)}"><b>${esc(person.name)}</b><span class="gw-handle">u/${esc(person.handle)}</span></a></div><button type="button" class="gw-follow-btn${isF ? ' followed following' : ''}" data-rec-uid="${esc(person.uid)}" data-rec-name="${esc(person.name)}" data-follow-uid="${esc(person.uid)}" data-follow-name="${esc(person.name)}" aria-pressed="${isF}">${isF ? 'Followed' : 'Follow'}</button></div>`;
                 }).join('');
                 recBox.querySelectorAll('[data-rec-uid]').forEach(btn => {
-                    btn.onclick = async () => {
-                        const me = ensureAuthUser();
-                        if (!me) { document.getElementById('navSignInBtn')?.click(); return; }
-                        const targetUid = btn.getAttribute('data-rec-uid');
-                        if (!targetUid || me.uid === targetUid) return;
-                        btn.disabled = true;
-                        try {
-                            const ref = db.collection('follows').doc(me.uid + '_' + targetUid);
-                            const snap = await ref.get();
-                            if (snap.exists) {
-                                await ref.delete();
-                                btn.textContent = 'Follow'; btn.classList.remove('followed'); btn.setAttribute('aria-pressed', 'false');
-                            } else {
-                                await ref.set(JSON.parse(JSON.stringify({
-                                    followerId: String(me.uid), followingId: String(targetUid),
-                                    followerName: String(me.displayName || (me.email ? me.email.split('@')[0] : 'fan')),
-                                    followingName: String(btn.getAttribute('data-rec-name') || ''),
-                                    createdAt: String(new Date().toISOString())
-                                })));
-                                btn.textContent = 'Followed'; btn.classList.add('followed'); btn.setAttribute('aria-pressed', 'true');
-                                try {
-                                    await db.collection('notifications').add(JSON.parse(JSON.stringify({
-                                        recipientId: String(targetUid), type: 'follow', fromUserId: String(me.uid),
-                                        fromName: String(me.displayName || 'fan'), text: 'started following you',
-                                        message: 'started following you', read: false, createdAt: String(new Date().toISOString())
-                                    })));
-                                } catch (_) {}
-                            }
-                        } catch (err) {
-                            console.error(err);
-                            alert('Could not update follow. Try again.');
-                        }
-                        btn.disabled = false;
-                    };
+                    btn.onclick = () => toggleFollow(btn.getAttribute('data-rec-uid'), btn.getAttribute('data-rec-name'));
+                });
+                people.forEach(person => {
+                    paintFollowButtons(person.uid);
+                    if (!followEntry(person.uid).known) loadFollowState(person.uid);
                 });
             };
             const mapUsers = (snap) => snap.docs.map(d => {
@@ -1319,7 +1829,7 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
             const followsPromise = myUid
                 ? db.collection('follows').where('followerId', '==', myUid).limit(200).get()
                     .then(snap => { const m = {}; snap.docs.forEach(d => { const f = d.data() || {}; if (f.followingId) m[f.followingId] = true; }); return m; })
-                    .catch(() => ({}))
+                    .catch(() => null)
                 : Promise.resolve({});
             const col = db.collection('users');
             col.orderBy('createdAt', 'desc').limit(40).get()
@@ -1337,9 +1847,28 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
         }
 
         // Intercept clicks on profile-tab anchors to do client-side nav (no full reload).
+        // Feed tabs (Posts, About, Following, Comments, Votes) carry data-tab and
+        // are handled in renderBanner. They are skipped here on purpose: handling
+        // them in both places re-rendered the banner and reset follow state.
         document.addEventListener('click', (e) => {
+            const gw = e.target.closest('a[data-gw-link]');
+            if (gw && gUserData && gMyUid && gMyUid === gUserData._uid) {
+                const href = gw.getAttribute('href') || '';
+                if (href.startsWith('/user/')) {
+                    const k = gw.getAttribute('data-gw-link');
+                    e.preventDefault();
+                    if (k === 'profile') {
+                        currentTab = 'posts';
+                        history.pushState(null, '', tabHref(null));
+                    } else {
+                        history.pushState(null, '', tabHref(k));
+                    }
+                    window.dispatchEvent(new Event('popstate'));
+                    return;
+                }
+            }
             const a = e.target.closest('a.profile-tab');
-            if (!a) return;
+            if (!a || a.hasAttribute('data-tab')) return;
             const href = a.getAttribute('href') || '';
             if (!(href.startsWith('/user/') || href.startsWith('/user.html'))) return;
             e.preventDefault();
@@ -1375,12 +1904,16 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
             const isAdmin = ud.isAdmin === true || ud.role === 'admin';
             const isMod = ud.role === 'moderator' || ud.role === 'mod';
             const roleLabel = isAdmin ? 'Admin' : (isMod ? 'Moderator' : '');
-            const coverUrl = ud.bannerURL || ud.coverURL || ud.bannerImage || ud.coverImage || '';
+            const coverUrl = coverUrlFor(ud);
+            resetFollowStoreIfOwnerChanged(myUid);
+            const bannerFollowEntry = (!isOwn && ud._uid) ? followEntry(ud._uid) : null;
             const verified = isAdmin ? '<svg class="profile-verified" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified admin"><path d="M12 1.7l2.5 2 3.2-.3 1 3 3 1.2-1.2 3 1.2 3-3 1.2-1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1-3-3-1.2L3.5 10 2.3 7l3-1.2 1-3 3.2.3z"/><path d="M10.6 15.6l-2.3-2.3 1.2-1.2 1.1 1.1 3.7-3.7 1.2 1.2z" fill="#fff"/></svg>' : '';
-            document.getElementById('pageBanner').innerHTML = `
+            const pageBannerEl = document.getElementById('pageBanner');
+            pageBannerEl.dataset.profileUid = String(ud._uid || '');
+            pageBannerEl.innerHTML = `
             <div class="profile-banner">
                 <div class="profile-banner-inner">
-                    <div class="profile-cover">${coverUrl ? `<img src="${esc(coverUrl)}" alt="">` : '<div class="profile-cover-word">SIXERS HOOPS</div><div class="profile-cover-bar"></div>'}</div>
+                    <div class="profile-cover">${coverUrl ? `<img src="${esc(coverUrl)}" alt="">` : '<div class="profile-cover-word">SIXERS HOOPS</div><div class="profile-cover-bar"></div>'}${isOwn ? `<div class="profile-cover-controls"><button type="button" class="profile-cover-btn" data-banner-change><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-banner-change-label>${coverUrl ? 'Change banner' : 'Add banner'}</span></button><button type="button" class="profile-cover-btn" data-banner-remove style="display:${coverUrl ? '' : 'none'}">Remove</button></div><input type="file" id="bannerFileInput" accept="image/*" hidden>` : ''}</div>
                     <div class="profile-identity">
                         <div class="profile-avatar-wrap">
                             <div class="profile-avatar-large" style="background:${avatarBg}">${avatarInner}</div>
@@ -1411,7 +1944,7 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
                             </button>
                             ${isOwn
                                 ? `<button class="btn-follow" id="bannerEditBtn">Edit Profile</button>`
-                                : `<button class="btn-follow" id="bannerFollowBtn">Follow</button>`}
+                                : `<button type="button" class="btn-follow${bannerFollowEntry && bannerFollowEntry.following ? ' following followed' : ''}" id="bannerFollowBtn" data-follow-uid="${esc(ud._uid || '')}" data-follow-name="${esc(ud.username || ud.usernameLower || '')}" aria-pressed="${bannerFollowEntry && bannerFollowEntry.following ? 'true' : 'false'}">${bannerFollowEntry && bannerFollowEntry.following ? 'Followed' : 'Follow'}</button>`}
                         </div>
                     </div>
                     <div class="profile-tabs" id="profileTabs">
@@ -1433,134 +1966,45 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
                 <a class="profile-tab ${activeFeed==='comments'?'active':''}" href="${tabHref(null)}" data-tab="comments">Comments</a>
                 <a class="profile-tab ${activeFeed==='likes'?'active':''}" href="${tabHref(null)}" data-tab="likes">Votes</a>
                 ${isOwn ? `
-                <a class="profile-tab ${currentSubPage==='bookmarks'?'active':''}" href="${tabHref('bookmarks')}">Bookmarks</a>
-                <a class="profile-tab ${currentSubPage==='inbox'?'active':''}" href="${tabHref('inbox')}">
+                <a class="profile-tab ${currentSubPage==='bookmarks'?'active':''}" href="${tabHref('bookmarks')}" data-sub="bookmarks">Bookmarks</a>
+                <a class="profile-tab ${currentSubPage==='inbox'?'active':''}" href="${tabHref('inbox')}" data-sub="inbox">
                     Inbox <span id="tab-inbox-count" class="tab-notif-pill hidden"></span>
                 </a>
-                <a class="profile-tab ${currentSubPage==='notifications'?'active':''}" href="${tabHref('notifications')}">
+                <a class="profile-tab ${currentSubPage==='notifications'?'active':''}" href="${tabHref('notifications')}" data-sub="notifications">
                     Notifications <span id="tab-notif-count" class="tab-notif-pill hidden"></span>
                 </a>
-                <a class="profile-tab ${currentSubPage==='settings'?'active':''}" href="${tabHref('settings')}">Settings</a>` : ''}`;
+                <a class="profile-tab ${currentSubPage==='settings'?'active':''}" href="${tabHref('settings')}" data-sub="settings">Settings</a>` : ''}`;
 
-            // Posts / Comments / Likes stay on the main profile and switch in-page
+            // Feed tabs switch in-page through the shared switch path. The
+            // banner is not re-rendered, so nothing flashes or resets.
             tabsEl.querySelectorAll('.profile-tab[data-tab]').forEach(tab => {
                 tab.addEventListener('click', (e) => {
                     const which = tab.getAttribute('data-tab');
                     if (!which) return;
-                    // If we're on a sub-page, go back to main profile feed first
+                    e.preventDefault();
+                    e.stopPropagation();
+                    currentTab = which;
                     if (currentSubPage) {
-                        e.preventDefault();
-                        currentTab = which;
                         currentSubPage = null;
                         history.pushState(null, '', tabHref(null));
-                        if (gUserData) {
-                            renderBanner(gUserData, gPosts.length, gMyUid);
-                            parkSidebar();
-                            document.getElementById('pageContent').innerHTML = '<div id="feedContent"></div>';
-                            renderSidebar(gUserData, gPosts.length, gMyUid);
-                            if (which === 'about') renderAbout();
-                            else if (which === 'following') renderFollowingPanel();
-                            else renderFeed();
-                        }
-                        return;
                     }
-                    e.preventDefault();
-                    tabsEl.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
-                    tab.classList.add('active');
-                    currentTab = which;
-                    parkSidebar();
-                    if (which === 'about') renderAbout();
-                    else if (which === 'following') renderFollowingPanel();
-                    else renderFeed();
+                    syncActiveTabs();
+                    switchTabContent(which);
                 });
             });
 
             // Wire up action buttons
             const followBtn = document.getElementById('bannerFollowBtn');
-            if (followBtn && myUid && ud._uid && myUid !== ud._uid) {
-                const db = getDB();
-                const followId = myUid + '_' + ud._uid;
-                let isFollowing = false;
-                const refreshFollowBtn = () => {
-                    followBtn.textContent = isFollowing ? 'Following' : 'Follow';
-                    followBtn.classList.toggle('following', isFollowing);
-                };
-                if (db) {
-                    db.collection('follows').doc(followId).get().then(snap => {
-                        isFollowing = snap.exists;
-                        refreshFollowBtn();
-                    }).catch(() => {});
-                }
-                followBtn.addEventListener('click', async (ev) => {
-                    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
-                    if (!db) { alert('Not connected. Try again.'); return; }
-                    const me = (window.auth && window.auth.currentUser) || firebase.auth().currentUser;
-                    if (!me) { document.getElementById('navSignInBtn')?.click(); return; }
-                    if (me.uid === ud._uid) return;
-                    followBtn.disabled = true;
-                    const liveFollowId = me.uid + '_' + ud._uid;
-                    try {
-                        const ref = db.collection('follows').doc(liveFollowId);
-                        const snap = await ref.get();
-                        if (snap.exists) {
-                            await ref.delete();
-                            isFollowing = false;
-                            try {
-                                await db.collection('users').doc(ud._uid).set({
-                                    followerCount: Math.max(0, (ud.followerCount || 1) - 1)
-                                }, { merge: true });
-                                ud.followerCount = Math.max(0, (ud.followerCount || 1) - 1);
-                            } catch (_) {}
-                        } else {
-                            // Plain JSON only, never FieldValue/serverTimestamp (causes "custom Cl object" errors)
-                            const followPayload = {
-                                followerId: String(me.uid),
-                                followingId: String(ud._uid),
-                                followerName: String(me.displayName || (me.email ? me.email.split('@')[0] : 'fan')),
-                                followingName: String(ud.username || ud.usernameLower || ''),
-                                createdAt: String(new Date().toISOString())
-                            };
-                            await ref.set(JSON.parse(JSON.stringify(followPayload)));
-                            isFollowing = true;
-                            try {
-                                await db.collection('users').doc(String(ud._uid)).set({
-                                    followerCount: Number(ud.followerCount || 0) + 1
-                                }, { merge: true });
-                                ud.followerCount = Number(ud.followerCount || 0) + 1;
-                            } catch (_) {}
-                            try {
-                                const notifPayload = {
-                                    recipientId: String(ud._uid),
-                                    type: 'follow',
-                                    fromUserId: String(me.uid),
-                                    fromName: String(me.displayName || 'fan'),
-                                    text: 'started following you',
-                                    message: 'started following you',
-                                    read: false,
-                                    createdAt: String(new Date().toISOString())
-                                };
-                                await db.collection('notifications').add(JSON.parse(JSON.stringify(notifPayload)));
-                            } catch (_) {}
-                        }
-                        refreshFollowBtn();
-                        const stats = document.querySelector('.profile-stats-row');
-                        if (stats) {
-                            const strongs = stats.querySelectorAll('strong');
-                            if (strongs[0]) strongs[0].textContent = String(ud.followerCount || 0);
-                        }
-                    } catch (err) {
-                        console.error('Follow error:', err);
-                        const msg = (err && err.message) ? err.message : String(err);
-                        if (/permission|insufficient|Missing or insufficient/i.test(msg)) {
-                            alert('Follow blocked by Firestore rules. In Firebase Console → Firestore → Rules, allow authenticated users to create/delete docs in the "follows" collection.');
-                        } else {
-                            alert('Could not update follow: ' + msg);
-                        }
-                    } finally {
-                        followBtn.disabled = false;
-                    }
+            if (followBtn) {
+                followBtn.addEventListener('click', (ev) => {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    toggleFollow(ud._uid, ud.username || ud.usernameLower || '');
                 });
+                paintFollowButtons(ud._uid);
+                if (myUid && ud._uid && myUid !== ud._uid) loadFollowState(ud._uid);
             }
+            if (isOwn) wireBannerUpload(ud);
 
             const editBtn = document.getElementById('bannerEditBtn');
             if (editBtn) {
@@ -2126,6 +2570,7 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
             }).join('')}<small role="button" tabindex="0" title="See who voted" data-post="${id}">${total} vote${total === 1 ? '' : 's'}${closed ? ' · Poll closed' : ' · ' + (window.shPollLeft)(poll.endsAt)}</small></div>`;
         }
         function renderFeed() {
+            if (currentSubPage) return;
             const container = document.getElementById('feedContent');
             if (!container) return;
 
@@ -2483,6 +2928,7 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
 
             Promise.all(ids.slice(0, 50).map(id => db.collection('community_trades').doc(id).get().catch(() => null)))
               .then(docs => {
+                if (!listEl.isConnected) return;
                 const items = [];
                 docs.forEach((doc, i) => {
                   if (doc && doc.exists) items.push({ id: doc.id, ...doc.data() });
@@ -2519,6 +2965,7 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
               })
               .catch(err => {
                 console.error(err);
+                if (!listEl.isConnected) return;
                 listEl.innerHTML = emptyState('Could not load bookmarks', 'Something went wrong reaching the server. Refresh and try again.');
               });
         }
@@ -2565,7 +3012,7 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
                   return tb - ta;
                 });
                 const listEl = document.getElementById('inboxList');
-                if (!listEl) return;
+                if (!listEl || !listEl.isConnected) return;
                 if (!msgs.length) { listEl.innerHTML = emptyState('No comments yet', 'When someone comments on or replies to you, it will show up here.', '/community', 'Browse community'); return; }
 
                 const unread = msgs.filter(m => !m.read).length;
@@ -2671,7 +3118,7 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
                   return tb - ta;
                 });
                 const listEl = document.getElementById('notifList');
-                if (!listEl) return;
+                if (!listEl || !listEl.isConnected) return;
                 if (!notifs.length) { listEl.innerHTML = emptyState('No notifications yet', 'When someone likes, follows, comments, or replies, it will show up here.', '/community', 'Browse community'); return; }
 
                 const unread = notifs.filter(n => !n.read).length;
@@ -2944,11 +3391,13 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
 
                     msg.className = 'nav-message success'; msg.textContent = 'Settings saved.';
                     gUserData = { ...gUserData, username: name, usernameLower, bio, avatarColor, photoURL: photoURL || null };
+                    const slugChanged = usernameLower !== slug.toLowerCase();
+                    if (slugChanged) slug = usernameLower;
+                    Object.keys(tabDomCache).forEach(k => { if (k !== 'settings') delete tabDomCache[k]; });
                     renderBanner(gUserData, gPosts.length, gMyUid);
-                    if (usernameLower !== slug.toLowerCase()) {
-                        slug = usernameLower;
-                        history.replaceState(null, '', tabHref('settings'));
-                    }
+                    renderSidebar(gUserData, gPosts.length, gMyUid);
+                    syncActiveTabs();
+                    if (slugChanged) history.replaceState(null, '', tabHref('settings'));
                     if (window.renderUserNav) window.renderUserNav(user);
                 } catch (err) {
                     console.error(err);
@@ -2983,6 +3432,9 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
 
             parkSidebar();
             document.getElementById('pageContent').innerHTML = '<div id="feedContent"></div>';
+            Object.keys(tabDomCache).forEach(k => delete tabDomCache[k]);
+            activeTabKey = currentSubPage || currentTab || 'posts';
+            syncActiveTabs();
 
             renderSidebar(ud, posts.length, myUid);
             loadRightRail(ud, myUid);
@@ -3002,6 +3454,8 @@ html:is(.dark-mode,.navy-mode) .gw-person .gw-pava{border:1px solid rgba(255,255
             } else {
                 renderFeed();
             }
+            const pc = document.getElementById('pageContent');
+            if (pc) pc.classList.add('tab-entering');
         }
 
         function showNotFound(msg) {

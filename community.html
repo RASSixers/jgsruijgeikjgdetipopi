@@ -64,14 +64,6 @@
     
     
 
-    /* Toolbar */
-    .toolbar{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
-    .tabs{display:flex;gap:.25rem;background:var(--card);padding:.25rem;border-radius:12px;border:1px solid var(--border);box-shadow:0 1px 2px rgba(15,23,42,.03)}
-    .tab{
-      border:none;background:transparent;font-family:Lexend,sans-serif;font-weight:700;
-      font-size:.72rem;letter-spacing:.05em;padding:.5rem .85rem;border-radius:9px;cursor:pointer;color:var(--mid);
-    }
-    .tab.active{background:var(--navy);color:#fff}
     .btn{display:inline-flex;align-items:center;gap:.4rem;font-family:Lexend,sans-serif;font-weight:700;font-size:.82rem;padding:.6rem 1.1rem;border-radius:10px;border:none;cursor:pointer}
     .btn-primary{background:var(--sixers-blue);color:#fff}
     .btn-primary:hover{background:#0057b0}
@@ -464,10 +456,6 @@
 
 /* === Feed redesign: flat wire, hairlines, team colour as the only decoration === */
 .hero-kicker{display:none}.hero-title,.hero-title span{font-family:Lexend,Lexend,sans-serif;font-size:2.6rem;color:var(--ink);letter-spacing:0}
-.tabs{background:none;border:0;border-radius:0;box-shadow:none;padding:0;gap:1.25rem}
-.tab{padding:.5rem 0;border-radius:0;font-size:.9rem;letter-spacing:0;border-bottom:3px solid transparent}
-.tab.active{background:none;color:var(--ink);border-bottom-color:var(--sixers-blue)}
-.toolbar{border-bottom:1px solid var(--border)}
 .btn,.compose-go,.pager button{border-radius:4px}
 .compose-bar{background:var(--card);border-radius:4px}.compose-bar:hover{box-shadow:none;border-color:var(--ink)}
 .compose-avatar{border-radius:4px}
@@ -630,7 +618,6 @@ html:is(.dark-mode,.navy-mode) .vcol,html:is(.dark-mode,.navy-mode) .vbtn,html:i
 html:is(.dark-mode,.navy-mode) .vbtn{color:var(--ink)}html:is(.dark-mode,.navy-mode) .vbtn.up{color:var(--vote-up)}html:is(.dark-mode,.navy-mode) .vbtn.dn{color:var(--vote-down)}
 html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixers-blue)!important}
 #studioCopy{min-width:8rem}
-.tab{-webkit-tap-highlight-color:transparent;outline:0}.tab:focus:not(:focus-visible){outline:0;background:none!important;box-shadow:none}.tab:hover,.tab:active{background:none!important}
 .page-top{display:block;margin:0 0 1.25rem;padding:.5rem 0 1.15rem}
 .hero-title{font:800 clamp(2rem,5vw,2.8rem) Lexend,sans-serif!important;letter-spacing:-.03em!important;line-height:1.05;margin:0}
 .hero-sub{margin:.55rem 0 0;font-size:1.02rem;font-weight:500;color:var(--ink)}
@@ -643,7 +630,6 @@ html:is(.dark-mode,.navy-mode) .vbtn:focus-visible{outline:2px solid var(--sixer
 .btn-primary:hover{opacity:.88}
 .btn-ghost{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)!important}
 .btn-ghost:hover{background:var(--bg2)!important}
-.toolbar{margin-bottom:1rem}
   
 .page-top{display:block;text-align:center;background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:2.75rem 1.25rem 2.1rem}
 .page-top .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
@@ -695,9 +681,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .xbar>button:hover{background:var(--surface-2)}
     html:is(.dark-mode,.navy-mode) body{background:var(--bg)}
     html:is(.dark-mode,.navy-mode) .card{background:var(--card);border-color:var(--border)}
-    html:is(.dark-mode,.navy-mode) .tabs,html:is(.dark-mode,.navy-mode) .btn-ghost{background:var(--card);color:var(--ink)}
-    html:is(.dark-mode,.navy-mode) .tab{color:var(--ink)}
-    html:is(.dark-mode,.navy-mode) .tab.active{background:#fff;color:#0c0e11}
+    html:is(.dark-mode,.navy-mode) .btn-ghost{background:var(--card);color:var(--ink)}
     html:is(.dark-mode,.navy-mode) .chip,html:is(.dark-mode,.navy-mode) .type-pill{background:var(--surface-2);color:var(--ink);border-color:var(--border)}
     html:is(.dark-mode,.navy-mode) .tw-quote-card{background:var(--surface-2);border-color:var(--border)}
     html:is(.dark-mode,.navy-mode) .empty,html:is(.dark-mode,.navy-mode) .state{background:var(--card);color:var(--ink)}
@@ -810,8 +794,6 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .ctitle{font-size:1.12rem;line-height:1.35;letter-spacing:-.01em}
     .cexcerpt{font-size:.95rem;line-height:1.6;color:var(--ink)}
     .cmeta{font-size:.86rem}
-    .toolbar .tabs{border-radius:999px;padding:.3rem}
-    .toolbar .tab{border-radius:999px;padding:.55rem 1.05rem;font-weight:600}
     .mention-box{position:absolute;left:0;right:0;top:100%;z-index:60;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border-strong);border-radius:12px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.22)}
     .mention-box button{background:none;border:0;text-align:left;padding:.7rem .9rem;font:inherit;font-size:.92rem;color:var(--ink);cursor:pointer}
     .mention-box button:hover{background:var(--hover)}
@@ -849,13 +831,6 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .xbar .votes button{background:transparent!important;border-radius:0;width:auto;height:auto;padding:.35rem .5rem;font-size:1.15rem;line-height:1}
     .xbar .votes button[data-v="up"][aria-pressed="true"]{background:transparent!important;color:#dc2626}
     .xbar .votes button[data-v="down"][aria-pressed="true"]{background:transparent!important;color:#2563eb}
-    /* v10: sort tabs, plain and clean */
-    .toolbar{border-bottom:1px solid var(--border);margin-bottom:1.1rem}
-    .toolbar .tabs{background:transparent;border:0;box-shadow:none;padding:0;gap:1.6rem;border-radius:0}
-    .toolbar .tab{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:.65rem .1rem;font-size:.98rem;font-weight:600;color:var(--ink);cursor:pointer}
-    .toolbar .tab:hover{color:var(--sixers-blue)}
-    .toolbar .tab.active{color:var(--sixers-blue);border-bottom-color:var(--sixers-blue);background:transparent}
-    html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:transparent}
     /* default person avatar */
     .cmeta-avatar-initial{background:var(--surface-2);color:var(--ink);padding:5px;box-sizing:border-box}
     .cmeta-avatar-initial svg{width:100%;height:100%;display:block}
@@ -938,8 +913,7 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     /* v25 dark mode community */
     html:is(.dark-mode,.navy-mode) body{background:#000;color:#fff}
     html:is(.dark-mode,.navy-mode) .card,html:is(.dark-mode,.navy-mode) .compose-bar,html:is(.dark-mode,.navy-mode) .mbox,html:is(.dark-mode,.navy-mode) .del-box{background:#0a0a0a!important;border-color:#262626!important;color:#fff!important}
-    html:is(.dark-mode,.navy-mode) .ctitle,html:is(.dark-mode,.navy-mode) .cexcerpt,html:is(.dark-mode,.navy-mode) .cmeta,html:is(.dark-mode,.navy-mode) .cfoot,html:is(.dark-mode,.navy-mode) .tab,html:is(.dark-mode,.navy-mode) .feed-title,html:is(.dark-mode,.navy-mode) .feed-hint,html:is(.dark-mode,.navy-mode) .follow-row{color:#fff!important}
-    html:is(.dark-mode,.navy-mode) .tab.active{border-bottom-color:#fff}
+    html:is(.dark-mode,.navy-mode) .ctitle,html:is(.dark-mode,.navy-mode) .cexcerpt,html:is(.dark-mode,.navy-mode) .cmeta,html:is(.dark-mode,.navy-mode) .cfoot,html:is(.dark-mode,.navy-mode) .feed-title,html:is(.dark-mode,.navy-mode) .feed-hint,html:is(.dark-mode,.navy-mode) .follow-row{color:#fff!important}
     html:is(.dark-mode,.navy-mode) .quote-box{border-color:#333}
     html:is(.dark-mode,.navy-mode) .feed-search{background:#0a0a0a;color:#fff;border-color:#333}
     
@@ -1040,7 +1014,6 @@ html:is(.dark-mode,.navy-mode) .dots>div{background:#181b22!important}
     .wall-poll .opt[aria-pressed="true"]{border-color:#006bb6;background:rgba(0,107,182,.06)}
     #pollEnd{font-size:1rem;padding:.8rem .95rem}
     /* v4 dark-mode polish */
-    html:is(.dark-mode,.navy-mode) .toolbar .tabs{background:var(--card);border-color:var(--border);box-shadow:none}
     html:is(.dark-mode,.navy-mode) .card{box-shadow:none}
     html:is(.dark-mode,.navy-mode) .xbar>button,html:is(.dark-mode,.navy-mode) .votes{background:var(--surface-2);border-color:var(--border);color:var(--ink)}
     html:is(.dark-mode,.navy-mode) .xbar>button:hover{background:var(--hover)}
@@ -1482,6 +1455,7 @@ body{background:#fff;color:#000}
 .gw-lnav .gw-home{background:#000;color:#fff;font-weight:600;border-radius:999px}
 .gw-lnav .gw-home:hover{background:#000}
 .gw-lnav [data-sort].active{font-weight:800;text-decoration:underline;text-underline-offset:5px}
+.gw-bottomnav [data-gw-hot].active{font-weight:800;text-decoration:underline;text-underline-offset:4px}
 .gw-lnav svg{width:21px;height:21px;flex:none}
 .gw-lnav .gw-n{margin-left:auto;background:#ED174C;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px;display:none}
 .gw-center{padding:8px 34px 60px;min-width:0}
@@ -1507,18 +1481,12 @@ body{background:#fff;color:#000}
 .sh-bottom::before{content:" "}
 .hero-sub{margin:4px 0 0;font-size:14px;color:#000}
 .page-actions{margin:0}
-/* feed column order: tabs, compose, my-feed panel, trade of day, ad, feed, ad */
+/* feed column order: compose, my-feed panel, post detail, feed, trade of day, people, ads */
 .feed-wrap{display:flex;flex-direction:column}
-.feed-wrap .toolbar{order:1}.feed-wrap #composeBar{order:2}.feed-wrap #feedBar{order:3}
+.feed-wrap #composeBar{order:2}.feed-wrap #feedBar{order:3}
 .feed-wrap #postDetail{order:4}.feed-wrap .gw-totd-row{order:5}.feed-wrap .gw-people-mobile{order:6}
 .feed-wrap #feed{order:7}.feed-wrap .gw-ad-mobile{order:8}.feed-wrap .gw-ad2{order:9}
 .feed-search{display:none!important}
-/* tabs */
-.toolbar{position:sticky;top:64px;z-index:15;background:#fff;margin:0}
-.tabs{display:flex;align-items:center;gap:34px;background:none;border:0;border-bottom:1px solid rgba(0,0,0,.13);border-radius:0;padding:0;box-shadow:none;width:100%}
-.tab{border:0;background:none;padding:18px 2px 14px;font:500 16px Lexend,sans-serif;letter-spacing:0;color:#000;border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:0;cursor:pointer}
-.tab.active{background:none;color:#000;font-weight:700;border-bottom-color:#000}
-.gw-plus{margin-left:auto;width:36px;height:36px;border:1px solid rgba(0,0,0,.3);border-radius:50%;font-size:20px;display:grid;place-items:center;background:none;color:#000;cursor:pointer;flex:none}
 /* compose pill */
 .compose-bar{display:flex;gap:12px;align-items:center;padding:18px 0;border:0;border-bottom:1px solid rgba(0,0,0,.13);border-radius:0;background:none;box-shadow:none;margin:0}
 .compose-bar:hover{box-shadow:none;border-color:rgba(0,0,0,.13)}
@@ -1567,7 +1535,6 @@ body{background:#fff;color:#000}
 @media(max-width:760px){
  .wrap{display:block}.gw-left{display:none}
  .gw-center{padding:0 16px 104px}
- .toolbar{top:64px}.tabs{gap:24px}.tab{font-size:15px;padding:15px 2px 12px}
  .sh-top,.sh-bottom{font-size:20px}
  .ctitle{font-size:20px}.cexcerpt{font-size:15px}
  .xbar>button{min-width:42px;padding:8px 7px}
@@ -1581,11 +1548,6 @@ html:is(.dark-mode,.navy-mode) .gw-lnav a,html:is(.dark-mode,.navy-mode) .gw-lna
 html:is(.dark-mode,.navy-mode) .gw-lnav a:hover,html:is(.dark-mode,.navy-mode) .gw-lnav button:hover{background:rgba(255,255,255,.1)}
 html:is(.dark-mode,.navy-mode) .gw-lnav .gw-home{background:#fff;color:#000}
 html:is(.dark-mode,.navy-mode) html:is(.dark-mode,.navy-mode) html:is(.dark-mode,.navy-mode) .gw-person .gw-person-add{border-color:rgba(255,255,255,.5);color:#fff}
-html:is(.dark-mode,.navy-mode) .toolbar{background:#000}
-html:is(.dark-mode,.navy-mode) .tabs{border-bottom-color:rgba(255,255,255,.22)}
-html:is(.dark-mode,.navy-mode) .tab{color:#fff}
-html:is(.dark-mode,.navy-mode) .tab.active{color:#fff;border-bottom-color:#fff}
-html:is(.dark-mode,.navy-mode) .gw-plus{border-color:rgba(255,255,255,.4);color:#fff}
 html:is(.dark-mode,.navy-mode) .sh-top,html:is(.dark-mode,.navy-mode) .sh-bottom,html:is(.dark-mode,.navy-mode) .hero-sub{color:#fff}
 html:is(.dark-mode,.navy-mode) .compose-bar{border-bottom-color:rgba(255,255,255,.22);background:none}
 html:is(.dark-mode,.navy-mode) .compose-placeholder{border-color:rgba(255,255,255,.4);color:#fff;background:#000}
@@ -1615,7 +1577,7 @@ html:is(.dark-mode,.navy-mode) .xbar>button{color:#fff!important}
 }
 </style>
 <style>
-/* === Glowist batch 2-9: top bar, wall pin, people, TOTD panel, side ad, tab loading, mobile === */
+/* === Glowist batch 2-9: top bar, wall pin, people, TOTD panel, side ad, sort loading, mobile === */
 .wrap,.gw-center{min-width:0}
 .gw-right{padding:24px}
 .gw-pinned-label{font-size:14px;font-weight:700;color:#000;margin:0 0 10px}
@@ -1689,7 +1651,7 @@ html:is(.dark-mode,.navy-mode) .gw-totd-close{color:#fff}
 html:is(.dark-mode,.navy-mode) .gw-person a{color:#fff}
 .gw-people-retry{border:1px solid #000;border-radius:999px;background:none;color:#000;font:600 14px Lexend,sans-serif;padding:10px 18px;cursor:pointer;min-height:44px}
 html:is(.dark-mode,.navy-mode) .gw-people-retry{border-color:#fff;color:#fff}
-/* Tab switching: spinner, plain skeleton rows, fade (no gray fills) */
+/* Sort switching: slim progress bar, spinner, plain skeleton rows, fade (no gray fills) */
 .gw-loading{display:flex;align-items:center;gap:12px;padding:26px 0 18px;font-size:15px;font-weight:600;color:#000}
 .gw-spinner{width:22px;height:22px;border-radius:50%;border:3px solid rgba(0,0,0,.18);border-top-color:#000;animation:gw-spin .7s linear infinite;flex:none}
 @keyframes gw-spin{to{transform:rotate(360deg)}}
@@ -1703,14 +1665,31 @@ html:is(.dark-mode,.navy-mode) .gw-loading{color:#fff}
 html:is(.dark-mode,.navy-mode) .gw-spinner{border-color:rgba(255,255,255,.25);border-top-color:#fff}
 html:is(.dark-mode,.navy-mode) .gw-skel-row{border-bottom-color:rgba(255,255,255,.22)}
 html:is(.dark-mode,.navy-mode) .gw-skel-row i{border-color:rgba(255,255,255,.3)}
-/* Mobile polish: sticky tabs, tap targets, no overflow (bottom nav unchanged) */
-.tab{min-height:48px}
+/* Slim progress bar pinned to the top of the screen on every sort switch.
+   Fixed position, so the feed never reflows while it runs. */
+.gw-sort-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:300;pointer-events:none;opacity:0;transition:opacity .18s ease}
+.gw-sort-progress i{display:block;height:100%;background:#000;transform:scaleX(0);transform-origin:left center}
+.gw-sort-progress.on{opacity:1}
+.gw-sort-progress.on i{animation:gw-sort-progress .9s ease-out forwards}
+.gw-sort-progress.done{opacity:0}
+.gw-sort-progress.done i{animation:none;transform:scaleX(1);transition:transform .14s ease-out}
+@keyframes gw-sort-progress{0%{transform:scaleX(0)}55%{transform:scaleX(.72)}100%{transform:scaleX(.92)}}
+html:is(.dark-mode,.navy-mode) .gw-sort-progress i{background:#fff}
+#feed{transition:opacity .16s ease}
+#feed.gw-switching{opacity:.25}
+@media(prefers-reduced-motion:reduce){.gw-sort-progress.on i{animation:none;transform:scaleX(.92)}#feed{transition:none}}
+/* Follow pending state: spinner plus label, same pill size, no layout jump */
+.follow-author[data-follow-uid],.gw-person .gw-person-add[data-follow-uid]{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:112px}
+.gw-follow-spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(0,0,0,.25);border-top-color:#000;animation:gw-spin .7s linear infinite;flex:none}
+.follow-author.is-pending[aria-pressed],.gw-person .gw-person-add.is-pending[aria-pressed]{background:#fff;color:#000;border-color:#000;cursor:wait}
+button[data-follow-uid]:disabled{opacity:1;cursor:wait}
+html:is(.dark-mode,.navy-mode) .follow-author.is-pending[aria-pressed],html:is(.dark-mode,.navy-mode) .gw-person .gw-person-add.is-pending[aria-pressed]{background:#000;color:#fff;border-color:#fff}
+html:is(.dark-mode,.navy-mode) .gw-follow-spin{border-color:rgba(255,255,255,.35);border-top-color:#fff}
+@media(prefers-reduced-motion:reduce){.gw-follow-spin{animation-duration:1.6s}}
+/* Mobile polish: tap targets, no overflow (bottom nav unchanged) */
 .follow-author{min-height:40px}
 @media(max-width:760px){
  .gw-center{overflow-x:clip}
- .tabs{gap:20px;overflow-x:auto;scrollbar-width:none}
- .tabs::-webkit-scrollbar{display:none}
- .tab{white-space:nowrap}
  #feed article.card .xbar{gap:2px}
  .xbar>button{min-width:44px;min-height:44px;padding:8px 6px}
  .gw-bottomnav a,.gw-bottomnav button{min-height:52px}
@@ -1727,7 +1706,6 @@ img,video,iframe{max-width:100%}
 .gw-topbar .hero-sub{font-size:15px;margin-top:6px}
 .gw-create-pill{display:none!important}
 @media(min-width:761px){.gw-top-search{display:none!important}}
-.gw-plus{width:44px;height:44px}
 .compose-go{display:none!important}
 .xbar>button[data-a="bk"]{margin-left:auto}
 /* People rows: avatar, name, handle, follow pill. Nothing else. */
@@ -1769,9 +1747,6 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
  .gw-topbar .hero-sub{font-size:14px}
  .gw-top-search{margin-top:14px;min-height:48px;padding:12px 16px}
  .gw-top-search input{font-size:16px}
- .tabs{gap:18px;overflow:visible}
- .tab{font-size:15px;padding:16px 0 13px;min-height:48px}
- .gw-plus{display:none}
  .compose-bar{gap:10px;padding:14px 0}
  .compose-avatar{width:40px;height:40px}
  .compose-placeholder{min-height:48px;display:flex;align-items:center;padding:12px 16px;font-size:15px}
@@ -1809,8 +1784,6 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
 }
 @media(max-width:360px){
  .gw-center{padding-left:14px;padding-right:14px}
- .tabs{gap:15px}
- .tab{font-size:14.5px}
  .gw-person{gap:10px}
  .gw-person .gw-pava{width:42px;height:42px}
  .gw-person .gw-person-add{min-width:84px;padding:0 11px}
@@ -1821,10 +1794,10 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
   <main class="wrap">
 <aside class="gw-left"><h4>Main</h4><nav class="gw-lnav">
 <a class="gw-home" href="/community" data-gw-home><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-<button type="button" data-sort="hot"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c1 4-4 5-4 9a4 4 0 0 0 8 0c0-2-1-3-1-3s3 1 3 5a6 6 0 0 1-12 0c0-5 5-7 6-11z"/></svg>Hot</button>
-<button type="button" data-sort="new"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>New</button>
-<button type="button" data-sort="top"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Top</button>
-<button type="button" data-sort="feed"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5M16 5a3.5 3.5 0 0 1 0 7"/></svg>My feed</button>
+<button type="button" class="active" data-sort="hot" aria-pressed="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c1 4-4 5-4 9a4 4 0 0 0 8 0c0-2-1-3-1-3s3 1 3 5a6 6 0 0 1-12 0c0-5 5-7 6-11z"/></svg>Hot</button>
+<button type="button" data-sort="new" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>New</button>
+<button type="button" data-sort="top" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Top</button>
+<button type="button" data-sort="feed" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5M16 5a3.5 3.5 0 0 1 0 7"/></svg>My feed</button>
 <button type="button" data-totd-open><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Trade of the day</button>
 <a href="#" data-gw-link="bookmarks"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Bookmarks</a>
 <a href="#" data-gw-link="notifications"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 16H6c1.5-1.6 2-3 2-6a4 4 0 0 1 8 0c0 3 .5 4.4 2 6zM10 20a2 2 0 0 0 4 0"/></svg>Notifications<span class="gw-n" data-gw-badge></span></a>
@@ -1875,16 +1848,6 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
     <div class="feed-wrap" id="feedWrap">
 
 
-<div class="toolbar">
-      <div class="tabs">
-        <button type="button" class="tab active" data-sort="hot">For you</button>
-        <button type="button" class="tab" data-sort="feed">Following</button>
-        <button type="button" class="tab" data-sort="top">Recommended</button>
-        <button type="button" class="gw-plus" id="gwPlus" aria-label="Create post">+</button>
-      </div>
-      
-    </div>
-
     <div class="feed-bar" id="feedBar">
       <div class="feed-title">My feed</div><p class="feed-hint">Only people you follow. Uncheck names to filter, or leave them all on.</p>
       <div class="feed-bar-row">
@@ -1905,7 +1868,8 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
       <h3>People you may know</h3>
       <div data-gw-people><p class="gw-empty">Loading people…</p></div>
     </section>
-    <div id="feed">
+    <div class="gw-sort-progress" id="gwSortProgress" aria-hidden="true"><i></i></div>
+    <div id="feed" aria-live="off">
       <div class="skel"></div><div class="skel"></div><div class="skel"></div>
     </div>
 <div class="gw-ad-mobile" id="gwAdMobile" aria-label="Advertisement"></div>
@@ -1932,7 +1896,7 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
 </div>
 <nav class="gw-bottomnav" aria-label="Community">
 <a href="/community" data-gw-home><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-<button type="button" data-gw-hot><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c1 4-4 5-4 9a4 4 0 0 0 8 0c0-2-1-3-1-3s3 1 3 5a6 6 0 0 1-12 0c0-5 5-7 6-11z"/></svg>Hot</button>
+<button type="button" data-gw-hot class="active" aria-pressed="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c1 4-4 5-4 9a4 4 0 0 0 8 0c0-2-1-3-1-3s3 1 3 5a6 6 0 0 1-12 0c0-5 5-7 6-11z"/></svg>Hot</button>
 <button type="button" data-gw-create aria-label="Create post"><span class="gw-create">+</span></button>
 <a href="#" data-gw-link="notifications"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 16H6c1.5-1.6 2-3 2-6a4 4 0 0 1 8 0c0 3 .5 4.4 2 6zM10 20a2 2 0 0 0 4 0"/></svg>Alerts<span class="gw-badge" data-gw-badge></span></a>
 <a href="#" data-gw-link="profile"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg>Profile</a>
@@ -2001,12 +1965,19 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
   let currentPage=1;
   const PAGE_SIZE=12;
   let sortMode = 'hot';
-  let tabCache = {}; /* sortMode -> {nodes,page,pageItems,scroll} for instant tab returns */
+  let sortCache = {}; /* sortMode -> {nodes,page,pageItems,scroll} for instant sort returns */
   let searchQuery = '';
   window.__gwSearch=function(q){searchQuery=String(q||'').toLowerCase().trim();currentPage=1;render();};
   let followingMap = {};
   let feedFilterIds = null;
   let followingLoaded = false;
+  /* One shared follow state for every surface: pending toggles, completed
+     mutations (so a slow load cannot overwrite them), and the in-flight load. */
+  let gwFollowPending = {};
+  let gwFollowMutations = {};
+  let gwFollowStateDirty = false;
+  let gwFollowingPromise = null;
+  let gwFollowingPromiseUid = null;
   let postType = 'discussion';
   let unsub = null;
 
@@ -2034,33 +2005,61 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
     return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
   }
 
-  async function loadFollowing(){
+  function loadFollowing(){
     const user = window.auth && window.auth.currentUser;
+    const uid = user ? user.uid : null;
+    if(gwFollowingPromise && gwFollowingPromiseUid === uid) return gwFollowingPromise;
     const list = document.getElementById('followList');
-    if(!user || !window.db){
-      if(list) list.innerHTML = '<div style="color:var(--mid);font-size:.85rem;padding:.5rem">Sign in to follow people and build a feed.</div>';
-      followingMap = {};
-      followingLoaded = true;
-      return;
-    }
-    gwFollowCacheLoad();
-    try{
-      const snap = await window.db.collection('follows').where('followerId','==',user.uid).limit(200).get();
-      followingMap = {};
-      snap.docs.forEach(function(d){
-        const x = d.data();
-        if(x.followingId) followingMap[x.followingId] = x.followingName || x.followingId;
-      });
-      items.forEach(function(post){
-        if(post.authorId && followingMap[post.authorId] && post.author) followingMap[post.authorId] = post.author;
-      });
-      gwFollowCacheSave();
-      renderFollowList();
-      followingLoaded = true;
-    }catch(e){
-      console.error(e);
-      if(list) list.innerHTML = "<div style=\"color:var(--mid);font-size:.85rem;padding:.5rem\">Couldn't load who you follow.</div>";
-    }
+    const run = (async function(){
+      if(!user || !window.db){
+        followingMap = {};
+        gwFollowMutations = {};
+        gwFollowStateDirty = false;
+        followingLoaded = true;
+        if(list) list.innerHTML = '<div style="color:var(--mid);font-size:.85rem;padding:.5rem">Sign in to follow people and build a feed.</div>';
+        paintAllFollowButtons();
+        return;
+      }
+      const startedAt = Date.now();
+      gwFollowCacheLoad();
+      paintAllFollowButtons();
+      try{
+        const snap = await window.db.collection('follows').where('followerId','==',user.uid).limit(200).get();
+        if(!me() || me().uid !== user.uid) return;
+        const fresh = {};
+        snap.docs.forEach(function(d){
+          const x = d.data();
+          if(x.followingId) fresh[x.followingId] = x.followingName || x.followingId;
+        });
+        items.forEach(function(post){
+          if(post.authorId && fresh[post.authorId] && post.author) fresh[post.authorId] = post.author;
+        });
+        /* A follow or unfollow that completed while this load was in flight
+           wins over the snapshot, which may predate the write. */
+        Object.keys(gwFollowMutations).forEach(function(id){
+          const m = gwFollowMutations[id];
+          if(m.at >= startedAt){
+            if(m.target) fresh[id] = m.name || id; else delete fresh[id];
+          }
+        });
+        followingMap = fresh;
+        delete sortCache.feed;
+        gwFollowCacheSave();
+        renderFollowList();
+        followingLoaded = true;
+        paintAllFollowButtons();
+      }catch(e){
+        console.error(e);
+        if(list && !Object.keys(followingMap).length) list.innerHTML = "<div style=\"color:var(--mid);font-size:.85rem;padding:.5rem\">Couldn't load who you follow.</div>";
+        else renderFollowList();
+        paintAllFollowButtons();
+      }
+    })();
+    gwFollowingPromise = run;
+    gwFollowingPromiseUid = uid;
+    const clear = function(){ if(gwFollowingPromise === run){ gwFollowingPromise = null; gwFollowingPromiseUid = null; } };
+    run.then(clear, clear);
+    return run;
   }
   function renderFollowList(){
     const list = document.getElementById('followList');
@@ -2296,9 +2295,11 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
 
   window.shShowPost=function(doc,id){
     doc.id=id; items=[doc].concat(items.filter(function(x){return x.id!==id;})); window.__communityItems=items;
-    var tab=document.querySelector('[data-sort="new"]'); if(tab) tab.click(); else render();
-    var card=document.querySelector('#feed .card[data-id="'+id+'"]');
-    if(card){ card.classList.add('just-posted'); card.scrollIntoView({block:'center'}); }
+    sortCache={};
+    setSort('new',{noScrollRestore:true,afterRender:function(){
+      var card=document.querySelector('#feed .card[data-id="'+id+'"]');
+      if(card){ card.classList.add('just-posted'); card.scrollIntoView({block:'center'}); }
+    }});
     var n=document.createElement('a'); n.className='sh-note'; n.setAttribute('role','status'); n.href='/community/p/'+encodeURIComponent(id); n.textContent='Posted to the feed. View post';
     document.body.appendChild(n); setTimeout(function(){n.remove();},6000);
   };
@@ -2482,8 +2483,8 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
     const feed=document.getElementById('feed');
     const bar=document.getElementById('feedBar');
     if(bar) bar.classList.toggle('show', sortMode==='feed');
-    if(opts.tabSwitch && !searchQuery && tabCache[sortMode]){
-      var cached=tabCache[sortMode];
+    if(opts.sortSwitch && !searchQuery && sortCache[sortMode]){
+      var cached=sortCache[sortMode];
       feed.style.minHeight='';
       feed.replaceChildren.apply(feed,cached.nodes);
       currentPage=cached.page;
@@ -2491,11 +2492,12 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
       paintSocial(feed,cached.pageItems);
       hydrateAuthorPics(cached.pageItems);
       hydrateReposts();
+      paintAllFollowButtons();
       feed.classList.remove('gw-fade'); void feed.offsetWidth; feed.classList.add('gw-fade');
-      if(typeof cached.scroll==='number') window.scrollTo(0,cached.scroll);
+      if(!opts.noScrollRestore && typeof cached.scroll==='number') window.scrollTo(0,cached.scroll);
       return;
     }
-    if(!opts.tabSwitch && !opts.keepCache) tabCache={};
+    if(!opts.sortSwitch && !opts.keepCache) sortCache={};
     let source=items;
     if(sortMode==='feed'){
       const uids = feedFilterIds || new Set(Object.keys(followingMap));
@@ -2506,7 +2508,8 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
     if(!sorted.length){
       feed.innerHTML='<div class="empty">Nothing here yet. Drop a take or cook up a trade.</div>';
       feed.style.minHeight='';
-      if(!searchQuery) tabCache[sortMode]={nodes:[].slice.call(feed.childNodes),page:1,pageItems:[],scroll:window.scrollY};
+      paintAllFollowButtons();
+      if(!searchQuery) sortCache[sortMode]={nodes:[].slice.call(feed.childNodes),page:1,pageItems:[],scroll:window.scrollY};
       return;
     }
     const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
@@ -2553,9 +2556,10 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
     paintSocial(feed, pageItems);
     hydrateAuthorPics(pageItems);
     hydrateReposts();
+    paintAllFollowButtons();
     feed.style.minHeight='';
     feed.classList.remove('gw-fade'); void feed.offsetWidth; feed.classList.add('gw-fade');
-    if(!searchQuery) tabCache[sortMode]={nodes:[].slice.call(feed.childNodes),page:currentPage,pageItems:pageItems,scroll:window.scrollY};
+    if(!searchQuery) sortCache[sortMode]={nodes:[].slice.call(feed.childNodes),page:currentPage,pageItems:pageItems,scroll:window.scrollY};
     var pager = document.getElementById('feedPager');
     if(pager){
       pager.querySelectorAll('button[data-page]').forEach(function(btn){
@@ -2802,7 +2806,7 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
             var next=!t.pinned;
             b.disabled=true;b.textContent=next?'Pinning…':'Unpinning…';
             window.db.collection(COLLECTION).doc(t.id).update({pinned:next,pinnedAt:next?new Date().toISOString():null,pinnedBy:next?me().uid:null})
-              .then(function(){t.pinned=next;t.pinnedAt=next?new Date().toISOString():null;tabCache={};currentPage=1;render();})
+              .then(function(){t.pinned=next;t.pinnedAt=next?new Date().toISOString():null;sortCache={};currentPage=1;render();})
               .catch(function(){b.disabled=false;b.textContent=next?'Pin to wall':'Unpin from wall';alert("Couldn't "+(next?'pin':'unpin')+" that post. Admin pinning may be blocked by Firestore rules.");});
             return;
           }
@@ -2999,27 +3003,72 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
       setComposerType(postType);
     };
   });
-  function showTabLoading(){
+  function showSortLoading(){
     var feed=document.getElementById('feed'); if(!feed)return;
+    feed.classList.remove('gw-switching');
     feed.style.minHeight=Math.min(feed.offsetHeight||0,window.innerHeight||700)+'px';
-    feed.innerHTML='<div class="gw-loading" role="status"><span class="gw-spinner" aria-hidden="true"></span>Loading…</div>'
+    feed.innerHTML='<div class="gw-loading" role="status"><span class="gw-spinner" aria-hidden="true"></span>Loading\u2026</div>'
       +'<div class="gw-skel-row" aria-hidden="true"><i></i><i></i></div>'
       +'<div class="gw-skel-row" aria-hidden="true"><i></i><i></i></div>'
       +'<div class="gw-skel-row" aria-hidden="true"><i></i><i></i></div>';
   }
-  function setSort(mode){
-    if(tabCache[sortMode]) tabCache[sortMode].scroll=window.scrollY;
-    sortMode=mode;
-    currentPage=(!searchQuery&&tabCache[mode])?tabCache[mode].page:1;
-    document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x.getAttribute('data-sort')===mode);});
-    document.querySelectorAll('.gw-lnav [data-sort]').forEach(function(x){x.classList.toggle('active',x.getAttribute('data-sort')===mode);});
-    if(!searchQuery&&tabCache[mode]){ render({tabSwitch:true}); return; }
-    showTabLoading();
-    var go=function(){ requestAnimationFrame(function(){ render({tabSwitch:true}); }); };
-    if(sortMode==='feed'&&!followingLoaded) loadFollowing().then(function(){ renderPeople(); go(); });
-    else go();
+  function syncSortControls(){
+    document.querySelectorAll('.gw-lnav [data-sort]').forEach(function(x){
+      var on=x.getAttribute('data-sort')===sortMode;
+      x.classList.toggle('active',on);
+      x.setAttribute('aria-pressed',String(on));
+    });
+    document.querySelectorAll('[data-gw-hot]').forEach(function(x){
+      var on=sortMode==='hot';
+      x.classList.toggle('active',on);
+      x.setAttribute('aria-pressed',String(on));
+    });
   }
-  function prefetchTabs(){
+  var sortSwitchSeq=0;
+  /* Every switch gets the same small loading animation: slim progress bar
+     plus a brief fade of the feed, cached sorts included. The current feed
+     stays in place while it fades, so there is no flash or reflow. Only a
+     slow wait (My feed still loading who you follow) swaps in skeletons. */
+  function setSort(mode,opts){
+    if(!mode)return;
+    opts=opts||{};
+    var feed=document.getElementById('feed');
+    var seq=++sortSwitchSeq;
+    if(sortCache[sortMode]) sortCache[sortMode].scroll=window.scrollY;
+    sortMode=mode;
+    currentPage=(!searchQuery&&sortCache[mode])?sortCache[mode].page:1;
+    syncSortControls();
+    var bar=document.getElementById('gwSortProgress');
+    if(bar){bar.classList.remove('done');bar.classList.remove('on');void bar.offsetWidth;bar.classList.add('on');}
+    if(feed){feed.classList.add('gw-switching');feed.setAttribute('aria-busy','true');}
+    var started=Date.now();
+    var ready=(mode==='feed'&&!followingLoaded)
+      ? loadFollowing().then(function(){renderPeople();})
+      : Promise.resolve();
+    var skelTimer=setTimeout(function(){if(seq===sortSwitchSeq)showSortLoading();},450);
+    ready.catch(function(){}).then(function(){
+      var wait=Math.max(0,300-(Date.now()-started));
+      return new Promise(function(r){setTimeout(r,wait);});
+    }).then(function(){
+      if(seq!==sortSwitchSeq)return;
+      clearTimeout(skelTimer);
+      try{render({sortSwitch:true,noScrollRestore:!!opts.noScrollRestore});}
+      finally{
+        if(feed){
+          feed.classList.remove('gw-fade');
+          feed.classList.remove('gw-switching');
+          feed.removeAttribute('aria-busy');
+        }
+      }
+      if(bar){
+        bar.classList.remove('on');
+        bar.classList.add('done');
+        setTimeout(function(){if(seq===sortSwitchSeq)bar.classList.remove('done');},220);
+      }
+      if(opts.afterRender)opts.afterRender();
+    });
+  }
+  function prefetchSorts(){
     if(!items.length)return;
     var run=function(){
       ['hot','feed','top','new'].forEach(function(mode){
@@ -3045,18 +3094,17 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
     else setTimeout(run,600);
   }
   window.__gwSetSort=setSort;
-  document.querySelectorAll('.tab,.gw-lnav [data-sort]').forEach(function(el){
+  syncSortControls();
+  document.querySelectorAll('.gw-lnav [data-sort]').forEach(function(el){
     el.onclick=function(){ setSort(el.getAttribute('data-sort')); };
   });
   document.querySelectorAll('[data-gw-home]').forEach(function(el){
-    el.onclick=function(e){ e.preventDefault(); setSort('hot'); window.scrollTo({top:0,behavior:'smooth'}); };
+    el.onclick=function(e){ e.preventDefault(); setSort('hot',{noScrollRestore:true}); window.scrollTo({top:0,behavior:'smooth'}); };
   });
   var gwHot=document.querySelector('[data-gw-hot]');
-  if(gwHot) gwHot.onclick=function(){ setSort('hot'); var f=document.getElementById('feed'); if(f) f.scrollIntoView({behavior:'smooth'}); };
+  if(gwHot) gwHot.onclick=function(){ setSort('hot',{noScrollRestore:true}); var f=document.getElementById('feed'); if(f) f.scrollIntoView({behavior:'smooth'}); };
   var gwCreate=document.querySelector('[data-gw-create]');
   if(gwCreate) gwCreate.onclick=function(){ openCreate(); };
-  var gwPlus=document.getElementById('gwPlus');
-  if(gwPlus) gwPlus.onclick=function(){ openCreate(); };
   var gwSearch=document.getElementById('gwSearch');
   var gwTopSearch=document.getElementById('gwTopSearch');
   if(gwSearch) gwSearch.addEventListener('input',function(){ if(gwTopSearch)gwTopSearch.value=gwSearch.value; window.__gwSearch(gwSearch.value); });
@@ -3174,52 +3222,120 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
   }
   function gwFollowCacheLoad(){
     var u=me(); if(!u)return false;
+    if(gwFollowStateDirty||Object.keys(gwFollowPending).length)return false;
     try{
       var raw=JSON.parse(localStorage.getItem('sixershoops_following_cache_v1')||'null');
       if(raw&&raw.owner===u.uid&&raw.map&&typeof raw.map==='object'){followingMap=raw.map;return true;}
     }catch(e){}
     return false;
   }
-  function paintFollowButtons(uid){
-    var on=!!followingMap[uid];
-    document.querySelectorAll('[data-follow-uid="'+uid+'"]').forEach(function(b){
-      b.textContent=on?'\u2713 Followed':'Follow';
-      b.setAttribute('aria-pressed',String(on));
-      b.setAttribute('aria-label',(on?'Unfollow ':'Follow ')+(b.getAttribute('data-follow-name')||''));
-      b.classList.toggle('is-followed',on);
+  /* Every Follow button for one person, including buttons inside cached
+     sort feeds. Cached cards are detached from the document, so a plain
+     document query misses them and the old label came back on switch. */
+  function followButtonsFor(uid){
+    var out=[];
+    function scan(root){
+      if(!root||!root.querySelectorAll)return;
+      root.querySelectorAll('[data-follow-uid]').forEach(function(b){
+        if(b.getAttribute('data-follow-uid')===uid&&out.indexOf(b)<0)out.push(b);
+      });
+    }
+    scan(document);
+    Object.keys(sortCache).forEach(function(mode){
+      (sortCache[mode].nodes||[]).forEach(scan);
     });
+    return out;
+  }
+  function paintFollowButtons(uid){
+    var pending=gwFollowPending[uid];
+    var on=!!followingMap[uid];
+    followButtonsFor(uid).forEach(function(b){
+      var name=b.getAttribute('data-follow-name')||'';
+      b.classList.toggle('is-pending',!!pending);
+      b.classList.toggle('is-followed',!pending&&on);
+      b.disabled=!!pending;
+      if(pending){
+        b.innerHTML='<span class="gw-follow-spin" aria-hidden="true"></span>'+(pending.target?'Following...':'Unfollowing...');
+        b.setAttribute('aria-pressed',String(pending.target));
+        b.setAttribute('aria-busy','true');
+        b.setAttribute('aria-label',(pending.target?'Following ':'Unfollowing ')+name);
+      }else{
+        b.textContent=on?'\u2713 Followed':'Follow';
+        b.setAttribute('aria-pressed',String(on));
+        b.removeAttribute('aria-busy');
+        b.setAttribute('aria-label',(on?'Unfollow ':'Follow ')+name);
+      }
+    });
+  }
+  function paintAllFollowButtons(){
+    var seen={};
+    document.querySelectorAll('[data-follow-uid]').forEach(function(b){
+      seen[b.getAttribute('data-follow-uid')]=1;
+    });
+    Object.keys(sortCache).forEach(function(mode){
+      (sortCache[mode].nodes||[]).forEach(function(node){
+        if(node&&node.querySelectorAll)node.querySelectorAll('[data-follow-uid]').forEach(function(b){
+          seen[b.getAttribute('data-follow-uid')]=1;
+        });
+      });
+    });
+    Object.keys(gwFollowPending).forEach(function(uid){seen[uid]=1;});
+    Object.keys(seen).forEach(paintFollowButtons);
   }
   async function toggleFollowAuthor(uid,name,btn){
     var u=me(); if(!u){triggerLogin();return;}
-    if(!window.db||!uid||u.uid===uid)return;
-    if(btn&&btn.dataset.busy)return;
-    if(btn)btn.dataset.busy='1';
+    if(!uid||u.uid===uid)return;
+    if(gwFollowPending[uid])return;
+    if(!window.db){alert('Still connecting. Try again in a moment.');return;}
+    var ownerUid=u.uid;
     var wasFollowing=!!followingMap[uid];
-    /* Show the new state at once and keep the row in place so Followed is
-       visible and the same tap can unfollow. Firestore plus the local
-       cache below make the state persist across reloads. */
+    var target=!wasFollowing;
+    var label=name||followingMap[uid]||uid;
+    gwFollowPending[uid]={target:target,name:label};
     gwFollowPinned[uid]=true;
-    if(wasFollowing)delete followingMap[uid]; else followingMap[uid]=name||uid;
-    paintFollowButtons(uid); gwFollowCacheSave(); renderFollowList();
-    try{
-      var ref=window.db.collection('follows').doc(u.uid+'_'+uid);
+    paintFollowButtons(uid);
+    /* Pending for at least 500ms on every copy of the button, then the new
+       state lands everywhere at once. The write starts right away, so a
+       slow write simply keeps the pending state up a little longer. */
+    var write=(async function(){
+      var ref=window.db.collection('follows').doc(ownerUid+'_'+uid);
       if(wasFollowing){ await ref.delete(); }
       else{
         await ref.set(JSON.parse(JSON.stringify({
-          followerId:String(u.uid), followingId:String(uid),
+          followerId:String(ownerUid), followingId:String(uid),
           followerName:String(u.displayName||(u.email?u.email.split('@')[0]:'fan')),
-          followingName:String(name||'').replace(/^u\//,''),
+          followingName:String(label||'').replace(/^u\//,''),
           createdAt:String(new Date().toISOString())
         })));
       }
-      if(sortMode==='feed') render();
-    }catch(e){
-      if(wasFollowing)followingMap[uid]=name||uid; else delete followingMap[uid];
-      paintFollowButtons(uid); gwFollowCacheSave(); renderFollowList();
-      var msg=(e&&e.message)?e.message:String(e);
+    })();
+    var delay=new Promise(function(r){setTimeout(r,500);});
+    var writeError=await write.then(function(){return null;},function(e){return e;});
+    await delay;
+    delete gwFollowPending[uid];
+    var stillOwner=!!(me()&&me().uid===ownerUid);
+    if(writeError){
+      if(stillOwner){
+        if(wasFollowing)followingMap[uid]=label; else delete followingMap[uid];
+        gwFollowMutations[uid]={target:wasFollowing,name:label,at:Date.now()};
+        gwFollowStateDirty=true;
+      }
+      paintFollowButtons(uid);
+      if(stillOwner){gwFollowCacheSave();renderFollowList();}
+      var msg=(writeError&&writeError.message)?writeError.message:String(writeError);
       alert(/permission|insufficient/i.test(msg)?'Follow blocked by Firestore rules on the follows collection.':"Couldn't update follow: "+msg);
+      return;
     }
-    if(btn)delete btn.dataset.busy;
+    if(!stillOwner){paintFollowButtons(uid);return;}
+    if(target)followingMap[uid]=label; else delete followingMap[uid];
+    gwFollowMutations[uid]={target:target,name:label,at:Date.now()};
+    gwFollowStateDirty=true;
+    delete sortCache.feed;
+    paintFollowButtons(uid);
+    gwFollowCacheSave();
+    renderFollowList();
+    if(sortMode==='feed')render();
+    paintAllFollowButtons();
   }
   /* People you may know: scored from activity, followers, mutual follows and recency.
      Falls back to the users collection so it shows signed-out and on first load too. */
@@ -3308,6 +3424,7 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
     }).join('');
     boxes.forEach(function(box){box.innerHTML=html;});
     hydrateAuthorPics(people.map(function(p){return {authorId:p.uid};}));
+    paintAllFollowButtons();
   }
   function fetchPeopleUsers(){
     function mapSnap(snap){
@@ -3463,7 +3580,7 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
       function applySorted(snap){
         items = sortClient(snap.docs.map(function(d){ var x=d.data(); x.id=d.id; return x; }));
         window.__communityItems = items;
-        try { render(); renderPeople(); prefetchTabs(); } catch(e){ console.error(e); failFeed(e); }
+        try { render(); renderPeople(); prefetchSorts(); } catch(e){ console.error(e); failFeed(e); }
         if(typeof window.initCommunityWordles==='function') try{ window.initCommunityWordles(); }catch(_){}
         /* Pinned posts stay on top even when older than the newest-40 window. */
         window.db.collection(COLLECTION).where('pinned','==',true).limit(10).get().then(function(ps){
@@ -3472,7 +3589,7 @@ html:is(.dark-mode,.navy-mode) .follow-author[aria-pressed="true"]{background:#f
           ps.docs.forEach(function(d){
             if(!have[d.id]){var x=d.data();x.id=d.id;items.push(x);added=true;}
           });
-          if(added){window.__communityItems=items;render();renderPeople();prefetchTabs();}
+          if(added){window.__communityItems=items;render();renderPeople();prefetchSorts();}
         }).catch(function(){});
       }
       window.db.collection(COLLECTION).orderBy('createdAt','desc').limit(40).get()

@@ -6,7 +6,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Profile — Sixers Hoops</title>
+    <title>User Profile, Sixers Hoops</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="/theme.css" id="site-theme-css">
     <link rel="stylesheet" href="/navbar-styles.css">
     <style>
-        /* Profile page — one stylesheet, colors come from theme.css tokens.
+        /* Profile page, one stylesheet, colors come from theme.css tokens.
            Light/dark values live in theme.css; nothing here hardcodes a theme. */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -188,7 +188,7 @@
         .feed-card-action svg { width: 14px; height: 14px; }
 
         /* Pinned label + post options menu */
-        .pinned-label { font-size: 0.78rem; font-weight: 600; color: var(--mid); margin-bottom: 0.45rem; }
+        .pinned-label { font-size: 0.78rem; font-weight: 700; color: #000; margin-bottom: 0.45rem; }
         .dots { position: relative; margin-left: auto; }
         .dots summary {
             list-style: none; cursor: pointer; width: 30px; height: 30px;
@@ -703,11 +703,9 @@ body{background:#fff}
 .feed-card.has-rail .profile-rail .rail-bookmark{margin-left:0}
 .profile-rail .rail-repost[aria-pressed="true"]{color:#16a34a}
 .profile-rail .rail-share.shared{color:#006BB6}
-.gw-counts{margin-left:auto;font-size:14px;font-weight:500;color:#000;white-space:nowrap}
 .sh-post-img{display:block;margin:16px auto 0;max-width:100%;border-radius:14px}
 .embed-wrap{margin:16px auto 0;max-width:640px}
 @media(max-width:760px){
- .gw-counts{display:none}
  .feed-card.has-rail .profile-rail button{min-width:42px;padding:8px 7px}
  .profile-content{padding-bottom:104px}
 }
@@ -717,7 +715,7 @@ html:is(.dark-mode,.navy-mode) .feed-card.has-rail .profile-rail button{color:#f
 html:is(.dark-mode,.navy-mode) .feed-card.has-rail .profile-rail .rail-count{color:#fff}
 html:is(.dark-mode,.navy-mode) .feed-card.has-rail .profile-rail:has(.vote-post-up.active-up) .rail-count{color:#dc2626}
 html:is(.dark-mode,.navy-mode) .feed-card.has-rail .profile-rail:has(.vote-post-down.active-down) .rail-count{color:#2563eb}
-html:is(.dark-mode,.navy-mode) .gw-counts{color:#fff}
+html:is(.dark-mode,.navy-mode) .pinned-label{color:#fff}
 
 /* Glowist mobile bottom nav */
 .gw-bottomnav{display:none}
@@ -975,7 +973,7 @@ html:is(.dark-mode,.navy-mode) .gw-counts{color:#fff}
 
             paintBanner(ud);
 
-            // Build tabs — always the full set so switching never shrinks the bar
+            // Build tabs, always the full set so switching never shrinks the bar
             const tabsEl = document.getElementById('profileTabs');
             const onFeed = !currentSubPage; // posts / comments / likes (in-page)
             const activeFeed = onFeed ? (currentTab || 'posts') : '';
@@ -1059,7 +1057,7 @@ html:is(.dark-mode,.navy-mode) .gw-counts{color:#fff}
                                 ud.followerCount = Math.max(0, (ud.followerCount || 1) - 1);
                             } catch (_) {}
                         } else {
-                            // Plain JSON only — never FieldValue/serverTimestamp (causes "custom Cl object" errors)
+                            // Plain JSON only, never FieldValue/serverTimestamp (causes "custom Cl object" errors)
                             const followPayload = {
                                 followerId: String(me.uid),
                                 followingId: String(ud._uid),
@@ -1774,7 +1772,6 @@ html:is(.dark-mode,.navy-mode) .gw-counts{color:#fff}
                         <button type="button" class="rail-repost" data-trade="${esc(item.postId||item.id||'')}" data-title="${esc(item.title||'')}" data-author="${esc(item.author||'')}" aria-label="Repost"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
                         <button type="button" class="rail-share" data-href="${esc(postUrl)}" data-title="${esc(item.title||'')}" aria-label="Share"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
                         <button type="button" class="rail-bookmark" data-trade="${esc(item.postId||item.id||'')}" aria-label="Bookmark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
-                        <span class="gw-counts">${item.votes || item.upvotes || item.voteCount || 0} votes · ${(item.comments && item.comments.length) || item.commentCount || 0} comments</span>
                     </div>
                     ${isPinned(item) ? '<div class="pinned-label">Pinned</div>' : ''}
                     ${(item.postType === 'repost' || item.postType === 'quote_repost') ? `<div class="repost-label">${esc(name)} reposted${item.quotedAuthor ? ' · ' + esc(String(item.quotedAuthor).replace(/^u\//,'')) : ''}</div>` : ''}
@@ -2211,7 +2208,7 @@ html:is(.dark-mode,.navy-mode) .gw-counts{color:#fff}
 
                 listEl.innerHTML = notifs.map(n => {
                     const who = n.fromName || n.senderName || 'Someone';
-                    // Short labels only — never show comment body
+                    // Short labels only, never show comment body
                     let action = 'interacted with your post';
                     if (n.type === 'like') action = 'liked post';
                     else if (n.type === 'follow') action = 'followed you';
@@ -2371,7 +2368,7 @@ html:is(.dark-mode,.navy-mode) .gw-counts{color:#fff}
                 });
             }
 
-            // No Firebase Storage — photo is compressed and saved in Firestore as a data URL
+            // No Firebase Storage, photo is compressed and saved in Firestore as a data URL
             picInput.onchange = async (ev) => {
                 const file = ev.target.files && ev.target.files[0];
                 if (!file) return;
@@ -2449,7 +2446,7 @@ html:is(.dark-mode,.navy-mode) .gw-counts{color:#fff}
                 try {
                     const user = (window.auth && window.auth.currentUser) || (firebase.auth && firebase.auth().currentUser);
                     if (!user) throw new Error('Please sign in again to save settings.');
-                    // Auth profile only stores displayName — large data-URL photos go to Firestore only
+                    // Auth profile only stores displayName, large data-URL photos go to Firestore only
                     try {
                         await user.updateProfile({ displayName: name });
                     } catch (authErr) {
@@ -2508,7 +2505,7 @@ html:is(.dark-mode,.navy-mode) .gw-counts{color:#fff}
         // ── Page renderer ─────────────────────────────────────────
         function renderPage(ud, posts, comments, myUid) {
             gUserData = ud; gPosts = posts; gComments = comments; gMyUid = myUid;
-            document.title = `${ud.username || 'User'} — Sixers Hoops`;
+            document.title = `${ud.username || 'User'}, Sixers Hoops`;
 
             renderBanner(ud, posts.length, myUid);
 
@@ -2656,7 +2653,7 @@ html:is(.dark-mode,.navy-mode) .gw-counts{color:#fff}
                 if (!ud) {
                     try {
                         const trades = await db.collection('community_trades').where('authorId','==',slugLower).limit(1).get();
-                        // slug might be username not uid — search recent trades by author string
+                        // slug might be username not uid, search recent trades by author string
                     } catch(_) {}
                     try {
                         const recent = await db.collection('community_trades').orderBy('createdAt','desc').limit(80).get();
@@ -2737,7 +2734,7 @@ html:is(.dark-mode,.navy-mode) .gw-counts{color:#fff}
                     return tb - ta;
                 });
 
-                // Comments live embedded on trade docs — pull this user's comments from their trades + recent trades
+                // Comments live embedded on trade docs, pull this user's comments from their trades + recent trades
                 try {
                     const extractComments = (list) => {
                         const out = [];

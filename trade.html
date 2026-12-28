@@ -873,6 +873,63 @@ html:is(.dark-mode,.navy-mode) #quoteModalText{
 }
 </style>
 
+
+<style>
+/* === Glowist bottom actions + mobile bottom nav (post page) === */
+body{background:#fff;color:#000}
+.engage{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;border-top:0;padding:14px 0 10px;margin:0 0 1.35rem}
+.engage .e-split{order:1;display:inline-flex;align-items:center;gap:2px}
+.engage #btnComment{order:2}.engage .repost-menu-wrap{order:3}
+.engage #btnShare{order:4}.engage #btnBookmark{order:5}.engage #btnActivity{order:6}
+.engage .e-pill,.engage .e-split button{display:inline-flex;align-items:center;gap:7px;min-width:48px;min-height:44px;padding:8px 10px;border:0!important;border-radius:999px;background:transparent!important;color:#000;font:600 15px Lexend,sans-serif;cursor:pointer}
+.engage .e-split button{min-width:40px;justify-content:center;padding:8px}
+.engage .e-split button.active-up{color:#dc2626}
+.engage .e-split button.active-up svg path{fill:#dc2626;stroke:#dc2626}
+.engage .e-split button.active-down{color:#2563eb}
+.engage .e-split button.active-down svg path{fill:#2563eb;stroke:#2563eb}
+.engage .e-count{font-size:15px;font-weight:600;color:#000;min-width:1.4em;text-align:center;cursor:pointer}
+.engage:has(#btnUp.active-up) .e-count{color:#dc2626}
+.engage:has(#btnDown.active-down) .e-count{color:#2563eb}
+.engage #btnBookmark.booked svg{fill:currentColor}
+.gw-counts{order:7;margin-left:auto;font-size:14px;font-weight:500;color:#000;white-space:nowrap}
+.follow-btn{border:1px solid #000;border-radius:999px;padding:6px 16px;font:600 13px Lexend,sans-serif;background:none;color:#000;cursor:pointer}
+.follow-btn.following{background:#000;color:#fff;border-color:#000}
+.quote-box{border:1px solid rgba(0,0,0,.3);border-radius:16px;padding:1rem 1.1rem;margin-top:.25rem;background:transparent}
+.sh-post-img{display:block;margin:16px auto 0;max-width:100%;border-radius:14px}
+.embed-wrap{margin:16px auto 0;max-width:640px}
+.post-avatar svg{width:70%;height:70%}
+.tw-quote-avatar svg{width:70%;height:70%}
+@media(max-width:760px){
+ .gw-counts{display:none}
+ .engage{flex-wrap:wrap}
+ .engage .e-pill{min-width:42px;padding:8px 7px}
+ .wrap{padding-bottom:104px}
+}
+html:is(.dark-mode,.navy-mode) body{background:#000;color:#fff}
+html:is(.dark-mode,.navy-mode) .engage .e-pill,html:is(.dark-mode,.navy-mode) .engage .e-split button{color:#fff}
+html:is(.dark-mode,.navy-mode) .engage .e-split button.active-up{color:#dc2626}
+html:is(.dark-mode,.navy-mode) .engage .e-split button.active-down{color:#2563eb}
+html:is(.dark-mode,.navy-mode) .engage .e-count{color:#fff}
+html:is(.dark-mode,.navy-mode) .engage:has(#btnUp.active-up) .e-count{color:#dc2626}
+html:is(.dark-mode,.navy-mode) .engage:has(#btnDown.active-down) .e-count{color:#2563eb}
+html:is(.dark-mode,.navy-mode) .gw-counts{color:#fff}
+html:is(.dark-mode,.navy-mode) .follow-btn{border-color:#fff;color:#fff}
+html:is(.dark-mode,.navy-mode) .follow-btn.following{background:#fff;color:#000;border-color:#fff}
+html:is(.dark-mode,.navy-mode) .quote-box{border-color:rgba(255,255,255,.4)}
+
+/* Glowist mobile bottom nav */
+.gw-bottomnav{display:none}
+@media(max-width:760px){
+ .gw-bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid rgba(0,0,0,.14);padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px))}
+ .gw-bottomnav a,.gw-bottomnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px Lexend,system-ui,sans-serif;color:#000;background:none;border:0;cursor:pointer;text-decoration:none;position:relative;padding:0}
+ .gw-bottomnav svg{width:23px;height:23px}
+ .gw-bottomnav .gw-create{width:46px;height:46px;background:#000;color:#fff;border-radius:50%;display:grid;place-items:center;font-size:26px;line-height:1;margin-top:-18px;border:3px solid #fff;flex:none}
+ .gw-bottomnav .gw-badge{position:absolute;top:-4px;right:calc(50% - 20px);background:#ED174C;color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:1px 5px;display:none}
+ html:is(.dark-mode,.navy-mode) .gw-bottomnav{background:#000;border-top-color:rgba(255,255,255,.22)}
+ html:is(.dark-mode,.navy-mode) .gw-bottomnav a,html:is(.dark-mode,.navy-mode) .gw-bottomnav button{color:#fff}
+ html:is(.dark-mode,.navy-mode) .gw-bottomnav .gw-create{background:#fff;color:#000;border-color:#000}
+}
+</style>
 </head>
 <body>
   <main><div class="wrap" id="root"><p class="state">Loading...</p></div></main>
@@ -1977,7 +2034,7 @@ html:is(.dark-mode,.navy-mode) #quoteModalText{
     // Avatar — real profile pic from users/{authorId}
     html+='<div class="post-avatar" id="postAuthorAvatar"'+(t.authorId?(' data-author-id="'+esc(t.authorId)+'"'):'')+'>';
     if(photo) html+='<img src="'+esc(photo)+'" alt="">';
-    else html+=esc(avInitial);
+    else html+='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg>';
     html+='</div>';
     // Main: meta + title
     html+='<div class="post-head-main">';
@@ -2037,7 +2094,7 @@ html:is(.dark-mode,.navy-mode) #quoteModalText{
     if(isPlainRepost && t.quotedPostId){
       // Plain repost: show original as the main content card
       html+='<a class="tw-embedded-original" href="'+esc(qUrl)+'" style="display:block;color:inherit;text-decoration:none;">';
-      html+='<div class="tw-quote-head"><div class="tw-quote-avatar">'+esc(qInitial)+'</div>';
+      html+='<div class="tw-quote-head"><div class="tw-quote-avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg></div>';
       html+='<span class="tw-quote-name">'+esc(qAuthor)+'</span></div>';
       html+='<div class="tw-quote-title">'+esc(qTitle)+'</div>';
       if(t.quotedSummary||t.quotedNotes) html+='<p class="tw-quote-body">'+esc(t.quotedSummary||t.quotedNotes)+'</p>';
@@ -2055,7 +2112,7 @@ html:is(.dark-mode,.navy-mode) #quoteModalText{
         html+='</a></div>';
       } else if(t.quotedPostId){
         html+='<a class="tw-quote-card" href="'+esc(qUrl)+'">';
-        html+='<div class="tw-quote-head"><div class="tw-quote-avatar">'+esc(qInitial)+'</div>';
+        html+='<div class="tw-quote-head"><div class="tw-quote-avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg></div>';
         html+='<span class="tw-quote-name">'+esc(qAuthor)+'</span></div>';
         html+='<div class="tw-quote-title">'+esc(qTitle)+'</div>';
         html+='</a>';
@@ -2082,6 +2139,7 @@ html:is(.dark-mode,.navy-mode) #quoteModalText{
     html+='</div></div>';
     html+='<button type="button" class="e-pill" id="btnActivity" title="Likes and reposts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-11"/></svg>Activity</button>';
     html+='<button type="button" class="e-pill" id="btnShare"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> Share</button>';
+    html+='<span class="gw-counts">'+(t.votes||0)+' votes · '+commentCount+' comments</span>';
     html+='</div>';
 
     html+=renderComments(t.comments||[]);
@@ -2453,7 +2511,7 @@ setTimeout(function(){try{hydrateCommentPhotos(); if(trade&&trade.authorId) hydr
     var a=el('a'),av=el('span','av'),label=p.name||'Unnamed fan';
     if(p.name)a.href='/user/'+encodeURIComponent(p.name);
     if(p.photo){var img=el('img');img.alt='';img.src=p.photo;av.appendChild(img);}
-    else{av.textContent=label.charAt(0).toUpperCase();if(p.color)av.style.background=p.color;}
+    else{av.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg>';if(p.color)av.style.background=p.color;}
     a.appendChild(av);a.appendChild(el('span',null,p.name?'u/'+p.name:label));
     if(isMe)a.appendChild(el('span','you','You'));
     return a;
@@ -2496,6 +2554,22 @@ setTimeout(function(){try{hydrateCommentPhotos(); if(trade&&trade.authorId) hydr
   }
   document.addEventListener('click',onUse,true);
   document.addEventListener('keydown',onUse,true);
+})();
+</script>
+<nav class="gw-bottomnav" aria-label="Community">
+<a href="/community"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="/community"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c1 4-4 5-4 9a4 4 0 0 0 8 0c0-2-1-3-1-3s3 1 3 5a6 6 0 0 1-12 0c0-5 5-7 6-11z"/></svg>Hot</a>
+<a href="/community#create" aria-label="Create post"><span class="gw-create">+</span></a>
+<a href="#" data-gw-link="notifications"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 16H6c1.5-1.6 2-3 2-6a4 4 0 0 1 8 0c0 3 .5 4.4 2 6zM10 20a2 2 0 0 0 4 0"/></svg>Alerts<span class="gw-badge" data-gw-badge></span></a>
+<a href="#" data-gw-link="profile"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v1H4z"/></svg>Profile</a>
+</nav>
+<script>
+(function(){
+ function slug(){var s=(localStorage.getItem('usernameLower')||'').trim();if(s)return s;var u=window.auth&&window.auth.currentUser;var n=u&&(u.displayName||(u.email||'').split('@')[0]);return n?n.toLowerCase().replace(/[^a-z0-9_-]+/g,'-'):'';}
+ function paint(){var s=slug();document.querySelectorAll('[data-gw-link]').forEach(function(a){var k=a.getAttribute('data-gw-link');a.href=s?('/user/'+encodeURIComponent(s)+(k==='profile'?'':'/'+k)):'#';a.onclick=s?null:function(e){e.preventDefault();var b=document.getElementById('navSignInBtn');if(b)b.click();};});}
+ paint();setInterval(paint,2000);
+ function badge(){var u=window.auth&&window.auth.currentUser;if(!u||!window.db)return;window.db.collection('notifications').where('recipientId','==',u.uid).limit(100).get().then(function(snap){var n=0;snap.docs.forEach(function(d){if(!d.data().read)n++;});document.querySelectorAll('[data-gw-badge]').forEach(function(el){el.textContent=n>99?'99+':n;el.style.display=n?'block':'none';});}).catch(function(){});}
+ setTimeout(badge,1500);setInterval(badge,180000);
 })();
 </script>
 </body>

@@ -4023,6 +4023,16 @@ body .team-tab .selected-badge {
   letter-spacing: 0 !important;
 }
 body .team-tab.active .selected-badge { background: var(--tm-fill) !important; color: #fff !important; }
+/* Tab strip wraps instead of clipping the last tabs on desktop cards. */
+body .team-tabs { display: flex !important; flex-wrap: wrap !important; overflow-x: visible !important; row-gap: 0 !important; }
+body .team-tab, body .team-tabs button { flex: 1 1 auto !important; justify-content: center !important; padding: 11px 7px 9px !important; font-size: .78rem !important; }
+@media (max-width: 760px) {
+  body .team-tabs { flex-wrap: nowrap !important; overflow-x: auto !important; justify-content: flex-start !important; }
+  body .team-tab, body .team-tabs button { flex: 0 0 auto !important; }
+}
+/* Salary sheet and Cap Outlook tables scroll inside the card, never cut off. */
+body .tmx-x { overflow-x: auto !important; max-width: 100% !important; -webkit-overflow-scrolling: touch; }
+body .tmx-sheet, body .team-tab-panel { min-width: 0 !important; max-width: 100% !important; }
 html.dark-mode .team-tabs { background: transparent !important; border-bottom-color: var(--tm-border) !important; }
 
 /* ---------- Roster / player list ---------- */
@@ -5556,7 +5566,10 @@ function sheet(t,expanded){
    var p=TEAM_DATA[o.abbr].players.filter(function(q){return q.id===pid;})[0];if(!p)return;
    // incoming: the sender keeps any dead money
    var copy=Object.assign({},p);if(p.futureContract)copy.futureContract=Object.assign({},p.futureContract,{deadMoneyFuture:null});
-   row(esc(p.name)+' <small>IN, '+o.abbr+'</small>',schedule(p),copy,false);
+   var _sched=schedule(p);
+   var _alloc=(typeof tradeBonusAllocation==='function')?tradeBonusAllocation(p,(typeof getAsOfDate==='function')?getAsOfDate():new Date()):null;
+   if(_alloc&&_alloc.future){Object.keys(_alloc.future).forEach(function(y){var a=Math.round(_alloc.future[y]||0);if(a>0&&_sched[y]){_sched[y]={amount:_sched[y].amount+a,note:((_sched[y].note?_sched[y].note+', ':'')+'incl. trade bonus allocation')};}});}
+   row(esc(p.name)+' <small>IN, '+o.abbr+'</small>',_sched,copy,false);
   });
  });
  data.players.forEach(function(p){var l=out.has(p.id);row(esc(p.name)+(l?' <small>OUT</small>':''),schedule(p),p,l);});
@@ -6588,7 +6601,7 @@ function playerHeadshotHtml(name, abbr, playerObj){
         var fc=p&&p.futureContract; if(!fc) return false;
         if(fc.tradeBonusTriggered) return true;
         var text=String(fc.stipulations||'')+' '+String(fc.tradeBonusNote||'');
-        return /already triggered|bonus already|no second kicker|no kicker on a future|no bonus on a future|no current or future kicker|no new trade bonus|extinguished/i.test(text);
+        return /already triggered|bonus already|no second kicker|no kicker on a future|no bonus on a future|no current or future kicker|no new trade bonus|no future kicker|extinguished|permanently removed|activated\/waived|activated and waived|waived in [^.]*trade|waived his [^.]*trade bonus/i.test(text);
     }
     function tradeBonusProtectedPct(yearObj){
         if(!yearObj) return 1;
@@ -6615,6 +6628,11 @@ function playerHeadshotHtml(name, abbr, playerObj){
         var pct=Math.min(15,fc.tradeBonusPct)/100;
         var _sy=now.getMonth()>=6?now.getFullYear():now.getFullYear()-1;
         var _sl=_sy+'-'+String(_sy+1).slice(2);
+        // A kicker listed as voided at the max for the trade season pays
+        // nothing on a trade that season. It does not shift into later years.
+        var _stip=String(fc.stipulations||'');
+        var _void=_stip.match(/voided[^.]*?in (20\d{2}-\d{2})/i);
+        if(_void&&_void[1]===_sl) return {total:0,current:0,future:{}};
         if(fc.tradeBonusEffectiveSeason&&_sl<fc.tradeBonusEffectiveSeason) return {total:0,current:0,future:{}};
         var firstSeason=fc.tradeBonusEffectiveSeason&&fc.tradeBonusEffectiveSeason>_sl?fc.tradeBonusEffectiveSeason:_sl;
         // Unexercised option years are outside the bonus base and allocation.
@@ -6645,13 +6663,23 @@ function playerHeadshotHtml(name, abbr, playerObj){
         });
         // Maximum salary cut. Excess over a season cap moves to later seasons
         // with room under their own caps. Only excess with nowhere to go is cut.
-        var maxSal=(typeof getPersonalMaxSalary==='function')?getPersonalMaxSalary(p):Infinity;
+        // Maximum salary cap by season. The current season uses the current
+        // cap. Later seasons use the same five percent cap growth estimate
+        // as the extension tools. The extension maximum itself projects next
+        // season and must not be reused here, or a player already above the
+        // current maximum wrongly gains headroom up to next season maximum.
+        var _capBase=(typeof CBA!=='undefined'&&CBA.salaryCap)?CBA.salaryCap:164961000;
+        var _sal0=Number(p.salary)||0;
+        var _maxPct=_sal0>=40000000?0.35:(_sal0>=25000000?0.30:0.25);
+        var maxSal=_capBase*_maxPct;
         if(isFinite(maxSal)){
             var caps={};
             years.forEach(function(y,i){
                 var sal=(i===0)?(Number(p.salary)||0):(Number(fc.years[y].amount)||0);
                 var unlikely=(fc.unlikelyBonuses&&fc.unlikelyBonuses[y])||0;
-                caps[y]=Math.max(0,maxSal-sal-unlikely);
+                var _offset=Math.max(0,parseInt(y,10)-2026);
+                var _maxForYear=_capBase*Math.pow(1.05,_offset)*_maxPct;
+                caps[y]=Math.max(0,_maxForYear-sal-unlikely);
             });
             for(var pass=0;pass<years.length+2;pass++){
                 var excess=0;
@@ -11125,7 +11153,7 @@ picks: [
 
             rosterContent = '';
             if (incomingPlayerRows.length || incomingPickRows.length) {
-                rosterContent += `<div class="roster-section-label" style="color:#059669;">Incoming</div>`;
+                rosterContent += `<div class="roster-section-label" style="color:#059669;">Incoming after trade</div>`;
                 rosterContent += `<div class="player-list" style="padding-top:0;">`;
                 incomingPlayerRows.sort((a, b) => (Number(b.p.salary) || 0) - (Number(a.p.salary) || 0));
                 incomingPlayerRows.forEach(({ p, fromAbbr, fromTeamId, playerId }) => {
@@ -11288,7 +11316,8 @@ picks: [
 
             // ROSTER: only players still available (not selected, not waived)
             const _slotsLabel = countRosterSlots(data.players.filter(p => !waivedSet.has(p.id)));
-            rosterContent += `<div class="roster-section-label" style="color:#0f172a;">Roster <span style="font-weight:600;color:#0b1220;font-size:.68rem;">${_slotsLabel.standard}/${CBA.standardRosterMax}, ${_slotsLabel.twoWay}/${CBA.twoWayMax} TW</span></div>`;
+            const _postSlots = countRosterSlots(data.players.filter(p => !waivedSet.has(p.id) && !(t.selectedPlayers || []).includes(p.id)).concat(incomingPlayerRows.map(function (r) { return r.p; })));
+            rosterContent += `<div class="roster-section-label" style="color:#0f172a;">Current roster <span style="font-weight:600;color:#0b1220;font-size:.68rem;">${_slotsLabel.standard}/${CBA.standardRosterMax}, ${_slotsLabel.twoWay}/${CBA.twoWayMax} TW. Post trade ${_postSlots.standard}/${CBA.standardRosterMax}, ${_postSlots.twoWay}/${CBA.twoWayMax} TW. Outgoing players are struck through below.</span></div>`;
             rosterContent += `<div class="player-list" style="padding-top:0;">`;
             let rosterAvailable = 0;
             data.players.forEach(p => {
@@ -12364,6 +12393,23 @@ picks: [
             t.incomingCount = f.incomingCount || 0;
             t.incomingItems = (f.incomingItems || []).slice();
             t.outgoingItems = (f.outgoingItems || []).slice();
+        });
+
+        // Plain breakdown for any incoming trade bonus allocation, so the
+        // incoming and post trade payroll figures explain themselves.
+        tradeSummary.forEach(function(t){
+            (t.incomingItems||[]).forEach(function(item){
+                if(!item.player)return;
+                var fc=item.player.futureContract||{};
+                if(!fc.tradeBonusPct)return;
+                var alloc=tradeBonusAllocation(item.player,getAsOfDate());
+                var teamName=(NBA_TEAMS[t.abbr]&&NBA_TEAMS[t.abbr].name)||t.abbr;
+                if(alloc.current>0){
+                    infos.push({type:'info',msg:item.name+' counts $'+fmtFull(item.payrollSalary)+' for '+teamName+'. That is $'+fmtFull(Number(item.player.salary)||0)+' salary plus $'+fmtFull(alloc.current)+' trade bonus allocation for this season. The sending team counts the salary without the bonus.'});
+                }else if(/voided[^.]*in 2026-27/i.test(String(fc.stipulations||''))){
+                    infos.push({type:'info',msg:item.name+' counts $'+fmtFull(item.payrollSalary)+' for '+teamName+' with no trade bonus added. His '+fc.tradeBonusPct+' percent kicker is voided on a trade this season because he is already at the maximum salary.'});
+                }
+            });
         });
 
         // Sign and trade salary enters matching on both sides. The acquiring team counts
